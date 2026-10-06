@@ -15,10 +15,10 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'What language is the content in?',
-    a: 'We teach with written documentation, and today that documentation is in English, because '
-      + 'English is the language of the tools, the error messages and the docs you will meet every '
-      + 'day after this. Every lesson is readable in English right now. An Arabic translation is '
-      + 'being prepared, and videos in our local language come after it.',
+    a: 'We teach with written documentation, in English, French and Arabic. Every lesson is '
+      + 'readable in English right now, and the French and Arabic versions are being prepared. '
+      + 'English stays alongside them either way, because it is the language of the tools, the '
+      + 'error messages and the docs you will meet every day after this.',
   },
   {
     q: 'How much does it cost?',

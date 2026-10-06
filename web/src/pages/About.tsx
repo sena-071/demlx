@@ -27,7 +27,7 @@ export default function About() {
         </p>
         <div className="first-facts mt-l">
           <div><span className="spec">based in</span><b>Nouakchott, Mauritania</b></div>
-          <div><span className="spec">language</span><b>English, plainly written</b></div>
+          <div><span className="spec">languages</span><b>English, French and Arabic</b></div>
           <div><span className="spec">price</span><b>Free to start</b></div>
         </div>
       </Reveal>
@@ -122,7 +122,7 @@ export default function About() {
           <div className="rule" aria-hidden="true" />
           <h2>Nothing here is watched. All of it is built.</h2>
           <p className="lead">
-            What you leave with is not a certificate. It is code that runs, and the ability to explain it.
+            The point is not a certificate. It is understanding you can show, in work you did yourself.
           </p>
         </Reveal>
       </section>

@@ -109,45 +109,41 @@ export default function Home() {
 
       <LessonFlow />
 
-      {/* What DEMLX is: four cards, nothing more. */}
+      {/* About: a statement and four facts. Everything here is something the
+          tracks, lesson-shape and pillars sections do NOT already say - no
+          restating the path, the format or the subjects. */}
       <section className="section" id="about">
         <div className="wrap">
           <Reveal className="section-head">
             <h2>About DEMLX</h2>
-            <p className="lead">
-              Mauritania’s first school for data engineering and machine learning.
-            </p>
           </Reveal>
 
-          <Reveal className="about-grid mt-l">
-              <article className="about-card">
-                <span className="about-glyph" aria-hidden="true"><Icon name="path" /></span>
-                <div>
-                  <b>Two tracks</b>
-                  <p>Data engineering and machine learning, in one order.</p>
-                </div>
-              </article>
-              <article className="about-card">
-                <span className="about-glyph" aria-hidden="true"><Icon name="pin" /></span>
-                <div>
-                  <b>First in Mauritania</b>
-                  <p>Built in Nouakchott, open to anyone with a connection.</p>
-                </div>
-              </article>
-              <article className="about-card">
-                <span className="about-glyph" aria-hidden="true"><Icon name="code" /></span>
-                <div>
-                  <b>Built, not watched</b>
-                  <p>Exercises, quizzes and assessments. No videos to sit through.</p>
-                </div>
-              </article>
-              <article className="about-card">
-                <span className="about-glyph" aria-hidden="true"><Icon name="spark" /></span>
-                <div>
-                  <b>Free to start</b>
-                  <p>No prerequisites, and your progress saved as you go.</p>
-                </div>
-              </article>
+          <Reveal className="about-split mt-l">
+            <ul className="about-facts">
+              <li>
+                <b>First of its kind in Mauritania</b>
+                <span>Powering our country’s data future.</span>
+              </li>
+              <li>
+                <b>Free to start</b>
+                <span>No prerequisites, and your progress saved as you go.</span>
+              </li>
+              <li>
+                <b>English, French and Arabic</b>
+                <span>Learn in the language you actually think in.</span>
+              </li>
+              <li>
+                <b>No clocks, no deadlines</b>
+                <span>Take as long as a topic needs. Nothing here is timed.</span>
+              </li>
+            </ul>
+
+            <p className="about-text">
+              DEMLX is a school for data engineering and machine learning, built in Mauritania for
+              people starting without a background in either. Every course is written from scratch
+              and ordered the way the work actually happens, so you always know what comes next and
+              why you are learning it.
+            </p>
           </Reveal>
         </div>
       </section>
