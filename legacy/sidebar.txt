@@ -1,0 +1,34 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <a href="index.php" aria-label="DELMX home">
+      <span style="display:inline-flex;align-items:center;gap:10px;"><img src="assets/delmx-logo.png" alt="DELMX logo" width="28" height="28" style="display:block;"><span style="font-family:'Syne', sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:0.5px;"><span style="color:#F4F6FB;">DEL</span><span style="color:transparent;-webkit-text-stroke:1px #F4F6FB;">M</span><span style="color:transparent;-webkit-text-stroke:1px #E8291B;">X</span></span></span>
+    </a>
+    <button class="sb-close" id="sb-close" aria-label="Close menu">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+ 
+  <nav class="sb-nav">
+    <div class="sb-group">
+      <div class="sb-label">Learn</div>
+      <a href="path.php" class="sb-link"><i class="fa-solid fa-route ic"></i>Path</a>
+      <a href="courses.php" class="sb-link"><i class="fa-solid fa-book-open ic"></i>Courses</a>
+      <a href="quizzes.php" class="sb-link"><i class="fa-solid fa-circle-question ic"></i>Quizzes</a>
+      <a href="assessments.php" class="sb-link"><i class="fa-solid fa-clipboard ic"></i>Assessments</a>
+    </div>
+ 
+    <div class="sb-group">
+      <div class="sb-label">Community</div>
+      <a href="overview.php" class="sb-link"><i class="fa-solid fa-users ic"></i>Overview</a>
+      <a href="challenges.php" class="sb-link"><i class="fa-solid fa-bolt ic"></i>Challenges</a>
+      <a href="leaderboard.php" class="sb-link"><i class="fa-solid fa-arrow-trend-up ic"></i>Leaderboard</a>
+      <a href="events.php" class="sb-link"><i class="fa-solid fa-calendar ic"></i>Events</a>
+    </div>
+ 
+    <div class="sb-group">
+      <div class="sb-label">My Space</div>
+      <a href="profile.php" class="sb-link"><i class="fa-solid fa-user ic"></i>Profile</a>
+      <a href="logout.php" class="sb-link" style="color: var(--red);"><i class="fa-solid fa-sign-out-alt ic"></i>Log Out</a>
+    </div>
+  </nav>
+</aside>

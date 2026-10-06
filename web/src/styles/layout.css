@@ -1,0 +1,243 @@
+/* ============================================================
+   DEMLX — layout shell
+   The app shell, the public bar, the footer and the page grids.
+   ============================================================ */
+
+/* ============================================================
+   layout shell
+   ============================================================ */
+.shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;z-index:60;width:var(--sidebar);
+  display:flex;flex-direction:column;padding:14px 12px max(14px,env(safe-area-inset-bottom));
+  background:var(--bg-sunken);border-right:1px solid var(--line);
+  transition:transform var(--t) var(--ease);
+}
+.main{margin-left:var(--sidebar);min-width:0;display:flex;flex-direction:column;min-height:100vh;
+  transition:margin-left var(--t) var(--ease)}
+.topbar{
+  position:sticky;top:0;z-index:50;height:var(--topbar);display:flex;align-items:center;gap:14px;
+  padding:0 var(--gutter);border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
+  backdrop-filter:saturate(1.35) blur(14px);-webkit-backdrop-filter:saturate(1.35) blur(14px);
+}
+.page{flex:1;padding:0 var(--gutter)}
+.wrap{width:min(var(--page),100%);margin:0 auto}
+.wrap-wide{width:min(1320px,100%);margin:0 auto}
+.section{padding:clamp(56px,7vw,104px) 0}
+.section-tight{padding:clamp(36px,4vw,56px) 0}
+.page-head{padding:clamp(34px,4vw,54px) 0 clamp(22px,2.4vw,32px)}
+/* the footer sits outside .page, so it needs the same gutter or its text
+   lands further left than the content above it */
+.footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) var(--gutter) 32px;
+  color:var(--ink-3);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.foot-brand .brand{margin-bottom:16px}
+.foot-desc{max-width:44ch;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.foot-icons{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.ibtn{display:grid;place-items:center;width:38px;height:38px;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-3);
+  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),transform var(--t) var(--ease),background-color var(--t-fast) var(--ease)}
+.ibtn .ic{font-size:16px}
+.ibtn:hover{color:var(--red);border-color:var(--red-line);background:var(--surface-2);transform:translateY(-2px)}
+.foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.foot-cols h4{margin-bottom:14px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.foot-cols a{display:block;padding:6px 0;font-size:14.5px;color:var(--ink-2);
+  transition:color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
+.foot-cols a:hover{color:var(--red-ink);transform:translateX(3px)}
+.foot-cols .foot-icons{margin-top:0}
+.footer-min{padding:26px var(--gutter)}
+.footer-min .foot-bottom{margin-top:0;padding-top:0;border-top:0}
+.home-footer{padding-top:clamp(44px,5vw,72px)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;
+  margin-top:clamp(32px,4vw,48px);padding-top:22px;border-top:1px solid var(--line);font-size:13px}
+
+/* grids */
+.grid{display:grid;gap:20px}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.stack{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mt-s{margin-top:10px}.mt-m{margin-top:18px}.mt-l{margin-top:28px}.mt-xl{margin-top:44px}
+
+/* ============================================================
+   brand
+   ============================================================ */
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);min-width:0}
+/* the mark is inline SVG now, so it draws in the brand red rather than
+   carrying its own baked-in colour */
+.mark{width:auto;height:32px;flex:none;color:var(--red)}
+.wordmark{display:inline-flex;align-items:center;gap:.03em;white-space:nowrap;
+  font:700 20px/1 var(--display-font);letter-spacing:-.01em;color:var(--ink)}
+/* the X keeps the original DEMLX treatment: outlined, hollow interior */
+.wordmark .wx{height:.78em;width:auto;flex:none;color:var(--red);margin-left:.06em;overflow:visible}
+.brand:hover .wordmark .wx{color:var(--red-600)}
+
+/* ============================================================
+   sidebar navigation
+   ============================================================ */
+.sb-top{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 10px;margin-bottom:10px}
+.sidebar .mark{height:27px}
+.sb-top .wordmark{font-size:18px}
+.sidebar .sb-close{display:none}
+/* scoped past .icon-btn, which is loaded after this file */
+.sidebar .sb-toggle{flex:none;width:30px;height:30px;border-color:transparent;background:none}
+.sidebar .sb-toggle .ic{font-size:12px}
+.sidebar .sb-toggle:hover{border-color:transparent;background:var(--hover);color:var(--red)}
+.sb-nav{position:relative;flex:1;margin:0 -12px;padding:0 12px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.sb-nav::-webkit-scrollbar{display:none}
+.nav-sec+.nav-sec{margin-top:13px}
+.nav-title{display:flex;align-items:center;height:20px;margin:0 0 3px;padding:0 12px;
+  font:500 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+.nav-link{
+  position:relative;display:flex;align-items:center;gap:11px;width:100%;height:34px;padding:0 12px;
+  border:0;border-radius:var(--r-sm);background:transparent;text-align:left;cursor:pointer;
+  color:var(--ink-2);font:500 14px/1 var(--sans);
+  transition:color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease);
+}
+/* the sidebar label must not inherit the form-field label metrics */
+.nav-link .label{display:block;margin:0;font:500 14px/1.25 var(--sans);color:inherit}
+.nav-link .ic{width:19px;height:19px;font-size:14.5px;flex:none;color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
+.nav-link:hover{color:var(--ink);background:var(--hover)}
+.nav-link:hover .ic{color:var(--ink-2)}
+.nav-link[aria-current="page"]{color:var(--ink);background:var(--hover)}
+.nav-link[aria-current="page"] .ic{color:var(--red)}
+.nav-dot{position:absolute;left:0;top:0;width:3px;height:18px;border-radius:0 2px 2px 0;background:var(--red);
+  box-shadow:0 0 12px var(--red-glow);transform:translateY(var(--y,10px));opacity:var(--o,0);
+  transition:transform var(--t-slow) var(--ease),opacity var(--t) var(--ease);pointer-events:none}
+.sb-nav{padding-bottom:12px}
+.sb-overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity var(--t) var(--ease)}
+
+/* ============================================================
+   topbar
+   ============================================================ */
+.topbar .menu-btn{display:none}
+/* shown only while the sidebar is hidden */
+.topbar .show-sb{border-color:transparent;background:none}
+.topbar .show-sb:hover{border-color:transparent;background:var(--hover);color:var(--red)}
+.topbar .topbrand{flex:none;margin-right:4px}
+.topbar .topbrand .mark{height:26px}
+.topbar .topbrand .wordmark{font-size:17px}
+.progress-line{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad);transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+
+/* global search */
+.topsearch{position:relative;flex:1;min-width:0;max-width:440px;display:flex;align-items:center}
+.topsearch>.ic{position:absolute;left:14px;font-size:14px;color:var(--ink-3);pointer-events:none;transition:color var(--t-fast) var(--ease)}
+.topsearch:focus-within>.ic{color:var(--red)}
+.topsearch .input{height:38px;padding:0 16px 0 38px;border-radius:var(--r-pill);background:var(--surface-2);font-size:14px}
+.topsearch .input::-webkit-search-cancel-button{display:none}
+.search-panel{position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:70;max-height:min(66vh,460px);overflow-y:auto;
+  padding:8px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--shadow-pop);
+  animation:pop .18s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.search-group{padding:10px 10px 6px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.search-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:var(--r-sm);color:var(--ink-body);
+  font-size:14px;cursor:pointer;transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.search-item .ic{width:18px;font-size:14px;flex:none;color:var(--ink-3)}
+.search-item .tail{margin-left:auto;font:500 11.5px/1 var(--mono);color:var(--ink-3);white-space:nowrap}
+.search-item b{min-width:0;flex:1;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-item mark{background:var(--red-wash);color:var(--red-ink);border-radius:2px;padding:0 1px}
+.search-item:hover,.search-item[aria-selected="true"]{background:var(--hover)}
+.search-item[aria-selected="true"] .ic{color:var(--red)}
+.search-none{padding:20px 12px;text-align:center;color:var(--ink-2);font-size:14px}
+
+/* notifications */
+.bellbox{position:relative;flex:none}
+.bell-btn{position:relative;overflow:visible}
+.bell-btn.has-unread{color:var(--ink)}
+.bell-count{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;
+  display:grid;place-items:center;border-radius:var(--r-pill);
+  background:var(--red);color:#fff;border:2px solid var(--bg);
+  font:600 10.5px/1 var(--sans);letter-spacing:-.01em}
+.notif-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:70;
+  width:min(370px,calc(100vw - 28px));max-height:min(70vh,520px);display:flex;flex-direction:column;
+  border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);
+  box-shadow:var(--shadow-pop);animation:pop .18s var(--ease) both}
+.notif-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.notif-head h2{font:600 15px/1.2 var(--display-font);letter-spacing:-.015em;color:var(--ink)}
+.notif-clear{padding:5px 8px;border:0;border-radius:var(--r-xs);background:none;cursor:pointer;
+  font:500 12.5px/1 var(--sans);color:var(--ink-2);
+  transition:color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
+.notif-clear:hover{color:var(--red-ink);background:var(--hover)}
+.notif-list{flex:1;overflow-y:auto;padding:6px}
+.notif{display:flex;gap:11px;width:100%;padding:11px 10px;border:0;border-radius:var(--r-sm);
+  background:none;text-align:left;cursor:pointer;
+  transition:background-color var(--t-fast) var(--ease)}
+.notif+.notif{margin-top:2px}
+.notif:hover{background:var(--hover)}
+.notif-glyph{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;
+  background:var(--surface-3);color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
+.notif-glyph .ic{font-size:12.5px}
+.notif.unread .notif-glyph{background:var(--red-wash);color:var(--red-ink)}
+.notif-copy{display:grid;gap:3px;min-width:0;flex:1}
+.notif-copy b{font:600 13.6px/1.4 var(--sans);color:var(--ink-2)}
+.notif.unread .notif-copy b{color:var(--ink)}
+.notif-body{font-size:13px;line-height:1.55;color:var(--ink-3)}
+.notif-meta{margin-top:2px;font:500 11px/1 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
+.notif-dot{flex:none;align-self:center;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.notif-none{padding:26px 16px;text-align:center;color:var(--ink-2);font-size:13.5px;line-height:1.6}
+.notif-foot{padding:8px;border-top:1px solid var(--line);text-align:center}
+
+/* the bar's own controls: no box, red on hover */
+.topbar .bell-btn,.topbar .theme-btn,.homebar .theme-btn{border-color:transparent;background:none}
+.topbar .bell-btn:hover,.topbar .theme-btn:hover,.homebar .theme-btn:hover,
+.topbar .bell-btn:focus-visible,.topbar .theme-btn:focus-visible,.homebar .theme-btn:focus-visible,
+.topbar .bell-btn[aria-expanded="true"]{border-color:transparent;background:none;color:var(--red)}
+
+/* secondary links */
+.topnav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.topnav a{position:relative;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;
+  border-radius:var(--r-sm);font:500 14px/1 var(--sans);color:var(--ink-2);
+  transition:color var(--t-fast) var(--ease)}
+.topnav .ic{font-size:14px;color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
+.topnav a:hover .ic,.topnav a[aria-current="page"] .ic{color:var(--red)}
+/* no plate here either - the glyph turning red carries the hover */
+.topnav a:hover{color:var(--ink)}
+.topnav a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.topnav a[aria-current="page"]{color:var(--ink)}
+.topnav a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--red)}
+
+/* ============================================================
+   public shell: home navigation bar
+   ============================================================ */
+body.public{display:flex;flex-direction:column;min-height:100vh}
+.public-page{flex:1}
+.homebar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:22px;
+  height:72px;padding:0 clamp(18px,4vw,56px);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.homebar .brand{margin-right:auto}
+.homelinks{display:flex;align-items:center;gap:6px}
+.homelinks a{position:relative;padding:9px 14px;border-radius:var(--r-sm);
+  font:500 15px/1 var(--sans);color:var(--ink-2);
+  transition:color var(--t-fast) var(--ease)}
+.homelinks a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+/* the red underline is the whole indicator - no plate behind the label */
+.homelinks a:hover{color:var(--ink)}
+.homelinks a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1.5px;border-radius:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
+.homelinks a:hover::after,.homelinks a.on::after{transform:scaleX(1)}
+.homeacts{display:flex;align-items:center;gap:10px}
+/* Inverted rather than red: the hero already owns the red call to action,
+   so a second solid-red block would split the eye. Both colours are brand
+   tokens, so it flips with the theme - white on dark, near-black on light. */
+.homebar .signin{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  height:38px;padding:0 20px;border-radius:var(--r-sm);border:1px solid transparent;
+  font:600 14.5px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;
+  color:var(--bg);background:var(--ink);
+  transition:transform .18s var(--ease),box-shadow var(--t) var(--ease),
+    background-color var(--t-fast) var(--ease)}
+.homebar .signin:hover{transform:translateY(-1px);
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.65),0 0 0 1px var(--line) inset}
+.homebar .signin:active{transform:translateY(1px) scale(.988)}
+.homebar .signin:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.homebar .homebar-toggle{display:none}
+.homebar .progress-line{bottom:-1px}

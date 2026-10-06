@@ -1,0 +1,28 @@
+<!--meta {"title":"Quizzes","nav":"quizzes","crumb":"Quizzes","script":"quizzes","desc":"Module and final quizzes across every DELMX course."} -->
+<div class="wrap">
+  <header class="page-head">
+    <h1>Quizzes</h1>
+    <p class="lead mt-m">Short checks at the end of each module. Every answer comes with an explanation, and your best score is the one that sticks.</p>
+  </header>
+
+  <div class="filters">
+    <div class="seg" role="tablist" aria-label="Filter quizzes" id="quiz-filter">
+      <button role="tab" aria-selected="true" data-filter="all">All</button>
+      <button role="tab" aria-selected="false" data-filter="todo">Not taken</button>
+      <button role="tab" aria-selected="false" data-filter="done">Completed</button>
+    </div>
+    <span class="spec" id="quiz-count" style="margin-left:auto"></span>
+  </div>
+
+  <div class="section-tight" style="padding-top:26px">
+    <div id="quiz-groups"><div class="skel" style="height:360px;border-radius:14px"></div></div>
+    <div id="quiz-empty" hidden>
+      <div class="empty">
+        <span class="glyph">{{icon:quiz}}</span>
+        <h3>Nothing here yet.</h3>
+        <p>Take a quiz at the end of any module and it will show up in this list.</p>
+        <a class="btn btn-quiet btn-sm" href="courses.html">Find a course</a>
+      </div>
+    </div>
+  </div>
+</div>

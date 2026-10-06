@@ -1,0 +1,52 @@
+<!--meta {"title":"Create account","layout":"auth","script":"auth","desc":"Create your DELMX account."} -->
+<h1>Create Account</h1>
+<p class="lead auth-lead">Begin your journey.</p>
+
+<form class="mt-l" id="register-form" novalidate>
+  <div class="alert" id="form-alert" hidden>
+    {{icon:alert}}
+    <div><b>Almost.</b> <span id="alert-text">Check the highlighted fields.</span></div>
+  </div>
+
+  <label class="field">
+    <span class="label">{{icon:profile}}Username</span>
+    <input class="input" id="name" type="text" autocomplete="username" required minlength="2">
+    <span class="err" id="name-err" hidden>{{icon:alert}}<span>At least two characters.</span></span>
+  </label>
+
+  <label class="field">
+    <span class="label">{{icon:mail}}Email</span>
+    <input class="input" id="email" type="email" inputmode="email" autocomplete="email" required>
+    <span class="err" id="email-err" hidden>{{icon:alert}}<span>Enter a valid email address.</span></span>
+  </label>
+
+  <label class="field">
+    <span class="label">{{icon:lock}}Password</span>
+    <span class="pw-wrap">
+      <input class="input" id="password" type="password" autocomplete="new-password" required minlength="8" maxlength="32">
+      <button class="pw-eye" type="button" aria-pressed="false" aria-label="Show password" aria-controls="password">
+        {{icon:eye:ic on}}{{icon:eyeOff:ic off}}
+      </button>
+    </span>
+    <span class="err" id="pw-err" hidden>{{icon:alert}}<span>Password does not meet the rule below.</span></span>
+  </label>
+
+  <label class="field">
+    <span class="label">{{icon:lock}}Confirm password</span>
+    <span class="pw-wrap">
+      <input class="input" id="password2" type="password" autocomplete="new-password" required>
+      <button class="pw-eye" type="button" aria-pressed="false" aria-label="Show password" aria-controls="password2">
+        {{icon:eye:ic on}}{{icon:eyeOff:ic off}}
+      </button>
+    </span>
+    <span class="hint" id="pw-rule">Password must be 8-32 characters with uppercase, lowercase, number, and special character</span>
+    <span class="err" id="pw2-err" hidden>{{icon:alert}}<span>Both passwords must match.</span></span>
+  </label>
+
+  <label class="check mt-m"><input type="checkbox" id="terms" required><span>I agree to the terms and the privacy notice.</span></label>
+  <span class="err" id="terms-err" hidden style="margin-top:8px">{{icon:alert}}<span>Please accept the terms to continue.</span></span>
+
+  <button class="btn btn-primary btn-lg btn-block mt-l" type="submit" id="submit">Create account</button>
+
+  <p class="small muted mt-l" style="text-align:center">Already have an account? <a class="btn btn-link" href="login.html">Sign in</a></p>
+</form>

@@ -1,0 +1,212 @@
+{
+    "python-foundations": {
+        "id": "python-foundations",
+        "title": "Python Foundations",
+        "stage": "Data Engineering",
+        "stage_color": "#E8291B",
+        "icon": "fa-brands fa-python",
+        "description": "The programming foundation every later DELMX course builds on. You'll go from zero to comfortable with Python — variables, control flow, functions, and the core data structures — then apply it directly to reading and processing real files, the way a data engineer actually uses the language day to day.",
+        "difficulty": "Beginner",
+        "skills": [
+            "Python syntax",
+            "Control flow",
+            "Functions",
+            "Data structures",
+            "File I/O"
+        ],
+        "tools": [
+            "Python 3",
+            "VS Code",
+            "CSV",
+            "JSON"
+        ],
+        "learn": [
+            "Write and reason about core Python syntax confidently",
+            "Control program flow with conditionals and loops",
+            "Structure reusable logic with functions and scope",
+            "Choose the right data structure for the job",
+            "Read and process real CSV and JSON files"
+        ],
+        "module_count": 5,
+        "lesson_count": 20,
+        "quiz_count": 2
+    },
+    "sql-fundamentals": {
+        "id": "sql-fundamentals",
+        "title": "SQL Fundamentals",
+        "stage": "Data Engineering",
+        "stage_color": "#E8291B",
+        "icon": "fa-solid fa-database",
+        "description": "Every data engineer speaks SQL. This course takes you from your very first SELECT statement to writing multi-table joins and subqueries with confidence — the exact skill you'll use to pull, filter, and combine real data for the rest of DELMX.",
+        "difficulty": "Beginner",
+        "skills": [
+            "SQL syntax",
+            "Filtering & sorting",
+            "Aggregation",
+            "Joins",
+            "Subqueries"
+        ],
+        "tools": [
+            "MySQL",
+            "phpMyAdmin"
+        ],
+        "learn": [
+            "Write SELECT queries to retrieve exactly the data you need",
+            "Filter, sort, and aggregate rows with WHERE, ORDER BY, and GROUP BY",
+            "Combine data across tables with INNER and LEFT JOIN",
+            "Break down complex questions with subqueries and CTEs",
+            "Write SQL that's not just correct, but readable"
+        ],
+        "module_count": 4,
+        "lesson_count": 14,
+        "quiz_count": 2
+    },
+    "data-cleaning-pandas": {
+        "id": "data-cleaning-pandas",
+        "title": "Data Cleaning with Pandas",
+        "stage": "Data Engineering",
+        "stage_color": "#E8291B",
+        "icon": "fa-solid fa-table",
+        "description": "Real-world data is never ready to use — missing values, duplicate rows, and inconsistent types are the norm, not the exception. This course teaches you pandas, Python's core data library, and how to turn messy raw data into something clean and trustworthy.",
+        "difficulty": "Beginner",
+        "skills": [
+            "pandas",
+            "Data cleaning",
+            "Missing data",
+            "Data types"
+        ],
+        "tools": [
+            "Python 3",
+            "pandas",
+            "CSV"
+        ],
+        "learn": [
+            "Load and explore a dataset with pandas DataFrames",
+            "Find and handle missing values without losing information you need",
+            "Detect and remove duplicate records",
+            "Fix inconsistent data types before they cause errors downstream",
+            "Reshape a DataFrame with new, filtered, and renamed columns"
+        ],
+        "module_count": 3,
+        "lesson_count": 9,
+        "quiz_count": 2
+    },
+    "data-pipelines": {
+        "id": "data-pipelines",
+        "title": "Building Data Pipelines",
+        "stage": "Data Engineering",
+        "stage_color": "#E8291B",
+        "icon": "fa-solid fa-arrows-turn-to-dots",
+        "description": "Data doesn't move on its own. This course covers how to design a pipeline that reliably moves data from a source to a destination — extracting it, transforming it into a usable shape, and loading it somewhere it can be trusted, automatically and repeatably.",
+        "difficulty": "Intermediate",
+        "skills": [
+            "ETL design",
+            "Pipeline reliability",
+            "Scheduling",
+            "Data validation"
+        ],
+        "tools": [
+            "Python 3",
+            "pandas",
+            "Cron"
+        ],
+        "learn": [
+            "Break a data pipeline down into Extract, Transform, and Load stages",
+            "Design a pipeline that fails safely instead of silently corrupting data",
+            "Validate data at each stage before it moves to the next",
+            "Schedule a pipeline to run automatically and repeatably",
+            "Reason about where a real pipeline breaks, and how to recover"
+        ],
+        "module_count": 3,
+        "lesson_count": 9,
+        "quiz_count": 2
+    },
+    "statistics-for-ml": {
+        "id": "statistics-for-ml",
+        "title": "Statistics for ML",
+        "stage": "Machine Learning",
+        "stage_color": "#A466E8",
+        "icon": "fa-solid fa-chart-line",
+        "description": "Every machine learning model rests on statistical ideas — averages, spread, probability, distributions. This course builds that intuition from the ground up, in plain language, so the math in later courses feels familiar instead of intimidating.",
+        "difficulty": "Beginner",
+        "skills": [
+            "Descriptive statistics",
+            "Probability",
+            "Distributions",
+            "Sampling",
+            "Correlation"
+        ],
+        "tools": [
+            "Python 3"
+        ],
+        "learn": [
+            "Summarize a dataset with mean, median, mode, and standard deviation",
+            "Reason about probability, including conditional probability",
+            "Recognize the normal distribution and why it shows up everywhere",
+            "Tell correlation apart from causation",
+            "Understand sampling, bias, and confidence intervals"
+        ],
+        "module_count": 3,
+        "lesson_count": 9,
+        "quiz_count": 2
+    },
+    "core-ml-algorithms": {
+        "id": "core-ml-algorithms",
+        "title": "Core ML Algorithms",
+        "stage": "Machine Learning",
+        "stage_color": "#A466E8",
+        "icon": "fa-solid fa-diagram-project",
+        "description": "The algorithms behind most real-world machine learning aren't exotic — they're a small set of well-understood tools. This course walks through regression, classification, and decision trees from first principles, building the intuition behind how each one actually works.",
+        "difficulty": "Intermediate",
+        "skills": [
+            "Regression",
+            "Classification",
+            "Decision trees",
+            "Model evaluation"
+        ],
+        "tools": [
+            "Python 3",
+            "scikit-learn"
+        ],
+        "learn": [
+            "Explain what regression and classification are actually solving for",
+            "Build and interpret a linear regression model",
+            "Build and interpret a logistic regression classifier",
+            "Understand how a decision tree splits data",
+            "Recognize overfitting and why it matters"
+        ],
+        "module_count": 3,
+        "lesson_count": 9,
+        "quiz_count": 2
+    },
+    "training-first-model": {
+        "id": "training-first-model",
+        "title": "Training Your First Model",
+        "stage": "Machine Learning",
+        "stage_color": "#A466E8",
+        "icon": "fa-solid fa-brain",
+        "description": "This is where it all comes together — taking raw data through the full machine learning workflow: preparing it, training a model on it, and honestly evaluating whether that model actually works before you trust it.",
+        "difficulty": "Intermediate",
+        "skills": [
+            "ML workflow",
+            "Train/test split",
+            "Feature scaling",
+            "Model evaluation"
+        ],
+        "tools": [
+            "Python 3",
+            "scikit-learn",
+            "pandas"
+        ],
+        "learn": [
+            "Follow the full ML workflow from raw data to a trained model",
+            "Split data into training and test sets correctly",
+            "Scale features so a model isn't misled by their raw ranges",
+            "Fit a model and generate predictions on new data",
+            "Measure performance honestly, and recognize common pitfalls that inflate it"
+        ],
+        "module_count": 3,
+        "lesson_count": 9,
+        "quiz_count": 2
+    }
+}

@@ -1,0 +1,127 @@
+/* ============================================================
+   DEMLX — icon set
+   One map for the whole product, so a component asks for a meaning
+   ("path", "quiz") and never an icon name. Lucide draws every UI icon; the
+   only exceptions are the social logos, which Lucide does not carry and
+   which are inlined in BrandGlyphs.
+   ============================================================ */
+import {
+  Award, Bell, BookOpen, Brain, Brush, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert,
+  CircleCheck, ClipboardCheck, Clock, Code, Compass, Copy,
+  Database, Download, ExternalLink, Eye, EyeOff, FileCode2, FileText, Flag,
+  Flame, FolderOpen, HandHeart, House, IdCard, Info, Layers, Lock, LogOut,
+  Mail, MapPin, Megaphone, Menu, MoveLeft,
+  MoveRight, Play, RotateCw, Search, Send, Settings, Share2,
+  Sprout, Star, Sun, Moon, Target, Terminal, Trash2, Trophy, Upload, Users, Workflow, X, Calendar, ListChecks, Swords, UserRound, Waypoints,
+Sparkles, Lightbulb, Bug, WandSparkles, SendHorizontal, Eraser,
+KeyRound,
+} from 'lucide-react';
+import type { ComponentType, SVGProps } from 'react';
+import {
+  DiscordMark, GoogleMark, InstagramMark, LinkedinMark, TiktokMark, WhatsappMark,
+} from '@/components/ui/BrandGlyphs';
+
+/** Anything that draws itself into an <svg> box: a Lucide icon or a brand mark. */
+export type Glyph = ComponentType<SVGProps<SVGSVGElement>>;
+
+/*
+ * Lucide carries no brand marks, so the five social networks come from
+ * BrandGlyphs instead — real logos, since a camera does not read as
+ * Instagram. `python` is still the nearest generic Lucide glyph.
+ */
+export const ICONS = {
+  home: House,
+  path: Waypoints,
+  courses: Layers,
+  quiz: ListChecks,
+  assessment: ClipboardCheck,
+  challenge: Swords,
+  leaderboard: Trophy,
+  resources: FolderOpen,
+  overview: Compass,
+  events: Calendar,
+  community: Users,
+  profile: UserRound,
+  bell: Bell,
+  menu: Menu,
+  close: X,
+  sun: Sun,
+  moon: Moon,
+  arrow: MoveRight,
+  back: MoveLeft,
+  eye: Eye,
+  eyeOff: EyeOff,
+  upload: Upload,
+  download: Download,
+  idcard: IdCard,
+  gear: Settings,
+  trash: Trash2,
+  chevron: ChevronDown,
+  chevronR: ChevronRight,
+  chevronL: ChevronLeft,
+  check: Check,
+  copy: Copy,
+  search: Search,
+  play: Play,
+  spark: Sprout,
+  star: Star,
+  book: BookOpen,
+  code: Code,
+  database: Database,
+  brain: Brain,
+  target: Target,
+  clock: Clock,
+  fire: Flame,
+  flag: Flag,
+  logout: LogOut,
+  alert: CircleAlert,
+  info: Info,
+  ok: CircleCheck,
+  lock: Lock,
+  key: KeyRound,
+  certificate: Award,
+  refresh: RotateCw,
+  mail: Mail,
+  pin: MapPin,
+  send: Send,
+  external: ExternalLink,
+  instagram: InstagramMark,
+  linkedin: LinkedinMark,
+  discord: DiscordMark,
+  whatsapp: WhatsappMark,
+  tiktok: TiktokMark,
+  google: GoogleMark,
+  sponsor: HandHeart,
+  megaphone: Megaphone,
+  terminal: Terminal,
+  users: Users,
+  fileLines: FileText,
+  broom: Brush,
+  pipeline: Workflow,
+  chart: ChartColumn,
+  nodes: Share2,
+  python: FileCode2,
+
+  /* Mentor */
+  mentor: Sparkles,
+  idea: Lightbulb,
+  bug: Bug,
+  simplify: WandSparkles,
+  sendMessage: SendHorizontal,
+  erase: Eraser,
+} satisfies Record<string, Glyph>;
+
+export type IconName = keyof typeof ICONS;
+
+/** Per-course glyphs used on the course cards. */
+export const COURSE_ICON: Record<string, IconName> = {
+  'python-foundations': 'python',
+  'sql-fundamentals': 'database',
+  'data-cleaning-pandas': 'broom',
+  'data-pipelines': 'pipeline',
+  'statistics-for-ml': 'chart',
+  'core-ml-algorithms': 'nodes',
+  'training-first-model': 'brain',
+  'production-pipelines': 'gear',
+  'models-in-production': 'target',
+};

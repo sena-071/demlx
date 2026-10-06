@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · DELMX</title>
+<meta name="description" content="What DELMX is, who it is for, and how it teaches data engineering and machine learning. Built in Nouakchott, the first platform of its kind in Mauritania.">
+<meta name="theme-color" content="#0A0A0B">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('delmx.theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}})();</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="app " data-private>
+<a class="skip" href="#content">Skip to content</a>
+
+<aside class="sidebar" id="sidebar" aria-label="Main">
+  <div class="sb-top">
+    <a class="brand" href="path.html" aria-label="DELMX"><img class="mark" src="assets/brand/delmx-mark.png" width="512" height="504" alt="" decoding="async">
+        <span class="wordmark">DELM<svg class="wx" viewBox="0 0 100 120" fill="none" aria-hidden="true" focusable="false">
+          <path d="M0 0h30l20 34.3L70 0h30L65 60l35 60H70l-20-34.3L30 120H0l35-60z"
+                stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        </svg><span class="sr">X</span></span></a>
+    <button class="icon-btn sb-close" id="sb-close" type="button" aria-label="Close menu"><i class="fa-solid fa-xmark ic" aria-hidden="true"></i></button>
+  </div>
+
+  <nav class="sb-nav" aria-label="Sections">
+    <span class="nav-dot" aria-hidden="true"></span>
+
+    <section class="nav-sec">
+      <h2 class="nav-title">Learn</h2>
+      <a class="nav-link" href="path.html" data-key="path" data-label="Path"><i class="fa-solid fa-route ic" aria-hidden="true"></i><span class="label">Path</span></a>
+      <a class="nav-link" href="courses.html" data-key="courses" data-label="Courses"><i class="fa-solid fa-layer-group ic" aria-hidden="true"></i><span class="label">Courses</span><span class="tail" data-count="courses"></span></a>
+    </section>
+
+    <section class="nav-sec">
+      <h2 class="nav-title">Test</h2>
+      <a class="nav-link" href="quizzes.html" data-key="quizzes" data-label="Quizzes"><i class="fa-solid fa-circle-question ic" aria-hidden="true"></i><span class="label">Quizzes</span><span class="tail" data-count="quizzes"></span></a>
+      <a class="nav-link" href="assessments.html" data-key="assessments" data-label="Assessments"><i class="fa-solid fa-clipboard-check ic" aria-hidden="true"></i><span class="label">Assessments</span></a>
+    </section>
+
+    <section class="nav-sec">
+      <h2 class="nav-title">Compete</h2>
+      <a class="nav-link" href="challenges.html" data-key="challenges" data-label="Challenges"><i class="fa-solid fa-bolt ic" aria-hidden="true"></i><span class="label">Challenges</span></a>
+      <a class="nav-link" href="events.html" data-key="events" data-label="Events"><i class="fa-solid fa-calendar-days ic" aria-hidden="true"></i><span class="label">Events</span></a>
+    </section>
+
+    <section class="nav-sec">
+      <h2 class="nav-title">Community</h2>
+      <a class="nav-link" href="overview.html" data-key="overview" data-label="Overview"><i class="fa-solid fa-compass ic" aria-hidden="true"></i><span class="label">Overview</span></a>
+      <a class="nav-link" href="leaderboard.html" data-key="leaderboard" data-label="Leaderboard"><i class="fa-solid fa-ranking-star ic" aria-hidden="true"></i><span class="label">Leaderboard</span></a>
+    </section>
+
+    <section class="nav-sec">
+      <h2 class="nav-title">My space</h2>
+      <a class="nav-link" href="profile.html" data-key="profile" data-label="Profile"><i class="fa-solid fa-user ic" aria-hidden="true"></i><span class="label">Profile</span></a>
+    </section>
+
+  </nav>
+</aside>
+<div class="sb-overlay" id="sb-overlay" aria-hidden="true"></div>
+
+<div class="main" id="main">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><i class="fa-solid fa-bars ic" aria-hidden="true"></i></button>
+
+    <div class="topsearch" role="search">
+      <label class="sr" for="global-search">Search DELMX</label>
+      <i class="fa-solid fa-magnifying-glass ic" aria-hidden="true"></i>
+      <input class="input" id="global-search" type="search" autocomplete="off" role="combobox"
+             aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+             placeholder="Search courses, lessons, quizzes">
+      <kbd class="kbd search-hint" aria-hidden="true">/</kbd>
+      <div class="search-panel" id="search-results" role="listbox" aria-label="Search results" hidden></div>
+    </div>
+
+    <nav class="topnav" aria-label="Secondary">
+      <a href="resources.html" data-key="resources"><i class="fa-solid fa-folder-open ic" aria-hidden="true"></i><span>Resources</span></a>
+      <a href="about.html" data-key="about" aria-current="page"><i class="fa-solid fa-circle-info ic" aria-hidden="true"></i><span>About</span></a>
+    </nav>
+
+    <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode" aria-pressed="false">
+      <i class="fa-solid fa-moon ic moon" aria-hidden="true"></i><i class="fa-solid fa-sun ic sun" aria-hidden="true"></i>
+    </button>
+    <span class="progress-line" aria-hidden="true"></span>
+  </header>
+  
+
+  <main class="page" id="content" tabindex="-1">
+<div class="wrap">
+  <header class="page-head section-head">
+    <h1>We teach the work, not the buzzwords.</h1>
+    <p class="lead">DELMX is a learning platform for data engineering and machine learning, built on one rule: you learn this by building it, one step at a time.</p>
+  </header>
+
+  <section class="first-panel reveal">
+    <h2>Nobody had built this here before.</h2>
+    <p class="lead mt-m">Learning data work locally meant piecing together foreign courses, scattered videos and forum threads, most of it written for someone else's context. DELMX is the first Mauritanian platform dedicated to data engineering and machine learning: one structured path, written from scratch, open to anyone with a connection.</p>
+    <div class="first-facts mt-l">
+      <div><span class="spec">based in</span><b>Nouakchott, Mauritania</b></div>
+      <div><span class="spec">language</span><b>English, plainly written</b></div>
+      <div><span class="spec">price</span><b>Free to start</b></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal">
+      <h2>Two subjects, one continuous path.</h2>
+      <p class="lead">Data engineering makes data trustworthy. Machine learning makes it useful. DELMX covers both, in the order the work actually happens.</p>
+    </div>
+
+    <div class="tracks-split mt-l reveal">
+      <div class="track-half">
+        <p class="num">track 01</p>
+        <h3>Data Engineering</h3>
+        <p>Reading messy files and APIs, cleaning and modelling the data, writing SQL that other people can rely on, and scheduling the whole thing so it runs without you.</p>
+      </div>
+      <div class="track-half">
+        <p class="num">track 02</p>
+        <h3>Machine Learning</h3>
+        <p>The statistics you genuinely use, the core algorithms explained with code, and how to train, evaluate and ship a model without fooling yourself about its results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="section-head reveal">
+      <h2>Read it, see it, write it, check it.</h2>
+      <p class="lead">Every lesson follows the same four moves, so the format never gets in the way of the subject.</p>
+    </div>
+
+    <div class="grid g-2 mt-l reveal" style="align-items:start">
+      <div class="card card-pad">
+        <h3>Practical exercises</h3>
+        <p class="body mt-s">Each lesson ends with an exercise: instructions, starter code, a hint when you want one, and the expected output to check yourself against. You write the code yourself, on your own machine or in the editor on the page.</p>
+        <p class="body mt-m">The tools are the ordinary ones a data team uses, so the work you do here is the work you would do in a job.</p>
+      </div>
+      <div class="card card-pad">
+        <h3>Checks that mean something</h3>
+        <ul class="track-points" style="margin-top:14px">
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span><b>Quizzes</b> close each module, with an explanation behind every answer.</span></li>
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span><b>Track assessments</b> pull questions from the whole track, so nothing is memorised in order.</span></li>
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span><b>Challenges</b> give you a messy problem and let you decide how to solve it.</span></li>
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span><b>Progress</b> is recorded as you go, course by course.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="stat-strip reveal">
+      <div class="stat"><div class="v" data-stat="courses">7</div><div class="k">courses</div></div>
+      <div class="stat"><div class="v" data-stat="lessons">79</div><div class="k">written lessons</div></div>
+      <div class="stat"><div class="v" data-stat="exercises">32</div><div class="k">code exercises</div></div>
+      <div class="stat"><div class="v" data-stat="questions">102</div><div class="k">quiz questions</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head reveal">
+      <h2>Anyone willing to build something.</h2>
+    </div>
+    <div class="pillars mt-l reveal">
+      <article class="pillar">
+        <span class="pillar-glyph"><i class="fa-solid fa-seedling ic" aria-hidden="true"></i></span>
+        <h3>Complete beginners</h3>
+        <p>The first course starts at the first line of Python. No prior programming, no computer science degree.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-glyph"><i class="fa-solid fa-route ic" aria-hidden="true"></i></span>
+        <h3>Career switchers</h3>
+        <p>People coming from another field who need a clear order to follow, not a pile of bookmarked tutorials.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-glyph"><i class="fa-solid fa-code ic" aria-hidden="true"></i></span>
+        <h3>Developers and students</h3>
+        <p>Those who can already code and want the data side: pipelines, warehouses, models and evaluation.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="statement reveal">
+      <div class="rule" aria-hidden="true"></div>
+      <h2>Nothing here is watched. All of it is built.</h2>
+      <p class="lead">What you leave with is not a certificate. It is code that runs, and the ability to explain it.</p>
+    </div>
+  </section>
+</div>
+  </main>
+
+  <footer class="footer footer-min">
+    <div class="wrap foot-bottom">
+      <span>© 2026 DELMX All Rights Reserved</span>
+      <span>Building Elite Data Engineers</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/pages/about.js"></script>
+</body>
+</html>

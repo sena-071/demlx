@@ -1,0 +1,625 @@
+{
+    "python-foundations": [
+        {
+            "id": "m1",
+            "title": "Python Basics",
+            "lessons": [
+                {
+                    "id": "l1",
+                    "title": "Introduction to Python",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l2",
+                    "title": "Variables and Data Types",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l3",
+                    "title": "Operators",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l4",
+                    "title": "Input and Output",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m2",
+            "title": "Control Flow",
+            "lessons": [
+                {
+                    "id": "l5",
+                    "title": "Conditional Statements",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l6",
+                    "title": "For Loops",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l7",
+                    "title": "While Loops",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l8",
+                    "title": "Nested Loops",
+                    "type": "lesson"
+                },
+                {
+                    "id": "q1",
+                    "title": "Module Quiz",
+                    "type": "quiz"
+                }
+            ]
+        },
+        {
+            "id": "m3",
+            "title": "Functions",
+            "lessons": [
+                {
+                    "id": "l9",
+                    "title": "Introduction to Functions",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l10",
+                    "title": "Parameters and Arguments",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l11",
+                    "title": "Return Values",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l12",
+                    "title": "Scope",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m4",
+            "title": "Data Structures",
+            "lessons": [
+                {
+                    "id": "l13",
+                    "title": "Lists",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l14",
+                    "title": "Tuples",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l15",
+                    "title": "Dictionaries",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l16",
+                    "title": "Sets",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m5",
+            "title": "Python for Data Engineering",
+            "lessons": [
+                {
+                    "id": "l17",
+                    "title": "Reading Files",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l18",
+                    "title": "Working with CSV",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l19",
+                    "title": "Introduction to JSON",
+                    "type": "lesson"
+                },
+                {
+                    "id": "l20",
+                    "title": "Introduction to Data Processing",
+                    "type": "lesson"
+                },
+                {
+                    "id": "q2",
+                    "title": "Final Quiz",
+                    "type": "quiz"
+                }
+            ]
+        }
+    ],
+    "sql-fundamentals": [
+        {
+            "id": "m1",
+            "title": "SQL Basics",
+            "lessons": [
+                {
+                    "id": "sql-l1",
+                    "title": "What Is a Database?",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l2",
+                    "title": "Your First SELECT Query",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l3",
+                    "title": "Filtering with WHERE",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l4",
+                    "title": "Sorting with ORDER BY",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m2",
+            "title": "Aggregating Data",
+            "lessons": [
+                {
+                    "id": "sql-l5",
+                    "title": "Aggregate Functions",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l6",
+                    "title": "Grouping with GROUP BY",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l7",
+                    "title": "Filtering Groups with HAVING",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-q1",
+                    "title": "Module Quiz",
+                    "type": "quiz"
+                }
+            ]
+        },
+        {
+            "id": "m3",
+            "title": "Joining Tables",
+            "lessons": [
+                {
+                    "id": "sql-l8",
+                    "title": "Understanding Joins",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l9",
+                    "title": "INNER JOIN",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l10",
+                    "title": "LEFT JOIN",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l11",
+                    "title": "Combining Multiple Joins",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m4",
+            "title": "Real-World SQL",
+            "lessons": [
+                {
+                    "id": "sql-l12",
+                    "title": "Subqueries",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l13",
+                    "title": "Common Table Expressions",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-l14",
+                    "title": "Writing Clean, Readable SQL",
+                    "type": "lesson"
+                },
+                {
+                    "id": "sql-q2",
+                    "title": "Final Quiz",
+                    "type": "quiz"
+                }
+            ]
+        }
+    ],
+    "data-cleaning-pandas": [
+        {
+            "id": "m1",
+            "title": "Getting Started with Pandas",
+            "lessons": [
+                {
+                    "id": "pd-l1",
+                    "title": "Introduction to Pandas",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-l2",
+                    "title": "Loading Data with read_csv",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-l3",
+                    "title": "Exploring a DataFrame",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m2",
+            "title": "Handling Messy Data",
+            "lessons": [
+                {
+                    "id": "pd-l4",
+                    "title": "Finding Missing Values",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-l5",
+                    "title": "Handling Missing Values",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-l6",
+                    "title": "Removing Duplicates",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-q1",
+                    "title": "Module Quiz",
+                    "type": "quiz"
+                }
+            ]
+        },
+        {
+            "id": "m3",
+            "title": "Shaping Your Data",
+            "lessons": [
+                {
+                    "id": "pd-l7",
+                    "title": "Selecting and Renaming Columns",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-l8",
+                    "title": "Filtering Rows",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-l9",
+                    "title": "Creating New Columns",
+                    "type": "lesson"
+                },
+                {
+                    "id": "pd-q2",
+                    "title": "Final Quiz",
+                    "type": "quiz"
+                }
+            ]
+        }
+    ],
+    "data-pipelines": [
+        {
+            "id": "m1",
+            "title": "Pipeline Foundations",
+            "lessons": [
+                {
+                    "id": "dp-l1",
+                    "title": "What Is a Data Pipeline?",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-l2",
+                    "title": "The ETL Pattern",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-l3",
+                    "title": "Sources and Destinations",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m2",
+            "title": "Extract and Transform",
+            "lessons": [
+                {
+                    "id": "dp-l4",
+                    "title": "Extracting Data Reliably",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-l5",
+                    "title": "Transforming Data Safely",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-l6",
+                    "title": "Validating Data",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-q1",
+                    "title": "Module Quiz",
+                    "type": "quiz"
+                }
+            ]
+        },
+        {
+            "id": "m3",
+            "title": "Load and Automate",
+            "lessons": [
+                {
+                    "id": "dp-l7",
+                    "title": "Loading Data",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-l8",
+                    "title": "Scheduling a Pipeline",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-l9",
+                    "title": "Handling Failures",
+                    "type": "lesson"
+                },
+                {
+                    "id": "dp-q2",
+                    "title": "Final Quiz",
+                    "type": "quiz"
+                }
+            ]
+        }
+    ],
+    "statistics-for-ml": [
+        {
+            "id": "m1",
+            "title": "Descriptive Statistics",
+            "lessons": [
+                {
+                    "id": "st-l1",
+                    "title": "Mean, Median, and Mode",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-l2",
+                    "title": "Variance and Standard Deviation",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-l3",
+                    "title": "Distributions and Histograms",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m2",
+            "title": "Probability Foundations",
+            "lessons": [
+                {
+                    "id": "st-l4",
+                    "title": "What Is Probability?",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-l5",
+                    "title": "Conditional Probability",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-l6",
+                    "title": "The Normal Distribution",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-q1",
+                    "title": "Module Quiz",
+                    "type": "quiz"
+                }
+            ]
+        },
+        {
+            "id": "m3",
+            "title": "Statistics for Model Evaluation",
+            "lessons": [
+                {
+                    "id": "st-l7",
+                    "title": "Correlation vs. Causation",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-l8",
+                    "title": "Sampling and Bias",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-l9",
+                    "title": "Confidence Intervals",
+                    "type": "lesson"
+                },
+                {
+                    "id": "st-q2",
+                    "title": "Final Quiz",
+                    "type": "quiz"
+                }
+            ]
+        }
+    ],
+    "core-ml-algorithms": [
+        {
+            "id": "m1",
+            "title": "Regression",
+            "lessons": [
+                {
+                    "id": "ca-l1",
+                    "title": "What Is Regression?",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-l2",
+                    "title": "Linear Regression",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-l3",
+                    "title": "Evaluating Regression Models",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m2",
+            "title": "Classification",
+            "lessons": [
+                {
+                    "id": "ca-l4",
+                    "title": "What Is Classification?",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-l5",
+                    "title": "Logistic Regression",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-l6",
+                    "title": "Evaluating Classification Models",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-q1",
+                    "title": "Module Quiz",
+                    "type": "quiz"
+                }
+            ]
+        },
+        {
+            "id": "m3",
+            "title": "Decision Trees",
+            "lessons": [
+                {
+                    "id": "ca-l7",
+                    "title": "Introduction to Decision Trees",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-l8",
+                    "title": "How a Tree Splits Data",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-l9",
+                    "title": "Overfitting in Trees",
+                    "type": "lesson"
+                },
+                {
+                    "id": "ca-q2",
+                    "title": "Final Quiz",
+                    "type": "quiz"
+                }
+            ]
+        }
+    ],
+    "training-first-model": [
+        {
+            "id": "m1",
+            "title": "Preparing Your Data",
+            "lessons": [
+                {
+                    "id": "tm-l1",
+                    "title": "The ML Workflow",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-l2",
+                    "title": "Splitting Data: Train and Test",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-l3",
+                    "title": "Feature Scaling",
+                    "type": "lesson"
+                }
+            ]
+        },
+        {
+            "id": "m2",
+            "title": "Training and Predicting",
+            "lessons": [
+                {
+                    "id": "tm-l4",
+                    "title": "Choosing a Model",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-l5",
+                    "title": "Fitting a Model",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-l6",
+                    "title": "Making Predictions",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-q1",
+                    "title": "Module Quiz",
+                    "type": "quiz"
+                }
+            ]
+        },
+        {
+            "id": "m3",
+            "title": "Evaluating and Improving",
+            "lessons": [
+                {
+                    "id": "tm-l7",
+                    "title": "Measuring Model Performance",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-l8",
+                    "title": "Common Pitfalls",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-l9",
+                    "title": "Iterating on Your Model",
+                    "type": "lesson"
+                },
+                {
+                    "id": "tm-q2",
+                    "title": "Final Quiz",
+                    "type": "quiz"
+                }
+            ]
+        }
+    ]
+}

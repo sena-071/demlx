@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · DELMX</title>
+<meta name="description" content="Sign in to DELMX.">
+<meta name="theme-color" content="#0A0A0B">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('delmx.theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}})();</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="auth-page ">
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="auth">
+  <a class="btn-back" href="index.html"><i class="fa-solid fa-arrow-left-long ic arr-back" aria-hidden="true"></i><span>Back to home</span></a>
+
+  <main class="auth-card" id="content" tabindex="-1">
+    <a class="brand auth-brand" href="index.html" aria-label="DELMX"><img class="mark" src="assets/brand/delmx-mark.png" width="512" height="504" alt="" decoding="async">
+        <span class="wordmark">DELM<svg class="wx" viewBox="0 0 100 120" fill="none" aria-hidden="true" focusable="false">
+          <path d="M0 0h30l20 34.3L70 0h30L65 60l35 60H70l-20-34.3L30 120H0l35-60z"
+                stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        </svg><span class="sr">X</span></span></a>
+<h1>Welcome back</h1>
+<p class="lead auth-lead">Sign in to continue.</p>
+
+<form class="mt-l" id="login-form" novalidate>
+  <div class="alert" id="form-alert" hidden>
+    <i class="fa-solid fa-circle-exclamation ic" aria-hidden="true"></i>
+    <div><b>That did not work.</b> <span id="alert-text">Check the email and password and try again.</span></div>
+  </div>
+
+  <label class="field">
+    <span class="label"><i class="fa-solid fa-envelope ic" aria-hidden="true"></i>Email</span>
+    <input class="input" id="email" type="email" inputmode="email" autocomplete="email" required>
+    <span class="err" id="email-err" hidden><i class="fa-solid fa-circle-exclamation ic" aria-hidden="true"></i><span>Enter a valid email address.</span></span>
+  </label>
+
+  <label class="field">
+    <span class="row-between" style="margin-bottom:8px">
+      <span class="label" style="margin:0"><i class="fa-solid fa-lock ic" aria-hidden="true"></i>Password</span>
+      <a class="btn btn-link" style="font-size:13px" href="#" id="forgot">Forgot password?</a>
+    </span>
+    <span class="pw-wrap">
+      <input class="input" id="password" type="password" autocomplete="current-password" required minlength="8">
+      <button class="pw-eye" type="button" id="pw-toggle" aria-pressed="false" aria-label="Show password" aria-controls="password">
+        <i class="fa-solid fa-eye ic on" aria-hidden="true"></i><i class="fa-solid fa-eye-slash ic off" aria-hidden="true"></i>
+      </button>
+    </span>
+    <span class="err" id="pw-err" hidden><i class="fa-solid fa-circle-exclamation ic" aria-hidden="true"></i><span>Passwords are at least 8 characters.</span></span>
+  </label>
+
+  <label class="check mt-m"><input type="checkbox" id="remember" checked><span>Keep me signed in on this device</span></label>
+
+  <button class="btn btn-primary btn-lg btn-block mt-l" type="submit" id="submit">Sign in</button>
+
+  <div class="auth-sep">or</div>
+  <button class="btn btn-ghost btn-block" type="button" id="google">Continue with Google</button>
+
+  <p class="small muted mt-l" style="text-align:center">New here? <a class="btn btn-link" href="register.html">Create an account</a></p>
+</form>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/pages/auth.js"></script>
+</body>
+</html>

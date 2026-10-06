@@ -1,0 +1,4415 @@
+{
+  "l1": {
+    "id": "l1",
+    "title": "Introduction to Python",
+    "course": "python-foundations",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Python is one of the most widely used programming languages in data work — readable, flexible, and backed by a massive ecosystem of libraries for exactly the kind of data engineering and machine learning you'll be doing throughout DEMLX."
+      },
+      {
+        "type": "heading",
+        "text": "Why Python for data?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Its syntax reads close to plain English, which means you spend your energy on the problem instead of fighting the language. That's exactly why it's become the default choice for data pipelines, analysis, and machine learning."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Readable syntax that stays out of your way",
+          "A huge ecosystem: pandas, requests, SQLAlchemy, and more",
+          "Works the same across data engineering, ML, and MLOps"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "You do not need any prior programming experience for this course — we start from the very first line of code."
+      },
+      {
+        "type": "heading",
+        "text": "Your first line of code"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every Python programmer's first program prints a message to the screen. Here's yours:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "print(\"Hello, DEMLX!\")"
+      },
+      {
+        "type": "paragraph",
+        "text": "That single line calls Python's built-in print() function, which displays whatever you pass it. Run it, and you'll see:"
+      },
+      {
+        "type": "code",
+        "lang": "text",
+        "code": "Hello, DEMLX!"
+      },
+      {
+        "type": "warning",
+        "text": "Python is case-sensitive. Print(\"...\") with a capital P will raise an error — it has to be lowercase print()."
+      },
+      {
+        "type": "exercise",
+        "id": "ex1",
+        "title": "Print your own message",
+        "description": "Practice using print() with a message of your own.",
+        "instructions": "Write a single line of code that prints the text: I'm learning Python.",
+        "starter_code": "# Write your code below\n",
+        "expected_output": "I'm learning Python.",
+        "hint": "Use print() and put your text inside quotes, exactly like the example above.",
+        "solution": "print(\"I'm learning Python.\")",
+        "checks": [
+          "print(\"i\"m learning python.\")"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Python is the primary language used across DEMLX's Data Engineering and Machine Learning paths.",
+          "print() displays output to the screen and is the fastest way to check your code as you learn.",
+          "Python is case-sensitive — keywords and function names must be typed exactly."
+        ]
+      }
+    ]
+  },
+  "l2": {
+    "id": "l2",
+    "title": "Variables and Data Types",
+    "course": "python-foundations",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A variable is a name that points to a value stored in memory. Instead of repeating a raw value everywhere, you give it a name once and reuse that name — which is exactly what makes real programs maintainable."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "course_name = \"Python Foundations\"\nlesson_number = 2\nis_beginner_friendly = True"
+      },
+      {
+        "type": "heading",
+        "text": "The core data types"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every value in Python has a type. The four you'll use constantly are:"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Type",
+          "Example",
+          "Used for"
+        ],
+        "rows": [
+          [
+            "str (string)",
+            "\"data engineer\"",
+            "Text"
+          ],
+          [
+            "int (integer)",
+            "2026",
+            "Whole numbers"
+          ],
+          [
+            "float",
+            "3.14",
+            "Decimal numbers"
+          ],
+          [
+            "bool (boolean)",
+            "True / False",
+            "Yes/no, on/off logic"
+          ]
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "You can check any value's type with Python's built-in type() function — type(3.14) returns <class 'float'>."
+      },
+      {
+        "type": "heading",
+        "text": "Naming variables"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Use lowercase words separated by underscores: total_rows, not TotalRows",
+          "Names must start with a letter or underscore, never a number",
+          "Pick names that describe what the value actually is"
+        ]
+      },
+      {
+        "type": "exercise",
+        "id": "ex2",
+        "title": "Store and print a variable",
+        "description": "Create a variable and print it in the same program.",
+        "instructions": "Create a variable named student_name, set it to your name as a string, then print it.",
+        "starter_code": "# Create your variable below, then print it\n",
+        "expected_output": "(your name)",
+        "hint": "student_name = \"...\" on one line, then print(student_name) on the next.",
+        "solution": "student_name = \"Alex\"\nprint(student_name)",
+        "checks": [
+          "student_name = \"alex\"",
+          "print(student_name)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Variables store values under a reusable name.",
+          "The four core types are str, int, float, and bool.",
+          "Consistent, descriptive naming makes code easier to read later — including by you."
+        ]
+      }
+    ]
+  },
+  "l3": {
+    "id": "l3",
+    "title": "Operators",
+    "course": "python-foundations",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Operators are the symbols Python uses to do work on values — add numbers, compare them, combine conditions. You've already used one without naming it: the = in a variable assignment isn't math, it's an operator that means \"store this value under this name.\""
+      },
+      {
+        "type": "heading",
+        "text": "Arithmetic operators"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "total = 10 + 3      # 13\ndifference = 10 - 3  # 7\nproduct = 10 * 3     # 30\nquotient = 10 / 3    # 3.333...\nfloor_div = 10 // 3  # 3  (drops the remainder)\nremainder = 10 % 3   # 1  (just the remainder)\npower = 10 ** 2       # 100"
+      },
+      {
+        "type": "tip",
+        "text": "// and % show up constantly in real code — // for whole-number division (like splitting items into equal batches) and % for checking things like \"is this number even?\" (n % 2 == 0)."
+      },
+      {
+        "type": "heading",
+        "text": "Comparison and logical operators"
+      },
+      {
+        "type": "paragraph",
+        "text": "Comparison operators (==, !=, >, <, >=, <=) always produce a boolean — True or False. Logical operators (and, or, not) combine those booleans into a single decision."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "age = 20\nhas_id = True\n\ncan_enter = age >= 18 and has_id\nprint(can_enter)  # True"
+      },
+      {
+        "type": "warning",
+        "text": "== checks equality; = assigns a value. Writing if x = 5 instead of if x == 5 is one of the most common beginner mistakes — Python will raise a syntax error and point you right at it."
+      },
+      {
+        "type": "exercise",
+        "id": "ex3",
+        "title": "Combine comparisons",
+        "description": "Practice combining comparison and logical operators.",
+        "instructions": "Create two variables, score = 75 and attendance = 90. Print True if score is at least 60 AND attendance is at least 80, otherwise print False.",
+        "starter_code": "score = 75\nattendance = 90\n# Write your code below\n",
+        "expected_output": "True",
+        "hint": "print(score >= 60 and attendance >= 80)",
+        "solution": "score = 75\nattendance = 90\nprint(score >= 60 and attendance >= 80)",
+        "checks": [
+          "score = 75",
+          "attendance = 90",
+          "print(score >= 60 and attendance >= 80)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Arithmetic operators (+, -, *, /, //, %, **) work on numbers.",
+          "Comparison operators always produce True or False.",
+          "and, or, and not combine boolean values into a single decision.",
+          "Don't confuse = (assignment) with == (equality check)."
+        ]
+      }
+    ]
+  },
+  "l4": {
+    "id": "l4",
+    "title": "Input and Output",
+    "course": "python-foundations",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "So far, every value in your programs has been hardcoded directly into the code. input() lets a program ask the person running it for information while it's running, instead."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "name = input(\"What's your name? \")\nprint(\"Hello, \" + name + \"!\")"
+      },
+      {
+        "type": "warning",
+        "text": "input() always returns a string, even if someone types a number. age = input(\"Age: \") followed by age + 5 raises a TypeError — you need age = int(input(\"Age: \")) to convert it first."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "age = int(input(\"How old are you? \"))\nprint(\"Next year you'll be\", age + 1)"
+      },
+      {
+        "type": "tip",
+        "text": "print() can take multiple values separated by commas, and it automatically adds a space between them — no manual string concatenation needed."
+      },
+      {
+        "type": "exercise",
+        "id": "ex4",
+        "title": "Ask and respond",
+        "description": "Practice reading input and converting its type.",
+        "instructions": "Ask the user for a number using input(), convert it to an integer, then print that number multiplied by 2.",
+        "starter_code": "# Write your code below\n",
+        "expected_output": "The entered number, doubled.",
+        "hint": "Wrap input() in int(), then multiply by 2 before printing.",
+        "solution": "number = int(input(\"Enter a number: \"))\nprint(number * 2)",
+        "checks": [
+          "number = int(input(\"enter a number: \"))",
+          "print(number * 2)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "input() pauses a program and waits for the user to type something.",
+          "input() always returns a string — convert it with int() or float() before doing math.",
+          "print() accepts multiple comma-separated values and spaces them automatically."
+        ]
+      }
+    ]
+  },
+  "l5": {
+    "id": "l5",
+    "title": "Conditional Statements",
+    "course": "python-foundations",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Conditional statements let a program make decisions — running different code depending on whether something is True or False. This is what turns a program from a fixed sequence of steps into something that actually responds to its data."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "temperature = 15\n\nif temperature > 25:\n    print(\"It's warm.\")\nelif temperature > 10:\n    print(\"It's mild.\")\nelse:\n    print(\"It's cold.\")"
+      },
+      {
+        "type": "paragraph",
+        "text": "Python checks each condition top to bottom and runs the first block whose condition is True — the rest are skipped entirely, even if they'd also be True."
+      },
+      {
+        "type": "warning",
+        "text": "Indentation isn't just style in Python — it's how the language knows which lines belong inside the if block. Mixing tabs and spaces, or indenting inconsistently, causes an IndentationError."
+      },
+      {
+        "type": "exercise",
+        "id": "ex5",
+        "title": "Grade a score",
+        "description": "Practice chaining if/elif/else.",
+        "instructions": "Given score = 82, print \"A\" if score >= 90, \"B\" if score >= 80, \"C\" if score >= 70, otherwise \"F\".",
+        "starter_code": "score = 82\n# Write your code below\n",
+        "expected_output": "B",
+        "hint": "Use if/elif/elif/else, checking from highest threshold to lowest.",
+        "solution": "score = 82\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"F\")",
+        "checks": [
+          "score = 82",
+          "if score >= 90:",
+          "print(\"a\")",
+          "elif score >= 80:",
+          "print(\"b\")",
+          "elif score >= 70:",
+          "print(\"c\")",
+          "print(\"f\")"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "if/elif/else lets a program branch based on conditions.",
+          "Only the first matching branch runs — the rest are skipped.",
+          "Consistent indentation is required, not optional, in Python."
+        ]
+      }
+    ]
+  },
+  "l6": {
+    "id": "l6",
+    "title": "For Loops",
+    "course": "python-foundations",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A for loop repeats a block of code once for every item in a sequence — a range of numbers, the characters in a string, or the items in a list."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "for i in range(5):\n    print(i)\n# Prints 0, 1, 2, 3, 4"
+      },
+      {
+        "type": "paragraph",
+        "text": "A for loop can iterate over more than just numbers — anything you can go through item by item works:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "languages = [\"Python\", \"SQL\", \"JavaScript\"]\nfor language in languages:\n    print(language)"
+      },
+      {
+        "type": "tip",
+        "text": "enumerate() gives you both the index and the value at once — for i, lang in enumerate(languages): — useful whenever you need to know an item's position, not just its value."
+      },
+      {
+        "type": "exercise",
+        "id": "ex6",
+        "title": "Sum with a loop",
+        "description": "Use a for loop to accumulate a total.",
+        "instructions": "Given numbers = [4, 8, 15, 16, 23], use a for loop to add them all up and print the total.",
+        "starter_code": "numbers = [4, 8, 15, 16, 23]\ntotal = 0\n# Write your loop below\n",
+        "expected_output": "66",
+        "hint": "Loop through numbers, adding each one to total as you go.",
+        "solution": "numbers = [4, 8, 15, 16, 23]\ntotal = 0\nfor n in numbers:\n    total += n\nprint(total)",
+        "checks": [
+          "for n in numbers",
+          "total +=",
+          "print(total)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A for loop repeats code once per item in a sequence.",
+          "range(n) is a common sequence to loop over, but strings and lists work too.",
+          "enumerate() gives both index and value during iteration."
+        ]
+      }
+    ]
+  },
+  "l7": {
+    "id": "l7",
+    "title": "While Loops",
+    "course": "python-foundations",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A while loop keeps running as long as a condition stays True — useful when you don't know in advance exactly how many times you'll need to repeat something."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "count = 0\nwhile count < 5:\n    print(count)\n    count += 1"
+      },
+      {
+        "type": "warning",
+        "text": "If the condition never becomes False, the loop runs forever — always double check that something inside the loop actually moves it toward ending, like count += 1 above."
+      },
+      {
+        "type": "paragraph",
+        "text": "while loops are common for input validation — repeating until the user provides something acceptable:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "answer = \"\"\nwhile answer != \"yes\":\n    answer = input(\"Type 'yes' to continue: \")"
+      },
+      {
+        "type": "exercise",
+        "id": "ex7",
+        "title": "Countdown",
+        "description": "Build a countdown using a while loop.",
+        "instructions": "Starting from n = 3, print n, then decrease it by 1, repeating until n reaches 0. Then print \"Liftoff!\".",
+        "starter_code": "n = 3\n# Write your loop below\n",
+        "expected_output": "3 2 1 Liftoff!",
+        "hint": "while n > 0: print n, then subtract 1. After the loop ends, print \"Liftoff!\".",
+        "solution": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Liftoff!\")",
+        "checks": [
+          "n = 3",
+          "while n > 0:",
+          "print(n)",
+          "n -= 1",
+          "print(\"liftoff!\")"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A while loop repeats as long as its condition is True.",
+          "Forgetting to update the condition variable causes an infinite loop.",
+          "while loops fit naturally when the number of repetitions isn't known in advance."
+        ]
+      }
+    ]
+  },
+  "l8": {
+    "id": "l8",
+    "title": "Nested Loops",
+    "course": "python-foundations",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A nested loop is simply a loop written inside another loop's body. The inner loop runs to completion for every single iteration of the outer one — which is exactly what makes them useful for working with grids, pairs, and tables."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "for row in range(3):\n    for col in range(3):\n        print(f\"({row}, {col})\", end=\" \")\n    print()  # move to a new line after each row"
+      },
+      {
+        "type": "paragraph",
+        "text": "This prints every (row, col) pair in a 3x3 grid — the outer loop picks a row, and for each row the inner loop walks through every column."
+      },
+      {
+        "type": "warning",
+        "text": "Nested loops multiply, not add: a loop of 10 inside a loop of 10 runs the inner code 100 times, not 20. This matters a lot once you're processing larger real datasets."
+      },
+      {
+        "type": "exercise",
+        "id": "ex8",
+        "title": "Multiplication pairs",
+        "description": "Practice a nested loop.",
+        "instructions": "Using two nested loops, print the product of i and j for i in range(1, 3) and j in range(1, 3) — four lines total, formatted like \"1 x 1 = 1\".",
+        "starter_code": "# Write your nested loop below\n",
+        "expected_output": "1 x 1 = 1\n1 x 2 = 2\n2 x 1 = 2\n2 x 2 = 4",
+        "hint": "for i in range(1, 3): for j in range(1, 3): print(f\"{i} x {j} = {i*j}\")",
+        "solution": "for i in range(1, 3):\n    for j in range(1, 3):\n        print(f\"{i} x {j} = {i*j}\")",
+        "checks": [
+          "for i in range(1, 3):",
+          "for j in range(1, 3):",
+          "print(f\"{i} x {j} = {i*j}\")"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A nested loop is a loop inside another loop's body.",
+          "The inner loop fully completes for every single outer iteration.",
+          "Nested loop iteration counts multiply — an outer 10 and inner 10 means 100 total runs."
+        ]
+      }
+    ]
+  },
+  "l9": {
+    "id": "l9",
+    "title": "Introduction to Functions",
+    "course": "python-foundations",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A function is a named, reusable block of code — write the logic once, then call it by name as many times as you need instead of copy-pasting the same lines everywhere."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def greet():\n    print(\"Hello there!\")\n\ngreet()\ngreet()  # calling it again runs the same code"
+      },
+      {
+        "type": "paragraph",
+        "text": "def marks the start of a function definition. The code inside only runs when the function is actually called — defining it doesn't execute anything by itself."
+      },
+      {
+        "type": "tip",
+        "text": "If you find yourself writing very similar code more than twice, that's usually a sign it belongs in a function instead."
+      },
+      {
+        "type": "exercise",
+        "id": "ex9",
+        "title": "Write your first function",
+        "description": "Define and call a simple function.",
+        "instructions": "Define a function called say_hello that prints \"Hello, DEMLX!\", then call it.",
+        "starter_code": "# Define your function below\n",
+        "expected_output": "Hello, DEMLX!",
+        "hint": "def say_hello(): followed by an indented print() line, then call say_hello() below it.",
+        "solution": "def say_hello():\n    print(\"Hello, DEMLX!\")\n\nsay_hello()",
+        "checks": [
+          "def say_hello():",
+          "print(\"hello, demlx!\")",
+          "say_hello()"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A function is a named, reusable block of code, defined with def.",
+          "Defining a function doesn't run it — calling it by name does.",
+          "Repeated code is a strong signal it should become a function."
+        ]
+      }
+    ]
+  },
+  "l10": {
+    "id": "l10",
+    "title": "Parameters and Arguments",
+    "course": "python-foundations",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Parameters let a function accept input, making it flexible instead of hardcoded to one fixed behavior. Arguments are the actual values you pass in when calling it."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def greet(name):\n    print(f\"Hello, {name}!\")\n\ngreet(\"Sam\")   # \"name\" is the parameter, \"Sam\" is the argument\ngreet(\"Ali\")"
+      },
+      {
+        "type": "paragraph",
+        "text": "A function can take multiple parameters, and parameters can have default values used whenever the caller doesn't supply that argument:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def greet(name, greeting=\"Hello\"):\n    print(f\"{greeting}, {name}!\")\n\ngreet(\"Sam\")              # Hello, Sam!\ngreet(\"Ali\", \"Welcome\")   # Welcome, Ali!"
+      },
+      {
+        "type": "warning",
+        "text": "Parameters with default values must come after parameters without defaults in the function definition — def f(a=1, b): is a syntax error."
+      },
+      {
+        "type": "exercise",
+        "id": "ex10",
+        "title": "Add default parameters",
+        "description": "Practice using a default parameter value.",
+        "instructions": "Write a function power(base, exponent=2) that prints base raised to exponent. Call it once with just a base of 5, and once with base=2, exponent=3.",
+        "starter_code": "# Write your function below\n",
+        "expected_output": "25 8",
+        "hint": "Use base ** exponent inside the function.",
+        "solution": "def power(base, exponent=2):\n    print(base ** exponent)\n\npower(5)\npower(2, 3)",
+        "checks": [
+          "def power(base, exponent=2):",
+          "print(base ** exponent)",
+          "power(5)",
+          "power(2, 3)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Parameters are placeholders defined in the function; arguments are the real values passed in.",
+          "Default parameter values are used when the caller doesn't supply that argument.",
+          "Parameters with defaults must be listed after parameters without defaults."
+        ]
+      }
+    ]
+  },
+  "l11": {
+    "id": "l11",
+    "title": "Return Values",
+    "course": "python-foundations",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "return sends a value back out of a function to whoever called it — very different from print(), which only displays something and gives the caller nothing to work with afterward."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def add(a, b):\n    return a + b\n\nresult = add(3, 4)\nprint(result * 2)  # 14 — we can use the returned value further"
+      },
+      {
+        "type": "warning",
+        "text": "A function with no return statement returns None automatically. Trying to use that result — like result * 2 when result is None — raises a TypeError."
+      },
+      {
+        "type": "paragraph",
+        "text": "return also immediately exits the function — any code written after it inside that function never runs."
+      },
+      {
+        "type": "exercise",
+        "id": "ex11",
+        "title": "Return instead of print",
+        "description": "Practice returning a value instead of printing inside the function.",
+        "instructions": "Write a function is_even(n) that returns True if n is even, False otherwise. Then print(is_even(10)).",
+        "starter_code": "# Write your function below\n",
+        "expected_output": "True",
+        "hint": "return n % 2 == 0",
+        "solution": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(10))",
+        "checks": [
+          "def is_even(n):",
+          "return n % 2 == 0",
+          "print(is_even(10))"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "return sends a value back to the caller; print() only displays it.",
+          "A function without return implicitly returns None.",
+          "return also immediately ends the function's execution."
+        ]
+      }
+    ]
+  },
+  "l12": {
+    "id": "l12",
+    "title": "Scope",
+    "course": "python-foundations",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Scope determines where in your code a variable name is actually recognized. A variable created inside a function is local — it exists only while that function runs, and is invisible everywhere else."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def set_score():\n    score = 100  # local to this function\n\nset_score()\nprint(score)  # NameError: score doesn't exist out here"
+      },
+      {
+        "type": "paragraph",
+        "text": "Variables defined outside any function, at the top level of your script, have global scope and are visible everywhere — including inside functions (for reading, though changing them requires the global keyword, which is rarely needed as a beginner)."
+      },
+      {
+        "type": "tip",
+        "text": "Keeping variables local to the functions that need them (rather than relying on globals) makes code far easier to reason about — a function's behavior doesn't depend on hidden state elsewhere in the program."
+      },
+      {
+        "type": "exercise",
+        "id": "ex12",
+        "title": "Spot the scope error",
+        "description": "Fix code that tries to access a local variable from outside its function.",
+        "instructions": "This code fails: def compute(): total = 10 + 5\\ncompute()\\nprint(total). Rewrite it so compute() returns total, and print the returned value instead.",
+        "starter_code": "def compute():\n    total = 10 + 5\n    # fix this function\n\n# fix this call\n",
+        "expected_output": "15",
+        "hint": "Add return total inside the function, then print(compute()).",
+        "solution": "def compute():\n    total = 10 + 5\n    return total\n\nprint(compute())",
+        "checks": [
+          "def compute():",
+          "total = 10 + 5",
+          "return total",
+          "print(compute())"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A local variable only exists inside the function where it was created.",
+          "Global variables, defined at the top level, are visible everywhere.",
+          "Returning a value is the standard way to get data out of a function's local scope."
+        ]
+      }
+    ]
+  },
+  "l13": {
+    "id": "l13",
+    "title": "Lists",
+    "course": "python-foundations",
+    "module": "m4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A list stores multiple values in a single ordered, changeable collection — one of the most-used data structures in everyday Python code."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "courses = [\"Python\", \"SQL\", \"Pandas\"]\nprint(courses[0])      # \"Python\" — indexing starts at 0\ncourses.append(\"Pipelines\")\nprint(len(courses))    # 4"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Operation",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Access by index",
+            "courses[0]"
+          ],
+          [
+            "Add an item",
+            "courses.append(\\\"Pipelines\\\")"
+          ],
+          [
+            "Remove an item",
+            "courses.remove(\\\"SQL\\\")"
+          ],
+          [
+            "Check length",
+            "len(courses)"
+          ]
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "Indexing starts at 0, not 1 — courses[3] is the fourth item. Accessing an index that doesn't exist (like courses[10] on a 4-item list) raises an IndexError."
+      },
+      {
+        "type": "exercise",
+        "id": "ex13",
+        "title": "Build and modify a list",
+        "description": "Practice creating and updating a list.",
+        "instructions": "Create a list scores = [70, 85, 90]. Append 100 to it, then print the length of the list.",
+        "starter_code": "# Write your code below\n",
+        "expected_output": "4",
+        "hint": "scores.append(100), then print(len(scores)).",
+        "solution": "scores = [70, 85, 90]\nscores.append(100)\nprint(len(scores))",
+        "checks": [
+          "scores = [70, 85, 90]",
+          "scores.append(100)",
+          "print(len(scores))"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A list is an ordered, changeable collection that allows duplicates.",
+          "Indexing starts at 0; out-of-range indexes raise an IndexError.",
+          ".append() adds an item; .remove() deletes a specific value."
+        ]
+      }
+    ]
+  },
+  "l14": {
+    "id": "l14",
+    "title": "Tuples",
+    "course": "python-foundations",
+    "module": "m4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A tuple looks like a list, but once created, it can\\'t be changed — no adding, removing, or replacing items. That immutability is exactly the point: it signals \"this data shouldn't change.\""
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "coordinates = (40.7, -74.0)\nprint(coordinates[0])   # 40.7\n\ncoordinates[0] = 41.0   # TypeError: tuples can't be modified"
+      },
+      {
+        "type": "tip",
+        "text": "Tuples are a natural fit for fixed groupings that belong together and shouldn't drift apart — coordinates, RGB color values, or a function returning multiple related values."
+      },
+      {
+        "type": "exercise",
+        "id": "ex14",
+        "title": "Unpack a tuple",
+        "description": "Practice unpacking tuple values into separate variables.",
+        "instructions": "Given point = (3, 7), unpack it into two variables x and y, then print them as \"x=3, y=7\".",
+        "starter_code": "point = (3, 7)\n# Write your code below\n",
+        "expected_output": "x=3, y=7",
+        "hint": "x, y = point unpacks both values at once.",
+        "solution": "point = (3, 7)\nx, y = point\nprint(f\"x={x}, y={y}\")",
+        "checks": [
+          "point = (3, 7)",
+          "x, y = point",
+          "print(f\"x={x}, y={y}\")"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A tuple is ordered like a list, but immutable — it can't be changed after creation.",
+          "Tuples are well suited to fixed groupings of related values.",
+          "Tuple unpacking lets you assign each value to its own variable in one line."
+        ]
+      }
+    ]
+  },
+  "l15": {
+    "id": "l15",
+    "title": "Dictionaries",
+    "course": "python-foundations",
+    "module": "m4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A dictionary stores data as key-value pairs, letting you look up a value instantly by a meaningful name instead of a numeric position."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "student = {\"name\": \"Ali\", \"score\": 88}\nprint(student[\"name\"])   # \"Ali\"\n\nstudent[\"score\"] = 92    # update an existing key\nstudent[\"grade\"] = \"A\"   # add a new key"
+      },
+      {
+        "type": "warning",
+        "text": "Accessing a key that doesn't exist — student[\"age\"] when \"age\" was never set — raises a KeyError. Use student.get(\"age\") instead if a missing key should return None rather than crash."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "for key, value in student.items():\n    print(key, \"->\", value)"
+      },
+      {
+        "type": "exercise",
+        "id": "ex15",
+        "title": "Build a dictionary",
+        "description": "Practice creating and reading from a dictionary.",
+        "instructions": "Create a dictionary book = {\"title\": \"Learn Python\", \"pages\": 320}. Print the title, then print the number of pages plus 10.",
+        "starter_code": "# Write your code below\n",
+        "expected_output": "Learn Python\n330",
+        "hint": "book[\"title\"] and book[\"pages\"] + 10",
+        "solution": "book = {\"title\": \"Learn Python\", \"pages\": 320}\nprint(book[\"title\"])\nprint(book[\"pages\"] + 10)",
+        "checks": [
+          "book = {\"title\": \"learn python\", \"pages\": 320}",
+          "print(book[\"title\"])",
+          "print(book[\"pages\"] + 10)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A dictionary maps unique keys to values for fast, named lookups.",
+          "Accessing a missing key with [] raises a KeyError; .get() returns None instead.",
+          ".items() lets you loop over both keys and values together."
+        ]
+      }
+    ]
+  },
+  "l16": {
+    "id": "l16",
+    "title": "Sets",
+    "course": "python-foundations",
+    "module": "m4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A set stores only unique values with no guaranteed order — perfect for the exact situation where duplicates don't make sense and order doesn't matter."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "tags = {\"python\", \"sql\", \"python\", \"pandas\"}\nprint(tags)          # {'python', 'sql', 'pandas'} — the duplicate is gone\nprint(len(tags))     # 3"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sets also support fast membership checks and set operations like union and intersection, which come up often when comparing two collections:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "beginner_skills = {\"python\", \"sql\"}\nadvanced_skills = {\"sql\", \"pandas\", \"pipelines\"}\n\nprint(beginner_skills & advanced_skills)  # {'sql'} — the intersection"
+      },
+      {
+        "type": "tip",
+        "text": "\"in\" checks are typically much faster on a set than on a list, especially for large collections — one more reason to reach for a set when you only care about membership, not order."
+      },
+      {
+        "type": "exercise",
+        "id": "ex16",
+        "title": "Deduplicate a list",
+        "description": "Use a set to remove duplicates from a list.",
+        "instructions": "Given values = [1, 2, 2, 3, 3, 3], convert it to a set and print the number of unique values.",
+        "starter_code": "values = [1, 2, 2, 3, 3, 3]\n# Write your code below\n",
+        "expected_output": "3",
+        "hint": "set(values) converts a list to a set; then use len().",
+        "solution": "values = [1, 2, 2, 3, 3, 3]\nunique_values = set(values)\nprint(len(unique_values))",
+        "checks": [
+          "values = [1, 2, 2, 3, 3, 3]",
+          "unique_values = set(values)",
+          "print(len(unique_values))"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A set holds only unique values and has no guaranteed order.",
+          "Set operations like & (intersection) and | (union) compare two sets directly.",
+          "Membership checks (in) are generally faster on sets than on lists."
+        ]
+      }
+    ]
+  },
+  "l17": {
+    "id": "l17",
+    "title": "Reading Files",
+    "course": "python-foundations",
+    "module": "m5",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Reading files is where Python programs stop working only with data you've typed directly into the code, and start working with real information stored on disk."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "file = open(\"notes.txt\", \"r\")\ncontent = file.read()\nfile.close()\nprint(content)"
+      },
+      {
+        "type": "warning",
+        "text": "Forgetting file.close() can leave a file locked or lead to data not being fully written. The with statement below handles closing automatically, even if an error occurs — which is why it's the standard, safer way to work with files."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "with open(\"notes.txt\", \"r\") as file:\n    content = file.read()\n# file is automatically closed here, even if an error happened above"
+      },
+      {
+        "type": "tip",
+        "text": "file.readlines() gives you a list of lines instead of one big string — often more convenient when you need to process a file line by line."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "open() gives access to a file; always close it when done, or use with to do that automatically.",
+          "The with statement is the standard, safer pattern for file handling.",
+          ".read() returns the whole file as one string; .readlines() returns a list of lines."
+        ]
+      }
+    ]
+  },
+  "l18": {
+    "id": "l18",
+    "title": "Working with CSV",
+    "course": "python-foundations",
+    "module": "m5",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "CSV (comma-separated values) is one of the most common formats for tabular data — spreadsheets, database exports, and reports are all frequently shared this way. Python's built-in csv module reads them without needing any external library."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import csv\n\nwith open(\"students.csv\", \"r\") as file:\n    reader = csv.reader(file)\n    for row in reader:\n        print(row)   # each row is a list of strings"
+      },
+      {
+        "type": "paragraph",
+        "text": "csv.DictReader is often more convenient — it reads each row as a dictionary keyed by the header row, so you access columns by name instead of a numeric position:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "with open(\"students.csv\", \"r\") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        print(row[\"name\"], row[\"score\"])"
+      },
+      {
+        "type": "warning",
+        "text": "Every value read from a CSV is a plain string, even numbers — row[\"score\"] + 5 raises a TypeError until you convert it with int(row[\"score\"]) or float(row[\"score\"])."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "csv.reader() reads each row as a plain list of strings.",
+          "csv.DictReader() reads each row as a dictionary keyed by column name — often more readable.",
+          "CSV values always arrive as strings and need explicit conversion for math."
+        ]
+      }
+    ]
+  },
+  "l19": {
+    "id": "l19",
+    "title": "Introduction to JSON",
+    "course": "python-foundations",
+    "module": "m5",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "JSON (JavaScript Object Notation) is the standard format for structured, nested data — used constantly for API responses and configuration files. It maps naturally onto Python's dictionaries and lists."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import json\n\nwith open(\"config.json\", \"r\") as file:\n    data = json.load(file)\n\nprint(data[\"course_name\"])"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the JSON is already a Python string (rather than sitting in a file), json.loads() (with an \"s\" for \"string\") parses it the same way:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "text = '{\"name\": \"Ali\", \"active\": true}'\ndata = json.loads(text)\nprint(data[\"name\"])   # Ali"
+      },
+      {
+        "type": "tip",
+        "text": "JSON's true/false and null become Python's True/False and None automatically once parsed — you don't need to convert them by hand."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "json.load() reads JSON from an open file; json.loads() parses a JSON string already in memory.",
+          "Parsed JSON objects become Python dictionaries; JSON arrays become lists.",
+          "JSON's true/false/null map automatically to Python's True/False/None."
+        ]
+      }
+    ]
+  },
+  "l20": {
+    "id": "l20",
+    "title": "Introduction to Data Processing",
+    "course": "python-foundations",
+    "module": "m5",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "This lesson pulls together everything from this course — variables, control flow, functions, and data structures — into the kind of small, real data-processing task you'll do constantly as a data engineer: read raw data, clean it, and produce a summary."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import csv\n\ntotal = 0\ncount = 0\n\nwith open(\"scores.csv\", \"r\") as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        total += int(row[\"score\"])\n        count += 1\n\naverage = total / count\nprint(f\"Average score: {average:.1f}\")"
+      },
+      {
+        "type": "paragraph",
+        "text": "Notice how this combines a for loop, a running total (a pattern from earlier lessons), a dictionary-per-row from CSV reading, and a type conversion — none of it is new, it's just composed together."
+      },
+      {
+        "type": "tip",
+        "text": "Real data processing almost always follows this shape: loop through records, extract and convert what you need, accumulate or transform it, then report a result — you'll see this exact pattern again and again in the courses ahead."
+      },
+      {
+        "type": "exercise",
+        "id": "ex20",
+        "title": "Filter and count",
+        "description": "Combine a loop, a condition, and a counter.",
+        "instructions": "Given scores = [55, 82, 91, 40, 76], count how many scores are 70 or above and print that count.",
+        "starter_code": "scores = [55, 82, 91, 40, 76]\ncount = 0\n# Write your loop below\n",
+        "expected_output": "3",
+        "hint": "Loop through scores; if a score is >= 70, add 1 to count.",
+        "solution": "scores = [55, 82, 91, 40, 76]\ncount = 0\nfor score in scores:\n    if score >= 70:\n        count += 1\nprint(count)",
+        "checks": [
+          "for score in scores",
+          "if score >=",
+          "count +=",
+          "print(count)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Real data processing typically combines loops, conditionals, and accumulation.",
+          "Reading data (CSV/JSON), converting types, and computing a summary is a pattern you'll reuse constantly.",
+          "This closes out Python Foundations — the next courses apply these exact building blocks to SQL, pandas, and real pipelines."
+        ]
+      }
+    ]
+  },
+  "sql-l1": {
+    "id": "sql-l1",
+    "title": "What Is a Database?",
+    "course": "sql-fundamentals",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A database is an organized collection of data stored so it can be reliably searched, filtered, and updated. Instead of scattering information across spreadsheets and files, a database keeps it in structured tables — and SQL (Structured Query Language) is how you talk to it."
+      },
+      {
+        "type": "heading",
+        "text": "Tables, rows, and columns"
+      },
+      {
+        "type": "list",
+        "items": [
+          "A table holds one kind of thing — a students table, an orders table, a products table.",
+          "Each row is one record — one student, one order.",
+          "Each column is one attribute of that record — a name, an email, a price."
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Think of a table like a spreadsheet with strict rules: every row has the same columns, and every column has a defined type of data."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A database stores structured data in tables made of rows and columns.",
+          "SQL is the language used to read from and write to that data.",
+          "This structure is what makes filtering, joining, and aggregating data fast and reliable."
+        ]
+      }
+    ]
+  },
+  "sql-l2": {
+    "id": "sql-l2",
+    "title": "Your First SELECT Query",
+    "course": "sql-fundamentals",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Every SQL query that reads data starts with SELECT. It tells the database which columns you want, and FROM tells it which table to get them from."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT *\nFROM students;"
+      },
+      {
+        "type": "paragraph",
+        "text": "The * means \"every column.\" In practice, you'll usually want specific columns instead:"
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT nom, email\nFROM students;"
+      },
+      {
+        "type": "tip",
+        "text": "Naming exact columns instead of using * is faster and makes your intent clear to anyone reading the query later."
+      },
+      {
+        "type": "exercise",
+        "id": "sql-ex2",
+        "title": "Write your first SELECT",
+        "description": "Practice selecting specific columns from a table.",
+        "instructions": "Write a query that selects the titre and difficulte columns from a table named quizzes.",
+        "starter_code": "-- Write your query below\n",
+        "expected_output": "A table showing only the titre and difficulte columns.",
+        "hint": "SELECT column_one, column_two FROM table_name;",
+        "solution": "SELECT titre, difficulte\nFROM quizzes;",
+        "checks": [
+          "select titre, difficulte",
+          "from quizzes;"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "SELECT chooses the columns; FROM chooses the table.",
+          "Naming specific columns is clearer and faster than SELECT *."
+        ]
+      }
+    ]
+  },
+  "sql-l3": {
+    "id": "sql-l3",
+    "title": "Filtering with WHERE",
+    "course": "sql-fundamentals",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "WHERE filters which rows come back, based on a condition. Without it, a query returns every row in the table."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT titre, difficulte\nFROM quizzes\nWHERE difficulte = 'Advanced';"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Operator",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "=",
+            "Equal to"
+          ],
+          [
+            "!= or <>",
+            "Not equal to"
+          ],
+          [
+            ">, <, >=, <=",
+            "Greater/less than (or equal)"
+          ],
+          [
+            "LIKE",
+            "Pattern match (with % as a wildcard)"
+          ],
+          [
+            "IN (...)",
+            "Matches any value in a list"
+          ]
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "Text values need quotes ('Advanced'); numbers don't (progres_pct > 50)."
+      },
+      {
+        "type": "exercise",
+        "id": "sql-ex3",
+        "title": "Filter with WHERE",
+        "description": "Write a query that filters rows by a condition.",
+        "instructions": "Select the titre from quizzes where nb_questions is greater than 10.",
+        "starter_code": "-- Write your query below\n",
+        "expected_output": "Only quizzes with more than 10 questions.",
+        "hint": "WHERE nb_questions > 10",
+        "solution": "SELECT titre\nFROM quizzes\nWHERE nb_questions > 10;",
+        "checks": [
+          "select titre",
+          "from quizzes",
+          "where nb_questions > 10;"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "WHERE filters rows before they're returned.",
+          "Text values are quoted; numbers are not.",
+          "LIKE and IN give you flexible pattern and list matching."
+        ]
+      }
+    ]
+  },
+  "sql-l4": {
+    "id": "sql-l4",
+    "title": "Sorting with ORDER BY",
+    "course": "sql-fundamentals",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "ORDER BY controls the order results come back in — ascending by default, or descending with DESC."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT titre, duree_min\nFROM quizzes\nORDER BY duree_min DESC;"
+      },
+      {
+        "type": "tip",
+        "text": "You can sort by more than one column: ORDER BY stage_id, titre sorts by stage first, then alphabetically within each stage."
+      },
+      {
+        "type": "exercise",
+        "id": "sql-ex4",
+        "title": "Sort your results",
+        "description": "Combine WHERE and ORDER BY in one query.",
+        "instructions": "Select titre and difficulte from quizzes where difficulte = 'Beginner', sorted by titre alphabetically.",
+        "starter_code": "-- Write your query below\n",
+        "expected_output": "Beginner quizzes, sorted A-Z by title.",
+        "hint": "Add ORDER BY titre after your WHERE clause.",
+        "solution": "SELECT titre, difficulte\nFROM quizzes\nWHERE difficulte = 'Beginner'\nORDER BY titre;",
+        "checks": [
+          "select titre, difficulte",
+          "from quizzes",
+          "where difficulte = \"beginner\"",
+          "order by titre;"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "ORDER BY sorts results; ASC (default) or DESC.",
+          "WHERE and ORDER BY can be combined in the same query, in that order."
+        ]
+      }
+    ]
+  },
+  "sql-l5": {
+    "id": "sql-l5",
+    "title": "Aggregate Functions",
+    "course": "sql-fundamentals",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Aggregate functions collapse many rows into a single summary value — how many, what total, what average."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Function",
+          "Returns"
+        ],
+        "rows": [
+          [
+            "COUNT(*)",
+            "Number of rows"
+          ],
+          [
+            "SUM(column)",
+            "Total of a numeric column"
+          ],
+          [
+            "AVG(column)",
+            "Average of a numeric column"
+          ],
+          [
+            "MIN(column) / MAX(column)",
+            "Smallest / largest value"
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT COUNT(*) AS total_quizzes\nFROM quizzes;"
+      },
+      {
+        "type": "tip",
+        "text": "AS renames the result column — without it, you'd just see a column literally named COUNT(*)."
+      },
+      {
+        "type": "exercise",
+        "id": "sql-ex5",
+        "title": "Aggregate a column",
+        "description": "Compute a single summary value.",
+        "instructions": "Write a query that returns the average nb_questions across all quizzes, named avg_questions.",
+        "starter_code": "-- Write your query below\n",
+        "expected_output": "One row, one number: the average.",
+        "hint": "SELECT AVG(column) AS alias FROM table;",
+        "solution": "SELECT AVG(nb_questions) AS avg_questions\nFROM quizzes;",
+        "checks": [
+          "select avg(nb_questions) as avg_questions",
+          "from quizzes;"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Aggregate functions summarize many rows into one value.",
+          "AS gives that summary column a readable name."
+        ]
+      }
+    ]
+  },
+  "sql-l6": {
+    "id": "sql-l6",
+    "title": "Grouping with GROUP BY",
+    "course": "sql-fundamentals",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "GROUP BY splits rows into buckets before aggregating — instead of one total for the whole table, you get one total per bucket."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT stage_id, COUNT(*) AS quiz_count\nFROM quizzes\nGROUP BY stage_id;"
+      },
+      {
+        "type": "paragraph",
+        "text": "This returns one row per stage_id, each with its own count — instead of a single count for every quiz."
+      },
+      {
+        "type": "warning",
+        "text": "Every column in SELECT that isn't inside an aggregate function must also appear in GROUP BY, or the query is invalid."
+      },
+      {
+        "type": "exercise",
+        "id": "sql-ex6",
+        "title": "Group and count",
+        "description": "Get a count per group instead of one grand total.",
+        "instructions": "Write a query that returns difficulte and the count of quizzes for each difficulty level.",
+        "starter_code": "-- Write your query below\n",
+        "expected_output": "One row per difficulty level, with its count.",
+        "hint": "GROUP BY difficulte, and COUNT(*) in the SELECT.",
+        "solution": "SELECT difficulte, COUNT(*) AS total\nFROM quizzes\nGROUP BY difficulte;",
+        "checks": [
+          "select difficulte, count(*) as total",
+          "from quizzes",
+          "group by difficulte;"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "GROUP BY buckets rows before aggregate functions run on them.",
+          "Every non-aggregated SELECT column must appear in GROUP BY."
+        ]
+      }
+    ]
+  },
+  "sql-l7": {
+    "id": "sql-l7",
+    "title": "Filtering Groups with HAVING",
+    "course": "sql-fundamentals",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "HAVING filters groups after aggregation — the same way WHERE filters rows before it. You can't use WHERE to filter on an aggregate result; that's exactly what HAVING is for."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT difficulte, COUNT(*) AS total\nFROM quizzes\nGROUP BY difficulte\nHAVING COUNT(*) > 3;"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "",
+          "WHERE",
+          "HAVING"
+        ],
+        "rows": [
+          [
+            "Filters",
+            "Individual rows",
+            "Grouped results"
+          ],
+          [
+            "Runs",
+            "Before grouping",
+            "After grouping"
+          ],
+          [
+            "Can use aggregates?",
+            "No",
+            "Yes"
+          ]
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "WHERE filters rows before grouping; HAVING filters groups after.",
+          "Use HAVING whenever your filter condition involves an aggregate like COUNT or AVG."
+        ]
+      }
+    ]
+  },
+  "sql-l8": {
+    "id": "sql-l8",
+    "title": "Understanding Joins",
+    "course": "sql-fundamentals",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Real data is split across multiple tables to avoid repeating information — a joins clause is how you bring related tables back together in a single query."
+      },
+      {
+        "type": "list",
+        "items": [
+          "INNER JOIN — only rows that match in both tables",
+          "LEFT JOIN — every row from the left table, matched data where it exists",
+          "(RIGHT JOIN and FULL JOIN exist too, but INNER and LEFT cover the vast majority of real queries)"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "A join always needs an ON clause telling SQL which columns connect the two tables — usually a shared ID."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Joins combine rows from two tables based on a matching column.",
+          "INNER JOIN keeps only matches; LEFT JOIN keeps everything from the left table."
+        ]
+      }
+    ]
+  },
+  "sql-l9": {
+    "id": "sql-l9",
+    "title": "INNER JOIN",
+    "course": "sql-fundamentals",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "INNER JOIN returns only the rows where the join condition matches in both tables."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT quizzes.titre, stages.titre AS stage_name\nFROM quizzes\nINNER JOIN stages ON quizzes.stage_id = stages.id;"
+      },
+      {
+        "type": "paragraph",
+        "text": "This returns every quiz alongside the name of the stage it belongs to — quizzes with no matching stage_id simply don't appear."
+      },
+      {
+        "type": "exercise",
+        "id": "sql-ex9",
+        "title": "Join two tables",
+        "description": "Combine data from quizzes and stages.",
+        "instructions": "Write an INNER JOIN between quizzes and stages on stage_id, selecting quizzes.titre and stages.titre.",
+        "starter_code": "-- Write your query below\n",
+        "expected_output": "Each quiz title paired with its stage name.",
+        "hint": "INNER JOIN stages ON quizzes.stage_id = stages.id",
+        "solution": "SELECT quizzes.titre, stages.titre\nFROM quizzes\nINNER JOIN stages ON quizzes.stage_id = stages.id;",
+        "checks": [
+          "select quizzes.titre, stages.titre",
+          "from quizzes",
+          "inner join stages on quizzes.stage_id = stages.id;"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "INNER JOIN keeps only rows with a match on both sides.",
+          "The ON clause defines what \"matching\" means."
+        ]
+      }
+    ]
+  },
+  "sql-l10": {
+    "id": "sql-l10",
+    "title": "LEFT JOIN",
+    "course": "sql-fundamentals",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "LEFT JOIN keeps every row from the left (first) table, whether or not it has a match — unmatched columns from the right table come back as NULL."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT stages.titre, quizzes.titre AS quiz_title\nFROM stages\nLEFT JOIN quizzes ON quizzes.stage_id = stages.id;"
+      },
+      {
+        "type": "paragraph",
+        "text": "This lists every stage — even one with zero quizzes yet — with quiz_title showing NULL where there's nothing to match."
+      },
+      {
+        "type": "warning",
+        "text": "If you use LEFT JOIN but then filter on a right-table column with WHERE, you can accidentally turn it back into an INNER JOIN — check your NULL handling."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "LEFT JOIN never drops rows from the left table.",
+          "Unmatched right-table columns come back as NULL, not missing rows."
+        ]
+      }
+    ]
+  },
+  "sql-l11": {
+    "id": "sql-l11",
+    "title": "Combining Multiple Joins",
+    "course": "sql-fundamentals",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Real questions often need more than two tables. You can chain multiple joins in a single query, one after another."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT eleves.nom, quizzes.titre, stages.titre AS stage_name\nFROM user_quiz_attempts\nINNER JOIN eleves ON user_quiz_attempts.user_id = eleves.id\nINNER JOIN quizzes ON user_quiz_attempts.quiz_id = quizzes.id\nINNER JOIN stages ON quizzes.stage_id = stages.id;"
+      },
+      {
+        "type": "tip",
+        "text": "Give each join its own line — it makes the chain of relationships far easier to read and debug than one long line."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Joins can be chained to pull data across three or more related tables.",
+          "One join per line keeps a multi-table query readable."
+        ]
+      }
+    ]
+  },
+  "sql-l12": {
+    "id": "sql-l12",
+    "title": "Subqueries",
+    "course": "sql-fundamentals",
+    "module": "m4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A subquery is a query nested inside another one — useful when a filter depends on a value you need to calculate first."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "SELECT titre\nFROM quizzes\nWHERE nb_questions > (\n    SELECT AVG(nb_questions) FROM quizzes\n);"
+      },
+      {
+        "type": "paragraph",
+        "text": "The inner query calculates the average; the outer query uses that single number as its filter — all in one statement."
+      },
+      {
+        "type": "tip",
+        "text": "A subquery that returns a single value can be used almost anywhere a literal number or string would go."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A subquery is a complete query nested inside another one.",
+          "It's especially useful when a filter depends on a computed value."
+        ]
+      }
+    ]
+  },
+  "sql-l13": {
+    "id": "sql-l13",
+    "title": "Common Table Expressions",
+    "course": "sql-fundamentals",
+    "module": "m4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A Common Table Expression (CTE) names a subquery upfront with WITH, so the main query can read cleanly, especially once a question needs several steps."
+      },
+      {
+        "type": "code",
+        "lang": "sql",
+        "code": "WITH quiz_averages AS (\n    SELECT stage_id, AVG(nb_questions) AS avg_q\n    FROM quizzes\n    GROUP BY stage_id\n)\nSELECT stages.titre, quiz_averages.avg_q\nFROM quiz_averages\nINNER JOIN stages ON stages.id = quiz_averages.stage_id;"
+      },
+      {
+        "type": "tip",
+        "text": "Think of a CTE as a temporary, named table that only exists for the duration of that one query."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "WITH defines a CTE — a named, reusable subquery.",
+          "CTEs make multi-step logic far more readable than deeply nested subqueries."
+        ]
+      }
+    ]
+  },
+  "sql-l14": {
+    "id": "sql-l14",
+    "title": "Writing Clean, Readable SQL",
+    "course": "sql-fundamentals",
+    "module": "m4",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "SQL that works isn't the same as SQL that's easy to maintain. A few small habits make a big difference once queries get longer than a few lines."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Write keywords in UPPERCASE (SELECT, FROM, WHERE) to separate them visually from your data",
+          "Put each clause (SELECT, FROM, WHERE, JOIN, GROUP BY) on its own line",
+          "Always alias long or repeated table names for readability",
+          "Comment on any WHERE condition whose reason isn't obvious"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Consistent formatting makes a query far easier to debug later — including by you.",
+          "A query someone else can read quickly is a query they can trust and reuse."
+        ]
+      }
+    ]
+  },
+  "pd-l1": {
+    "id": "pd-l1",
+    "title": "Introduction to Pandas",
+    "course": "data-cleaning-pandas",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "pandas is Python's core library for working with tabular data — the same kind of rows-and-columns data you'd see in a spreadsheet or a database table. Its central object is the DataFrame."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import pandas as pd\n\ndata = {\"name\": [\"Ali\", \"Sara\"], \"score\": [88, 95]}\ndf = pd.DataFrame(data)\nprint(df)"
+      },
+      {
+        "type": "tip",
+        "text": "pd is the near-universal convention for importing pandas — you'll see it in almost every real-world script."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "pandas represents tabular data as a DataFrame — rows and columns, like a spreadsheet.",
+          "import pandas as pd is the standard way it's imported everywhere."
+        ]
+      }
+    ]
+  },
+  "pd-l2": {
+    "id": "pd-l2",
+    "title": "Loading Data with read_csv",
+    "course": "data-cleaning-pandas",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Real data almost always starts life in a file. read_csv() is the most common way to load it into a DataFrame."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import pandas as pd\n\ndf = pd.read_csv(\"students.csv\")\nprint(df.head())"
+      },
+      {
+        "type": "paragraph",
+        "text": ".head() shows just the first 5 rows by default — a quick way to sanity-check that the file loaded the way you expected."
+      },
+      {
+        "type": "warning",
+        "text": "read_csv() assumes commas separate values by default. A file that actually uses semicolons or tabs needs sep=\";\" or sep=\"\\t\"."
+      },
+      {
+        "type": "exercise",
+        "id": "pd-ex2",
+        "title": "Load and preview a CSV",
+        "description": "Practice loading a file and checking its shape.",
+        "instructions": "Load a file named \"orders.csv\" into a DataFrame called df, then print the first 5 rows.",
+        "starter_code": "import pandas as pd\n\n# Load the file below\n",
+        "expected_output": "The first 5 rows of orders.csv.",
+        "hint": "pd.read_csv(\"orders.csv\") returns a DataFrame — assign it to df, then call df.head().",
+        "solution": "import pandas as pd\n\ndf = pd.read_csv(\"orders.csv\")\nprint(df.head())",
+        "checks": [
+          "import pandas as pd",
+          "pd.read_csv(\"orders.csv\")",
+          "df.head()"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "read_csv() loads a CSV file into a DataFrame.",
+          ".head() previews the first rows to sanity-check the load."
+        ]
+      }
+    ]
+  },
+  "pd-l3": {
+    "id": "pd-l3",
+    "title": "Exploring a DataFrame",
+    "course": "data-cleaning-pandas",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Before cleaning anything, you need to understand what you're working with — how many rows, what columns exist, and what type each one is."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Method",
+          "Shows"
+        ],
+        "rows": [
+          [
+            "df.shape",
+            "(rows, columns) as a tuple"
+          ],
+          [
+            "df.columns",
+            "The list of column names"
+          ],
+          [
+            "df.info()",
+            "Column types and non-null counts"
+          ],
+          [
+            "df.describe()",
+            "Summary statistics for numeric columns"
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "print(df.shape)\nprint(df.info())"
+      },
+      {
+        "type": "tip",
+        "text": "Always run df.info() right after loading a new file — it's the fastest way to spot missing values and wrong data types before they cause problems."
+      },
+      {
+        "type": "summary",
+        "items": [
+          ".shape, .columns, .info(), and .describe() are your first stops with any new dataset.",
+          "Understanding a dataset's shape and types comes before any cleaning."
+        ]
+      }
+    ]
+  },
+  "pd-l4": {
+    "id": "pd-l4",
+    "title": "Finding Missing Values",
+    "course": "data-cleaning-pandas",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Missing data shows up as NaN in pandas. Before deciding what to do about it, you need to find out where it actually is."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "print(df.isna().sum())"
+      },
+      {
+        "type": "paragraph",
+        "text": ".isna() marks every cell True/False for missing, and .sum() adds those up per column — giving you a missing-value count for the whole DataFrame at a glance."
+      },
+      {
+        "type": "exercise",
+        "id": "pd-ex4",
+        "title": "Count missing values",
+        "description": "Find out how much data is missing, column by column.",
+        "instructions": "Given a DataFrame df, print the count of missing values in each column.",
+        "starter_code": "# Write your code below\n",
+        "expected_output": "A count of missing values per column.",
+        "hint": "df.isna().sum()",
+        "solution": "print(df.isna().sum())",
+        "checks": [
+          "print(df.isna().sum())"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Missing values appear as NaN in pandas.",
+          "df.isna().sum() shows exactly how much is missing, per column."
+        ]
+      }
+    ]
+  },
+  "pd-l5": {
+    "id": "pd-l5",
+    "title": "Handling Missing Values",
+    "course": "data-cleaning-pandas",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Once you know where missing values are, you have two main options: drop them, or fill them in with a reasonable value."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# Drop rows with any missing values\ndf_clean = df.dropna()\n\n# Or fill missing values with something specific\ndf[\"score\"] = df[\"score\"].fillna(df[\"score\"].mean())"
+      },
+      {
+        "type": "warning",
+        "text": "dropna() silently deletes rows — always check df.shape before and after to know exactly how much data you lost."
+      },
+      {
+        "type": "tip",
+        "text": "Filling with the column mean/median is common for numeric data; for categories, filling with the most frequent value or a clear label like \"Unknown\" often makes more sense."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "dropna() removes rows with missing values; fillna() replaces them instead.",
+          "The right choice depends on how much data you can afford to lose."
+        ]
+      }
+    ]
+  },
+  "pd-l6": {
+    "id": "pd-l6",
+    "title": "Removing Duplicates",
+    "course": "data-cleaning-pandas",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Duplicate rows quietly skew counts, sums, and averages. pandas makes them easy to find and remove."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "print(df.duplicated().sum())\n\ndf_clean = df.drop_duplicates()"
+      },
+      {
+        "type": "tip",
+        "text": "You can check duplicates based on specific columns only — df.duplicated(subset=[\"email\"]) — useful when two rows differ slightly but really represent the same record."
+      },
+      {
+        "type": "summary",
+        "items": [
+          ".duplicated() flags exact repeat rows; .drop_duplicates() removes them.",
+          "subset= lets you define \"duplicate\" based on specific columns."
+        ]
+      }
+    ]
+  },
+  "pd-l7": {
+    "id": "pd-l7",
+    "title": "Selecting and Renaming Columns",
+    "course": "data-cleaning-pandas",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Real datasets often have more columns than you need, or names that don't match your project's conventions. Both are easy to fix."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "df_subset = df[[\"nom\", \"email\"]]\n\ndf = df.rename(columns={\"nom\": \"name\"})"
+      },
+      {
+        "type": "tip",
+        "text": "rename() returns a new DataFrame by default — reassign it back to df (or use inplace=True) or your change won't stick."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Double brackets df[[...]] select a subset of columns as a DataFrame.",
+          "rename(columns={...}) relabels columns without touching the data itself."
+        ]
+      }
+    ]
+  },
+  "pd-l8": {
+    "id": "pd-l8",
+    "title": "Filtering Rows",
+    "course": "data-cleaning-pandas",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Filtering rows in pandas uses a boolean condition inside square brackets — the same idea as SQL's WHERE, expressed in Python."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "high_scorers = df[df[\"score\"] > 90]"
+      },
+      {
+        "type": "paragraph",
+        "text": "df[\"score\"] > 90 produces a column of True/False values; passing that back into df[...] keeps only the rows where it's True."
+      },
+      {
+        "type": "exercise",
+        "id": "pd-ex8",
+        "title": "Filter rows by condition",
+        "description": "Select rows matching a condition.",
+        "instructions": "Given a DataFrame df with a column \"difficulte\", create a new DataFrame beginner_quizzes containing only rows where difficulte equals \"Beginner\".",
+        "starter_code": "# Write your code below\n",
+        "expected_output": "A DataFrame with only Beginner-difficulty rows.",
+        "hint": "df[df[\"difficulte\"] == \"Beginner\"]",
+        "solution": "beginner_quizzes = df[df[\"difficulte\"] == \"Beginner\"]",
+        "checks": [
+          "beginner_quizzes = df[df[\"difficulte\"] == \"beginner\"]"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A boolean condition inside df[...] filters rows.",
+          "Combine conditions with & (and) / | (or), each wrapped in parentheses."
+        ]
+      }
+    ]
+  },
+  "pd-l9": {
+    "id": "pd-l9",
+    "title": "Creating New Columns",
+    "course": "data-cleaning-pandas",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "New columns are usually built from existing ones — a calculation, a category, or a flag derived from other data."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "df[\"score_pct\"] = df[\"score\"] / df[\"max_score\"] * 100\ndf[\"passed\"] = df[\"score_pct\"] >= 60"
+      },
+      {
+        "type": "tip",
+        "text": "Operations on whole columns run on every row at once — no loop needed. This is one of pandas' biggest advantages over plain Python."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Assigning to a new column name creates it: df[\"new_col\"] = ...",
+          "Column-wide math and comparisons apply to every row automatically."
+        ]
+      }
+    ]
+  },
+  "dp-l1": {
+    "id": "dp-l1",
+    "title": "What Is a Data Pipeline?",
+    "course": "data-pipelines",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A data pipeline is a repeatable process that moves data from where it's produced to where it's needed — automatically, and the same way every time. Instead of manually re-running a script whenever new data shows up, a pipeline does it for you."
+      },
+      {
+        "type": "list",
+        "items": [
+          "A source — where the raw data comes from (an API, a database, a file drop)",
+          "A process — what happens to the data along the way",
+          "A destination — where the finished data ends up, ready to be used"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Everything you've learned in Python Foundations, SQL, and pandas comes together here — a pipeline is really just those skills, automated and made reliable."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A pipeline moves data from a source to a destination, automatically and repeatably.",
+          "It's built from three parts: source, process, destination."
+        ]
+      }
+    ]
+  },
+  "dp-l2": {
+    "id": "dp-l2",
+    "title": "The ETL Pattern",
+    "course": "data-pipelines",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "ETL — Extract, Transform, Load — is the classic pattern almost every data pipeline follows, in that order."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Stage",
+          "What happens"
+        ],
+        "rows": [
+          [
+            "Extract",
+            "Pull raw data from the source"
+          ],
+          [
+            "Transform",
+            "Clean, reshape, and validate it"
+          ],
+          [
+            "Load",
+            "Write the finished data to its destination"
+          ]
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Keeping these stages separate — rather than one giant function — makes a pipeline far easier to test and debug when something breaks."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "ETL breaks a pipeline into three clear stages: Extract, Transform, Load.",
+          "Separating the stages makes each one independently testable."
+        ]
+      }
+    ]
+  },
+  "dp-l3": {
+    "id": "dp-l3",
+    "title": "Sources and Destinations",
+    "course": "data-pipelines",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Every pipeline needs to know exactly where data comes from and where it's going. Both can take many forms."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Sources: a CSV file drop, a REST API, a production database, a message queue",
+          "Destinations: a data warehouse, an analytics database, another API, a file for another team"
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "A source you don't control (like a third-party API) can change format without warning — a pipeline that assumes it never will is a pipeline waiting to break."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Sources and destinations can be files, APIs, databases, or queues.",
+          "External sources are the least predictable part of a pipeline — plan for change."
+        ]
+      }
+    ]
+  },
+  "dp-l4": {
+    "id": "dp-l4",
+    "title": "Extracting Data Reliably",
+    "course": "data-pipelines",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Extracting data reliably means more than just \"read the file.\" It means handling the case where the file is missing, empty, or in the wrong format."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import pandas as pd\n\ntry:\n    df = pd.read_csv(\"daily_orders.csv\")\nexcept FileNotFoundError:\n    print(\"No file found for today — skipping this run.\")\n    df = None"
+      },
+      {
+        "type": "tip",
+        "text": "A pipeline that crashes loudly on a bad extract is far better than one that silently continues with corrupted or empty data."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Reliable extraction anticipates failure — missing files, empty files, wrong formats.",
+          "try/except lets a pipeline fail safely instead of crashing the whole process."
+        ]
+      }
+    ]
+  },
+  "dp-l5": {
+    "id": "dp-l5",
+    "title": "Transforming Data Safely",
+    "course": "data-pipelines",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Transforming data safely means never assuming the input looks exactly the way you expect. Check before you change."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "required_columns = [\"order_id\", \"amount\", \"date\"]\nmissing = [c for c in required_columns if c not in df.columns]\n\nif missing:\n    raise ValueError(f\"Missing expected columns: {missing}\")"
+      },
+      {
+        "type": "tip",
+        "text": "Failing immediately with a clear error is much easier to debug than a transform that silently produces wrong numbers three steps later."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Check that input data has the shape you expect before transforming it.",
+          "A clear, early error beats a silent, wrong result."
+        ]
+      }
+    ]
+  },
+  "dp-l6": {
+    "id": "dp-l6",
+    "title": "Validating Data",
+    "course": "data-pipelines",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Validation is a checkpoint: before data moves to the next stage, confirm it actually makes sense."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "assert df[\"amount\"].min() >= 0, \"Found a negative order amount\"\nassert df[\"date\"].notna().all(), \"Found a missing date\""
+      },
+      {
+        "type": "list",
+        "items": [
+          "Are required columns present?",
+          "Are value ranges realistic (no negative prices, no future birthdates)?",
+          "Is the row count in a sane ballpark compared to a typical run?"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Validation catches bad data before it reaches its destination.",
+          "A handful of well-chosen assertions can catch most real-world data problems."
+        ]
+      }
+    ]
+  },
+  "dp-l7": {
+    "id": "dp-l7",
+    "title": "Loading Data",
+    "course": "data-pipelines",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Loading is writing the finished data to its destination — often a database table, sometimes another file or an API."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "df.to_csv(\"cleaned_orders.csv\", index=False)"
+      },
+      {
+        "type": "tip",
+        "text": "index=False skips writing pandas' internal row numbers as a column — almost always what you want when saving a clean output file."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Loading writes transformed data to its final destination.",
+          "The destination format depends entirely on who or what consumes the data next."
+        ]
+      }
+    ]
+  },
+  "dp-l8": {
+    "id": "dp-l8",
+    "title": "Scheduling a Pipeline",
+    "course": "data-pipelines",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A pipeline that only runs when someone remembers to click a button isn't really automated. Scheduling is what makes it truly hands-off."
+      },
+      {
+        "type": "code",
+        "lang": "text",
+        "code": "# Example cron schedule: run every day at 2:00 AM\n0 2 * * * python /path/to/pipeline.py"
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a cron expression — a common way to schedule scripts to run automatically on Linux-based servers, without any manual step."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Scheduling turns a script into a truly automated pipeline.",
+          "cron is a widely-used way to run a script on a fixed schedule."
+        ]
+      }
+    ]
+  },
+  "dp-l9": {
+    "id": "dp-l9",
+    "title": "Handling Failures",
+    "course": "data-pipelines",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Pipelines fail — a source goes down, a file is malformed, a network call times out. The difference between a fragile pipeline and a reliable one is how it handles that moment."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Log what happened, with enough detail to diagnose it later",
+          "Fail loudly rather than silently continuing with bad or partial data",
+          "Where possible, retry transient failures (a timed-out network call) before giving up",
+          "Alert a human when a failure needs attention"
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "The most dangerous kind of pipeline failure isn't a crash — it's one that keeps running and silently produces wrong data that nobody notices."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A production pipeline needs logging, clear failure states, and alerting.",
+          "Silent, wrong output is worse than a loud crash."
+        ]
+      }
+    ]
+  },
+  "st-l1": {
+    "id": "st-l1",
+    "title": "Mean, Median, and Mode",
+    "course": "statistics-for-ml",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Before a machine learning model can find patterns in data, you need a way to describe that data in the first place. Mean, median, and mode are the three most basic ways to answer a simple question: \"where's the center of this data?\" — and each answers it a little differently."
+      },
+      {
+        "type": "heading",
+        "text": "Mean: the average"
+      },
+      {
+        "type": "paragraph",
+        "text": "The mean is the sum of all values divided by how many there are. It's what most people mean by \"average.\""
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "scores = [72, 85, 90, 88, 76]\nmean = sum(scores) / len(scores)\nprint(mean)  # 82.2"
+      },
+      {
+        "type": "heading",
+        "text": "Median: the middle value"
+      },
+      {
+        "type": "paragraph",
+        "text": "The median is the middle value when everything is sorted. If there's an even number of values, it's the average of the two middle ones. Unlike the mean, the median isn't dragged around by extreme values."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "sorted_scores = sorted(scores)  # [72, 76, 85, 88, 90]\nmedian = sorted_scores[2]        # 85 (the middle value)"
+      },
+      {
+        "type": "heading",
+        "text": "Mode: the most common value"
+      },
+      {
+        "type": "paragraph",
+        "text": "The mode is simply whichever value appears most often. It's most useful for categorical data — the most common product ordered, the most common browser used — rather than continuous numbers."
+      },
+      {
+        "type": "warning",
+        "text": "A single very large or very small value (an outlier) can pull the mean far from where most of the data actually sits. If a dataset has extreme outliers, the median usually represents \"typical\" better than the mean does."
+      },
+      {
+        "type": "tip",
+        "text": "A quick way to sanity-check outliers: if the mean and median are very different, that's a signal something unusual is happening in the data."
+      },
+      {
+        "type": "exercise",
+        "id": "st-ex1a",
+        "title": "Compute the mean",
+        "description": "Calculate the mean of a small dataset.",
+        "instructions": "Given quiz_scores = [60, 75, 80, 95, 100], calculate and print the mean.",
+        "starter_code": "quiz_scores = [60, 75, 80, 95, 100]\n# Write your code below\n",
+        "expected_output": "82.0",
+        "hint": "sum(quiz_scores) / len(quiz_scores)",
+        "solution": "quiz_scores = [60, 75, 80, 95, 100]\nmean = sum(quiz_scores) / len(quiz_scores)\nprint(mean)",
+        "checks": [
+          "sum(quiz_scores) / len(quiz_scores)",
+          "print(mean)"
+        ]
+      },
+      {
+        "type": "exercise",
+        "id": "st-ex1b",
+        "title": "Find the median",
+        "description": "Find the middle value of a sorted dataset.",
+        "instructions": "Given the same quiz_scores list, sort it and print the median (the middle value).",
+        "starter_code": "quiz_scores = [60, 75, 80, 95, 100]\n# Write your code below\n",
+        "expected_output": "80",
+        "hint": "sorted(quiz_scores) gives you an ordered list; with 5 values, the middle one is at index 2.",
+        "solution": "quiz_scores = [60, 75, 80, 95, 100]\nsorted_scores = sorted(quiz_scores)\nmedian = sorted_scores[2]\nprint(median)",
+        "checks": [
+          "sorted(quiz_scores)",
+          "print(median)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Mean is the sum divided by the count — sensitive to outliers.",
+          "Median is the middle value — resistant to outliers.",
+          "Mode is the most frequent value — most useful for categories.",
+          "When mean and median disagree strongly, suspect outliers in the data."
+        ]
+      }
+    ]
+  },
+  "st-l2": {
+    "id": "st-l2",
+    "title": "Variance and Standard Deviation",
+    "course": "statistics-for-ml",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Knowing the center of your data (the mean) only tells half the story. Variance and standard deviation tell you the other half: how spread out the data actually is around that center."
+      },
+      {
+        "type": "paragraph",
+        "text": "Two datasets can have the exact same mean but look completely different — one tightly clustered, one wildly scattered. Variance is what captures that difference."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "scores = [72, 85, 90, 88, 76]\nmean = sum(scores) / len(scores)\n\nsquared_diffs = [(x - mean) ** 2 for x in scores]\nvariance = sum(squared_diffs) / len(squared_diffs)\nprint(variance)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Standard deviation is just the square root of variance — and it's used far more often in practice, because it's back in the same units as the original data (variance is in squared units, which is hard to interpret intuitively)."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import math\nstd_dev = math.sqrt(variance)\nprint(std_dev)"
+      },
+      {
+        "type": "tip",
+        "text": "A small standard deviation means values cluster tightly around the mean; a large one means they're spread widely. This single number is one of the fastest ways to understand how \"noisy\" a feature is before feeding it into a model."
+      },
+      {
+        "type": "exercise",
+        "id": "st-ex2",
+        "title": "Compute standard deviation",
+        "description": "Measure how spread out a dataset is.",
+        "instructions": "Given values = [10, 12, 23, 23, 16, 23, 21, 16], compute the mean, then the variance, then the standard deviation.",
+        "starter_code": "import math\nvalues = [10, 12, 23, 23, 16, 23, 21, 16]\n# Write your code below\n",
+        "expected_output": "Approximately 4.9",
+        "hint": "mean -> squared differences -> average them for variance -> square root for standard deviation.",
+        "solution": "import math\nvalues = [10, 12, 23, 23, 16, 23, 21, 16]\nmean = sum(values) / len(values)\nvariance = sum((x - mean) ** 2 for x in values) / len(values)\nstd_dev = math.sqrt(variance)\nprint(std_dev)",
+        "checks": [
+          "sum(values) / len(values)",
+          "math.sqrt",
+          "print"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Variance measures how spread out data is around the mean.",
+          "Standard deviation is the square root of variance, in the same units as the data.",
+          "Two datasets can share a mean but have very different spreads."
+        ]
+      }
+    ]
+  },
+  "st-l3": {
+    "id": "st-l3",
+    "title": "Distributions and Histograms",
+    "course": "statistics-for-ml",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A distribution describes the overall shape of a dataset — not just its center or spread, but how values are arranged across the whole range. A histogram is the most common way to see that shape."
+      },
+      {
+        "type": "paragraph",
+        "text": "A histogram groups values into buckets (called bins) and shows how many values fall into each one as a bar. Instead of scrolling through thousands of raw numbers, you see the overall shape at a glance."
+      },
+      {
+        "type": "list",
+        "items": [
+          "A symmetric, bell-shaped distribution is roughly balanced around its center",
+          "A skewed distribution has a longer tail on one side — like income data, which is usually skewed by a few very high earners",
+          "A bimodal distribution has two separate peaks — often a sign the data actually contains two different groups mixed together"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Always look at a histogram of a new feature before modeling with it. A shape you didn't expect often reveals a data quality issue or a genuinely important pattern."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A histogram shows the overall shape of a dataset by grouping values into bins.",
+          "Shape reveals things a single number like the mean can't — skew, multiple groups, outliers.",
+          "Checking a distribution's shape is a standard early step before modeling."
+        ]
+      }
+    ]
+  },
+  "st-l4": {
+    "id": "st-l4",
+    "title": "What Is Probability?",
+    "course": "statistics-for-ml",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Probability measures how likely something is to happen, on a scale from 0 (impossible) to 1 (certain). It's the mathematical foundation underneath how classification models make decisions — a model doesn't just say \"yes\" or \"no,\" it estimates a probability and picks the more likely outcome."
+      },
+      {
+        "type": "code",
+        "lang": "text",
+        "code": "P(event) = (number of favorable outcomes) / (total number of possible outcomes)"
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, if 3 out of 10 students in a dataset failed a quiz, the probability of a randomly chosen student having failed is 3/10 = 0.3, or 30%."
+      },
+      {
+        "type": "tip",
+        "text": "When a model says \"85% confident this is spam,\" that 0.85 is a probability estimate — the exact same concept you're learning here, just produced by a trained model instead of a simple count."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Probability is a number between 0 and 1 describing how likely an event is.",
+          "It's the mathematical language behind every classification model's confidence score."
+        ]
+      }
+    ]
+  },
+  "st-l5": {
+    "id": "st-l5",
+    "title": "Conditional Probability",
+    "course": "statistics-for-ml",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Conditional probability answers a more specific question: given that we already know something happened, how likely is a related event? It's written P(A|B) — \"the probability of A, given B.\""
+      },
+      {
+        "type": "paragraph",
+        "text": "For example: the probability a random student passes a quiz might be 70%. But the probability a student passes given they completed all the practice labs might be much higher — say 90%. That extra information changes the estimate."
+      },
+      {
+        "type": "code",
+        "lang": "text",
+        "code": "P(passed | completed labs) = P(passed AND completed labs) / P(completed labs)"
+      },
+      {
+        "type": "warning",
+        "text": "P(A|B) is not the same as P(B|A). The probability it rained given the ground is wet is very different from the probability the ground is wet given it rained. Mixing these up is one of the most common statistical mistakes."
+      },
+      {
+        "type": "tip",
+        "text": "This exact idea — updating a probability once you have more information — is the foundation of an entire family of ML algorithms called Naive Bayes classifiers."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Conditional probability updates a probability estimate based on known information.",
+          "P(A|B) and P(B|A) are generally different — don't confuse the direction."
+        ]
+      }
+    ]
+  },
+  "st-l6": {
+    "id": "st-l6",
+    "title": "The Normal Distribution",
+    "course": "statistics-for-ml",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "The normal distribution — the classic symmetric \"bell curve\" — shows up constantly in nature and in data: heights, measurement errors, test scores, and much more all tend to cluster this way."
+      },
+      {
+        "type": "paragraph",
+        "text": "It's defined by just two numbers: the mean (where the peak sits) and the standard deviation (how wide the curve is). A huge portion of statistics — and many ML techniques — assume data is at least roughly normal, which is why recognizing it matters."
+      },
+      {
+        "type": "list",
+        "items": [
+          "About 68% of values fall within 1 standard deviation of the mean",
+          "About 95% fall within 2 standard deviations",
+          "About 99.7% fall within 3 standard deviations"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "This is often called the \"68-95-99.7 rule\" — a fast way to estimate how unusual a given value is, just from the mean and standard deviation, without any complex calculation."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "The normal distribution is a symmetric bell curve defined by mean and standard deviation.",
+          "The 68-95-99.7 rule estimates how much data falls within 1, 2, and 3 standard deviations.",
+          "Many statistical and ML methods assume data is roughly normal."
+        ]
+      }
+    ]
+  },
+  "st-l7": {
+    "id": "st-l7",
+    "title": "Correlation vs. Causation",
+    "course": "statistics-for-ml",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Correlation measures how strongly two variables move together — but it never proves that one causes the other. This distinction matters enormously once you start interpreting a model's results."
+      },
+      {
+        "type": "paragraph",
+        "text": "Correlation ranges from -1 to 1: close to 1 means they rise together, close to -1 means one rises as the other falls, and close to 0 means little relationship at all."
+      },
+      {
+        "type": "warning",
+        "text": "Ice cream sales and drowning incidents are strongly correlated — but ice cream doesn't cause drowning. Both simply rise in summer. This is the single most common trap in interpreting data: mistaking a shared cause for a direct one."
+      },
+      {
+        "type": "tip",
+        "text": "Whenever you find a strong correlation, ask: is there a third factor that could explain both? That question alone catches most spurious correlations."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Correlation measures how strongly two variables move together, from -1 to 1.",
+          "Correlation never proves causation on its own.",
+          "A hidden third factor can explain a correlation without either variable causing the other."
+        ]
+      }
+    ]
+  },
+  "st-l8": {
+    "id": "st-l8",
+    "title": "Sampling and Bias",
+    "course": "statistics-for-ml",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "You almost never have data on an entire population — instead, you work with a sample, a smaller subset meant to represent the whole. How that sample was collected determines whether your conclusions actually generalize."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bias creeps in whenever a sample systematically favors certain outcomes over others — not randomly, but in a consistent, misleading direction."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Survey only people who visit your website, and you miss everyone who doesn't — survivorship bias",
+          "Collect training data only from one region, and a model learns that region's patterns as if they were universal",
+          "Let users opt in to a study, and you tend to hear disproportionately from the most engaged, not the average user"
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "A biased sample doesn't just add noise — it can point your entire conclusion in the wrong direction, no matter how much data you collect."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A sample is a subset of data meant to represent a larger population.",
+          "Bias happens when a sample systematically favors certain outcomes.",
+          "More data doesn't fix bias — a biased collection process needs to be fixed at the source."
+        ]
+      }
+    ]
+  },
+  "st-l9": {
+    "id": "st-l9",
+    "title": "Confidence Intervals",
+    "course": "statistics-for-ml",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A single number from a sample — like a mean — is just an estimate, not a guarantee about the whole population. A confidence interval expresses that uncertainty as a range instead of one fixed number."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example: \"the average session length is 4.2 minutes\" sounds precise. \"We're 95% confident the true average is between 3.8 and 4.6 minutes\" is more honest about what the data can actually tell you."
+      },
+      {
+        "type": "tip",
+        "text": "A wider confidence interval means more uncertainty — often because the sample is small. Collecting more data typically narrows the interval, giving a more precise estimate."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A confidence interval expresses a range of plausible values, not a single fixed number.",
+          "It communicates how much uncertainty a sample-based estimate actually carries.",
+          "Wider intervals generally mean less data or more natural variability."
+        ]
+      }
+    ]
+  },
+  "ca-l1": {
+    "id": "ca-l1",
+    "title": "What Is Regression?",
+    "course": "core-ml-algorithms",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Regression is how a model predicts a continuous number — a price, a temperature, a score — rather than a category. If the question is \"how much?\" or \"how many?\", you're almost certainly looking at a regression problem."
+      },
+      {
+        "type": "paragraph",
+        "text": "At its core, regression looks for a mathematical relationship between input features and a numeric output, then uses that relationship to predict outputs for new, unseen inputs."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Predicting a house price from its size, location, and age — regression",
+          "Predicting whether an email is spam — not regression, that's classification",
+          "Predicting how many minutes a delivery will take — regression"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "A fast way to tell regression and classification apart: if you could plot the answer on a number line with infinite possible values, it's regression. If the answer is one of a fixed set of labels, it's classification."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Regression predicts a continuous numeric value.",
+          "It looks for a mathematical relationship between features and that value.",
+          "The nature of the output — number vs. category — determines whether a problem is regression or classification."
+        ]
+      }
+    ]
+  },
+  "ca-l2": {
+    "id": "ca-l2",
+    "title": "Linear Regression",
+    "course": "core-ml-algorithms",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Linear regression is the simplest, most widely used regression algorithm — it assumes the relationship between inputs and the output can be approximated by a straight line (or a flat plane, with more than one input)."
+      },
+      {
+        "type": "code",
+        "lang": "text",
+        "code": "y = m*x + b\n\n# y = predicted value\n# x = input feature\n# m = slope (how much y changes per unit of x)\n# b = intercept (the baseline value when x = 0)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Training a linear regression model means finding the values of m and b that make the line fit the actual data as closely as possible. In practice, you don't calculate this by hand — a library does it for you:"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\n\nprediction = model.predict(X_test)"
+      },
+      {
+        "type": "warning",
+        "text": "Linear regression assumes a roughly linear relationship. If the real pattern curves sharply, a straight line will systematically miss — always plot your data first to sanity-check that assumption."
+      },
+      {
+        "type": "exercise",
+        "id": "ca-ex2",
+        "title": "Understand the linear equation",
+        "description": "Practice interpreting slope and intercept.",
+        "instructions": "Given the equation y = 2.5*x + 10, what is the predicted y when x = 4? Write code that computes it.",
+        "starter_code": "x = 4\n# Write your code below\n",
+        "expected_output": "20.0",
+        "hint": "y = m*x + b -> 2.5 * 4 + 10",
+        "solution": "x = 4\ny = 2.5 * x + 10\nprint(y)",
+        "checks": [
+          "x = 4",
+          "y = 2.5 * x + 10",
+          "print(y)"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Linear regression fits a straight-line relationship between inputs and a numeric output.",
+          "The model learns a slope and an intercept from training data.",
+          "It assumes the underlying relationship is roughly linear — check that assumption first."
+        ]
+      }
+    ]
+  },
+  "ca-l3": {
+    "id": "ca-l3",
+    "title": "Evaluating Regression Models",
+    "course": "core-ml-algorithms",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A trained regression model is only useful if you can honestly measure how good its predictions are. A few metrics are standard for this."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Metric",
+          "What it measures"
+        ],
+        "rows": [
+          [
+            "MAE (Mean Absolute Error)",
+            "Average size of the prediction errors, ignoring direction"
+          ],
+          [
+            "MSE (Mean Squared Error)",
+            "Like MAE, but squares errors first — punishes large mistakes more"
+          ],
+          [
+            "R² (R-squared)",
+            "How much of the variation in the output the model actually explains, from 0 to 1"
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.metrics import mean_absolute_error, r2_score\n\nmae = mean_absolute_error(y_test, prediction)\nr2 = r2_score(y_test, prediction)"
+      },
+      {
+        "type": "tip",
+        "text": "MAE is easy to explain to a non-technical audience (\"predictions are off by $12,000 on average\"). R² is better for comparing different models against each other on the same problem."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "MAE and MSE measure the size of prediction errors; MSE penalizes big mistakes more.",
+          "R² measures how much of the output's variation the model explains, from 0 to 1.",
+          "Always check evaluation metrics before trusting a model's predictions."
+        ]
+      }
+    ]
+  },
+  "ca-l4": {
+    "id": "ca-l4",
+    "title": "What Is Classification?",
+    "course": "core-ml-algorithms",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Classification is how a model predicts a category instead of a number — spam or not spam, pass or fail, which of five product categories an item belongs to."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Binary classification — exactly two possible categories (spam / not spam)",
+          "Multi-class classification — three or more categories, but each example belongs to only one (which of 5 product types)"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "A classification model doesn't just output a label directly — internally, it estimates a probability for each possible category, then picks the one with the highest probability."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Classification predicts which category something belongs to.",
+          "Binary classification has two possible outcomes; multi-class has three or more.",
+          "Under the hood, a classifier estimates a probability for each category."
+        ]
+      }
+    ]
+  },
+  "ca-l5": {
+    "id": "ca-l5",
+    "title": "Logistic Regression",
+    "course": "core-ml-algorithms",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Despite the name, logistic regression is a classification algorithm, not a regression one — the \"regression\" refers to how it's trained, not what it predicts. It's one of the most widely used classifiers because it's simple, fast, and easy to interpret."
+      },
+      {
+        "type": "paragraph",
+        "text": "Instead of fitting a straight line like linear regression, logistic regression fits an S-shaped curve that squeezes any input into a probability between 0 and 1."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\n\nprobabilities = model.predict_proba(X_test)\nlabels = model.predict(X_test)"
+      },
+      {
+        "type": "tip",
+        "text": "predict_proba() gives you the raw probability (useful when you need to know how confident the model is), while predict() gives you the final label after applying a threshold — usually 0.5."
+      },
+      {
+        "type": "exercise",
+        "id": "ca-ex5",
+        "title": "Interpret a probability threshold",
+        "description": "Practice converting a probability into a final class label.",
+        "instructions": "Given probability = 0.72 and a threshold of 0.5, write code that prints \"spam\" if the probability is above the threshold, otherwise \"not spam\".",
+        "starter_code": "probability = 0.72\nthreshold = 0.5\n# Write your code below\n",
+        "expected_output": "spam",
+        "hint": "Use an if statement comparing probability to threshold.",
+        "solution": "probability = 0.72\nthreshold = 0.5\nif probability > threshold:\n    print(\"spam\")\nelse:\n    print(\"not spam\")",
+        "checks": [
+          "probability = 0.72",
+          "threshold = 0.5",
+          "if probability > threshold:",
+          "print(\"spam\")",
+          "print(\"not spam\")"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Logistic regression predicts a probability, then applies a threshold to get a class label.",
+          "It's widely used for binary classification because it's simple, fast, and interpretable."
+        ]
+      }
+    ]
+  },
+  "ca-l6": {
+    "id": "ca-l6",
+    "title": "Evaluating Classification Models",
+    "course": "core-ml-algorithms",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "\"Accuracy\" alone can be dangerously misleading for classification — especially when one category is much rarer than the other. A model that always predicts \"not fraud\" can be 99% accurate on a dataset where fraud is rare, while being completely useless."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Metric",
+          "Answers"
+        ],
+        "rows": [
+          [
+            "Accuracy",
+            "What fraction of predictions were correct overall?"
+          ],
+          [
+            "Precision",
+            "Of everything predicted positive, how much actually was?"
+          ],
+          [
+            "Recall",
+            "Of everything that was actually positive, how much did we catch?"
+          ],
+          [
+            "F1 Score",
+            "A balance between precision and recall, in one number"
+          ]
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "For a rare, high-stakes category like fraud or disease detection, recall usually matters more than accuracy — missing a real case is often far more costly than a false alarm."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Accuracy alone can mislead badly on imbalanced categories.",
+          "Precision and recall each tell a different, important part of the story.",
+          "Which metric matters most depends on the real-world cost of each type of mistake."
+        ]
+      }
+    ]
+  },
+  "ca-l7": {
+    "id": "ca-l7",
+    "title": "Introduction to Decision Trees",
+    "course": "core-ml-algorithms",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A decision tree makes predictions by asking a series of yes/no questions about the data, branching at each one, until it reaches a final answer — much like a flowchart you could actually read."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, predicting whether a customer will churn might start with \"Have they contacted support in the last 30 days?\", then branch into more specific questions depending on the answer."
+      },
+      {
+        "type": "tip",
+        "text": "Unlike logistic regression, a decision tree's decisions are directly readable by a human — which makes it a common choice whenever a model's reasoning needs to be explained, not just its prediction."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A decision tree predicts by branching through a series of yes/no questions.",
+          "Its logic is directly interpretable, unlike many other model types."
+        ]
+      }
+    ]
+  },
+  "ca-l8": {
+    "id": "ca-l8",
+    "title": "How a Tree Splits Data",
+    "course": "core-ml-algorithms",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "At each branch, a decision tree needs to choose which question splits the data best — the one that most cleanly separates one category from another."
+      },
+      {
+        "type": "paragraph",
+        "text": "It measures this using a concept called impurity: a perfectly \"pure\" split puts all of one category on one side and all of another on the other side. The tree tries every possible split and picks the one that reduces impurity the most."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.tree import DecisionTreeClassifier\n\nmodel = DecisionTreeClassifier(max_depth=4)\nmodel.fit(X_train, y_train)"
+      },
+      {
+        "type": "tip",
+        "text": "max_depth limits how many questions deep the tree can go — a useful control you'll need in the very next lesson."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A tree picks each split to reduce \"impurity\" — how mixed the categories are.",
+          "It tries many possible splits and keeps the one that separates categories best."
+        ]
+      }
+    ]
+  },
+  "ca-l9": {
+    "id": "ca-l9",
+    "title": "Overfitting in Trees",
+    "course": "core-ml-algorithms",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A decision tree with no limits will keep splitting until it perfectly separates every single training example — which sounds ideal, but is actually a serious problem called overfitting."
+      },
+      {
+        "type": "paragraph",
+        "text": "An overfit tree hasn't learned a general pattern — it's memorized the exact training data, including its noise and quirks. It performs perfectly on data it's already seen, and poorly on anything new."
+      },
+      {
+        "type": "warning",
+        "text": "100% accuracy on training data is a red flag, not a success — it usually means the model has memorized rather than learned. Always check performance on data the model has never seen."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Limit max_depth so the tree can't grow indefinitely",
+          "Require a minimum number of samples before allowing a split",
+          "Evaluate on a separate test set the tree never saw during training"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Overfitting means a model memorized training data instead of learning a general pattern.",
+          "An unrestricted decision tree is especially prone to overfitting.",
+          "Limiting tree depth and evaluating on unseen data are the standard defenses."
+        ]
+      }
+    ]
+  },
+  "tm-l1": {
+    "id": "tm-l1",
+    "title": "The ML Workflow",
+    "course": "training-first-model",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Every machine learning project — no matter which algorithm you eventually use — follows roughly the same workflow. Knowing the shape of this workflow up front makes every individual step much easier to understand."
+      },
+      {
+        "type": "list",
+        "items": [
+          "1. Collect and clean the data",
+          "2. Split the data into training and test sets",
+          "3. Choose and train a model on the training set",
+          "4. Make predictions on the test set",
+          "5. Evaluate those predictions honestly",
+          "6. Iterate — adjust the data, features, or model, and repeat"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Notice cleaning and preparing data comes first, and typically takes the most time — real-world ML work is often 80% data preparation and 20% modeling."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Every ML project follows a similar workflow: prepare, split, train, predict, evaluate, iterate.",
+          "Data preparation usually takes far more effort than the modeling step itself."
+        ]
+      }
+    ]
+  },
+  "tm-l2": {
+    "id": "tm-l2",
+    "title": "Splitting Data: Train and Test",
+    "course": "training-first-model",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "If you evaluate a model on the same data it was trained on, you're not really testing anything — the model has already seen the answers. Splitting data into a training set and a separate test set is what makes evaluation meaningful."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)"
+      },
+      {
+        "type": "paragraph",
+        "text": "test_size=0.2 sets aside 20% of the data purely for evaluation. random_state fixes the random shuffling, so your split — and your results — are reproducible each time you run the code."
+      },
+      {
+        "type": "warning",
+        "text": "Never look at test set performance while you're still tuning your model, and never train on it, even accidentally. The moment test data influences your choices, it stops honestly measuring how the model performs on truly unseen data."
+      },
+      {
+        "type": "exercise",
+        "id": "tm-ex2",
+        "title": "Split a dataset",
+        "description": "Practice creating a train/test split.",
+        "instructions": "Using train_test_split, split X and y into training and test sets with 25% held out for testing, using random_state=1.",
+        "starter_code": "from sklearn.model_selection import train_test_split\n\n# X and y are already defined\n# Write your code below\n",
+        "expected_output": "X_train, X_test, y_train, y_test defined correctly.",
+        "hint": "test_size=0.25, random_state=1",
+        "solution": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.25, random_state=1\n)",
+        "checks": [
+          "from sklearn.model_selection import train_test_split",
+          "train_test_split(",
+          "test_size=0.2"
+        ]
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Splitting data into train/test sets is what makes evaluation meaningful.",
+          "The test set must stay untouched until final evaluation.",
+          "random_state makes a split reproducible."
+        ]
+      }
+    ]
+  },
+  "tm-l3": {
+    "id": "tm-l3",
+    "title": "Feature Scaling",
+    "course": "training-first-model",
+    "module": "m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Many models are sensitive to the raw scale of their input features. If one feature ranges from 0-1 and another ranges from 0-100,000, the larger-scale feature can unfairly dominate the model's decisions — not because it's actually more important, but purely because of its size."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)"
+      },
+      {
+        "type": "warning",
+        "text": "Notice fit_transform() on the training data, but only transform() on the test data. Fitting the scaler on test data would leak information from the test set into training — exactly the kind of subtle mistake that makes results look better than they really are."
+      },
+      {
+        "type": "tip",
+        "text": "StandardScaler rescales each feature to have a mean of 0 and a standard deviation of 1 — putting every feature on a comparable footing before training."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Feature scaling puts features on a comparable scale so none unfairly dominates.",
+          "Fit the scaler only on training data, then apply it to the test set — never fit on test data."
+        ]
+      }
+    ]
+  },
+  "tm-l4": {
+    "id": "tm-l4",
+    "title": "Choosing a Model",
+    "course": "training-first-model",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "With prepared data in hand, the next decision is which algorithm to try. There's rarely a single \"correct\" choice up front — the right approach is usually to start simple, and only move to something more complex if it doesn't perform well enough."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Predicting a number? Start with linear regression.",
+          "Predicting a category? Start with logistic regression.",
+          "Need an interpretable model you can explain to someone non-technical? A decision tree."
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "A simple model that's well understood almost always beats a complex model nobody can explain or trust — start simple, and add complexity only when there's a clear reason to."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Match the algorithm to the type of problem — number prediction vs. category prediction.",
+          "Start with the simplest reasonable model before reaching for something more complex."
+        ]
+      }
+    ]
+  },
+  "tm-l5": {
+    "id": "tm-l5",
+    "title": "Fitting a Model",
+    "course": "training-first-model",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Fitting a model is the step where it actually learns — it looks at your training features and their known answers, and adjusts its internal parameters to capture the relationship between them."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression()\nmodel.fit(X_train_scaled, y_train)"
+      },
+      {
+        "type": "paragraph",
+        "text": "After .fit() runs, the model object now holds everything it learned — you don't need to manually track any numbers yourself. It's ready to make predictions on new data."
+      },
+      {
+        "type": "tip",
+        "text": "The exact same .fit(X_train, y_train) pattern works across almost every scikit-learn model — regression, classification, or otherwise — which is exactly why learning the workflow matters more than memorizing any one algorithm."
+      },
+      {
+        "type": "summary",
+        "items": [
+          ".fit() is the step where a model learns from training data.",
+          "The fit() interface is consistent across nearly every scikit-learn model."
+        ]
+      }
+    ]
+  },
+  "tm-l6": {
+    "id": "tm-l6",
+    "title": "Making Predictions",
+    "course": "training-first-model",
+    "module": "m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Once a model is trained, generating predictions on new data is straightforward — but it's important to run it on data prepared the exact same way the training data was."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "predictions = model.predict(X_test_scaled)\nprint(predictions[:5])"
+      },
+      {
+        "type": "warning",
+        "text": "If you scaled training data before fitting, you must scale new data the same way before predicting — feeding a model raw, unscaled data after training it on scaled data will silently produce wrong predictions."
+      },
+      {
+        "type": "summary",
+        "items": [
+          ".predict() generates predictions on new data using what the model learned.",
+          "New data must go through the exact same preparation steps as the training data."
+        ]
+      }
+    ]
+  },
+  "tm-l7": {
+    "id": "tm-l7",
+    "title": "Measuring Model Performance",
+    "course": "training-first-model",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A model's predictions are only as trustworthy as the evaluation behind them. This lesson brings together the metrics from Core ML Algorithms — applying them for real, on your own trained model's output."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.metrics import accuracy_score, classification_report\n\naccuracy = accuracy_score(y_test, predictions)\nprint(accuracy)\nprint(classification_report(y_test, predictions))"
+      },
+      {
+        "type": "tip",
+        "text": "classification_report() prints precision, recall, and F1 for every category in one call — usually the fastest way to get a complete picture of a classifier's performance."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Evaluation metrics turn raw predictions into an honest picture of model quality.",
+          "classification_report() is a fast way to see multiple metrics at once."
+        ]
+      }
+    ]
+  },
+  "tm-l8": {
+    "id": "tm-l8",
+    "title": "Common Pitfalls",
+    "course": "training-first-model",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A few mistakes show up again and again in early ML projects — knowing them in advance saves hours of confused debugging later."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Data leakage — information from the test set accidentally influencing training (like fitting a scaler on the full dataset before splitting)",
+          "Evaluating on training data — always looks better than reality, because the model has already seen the answers",
+          "Ignoring class imbalance — a 99% \"accurate\" model can be worthless if one class is rare",
+          "Comparing models on different train/test splits — an unfair comparison, since the splits themselves affect the score"
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "Data leakage is the most dangerous of these, because it's invisible in your results — everything will look great right up until the model meets truly new data and performs far worse than expected."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Data leakage, training-set evaluation, and class imbalance are the most common early ML mistakes.",
+          "These mistakes tend to make results look better than they really are — always double-check."
+        ]
+      }
+    ]
+  },
+  "tm-l9": {
+    "id": "tm-l9",
+    "title": "Iterating on Your Model",
+    "course": "training-first-model",
+    "module": "m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your first trained model is rarely your best one. Iteration — trying a change, re-evaluating, and comparing — is how a working model becomes a good one."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Try a different algorithm and compare metrics on the same test set",
+          "Engineer new features from the ones you already have",
+          "Adjust a model's settings, like a decision tree's max_depth",
+          "Collect more or cleaner training data, if the issue traces back to the data itself"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Change one thing at a time. If you adjust the model, the features, and the data all at once, you won't know which change actually caused any improvement — or regression — you see."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Iteration — trying changes and re-evaluating — is a normal, expected part of ML work.",
+          "Change one variable at a time so you can actually attribute any improvement to its cause."
+        ]
+      }
+    ]
+  },
+  "pp-l1": {
+    "id": "pp-l1",
+    "title": "Idempotency, and why re-runs break things",
+    "course": "production-pipelines",
+    "module": "pp-m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A pipeline that has only ever run once is not finished. Jobs get retried — by a scheduler after a timeout, by an engineer after a fix, by a backfill covering old dates. The question that separates a production pipeline from a script is what happens the second time."
+      },
+      {
+        "type": "heading",
+        "text": "The definition, precisely"
+      },
+      {
+        "type": "paragraph",
+        "text": "An operation is idempotent when running it twice leaves the system in the same state as running it once. Note what that does not say: it does not say the operation is free to run twice, or that it takes the same time. It says the end state is identical."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# NOT idempotent — every run adds rows again\ndef load_day(frame, day):\n    frame.to_sql(\"orders\", conn, if_exists=\"append\")\n\n# run it twice for 2026-03-01 and you have every order twice"
+      },
+      {
+        "type": "paragraph",
+        "text": "The fix is to make the write replace a well-defined slice rather than add to an open-ended pile. Delete the partition you are about to write, then write it. If the job dies between the two, the retry deletes an empty partition and writes it properly — still correct."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# idempotent — the day is replaced, not appended\ndef load_day(frame, day):\n    with conn.begin():                                  # one transaction\n        conn.execute(\n            text(\"DELETE FROM orders WHERE order_date = :day\"),\n            {\"day\": day},\n        )\n        frame.to_sql(\"orders\", conn, if_exists=\"append\", index=False)"
+      },
+      {
+        "type": "tip",
+        "text": "The transaction matters as much as the delete. Without it, a crash between the DELETE and the write leaves the day missing entirely — you have traded duplicates for silent data loss, which is worse because nobody notices."
+      },
+      {
+        "type": "heading",
+        "text": "The three patterns you will actually use"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Pattern",
+          "How it works",
+          "Use when"
+        ],
+        "rows": [
+          [
+            "Delete-and-write",
+            "Remove the slice, insert the new version, in one transaction",
+            "The slice is clearly bounded, e.g. one day"
+          ],
+          [
+            "Upsert / MERGE",
+            "Insert new keys, update existing ones, keyed on a natural id",
+            "Rows arrive late and update in place"
+          ],
+          [
+            "Full replace",
+            "Build a new table, swap it in atomically",
+            "The table is small and the source is the truth"
+          ]
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "“Just use INSERT ... ON CONFLICT DO NOTHING” is not idempotency. It stops duplicate keys, but a row whose values changed since the last run keeps the stale values forever, and you get no error. Silent staleness is harder to find than a loud duplicate."
+      },
+      {
+        "type": "exercise",
+        "id": "ex-pp-l1",
+        "title": "Make a load idempotent",
+        "description": "The function below appends, so a retry duplicates the day. Rewrite it so re-running for the same day is safe.",
+        "instructions": "Write load_day so it deletes the existing rows for that day and writes the new ones inside a single transaction. Use conn.begin(), a parameterised DELETE on order_date, and to_sql with if_exists=“append” and index=False.",
+        "starter_code": "def load_day(frame, day, conn):\n    # make this safe to run twice\n    frame.to_sql(\"orders\", conn, if_exists=\"append\", index=False)\n",
+        "checks": [
+          "with conn.begin()",
+          "delete from orders where order_date",
+          "to_sql",
+          "if_exists=\"append\"",
+          "index=false"
+        ],
+        "solution": "def load_day(frame, day, conn):\n    with conn.begin():\n        conn.execute(\n            text(\"DELETE FROM orders WHERE order_date = :day\"),\n            {\"day\": day},\n        )\n        frame.to_sql(\"orders\", conn, if_exists=\"append\", index=False)\n",
+        "expected_output": "Running load_day twice for the same day leaves exactly one copy of that day.",
+        "hint": "Both statements have to be inside the same with conn.begin() block. If the delete commits on its own and the write then fails, the day is gone."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Idempotent means the end state after two runs equals the end state after one.",
+          "Delete-and-write the slice, inside one transaction, is the usual pattern.",
+          "Without the transaction you trade duplicates for silent data loss.",
+          "ON CONFLICT DO NOTHING is not idempotency — changed rows stay stale forever."
+        ]
+      }
+    ]
+  },
+  "pp-l2": {
+    "id": "pp-l2",
+    "title": "Incremental loads and watermarks",
+    "course": "production-pipelines",
+    "module": "pp-m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Reloading a billion-row table every night to pick up a thousand new rows is how you get a pipeline that takes six hours and a source database that hates you. Incremental loading reads only what changed — which means you need a reliable answer to “changed since when?”"
+      },
+      {
+        "type": "heading",
+        "text": "Watermarks"
+      },
+      {
+        "type": "paragraph",
+        "text": "A watermark is the high-water mark of what you have already processed — usually the maximum updated_at you have seen. The next run asks the source for everything strictly newer than that. You store it after a successful run, never before."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def incremental_load(conn, source):\n    watermark = read_watermark(conn, \"orders\")       # e.g. 2026-03-01 04:00:00\n\n    new_rows = source.query(\n        \"SELECT * FROM orders WHERE updated_at > %(since)s ORDER BY updated_at\",\n        params={\"since\": watermark},\n    )\n    if new_rows.empty:\n        return 0\n\n    upsert(conn, \"orders\", new_rows, key=\"order_id\")\n    write_watermark(conn, \"orders\", new_rows[\"updated_at\"].max())\n    return len(new_rows)"
+      },
+      {
+        "type": "heading",
+        "text": "The three ways this bites you"
+      },
+      {
+        "type": "paragraph",
+        "text": "Incremental loading is where quiet data loss lives. Each of these has cost real teams real days:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Late-arriving rows. A record written with updated_at of 03:58 but committed at 04:05 is already behind your watermark. You will never see it.",
+          "Clock skew. If updated_at comes from an application server rather than the database, two servers disagreeing by seconds is enough to skip rows.",
+          "Hard deletes. A row deleted at source has no updated_at to find it by, so it lives on in your warehouse forever."
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "The practical defence against the first two is a lookback window: query from watermark minus a safety margin, and rely on the upsert to make the overlap harmless. You reprocess a few minutes of rows every run and never lose one. That trade is almost always worth taking."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "LOOKBACK = timedelta(minutes=30)\n\nsince = read_watermark(conn, \"orders\") - LOOKBACK\n# the overlap is re-read every run; the upsert makes it a no-op"
+      },
+      {
+        "type": "warning",
+        "text": "A lookback only works if the write is an upsert. Combined with a plain append it multiplies your duplicates rather than protecting you — which is why the previous lesson comes first."
+      },
+      {
+        "type": "exercise",
+        "id": "ex-pp-l2",
+        "title": "Add a safety margin",
+        "description": "This load reads strictly after the stored watermark, so any row that committed late is lost for good.",
+        "instructions": "Rewrite the since value so it subtracts a LOOKBACK of 30 minutes from the stored watermark, and make the comparison use >= rather than >.",
+        "starter_code": "LOOKBACK = timedelta(minutes=30)\n\ndef build_query(conn):\n    since = read_watermark(conn, \"orders\")\n    return \"SELECT * FROM orders WHERE updated_at > %(since)s\", {\"since\": since}\n",
+        "checks": [
+          "read_watermark(conn, \"orders\") - lookback",
+          "updated_at >= %(since)s"
+        ],
+        "solution": "LOOKBACK = timedelta(minutes=30)\n\ndef build_query(conn):\n    since = read_watermark(conn, \"orders\") - LOOKBACK\n    return \"SELECT * FROM orders WHERE updated_at >= %(since)s\", {\"since\": since}\n",
+        "expected_output": "Rows committed up to 30 minutes late are re-read and upserted rather than skipped.",
+        "hint": "Two changes are needed, not one: subtract LOOKBACK from the watermark, and widen the comparison from > to >= so the boundary row itself is included."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A watermark records how far you have processed; store it only after success.",
+          "Late-arriving rows, clock skew and hard deletes are the three silent killers.",
+          "A lookback window re-reads a safe overlap and costs almost nothing.",
+          "A lookback is only safe when the write is an upsert, never an append."
+        ]
+      }
+    ]
+  },
+  "pp-l3": {
+    "id": "pp-l3",
+    "title": "Quality gates at the boundary",
+    "course": "production-pipelines",
+    "module": "pp-m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Bad data is not usually discovered by an engineer. It is discovered by someone in a meeting looking at a number that cannot possibly be right, three weeks after it entered the warehouse. A quality gate moves that discovery to the moment the data arrives, where it is cheap."
+      },
+      {
+        "type": "heading",
+        "text": "Check at the boundary, not in the middle"
+      },
+      {
+        "type": "paragraph",
+        "text": "The boundary is where data crosses from somewhere you do not control into somewhere you do. That is the only place a check can tell you something actionable: after three joins you cannot tell whether a null came from the source or from your own logic."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "class DataQualityError(Exception):\n    \"\"\"Raised when incoming data fails a contract we depend on.\"\"\"\n\n\ndef validate_orders(frame):\n    problems = []\n\n    if frame.empty:\n        problems.append(\"no rows at all\")\n\n    missing = frame[\"order_id\"].isna().sum()\n    if missing:\n        problems.append(f\"{missing} rows without an order_id\")\n\n    if frame[\"order_id\"].duplicated().any():\n        dupes = frame[\"order_id\"].duplicated().sum()\n        problems.append(f\"{dupes} duplicate order_id values\")\n\n    negative = (frame[\"amount\"] < 0).sum()\n    if negative:\n        problems.append(f\"{negative} rows with a negative amount\")\n\n    if problems:\n        raise DataQualityError(\"; \".join(problems))\n\n    return frame"
+      },
+      {
+        "type": "paragraph",
+        "text": "Notice that it collects every problem before raising. A gate that fails on the first issue makes you fix, re-run, fail, fix, re-run. Reporting all four problems at once turns four cycles into one."
+      },
+      {
+        "type": "heading",
+        "text": "Fail loud, or quarantine?"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Approach",
+          "What happens",
+          "Right when"
+        ],
+        "rows": [
+          [
+            "Fail the run",
+            "Nothing is written; the job goes red",
+            "The table feeds decisions and partial data misleads"
+          ],
+          [
+            "Quarantine bad rows",
+            "Good rows load, bad ones go to a side table",
+            "Volume is high and a few bad rows are expected"
+          ],
+          [
+            "Warn and continue",
+            "Everything loads; an alert fires",
+            "Almost never — warnings get ignored within a week"
+          ]
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "Be honest about the third row. A check nobody acts on is worse than no check, because it creates the impression the data is being watched. If you are not going to fail the run or quarantine the rows, do not pretend there is a gate."
+      },
+      {
+        "type": "exercise",
+        "id": "ex-pp-l3",
+        "title": "Write a gate that reports everything",
+        "description": "Complete the validator so it gathers all failures and raises once, rather than stopping at the first.",
+        "instructions": "Append a message to problems for each failed check — missing order_id values, duplicate order_id values, and negative amounts — then raise DataQualityError with them joined by “; ” only if problems is non-empty. Return the frame otherwise.",
+        "starter_code": "def validate_orders(frame):\n    problems = []\n\n    # check for missing order_id\n    # check for duplicate order_id\n    # check for negative amount\n\n    return frame\n",
+        "checks": [
+          "problems.append",
+          "isna()",
+          "duplicated()",
+          "frame[\"amount\"] < 0",
+          "if problems:",
+          "raise dataqualityerror",
+          "return frame"
+        ],
+        "solution": "def validate_orders(frame):\n    problems = []\n\n    missing = frame[\"order_id\"].isna().sum()\n    if missing:\n        problems.append(f\"{missing} rows without an order_id\")\n\n    if frame[\"order_id\"].duplicated().any():\n        problems.append(f\"{frame['order_id'].duplicated().sum()} duplicate order_id values\")\n\n    negative = (frame[\"amount\"] < 0).sum()\n    if negative:\n        problems.append(f\"{negative} rows with a negative amount\")\n\n    if problems:\n        raise DataQualityError(\"; \".join(problems))\n\n    return frame\n",
+        "expected_output": "A frame with two nulls and one negative amount raises a single error naming both problems.",
+        "hint": "Each check appends to the same list; the raise happens once at the end, guarded by if problems. Do not raise inside the individual checks."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Check where data crosses into your control — after joins you cannot attribute the fault.",
+          "Collect every problem, then raise once, so one run tells you everything.",
+          "Fail the run or quarantine the rows; “warn and continue” becomes noise.",
+          "A check nobody acts on is worse than no check."
+        ]
+      }
+    ]
+  },
+  "pp-l4": {
+    "id": "pp-l4",
+    "title": "Testing a transformation",
+    "course": "production-pipelines",
+    "module": "pp-m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "“I cannot test it, it needs the warehouse” is almost always a design problem rather than a testing problem. If the logic you want to test is tangled up with the connection that fetches the data, you cannot test either one. Separate them and both become easy."
+      },
+      {
+        "type": "heading",
+        "text": "Separate fetching from transforming"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# hard to test — the logic cannot run without a live connection\ndef monthly_revenue(conn):\n    frame = pd.read_sql(\"SELECT * FROM orders\", conn)\n    frame = frame[frame[\"status\"] == \"paid\"]\n    return frame.groupby(\"month\")[\"amount\"].sum()\n\n\n# easy to test — the logic is a pure function of a DataFrame\ndef monthly_revenue(frame):\n    \"\"\"Total paid revenue per month.\"\"\"\n    paid = frame[frame[\"status\"] == \"paid\"]\n    return paid.groupby(\"month\")[\"amount\"].sum()\n\n\ndef run(conn):\n    return monthly_revenue(pd.read_sql(\"SELECT * FROM orders\", conn))"
+      },
+      {
+        "type": "paragraph",
+        "text": "The second version takes a DataFrame and returns a DataFrame. A test can build the input by hand in four lines, with exactly the rows that make the case interesting, and no database anywhere."
+      },
+      {
+        "type": "heading",
+        "text": "Test the edges, not the happy path"
+      },
+      {
+        "type": "paragraph",
+        "text": "A test that passes three normal rows through and checks the total tells you very little — that case was never going to break. The value is in the cases you would not have thought about until production found them for you."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "import pandas as pd\nimport pytest\n\n\ndef test_excludes_unpaid_orders():\n    frame = pd.DataFrame({\n        \"month\":  [\"2026-01\", \"2026-01\"],\n        \"amount\": [100, 50],\n        \"status\": [\"paid\", \"refunded\"],\n    })\n    assert monthly_revenue(frame)[\"2026-01\"] == 100\n\n\ndef test_empty_input_returns_empty():\n    frame = pd.DataFrame(columns=[\"month\", \"amount\", \"status\"])\n    assert monthly_revenue(frame).empty\n\n\ndef test_month_with_only_refunds_is_absent():\n    frame = pd.DataFrame({\n        \"month\":  [\"2026-02\"],\n        \"amount\": [75],\n        \"status\": [\"refunded\"],\n    })\n    assert \"2026-02\" not in monthly_revenue(frame).index"
+      },
+      {
+        "type": "tip",
+        "text": "That third test encodes a real decision: should a month with no paid orders appear as zero, or not appear at all? Writing the test forces you to answer it deliberately instead of discovering the answer later in a dashboard with a missing bar."
+      },
+      {
+        "type": "practice",
+        "id": "p-pp-l4",
+        "title": "Run a real test suite",
+        "description": "Testing data transformations is the habit that makes advanced work sustainable. Do it on your own machine.",
+        "instructions": "Set up pytest in your project and write tests for a transformation you split out yourself.",
+        "items": [
+          "Activate your project’s virtual environment and run pip install pandas pytest.",
+          "Create revenue.py with monthly_revenue(frame) as a pure function — no connection inside it.",
+          "Create test_revenue.py next to it.",
+          "Write the three tests above: refunds excluded, empty input, month with only refunds.",
+          "Run pytest -v and read the output.",
+          "Now deliberately break the filter in revenue.py and run pytest again to see it fail."
+        ],
+        "expected_output": "Three passing tests, then at least one failing test once you break the logic — which proves the tests are actually exercising it.",
+        "hint": "pytest finds files named test_*.py and functions named test_*. If it reports “no tests ran”, the file or function name does not match that pattern."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Split fetching from transforming; test the transform as a pure function.",
+          "Build small DataFrames by hand as test input — no database needed.",
+          "Test the edges: empty input, all-filtered-out groups, unexpected categories.",
+          "Writing the test forces you to decide behaviour you would otherwise discover in production."
+        ]
+      }
+    ]
+  },
+  "pp-l5": {
+    "id": "pp-l5",
+    "title": "Backfills without the blast radius",
+    "course": "production-pipelines",
+    "module": "pp-m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A backfill re-processes history: you fixed a bug, or added a column, and now two years of rows need rebuilding. Done carelessly it saturates the source database, blows the warehouse budget, and takes down the thing everyone else is querying."
+      },
+      {
+        "type": "heading",
+        "text": "Chunk by the partition you already write"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your daily load is idempotent per day, a backfill is just that same load run over a range of days. This is the practical payoff of the first lesson — you do not write new backfill code, you loop over code you already trust."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def backfill(conn, source, start, end, pause=2.0):\n    \"\"\"Re-run the daily load across a date range, one day at a time.\"\"\"\n    day = start\n    while day <= end:\n        rows = load_day(conn, source, day)      # already idempotent\n        log.info(\"backfilled %s: %d rows\", day, rows)\n        day += timedelta(days=1)\n        time.sleep(pause)                       # leave room for everyone else"
+      },
+      {
+        "type": "paragraph",
+        "text": "The sleep looks unsophisticated and is genuinely important. Without it, a backfill is an unthrottled loop hammering a database that is also serving live traffic. Two seconds between days turns a 730-day backfill from a denial-of-service into a job that takes an extra 25 minutes."
+      },
+      {
+        "type": "heading",
+        "text": "Before you start, decide four things"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Question",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Oldest date worth rebuilding?",
+            "Rebuilding data nobody queries is pure cost"
+          ],
+          [
+            "Newest first, or oldest first?",
+            "Newest first gets the data people actually look at correct soonest"
+          ],
+          [
+            "Can it be stopped and resumed?",
+            "It will be stopped — log each completed day so you can restart from there"
+          ],
+          [
+            "Does anything downstream cache this?",
+            "A correct warehouse behind a stale cache still shows wrong numbers"
+          ]
+        ]
+      },
+      {
+        "type": "warning",
+        "text": "Run the backfill against one day first and compare the output to the existing row count before you loop. A bug in the fix you are deploying does not stay a small problem when you apply it to two years of history."
+      },
+      {
+        "type": "exercise",
+        "id": "ex-pp-l5",
+        "title": "Make a backfill resumable",
+        "description": "This loop restarts from the beginning every time it is interrupted, which on a long backfill means it may never finish.",
+        "instructions": "Rewrite the loop so it skips days already recorded as done, records each day after it succeeds, and pauses between days. Use a completed set, a continue for days already in it, and time.sleep(pause).",
+        "starter_code": "def backfill(conn, source, start, end, pause=2.0):\n    day = start\n    while day <= end:\n        load_day(conn, source, day)\n        day += timedelta(days=1)\n",
+        "checks": [
+          "completed",
+          "if day in completed",
+          "continue",
+          "load_day(conn, source, day)",
+          "mark_done",
+          "time.sleep(pause)"
+        ],
+        "solution": "def backfill(conn, source, start, end, pause=2.0):\n    completed = read_completed_days(conn)\n    day = start\n    while day <= end:\n        if day in completed:\n            day += timedelta(days=1)\n            continue\n\n        load_day(conn, source, day)\n        mark_done(conn, day)\n        day += timedelta(days=1)\n        time.sleep(pause)\n",
+        "expected_output": "Interrupting the backfill and restarting it resumes from the first day not yet recorded.",
+        "hint": "Record the day as done only after load_day returns. Marking it before the load means an interrupted day is skipped forever on the retry."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "A backfill is your idempotent daily load, run across a range — not new code.",
+          "Throttle it; an unthrottled loop competes with live traffic.",
+          "Record each completed day so an interrupted backfill can resume.",
+          "Test one day and check the result before looping over two years."
+        ]
+      }
+    ]
+  },
+  "pp-l6": {
+    "id": "pp-l6",
+    "title": "Designing for the failure you will get",
+    "course": "production-pipelines",
+    "module": "pp-m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Pipelines do not fail randomly. They fail in a small number of recognisable ways, and each has a known shape of defence. Designing for them is cheaper than reacting to them, and this lesson is the checklist."
+      },
+      {
+        "type": "heading",
+        "text": "The five that account for most incidents"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Failure",
+          "What it looks like",
+          "The defence"
+        ],
+        "rows": [
+          [
+            "Source unavailable",
+            "Connection refused, timeout",
+            "Retry with exponential backoff, then fail loudly"
+          ],
+          [
+            "Schema changed",
+            "KeyError on a column that existed yesterday",
+            "Validate expected columns at the boundary"
+          ],
+          [
+            "Partial write",
+            "Job died halfway; table half-updated",
+            "One transaction per slice, so it is all or nothing"
+          ],
+          [
+            "Volume spike",
+            "Ten times the usual rows; memory error",
+            "Process in chunks; alert on row count anomalies"
+          ],
+          [
+            "Upstream is late",
+            "Job runs, source has no new data yet",
+            "Check freshness first and exit cleanly rather than writing nothing"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Retry the transient, never the deterministic"
+      },
+      {
+        "type": "paragraph",
+        "text": "A timeout is worth retrying: the next attempt may well succeed. A KeyError is not — the column will still be missing on attempt five, and all you have done is delay the alert by four attempts while looking like the job is trying. Retry only what could plausibly differ next time."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "TRANSIENT = (ConnectionError, TimeoutError)\n\n\ndef with_retry(operation, attempts=4, base=2.0):\n    \"\"\"Retry transient failures with exponential backoff. Nothing else.\"\"\"\n    for attempt in range(attempts):\n        try:\n            return operation()\n        except TRANSIENT as error:\n            if attempt == attempts - 1:\n                raise\n            wait = base ** attempt          # 1s, 2s, 4s, 8s\n            log.warning(\"attempt %d failed (%s), retrying in %.0fs\", attempt + 1, error, wait)\n            time.sleep(wait)"
+      },
+      {
+        "type": "tip",
+        "text": "Exponential backoff rather than a fixed delay is not pedantry. If the source is down because it is overloaded, a fleet of jobs all retrying every five seconds is what keeps it down. Spreading retries out lets it recover."
+      },
+      {
+        "type": "heading",
+        "text": "Fail loudly, and say what to do"
+      },
+      {
+        "type": "paragraph",
+        "text": "The last line of defence is the error message. The person reading it at 3am may not be you, and will not have the context you have right now. An error that names the table, the slice and the actual numbers turns a 40-minute investigation into a 2-minute fix."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# useless at 3am\nraise ValueError(\"validation failed\")\n\n# actionable at 3am\nraise DataQualityError(\n    f\"orders {day}: expected >= {expected_min} rows, got {len(frame)}. \"\n    f\"Check whether the upstream export finished before {cutoff}.\"\n)"
+      },
+      {
+        "type": "exercise",
+        "id": "ex-pp-l6",
+        "title": "Retry only what is worth retrying",
+        "description": "This wrapper retries everything, so a missing column is retried four times before anyone is told.",
+        "instructions": "Rewrite it to catch only the TRANSIENT exceptions, re-raise on the final attempt, and wait base ** attempt seconds between tries.",
+        "starter_code": "TRANSIENT = (ConnectionError, TimeoutError)\n\ndef with_retry(operation, attempts=4, base=2.0):\n    for attempt in range(attempts):\n        try:\n            return operation()\n        except Exception:\n            time.sleep(1)\n",
+        "checks": [
+          "except transient",
+          "if attempt == attempts - 1",
+          "raise",
+          "base ** attempt",
+          "time.sleep"
+        ],
+        "solution": "TRANSIENT = (ConnectionError, TimeoutError)\n\ndef with_retry(operation, attempts=4, base=2.0):\n    for attempt in range(attempts):\n        try:\n            return operation()\n        except TRANSIENT:\n            if attempt == attempts - 1:\n                raise\n            time.sleep(base ** attempt)\n",
+        "expected_output": "A TimeoutError is retried with growing waits; a KeyError propagates immediately on the first attempt.",
+        "hint": "Catching Exception catches everything including bugs in your own code. Catch the TRANSIENT tuple, and re-raise once the last attempt is used up so the failure is not swallowed."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Five failure modes cover most incidents; each has a standard defence.",
+          "Retry transient failures with exponential backoff; never retry deterministic ones.",
+          "One transaction per slice turns a partial write into no write.",
+          "Write errors for the person reading them at 3am: name the table, the slice and the numbers."
+        ]
+      }
+    ]
+  },
+  "mp-l1": {
+    "id": "mp-l1",
+    "title": "Leakage, the four ways it happens",
+    "course": "models-in-production",
+    "module": "mp-m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Data leakage is when information that would not be available at prediction time finds its way into training. The model learns from it, the test score looks excellent, and the thing collapses the moment it meets real inputs. It is the single most common reason a promising model fails in production, and it is almost always invisible in the metrics — because the metrics are what it corrupts."
+      },
+      {
+        "type": "heading",
+        "text": "One: the target in disguise"
+      },
+      {
+        "type": "paragraph",
+        "text": "A column that is a consequence of the thing you are predicting, rather than a cause of it. Predicting whether a customer will churn, with a feature called cancellation_reason. It is filled in only for customers who already churned, so the model learns “non-empty cancellation_reason means churn” and scores near-perfectly on data it should not have."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# the tell: one feature dominating, with an implausible score\nimportance = pd.Series(model.feature_importances_, index=X.columns)\nprint(importance.sort_values(ascending=False).head())\n\n# cancellation_reason    0.91   <- this is not a model, it is a lookup\n# tenure_months          0.03\n# monthly_charges        0.02"
+      },
+      {
+        "type": "tip",
+        "text": "A single feature carrying almost all the importance, combined with a suspiciously high score, is the classic signature. Before celebrating, ask of every top feature: would this value exist, and be filled in, at the moment I need the prediction?"
+      },
+      {
+        "type": "heading",
+        "text": "Two: fitting before splitting"
+      },
+      {
+        "type": "paragraph",
+        "text": "Scaling, imputing or encoding on the whole dataset before splitting lets the test set influence the training set. The scaler learns a mean that includes test rows; the model is then evaluated on data it has indirectly seen. The effect is subtler than the first kind — a point or two of inflated score — which is exactly why it survives review."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# WRONG — the scaler sees the test rows\nX_scaled = StandardScaler().fit_transform(X)\nX_train, X_test = train_test_split(X_scaled)\n\n# RIGHT — fit on train only, apply to test\nX_train, X_test, y_train, y_test = train_test_split(X, y)\nscaler = StandardScaler().fit(X_train)\nX_train = scaler.transform(X_train)\nX_test  = scaler.transform(X_test)     # transform, never fit_transform\n\n# better still — a Pipeline makes the mistake hard to make\npipe = Pipeline([(\"scale\", StandardScaler()), (\"model\", LogisticRegression())])\nscores = cross_val_score(pipe, X, y, cv=5)     # refits the scaler per fold"
+      },
+      {
+        "type": "heading",
+        "text": "Three: time travel"
+      },
+      {
+        "type": "paragraph",
+        "text": "Training on rows from after the prediction moment. If you are predicting today’s default from a customer record that includes total_payments_ever, that total includes payments made after today. In a random split this is invisible; the next lesson but one deals with it properly."
+      },
+      {
+        "type": "heading",
+        "text": "Four: the duplicate row"
+      },
+      {
+        "type": "paragraph",
+        "text": "The same entity appearing in both train and test under different row ids — a customer with two accounts, an image saved twice, a transaction recorded by two systems. The model memorises the row in training and recognises it in test. Deduplicate on the entity, not the row id."
+      },
+      {
+        "type": "warning",
+        "text": "The reliable check for all four: for every feature, ask whether its value would be knowable, and populated, at the exact moment the prediction must be made. Any hesitation is a finding. This one question catches more leakage than any automated tool."
+      },
+      {
+        "type": "exercise",
+        "id": "ex-mp-l1",
+        "title": "Fix a leaking pipeline",
+        "description": "This code scales before splitting, so the test set influences training.",
+        "instructions": "Rewrite it to split first, fit the scaler on X_train only, and transform both sets — using transform on the test set, never fit_transform.",
+        "starter_code": "X_scaled = StandardScaler().fit_transform(X)\nX_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2)\n",
+        "checks": [
+          "train_test_split(x, y",
+          "standardscaler().fit(x_train)",
+          "scaler.transform(x_train)",
+          "scaler.transform(x_test)"
+        ],
+        "solution": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\nscaler = StandardScaler().fit(X_train)\nX_train = scaler.transform(X_train)\nX_test = scaler.transform(X_test)\n",
+        "expected_output": "The scaler never sees the test rows, so the reported score reflects genuinely unseen data.",
+        "hint": "Order matters: split, then fit on train, then transform each set. Calling fit_transform on X_test would refit the scaler to the test data, which is the same bug in a different place."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Leakage is information at training time that will not exist at prediction time.",
+          "Four kinds: consequence-of-the-target features, fitting before splitting, time travel, duplicate entities.",
+          "One dominant feature plus an implausible score is the classic signature.",
+          "Ask of every feature: would this be knowable and populated at prediction time?"
+        ]
+      }
+    ]
+  },
+  "mp-l2": {
+    "id": "mp-l2",
+    "title": "Accuracy and the rare event",
+    "course": "models-in-production",
+    "module": "mp-m1",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Fraud is about 0.2% of card transactions. A model that predicts “not fraud” for every single transaction is 99.8% accurate and completely worthless. Accuracy is not a bad metric because it is unsophisticated — it is a bad metric here because it answers a question nobody asked."
+      },
+      {
+        "type": "heading",
+        "text": "Start from the confusion matrix"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every other classification metric is arithmetic on four numbers. Learn the four and you never need to memorise a formula again."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "",
+          "Predicted fraud",
+          "Predicted clean"
+        ],
+        "rows": [
+          [
+            "Actually fraud",
+            "True positive — caught it",
+            "False negative — missed it, money gone"
+          ],
+          [
+            "Actually clean",
+            "False positive — blocked a real customer",
+            "True negative — correct, and boring"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Precision asks: of everything I flagged, how much was really fraud? It is the cost of annoying honest customers. Recall asks: of all the fraud that happened, how much did I catch? It is the cost of missed fraud. They trade against each other, and which one matters more is a business decision, not a modelling one."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.metrics import classification_report, confusion_matrix\n\nprint(confusion_matrix(y_test, predictions))\n# [[9970   10]    9970 clean correct, 10 customers wrongly blocked\n#  [  12    8]]     12 frauds missed,  8 caught\n\nprint(classification_report(y_test, predictions, digits=3))\n# fraud   precision 0.444   recall 0.400   f1 0.421   support 20\n# accuracy                                    0.998   support 10000"
+      },
+      {
+        "type": "paragraph",
+        "text": "Read those two blocks together. Accuracy says 99.8%, which sounds like a triumph. The fraud row says the model catches 8 frauds out of 20 and wrongly blocks 10 real customers to do it. Same model, same data — one number flatters it and the other describes it."
+      },
+      {
+        "type": "tip",
+        "text": "When classes are imbalanced, quote precision and recall for the rare class and leave accuracy out of the conversation entirely. If someone insists on a single number, use the F1 of the rare class, or better, the expected cost from the next lesson."
+      },
+      {
+        "type": "heading",
+        "text": "Always check the baseline"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before reporting any score, compute what you would get by doing nothing clever. DummyClassifier does exactly that, and it is the cheapest way to find out whether your model has learned anything at all."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.dummy import DummyClassifier\n\nbaseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train)\nprint(f\"baseline accuracy: {baseline.score(X_test, y_test):.3f}\")   # 0.998\nprint(f\"model accuracy:    {model.score(X_test, y_test):.3f}\")      # 0.998\n# identical — on this metric the model has added nothing"
+      },
+      {
+        "type": "exercise",
+        "id": "ex-mp-l2",
+        "title": "Report what actually matters",
+        "description": "This evaluation prints accuracy on a dataset where 0.2% of rows are fraud, which tells the reader nothing.",
+        "instructions": "Replace it with a confusion matrix and a classification report, and add a most_frequent DummyClassifier baseline to compare against.",
+        "starter_code": "print(\"accuracy:\", model.score(X_test, y_test))\n",
+        "checks": [
+          "confusion_matrix(y_test",
+          "classification_report(y_test",
+          "dummyclassifier(strategy=\"most_frequent\")",
+          ".fit(x_train, y_train)"
+        ],
+        "solution": "from sklearn.dummy import DummyClassifier\nfrom sklearn.metrics import classification_report, confusion_matrix\n\nbaseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train)\nprint(\"baseline:\", baseline.score(X_test, y_test))\n\nprint(confusion_matrix(y_test, predictions))\nprint(classification_report(y_test, predictions, digits=3))\n",
+        "expected_output": "Precision and recall for the fraud class, next to a baseline that scores almost as well on accuracy alone.",
+        "hint": "The baseline has to be fitted before it can score — DummyClassifier(...).fit(X_train, y_train). Its accuracy will be close to the majority class share, which is the point."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Accuracy is meaningless when one class is rare — predicting the majority scores highly.",
+          "The confusion matrix is the source; every other metric is arithmetic on it.",
+          "Precision is the cost of false alarms; recall is the cost of misses.",
+          "Always compute a dummy baseline before believing a score."
+        ]
+      }
+    ]
+  },
+  "mp-l3": {
+    "id": "mp-l3",
+    "title": "Splitting data that has time in it",
+    "course": "models-in-production",
+    "module": "mp-m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "train_test_split shuffles by default. If your rows have an order in time, shuffling trains the model on the future and tests it on the past — which is exactly the situation it will never face in production. The score goes up and the model gets worse."
+      },
+      {
+        "type": "heading",
+        "text": "Why random splitting flatters"
+      },
+      {
+        "type": "paragraph",
+        "text": "Suppose you are predicting next month’s demand from two years of daily sales. A random split scatters January 2026 rows across both train and test. The model sees Monday and Wednesday of one week in training and is asked about Tuesday — an interpolation problem, and an easy one. In production it is asked about a week it has never seen anything from, which is extrapolation, and much harder."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "# WRONG for time series — shuffles the future into training\nX_train, X_test = train_test_split(X, test_size=0.2)\n\n# RIGHT — train on the past, test on the future\nsplit = int(len(X) * 0.8)\nX_train, X_test = X.iloc[:split], X.iloc[split:]\ny_train, y_test = y.iloc[:split], y.iloc[split:]\n# requires X to be sorted by time first"
+      },
+      {
+        "type": "heading",
+        "text": "Rolling validation"
+      },
+      {
+        "type": "paragraph",
+        "text": "A single cut gives you one estimate from one period, which may have been unusually easy or unusually strange. TimeSeriesSplit gives several, each training on everything before a point and testing on what comes next — so the training window grows and the test window always sits in the future."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.model_selection import TimeSeriesSplit\n\ntscv = TimeSeriesSplit(n_splits=5)\nfor fold, (train_idx, test_idx) in enumerate(tscv.split(X), start=1):\n    print(f\"fold {fold}: train rows 0-{train_idx[-1]}, test {test_idx[0]}-{test_idx[-1]}\")\n\n# fold 1: train rows 0-199,  test 200-399\n# fold 2: train rows 0-399,  test 400-599\n# fold 3: train rows 0-599,  test 600-799\n# the test window is always after the training window"
+      },
+      {
+        "type": "warning",
+        "text": "Grouped data needs the same care for a different reason. Multiple rows per customer, split randomly, put the same customer in train and test — the fourth kind of leakage. Use GroupKFold with the customer id as the group so an entity lands entirely on one side."
+      },
+      {
+        "type": "exercise",
+        "id": "ex-mp-l3",
+        "title": "Split a time series properly",
+        "description": "This split shuffles rows that are ordered by date, so the model trains on the future.",
+        "instructions": "Replace it with a chronological split at 80%: sort by the date column first, then take the first 80% of rows as train and the rest as test using iloc.",
+        "starter_code": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n",
+        "checks": [
+          "sort_values(\"date\")",
+          "int(len(x) * 0.8)",
+          "x.iloc[:split]",
+          "x.iloc[split:]"
+        ],
+        "solution": "X = X.sort_values(\"date\")\ny = y.loc[X.index]\n\nsplit = int(len(X) * 0.8)\nX_train, X_test = X.iloc[:split], X.iloc[split:]\ny_train, y_test = y.iloc[:split], y.iloc[split:]\n",
+        "expected_output": "Every training row is dated before every test row.",
+        "hint": "Sorting X alone silently misaligns the labels. Reindex y to match with y.loc[X.index] before slicing, or sort them together."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "train_test_split shuffles, which trains on the future when rows are ordered in time.",
+          "Split chronologically: earlier rows train, later rows test.",
+          "TimeSeriesSplit gives several estimates with the test window always ahead.",
+          "Grouped rows need GroupKFold so one entity cannot straddle the split."
+        ]
+      }
+    ]
+  },
+  "mp-l4": {
+    "id": "mp-l4",
+    "title": "Choosing a threshold on purpose",
+    "course": "models-in-production",
+    "module": "mp-m2",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A classifier does not output a class. It outputs a probability, and something turns that into a decision by comparing it to a threshold. scikit-learn defaults to 0.5 — a number that has nothing to do with your problem, and is rarely the right one."
+      },
+      {
+        "type": "heading",
+        "text": "The threshold is a business decision"
+      },
+      {
+        "type": "paragraph",
+        "text": "Consider screening for a treatable disease. A false negative sends home someone who is ill. A false positive causes an unnecessary follow-up test. Those costs are nowhere near equal, so the threshold should not sit at the midpoint. The model supplies probabilities; the threshold encodes what you are willing to trade."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "probabilities = model.predict_proba(X_test)[:, 1]      # not .predict()\n\nfor threshold in (0.2, 0.5, 0.8):\n    predictions = (probabilities >= threshold).astype(int)\n    print(f\"{threshold}: precision {precision_score(y_test, predictions):.2f} \"\n          f\"recall {recall_score(y_test, predictions):.2f}\")\n\n# 0.2: precision 0.31  recall 0.86   <- catch nearly everything, many false alarms\n# 0.5: precision 0.62  recall 0.54\n# 0.8: precision 0.89  recall 0.21   <- flag rarely, but be right when you do"
+      },
+      {
+        "type": "heading",
+        "text": "Pick it from the cost, not from a curve"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you can put a number on each kind of mistake, the choice stops being a judgement call. Sweep the thresholds, compute the expected cost of each, and take the minimum. This is a far more defensible answer than “we used the default”."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "COST_FALSE_NEGATIVE = 500     # a missed fraud, in currency\nCOST_FALSE_POSITIVE = 20      # a wrongly blocked customer\n\n\ndef expected_cost(y_true, probabilities, threshold):\n    predictions = (probabilities >= threshold).astype(int)\n    tn, fp, fn, tp = confusion_matrix(y_true, predictions).ravel()\n    return fn * COST_FALSE_NEGATIVE + fp * COST_FALSE_POSITIVE\n\n\ncandidates = np.arange(0.05, 0.96, 0.05)\nbest = min(candidates, key=lambda t: expected_cost(y_test, probabilities, t))\nprint(f\"cheapest threshold: {best:.2f}\")      # 0.15, not 0.50"
+      },
+      {
+        "type": "tip",
+        "text": "Choose the threshold on a validation set, not on the test set. Tuning it on the data you report from is a quieter cousin of leakage: the number you publish has been optimised against the very rows it claims to be unseen."
+      },
+      {
+        "type": "exercise",
+        "id": "ex-mp-l4",
+        "title": "Find the cheapest threshold",
+        "description": "This uses predict(), which silently applies a 0.5 threshold that nobody chose.",
+        "instructions": "Use predict_proba to get probabilities for the positive class, then sweep thresholds from 0.05 to 0.95 in steps of 0.05 and pick the one with the lowest expected cost.",
+        "starter_code": "predictions = model.predict(X_test)\nprint(confusion_matrix(y_test, predictions))\n",
+        "checks": [
+          "predict_proba(x_test)[:, 1]",
+          "np.arange(0.05, 0.96, 0.05)",
+          "min(",
+          "expected_cost"
+        ],
+        "solution": "probabilities = model.predict_proba(X_test)[:, 1]\n\ncandidates = np.arange(0.05, 0.96, 0.05)\nbest = min(candidates, key=lambda t: expected_cost(y_test, probabilities, t))\n\npredictions = (probabilities >= best).astype(int)\nprint(f\"threshold {best:.2f}\")\nprint(confusion_matrix(y_test, predictions))\n",
+        "expected_output": "A threshold well below 0.5 when misses cost far more than false alarms.",
+        "hint": "predict_proba returns one column per class; [:, 1] takes the probability of the positive class. Compare that array to the threshold to get predictions."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Models output probabilities; the threshold turns them into decisions.",
+          "0.5 is a default, not a choice — it encodes equal costs, which is rarely true.",
+          "Sweep thresholds and minimise expected cost when you can price the mistakes.",
+          "Tune the threshold on validation data, never on the test set you report."
+        ]
+      }
+    ]
+  },
+  "mp-l5": {
+    "id": "mp-l5",
+    "title": "Drift, and what it actually means",
+    "course": "models-in-production",
+    "module": "mp-m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "A model is a snapshot of a relationship that held when it was trained. The world keeps moving. Drift is the gap that opens up between them, and it is the reason a model that was genuinely good in March can be quietly useless by September."
+      },
+      {
+        "type": "heading",
+        "text": "Two different things, often confused"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Kind",
+          "What changed",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Data drift",
+            "The inputs look different",
+            "A marketing push brings in much younger customers"
+          ],
+          [
+            "Concept drift",
+            "The relationship itself changed",
+            "Younger customers now churn for different reasons"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The distinction is practical, not academic. Data drift can be harmless — inputs shift into a region the model handles perfectly well. Concept drift always hurts, because what the model learned is no longer true. You detect the first from the inputs alone; the second needs outcomes."
+      },
+      {
+        "type": "heading",
+        "text": "Monitoring inputs, which you have immediately"
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "def drift_report(reference, live, columns):\n    \"\"\"Compare live feature distributions against the training snapshot.\"\"\"\n    rows = []\n    for column in columns:\n        ref, now = reference[column], live[column]\n        shift = abs(now.mean() - ref.mean()) / (ref.std() or 1)\n        rows.append({\n            \"feature\": column,\n            \"train_mean\": round(ref.mean(), 2),\n            \"live_mean\": round(now.mean(), 2),\n            \"shift_in_sd\": round(shift, 2),\n            \"flag\": \"investigate\" if shift > 0.5 else \"\",\n        })\n    return pd.DataFrame(rows).sort_values(\"shift_in_sd\", ascending=False)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Expressing the shift in standard deviations rather than raw units is what makes the numbers comparable across features. A mean moving by 3 means nothing on its own — it is enormous for a feature with a standard deviation of 1 and irrelevant for one with a standard deviation of 200."
+      },
+      {
+        "type": "warning",
+        "text": "The hard part of drift monitoring is not detection, it is labels. You know whether a churn prediction was right ninety days later, by which point three months of decisions have been made on it. Design for that delay: monitor inputs continuously and treat outcome metrics as a slow confirmation, not an alarm."
+      },
+      {
+        "type": "heading",
+        "text": "What to do about it"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Retrain on a rolling window, on a schedule, rather than waiting for a crisis",
+          "Keep a held-out slice of recent data to measure against before any redeploy",
+          "Version models and keep the previous one deployable, so rollback is a decision not a project",
+          "Alert on input shift and on prediction distribution shift, since both arrive before labels do"
+        ]
+      },
+      {
+        "type": "practice",
+        "id": "p-mp-l5",
+        "title": "Detect drift you inject yourself",
+        "description": "Build the monitor and then prove it works by breaking the data on purpose.",
+        "instructions": "Write a drift report comparing two samples, then shift one feature and confirm the report flags it.",
+        "items": [
+          "In JupyterLab, build a reference DataFrame of 1000 rows with two numeric features from a normal distribution.",
+          "Make a live copy of it and add 1.5 standard deviations to one feature only.",
+          "Write drift_report(reference, live, columns) as shown above.",
+          "Run it and check that the shifted feature is flagged and the untouched one is not.",
+          "Reduce the injected shift to 0.2 sd and confirm the flag disappears."
+        ],
+        "expected_output": "The shifted feature reports roughly 1.5 in shift_in_sd and is flagged; the other sits near 0 and is not. At 0.2 sd nothing is flagged.",
+        "hint": "Use numpy.random.normal(loc=0, scale=1, size=1000) for the features. Adding a constant to a column shifts its mean without changing its spread, which is exactly the situation you want to detect."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Data drift is changing inputs; concept drift is a changed relationship.",
+          "Data drift may be harmless; concept drift always degrades the model.",
+          "Measure shift in standard deviations so features are comparable.",
+          "Labels arrive late, so monitor inputs and prediction distributions first."
+        ]
+      }
+    ]
+  },
+  "mp-l6": {
+    "id": "mp-l6",
+    "title": "Is the model wrong, or the pipeline?",
+    "course": "models-in-production",
+    "module": "mp-m3",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "When production predictions go bad, the instinct is to retrain. Very often the model is fine and something upstream changed underneath it — and retraining on the broken data bakes the fault in permanently. This lesson is the order to check things in."
+      },
+      {
+        "type": "heading",
+        "text": "Check in this order"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "#",
+          "Check",
+          "What a failure looks like"
+        ],
+        "rows": [
+          [
+            "1",
+            "Is the input data arriving at all?",
+            "Row counts fall off a cliff; predictions go flat"
+          ],
+          [
+            "2",
+            "Are the columns the same?",
+            "A renamed column silently becomes all-null"
+          ],
+          [
+            "3",
+            "Are the units the same?",
+            "Currency switched from cents to pounds; everything is 100x off"
+          ],
+          [
+            "4",
+            "Is the preprocessing identical to training?",
+            "A category encoded differently maps to the wrong integer"
+          ],
+          [
+            "5",
+            "Has the input distribution shifted?",
+            "Genuine drift — the previous lesson"
+          ],
+          [
+            "6",
+            "Has the relationship changed?",
+            "Concept drift — the only one retraining actually fixes"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Five of those six are pipeline faults, not model faults. Retraining fixes only the last one. That ratio is why the order matters so much: the cheapest checks are also the most likely causes."
+      },
+      {
+        "type": "heading",
+        "text": "Training and serving must share the code"
+      },
+      {
+        "type": "paragraph",
+        "text": "Row four in that table — preprocessing that differs between training and serving — is the classic production bug, because it produces no error at all. The model receives numbers, happily returns a prediction, and the numbers mean something different than they did in training. The defence is structural: serialise the fitted preprocessing with the model so serving cannot use a different version."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "from sklearn.pipeline import Pipeline\nimport joblib\n\n# fit the preprocessing and the model as one object\npipe = Pipeline([\n    (\"scale\", StandardScaler()),\n    (\"model\", LogisticRegression()),\n]).fit(X_train, y_train)\n\njoblib.dump(pipe, \"model-2026-03-01.joblib\")\n\n# at serving time, the same fitted scaler is loaded with the model\npipe = joblib.load(\"model-2026-03-01.joblib\")\npipe.predict_proba(incoming)[:, 1]"
+      },
+      {
+        "type": "tip",
+        "text": "Put the training date in the filename. When something goes wrong in six months, “which model is actually deployed” should be answerable in one second, not by reading a deploy log."
+      },
+      {
+        "type": "heading",
+        "text": "A smoke test that catches most of it"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep a handful of rows with known-good predictions from training time. Run them through the deployed model on every deploy and on a schedule. If those predictions change, something in the chain changed — and you know before your users do."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "code": "GOLDEN = pd.read_csv(\"golden_rows.csv\")          # 20 rows, frozen\nEXPECTED = np.load(\"golden_scores.npy\")          # their scores at training time\n\n\ndef test_deployed_model_is_unchanged():\n    pipe = joblib.load(CURRENT_MODEL)\n    scores = pipe.predict_proba(GOLDEN)[:, 1]\n    np.testing.assert_allclose(scores, EXPECTED, atol=1e-6)"
+      },
+      {
+        "type": "exercise",
+        "id": "ex-mp-l6",
+        "title": "Bundle preprocessing with the model",
+        "description": "This saves the model alone, so serving has to rebuild the scaler and can get it wrong.",
+        "instructions": "Wrap the scaler and the model in a single Pipeline, fit it on the training data, and dump that one object with joblib.",
+        "starter_code": "scaler = StandardScaler().fit(X_train)\nmodel = LogisticRegression().fit(scaler.transform(X_train), y_train)\njoblib.dump(model, \"model.joblib\")\n",
+        "checks": [
+          "pipeline([",
+          "standardscaler()",
+          "logisticregression()",
+          ".fit(x_train, y_train)",
+          "joblib.dump(pipe"
+        ],
+        "solution": "pipe = Pipeline([\n    (\"scale\", StandardScaler()),\n    (\"model\", LogisticRegression()),\n]).fit(X_train, y_train)\n\njoblib.dump(pipe, \"model.joblib\")\n",
+        "expected_output": "One artefact that carries the fitted scaler and the model together, so serving cannot preprocess differently.",
+        "hint": "A Pipeline takes a list of (name, estimator) pairs and is fitted on the raw X_train — it applies the scaler itself, so do not transform beforehand."
+      },
+      {
+        "type": "summary",
+        "items": [
+          "Five of the six common causes of bad predictions are pipeline faults, not model faults.",
+          "Check arrival, columns, units and preprocessing before you consider retraining.",
+          "Mismatched preprocessing produces no error, which is what makes it dangerous.",
+          "Serialise preprocessing with the model, and smoke-test golden rows on every deploy."
+        ]
+      }
+    ]
+  }
+}

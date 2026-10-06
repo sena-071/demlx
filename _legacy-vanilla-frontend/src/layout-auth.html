@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}} · DELMX</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#0A0A0B">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('delmx.theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}})();</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="auth-page {{BODYCLASS}}">
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="auth">
+  <a class="btn-back" href="index.html">{{icon:back:ic arr-back}}<span>Back to home</span></a>
+
+  <main class="auth-card" id="content" tabindex="-1">
+    <a class="brand auth-brand" href="index.html" aria-label="DELMX">{{BRAND}}</a>
+{{CONTENT}}
+  </main>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/app.js"></script>
+{{SCRIPT}}
+</body>
+</html>

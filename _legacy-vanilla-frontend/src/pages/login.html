@@ -1,0 +1,39 @@
+<!--meta {"title":"Sign in","layout":"auth","script":"auth","desc":"Sign in to DELMX."} -->
+<h1>Welcome back</h1>
+<p class="lead auth-lead">Sign in to continue.</p>
+
+<form class="mt-l" id="login-form" novalidate>
+  <div class="alert" id="form-alert" hidden>
+    {{icon:alert}}
+    <div><b>That did not work.</b> <span id="alert-text">Check the email and password and try again.</span></div>
+  </div>
+
+  <label class="field">
+    <span class="label">{{icon:mail}}Email</span>
+    <input class="input" id="email" type="email" inputmode="email" autocomplete="email" required>
+    <span class="err" id="email-err" hidden>{{icon:alert}}<span>Enter a valid email address.</span></span>
+  </label>
+
+  <label class="field">
+    <span class="row-between" style="margin-bottom:8px">
+      <span class="label" style="margin:0">{{icon:lock}}Password</span>
+      <a class="btn btn-link" style="font-size:13px" href="#" id="forgot">Forgot password?</a>
+    </span>
+    <span class="pw-wrap">
+      <input class="input" id="password" type="password" autocomplete="current-password" required minlength="8">
+      <button class="pw-eye" type="button" id="pw-toggle" aria-pressed="false" aria-label="Show password" aria-controls="password">
+        {{icon:eye:ic on}}{{icon:eyeOff:ic off}}
+      </button>
+    </span>
+    <span class="err" id="pw-err" hidden>{{icon:alert}}<span>Passwords are at least 8 characters.</span></span>
+  </label>
+
+  <label class="check mt-m"><input type="checkbox" id="remember" checked><span>Keep me signed in on this device</span></label>
+
+  <button class="btn btn-primary btn-lg btn-block mt-l" type="submit" id="submit">Sign in</button>
+
+  <div class="auth-sep">or</div>
+  <button class="btn btn-ghost btn-block" type="button" id="google">Continue with Google</button>
+
+  <p class="small muted mt-l" style="text-align:center">New here? <a class="btn btn-link" href="register.html">Create an account</a></p>
+</form>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home · DELMX</title>
+<meta name="description" content="DELMX takes you from zero to data engineering and machine learning: one structured path, written in plain language, with something to build at every step.">
+<meta name="theme-color" content="#0A0A0B">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('delmx.theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}})();</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="public ">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="homebar" id="homebar">
+  <a class="brand" href="index.html" aria-label="DELMX home"><img class="mark" src="assets/brand/delmx-mark.png" width="512" height="504" alt="" decoding="async">
+        <span class="wordmark">DELM<svg class="wx" viewBox="0 0 100 120" fill="none" aria-hidden="true" focusable="false">
+          <path d="M0 0h30l20 34.3L70 0h30L65 60l35 60H70l-20-34.3L30 120H0l35-60z"
+                stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        </svg><span class="sr">X</span></span></a>
+
+  <nav class="homelinks" id="homelinks" aria-label="Main">
+    <a href="#route">Route</a>
+    <a href="#sponsors">Sponsors</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="homeacts">
+    <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode" aria-pressed="false">
+      <i class="fa-solid fa-moon ic moon" aria-hidden="true"></i><i class="fa-solid fa-sun ic sun" aria-hidden="true"></i>
+    </button>
+    <a class="signin" href="login.html" id="home-cta">Sign in</a>
+    <button class="icon-btn homebar-toggle" id="homebar-toggle" type="button"
+            aria-label="Open menu" aria-expanded="false" aria-controls="homelinks"><i class="fa-solid fa-bars ic" aria-hidden="true"></i></button>
+  </div>
+  <span class="progress-line" aria-hidden="true"></span>
+</header>
+
+<main class="page public-page" id="content" tabindex="-1">
+<section class="hero hero-public" data-descent-host>
+  <div class="hero-blueprint" aria-hidden="true"></div>
+  <canvas class="descent" id="descent" aria-hidden="true"></canvas>
+  <div class="hero-veil" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy reveal">
+      <h1 class="display-hero">From Zero to <span class="red">Data Engineering</span> and <span class="red">Machine Learning</span></h1>
+      <p class="lead">One ordered path from your first line of Python to pipelines and models you built
+        yourself, written in plain language with something to build at every step.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="login.html">Start learning <i class="fa-solid fa-arrow-right-long ic arr" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Built for people who are starting from nothing.</h2>
+      <p class="lead">No degree, no prior code, no paid tools and no waiting for a cohort to open. A browser,
+        an hour at a time, and the willingness to type things out yourself is the whole entry requirement.</p>
+    </div>
+
+    <div class="pillars mt-l reveal">
+      <article class="pillar">
+        <span class="pillar-glyph"><i class="fa-solid fa-database ic" aria-hidden="true"></i></span>
+        <h3>Data engineering</h3>
+        <p>Collect it, clean it, move it, schedule it. The unglamorous work that every model quietly depends on.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-glyph"><i class="fa-solid fa-brain ic" aria-hidden="true"></i></span>
+        <h3>Machine learning</h3>
+        <p>Features, models, evaluation. How to build something that predicts, and how to tell whether it is any good.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-glyph"><i class="fa-solid fa-bullseye ic" aria-hidden="true"></i></span>
+        <h3>Practice and proof</h3>
+        <p>Exercises, quizzes, challenges and track assessments, so progress is measured rather than assumed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" id="route">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="spec">the route</p>
+      <h2>Five stages, one direction.</h2>
+      <p class="lead">Each stage assumes only what the one before it taught you. No gaps to fill on your own,
+        no prerequisites hiding between the lines.</p>
+    </div>
+
+    <div class="route" id="route-rail">
+      <span class="route-line" aria-hidden="true"><i></i></span>
+      <ol class="route-steps">
+        <li class="route-step">
+          <span class="route-node" aria-hidden="true"></span>
+          <article class="route-card">
+            <span class="ghost" aria-hidden="true">01</span>
+            <p class="stage">foundations</p>
+            <h3>Learn to write code</h3>
+            <p>Python from the very first line. Variables, control flow, functions and the data structures the rest of the route is written in.</p>
+          </article>
+        </li>
+        <li class="route-step">
+          <span class="route-node" aria-hidden="true"></span>
+          <article class="route-card">
+            <span class="ghost" aria-hidden="true">02</span>
+            <p class="stage">data</p>
+            <h3>Make raw data usable</h3>
+            <p>Query it with SQL other people can rely on, then face the messy reality with pandas: missing values, duplicate rows, types nobody documented.</p>
+          </article>
+        </li>
+        <li class="route-step">
+          <span class="route-node" aria-hidden="true"></span>
+          <article class="route-card">
+            <span class="ghost" aria-hidden="true">03</span>
+            <p class="stage">pipelines</p>
+            <h3>Make it run without you</h3>
+            <p>Move data from source to destination the same way twice: extract, transform, load, test, and put the whole thing on a schedule.</p>
+          </article>
+        </li>
+        <li class="route-step">
+          <span class="route-node" aria-hidden="true"></span>
+          <article class="route-card">
+            <span class="ghost" aria-hidden="true">04</span>
+            <p class="stage">models</p>
+            <h3>Teach a model to predict</h3>
+            <p>The statistics you genuinely use, then the core algorithms explained with code rather than notation: regression, classification, trees.</p>
+          </article>
+        </li>
+        <li class="route-step">
+          <span class="route-node" aria-hidden="true"></span>
+          <article class="route-card">
+            <span class="ghost" aria-hidden="true">05</span>
+            <p class="stage">proof</p>
+            <h3>Show what you can do</h3>
+            <p>Evaluate a model honestly, finish the track assessment, and walk away with work you can put in front of somebody and defend.</p>
+          </article>
+        </li>
+      </ol>
+      <span class="route-end" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="stat-strip reveal" id="stats">
+      <div class="stat"><div class="v" data-stat="courses">7</div><div class="k">courses</div></div>
+      <div class="stat"><div class="v" data-stat="lessons">79</div><div class="k">written lessons</div></div>
+      <div class="stat"><div class="v" data-stat="exercises">32</div><div class="k">code exercises</div></div>
+      <div class="stat"><div class="v" data-stat="questions">102</div><div class="k">quiz questions</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>One descent, two ways down.</h2>
+      <p class="lead">Begin with the data itself, or with the models built on top of it. Both start from the
+        same foundations, and both end with something running.</p>
+    </div>
+
+    <div class="tracks-split mt-l reveal">
+      <div class="track-half">
+        <p class="num">track 01</p>
+        <h3>Data Engineering</h3>
+        <p>Move data from messy sources into clean, tested tables other people can trust, then make it run on a
+          schedule without you.</p>
+        <ul class="track-points">
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span>Python and SQL from the first line</span></li>
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span>Cleaning, modelling and testing real data</span></li>
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span>Pipelines that run unattended</span></li>
+        </ul>
+      </div>
+      <div class="track-half">
+        <p class="num">track 02</p>
+        <h3>Machine Learning</h3>
+        <p>Turn those tables into models that predict, and learn to judge them honestly before anyone else has
+          to rely on them.</p>
+        <ul class="track-points">
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span>The statistics you actually use</span></li>
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span>Core algorithms, explained with code</span></li>
+          <li><i class="fa-solid fa-check ic" aria-hidden="true"></i><span>Training, evaluating and shipping a model</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Every lesson has the same shape, so you always know where you are.</h2>
+    </div>
+
+    <div class="flow" id="flow">
+      <div class="flow-step"><span class="node" aria-hidden="true"></span><h4>Read</h4><p>A short explanation in plain words, with the idea stated before the syntax.</p></div>
+      <div class="flow-step"><span class="node" aria-hidden="true"></span><h4>See</h4><p>Real code you can follow line by line, with its output right beside it.</p></div>
+      <div class="flow-step"><span class="node" aria-hidden="true"></span><h4>Write</h4><p>An exercise you solve yourself, checked against the expected result.</p></div>
+      <div class="flow-step"><span class="node" aria-hidden="true"></span><h4>Check</h4><p>A quiz to close the module, with an explanation behind every answer.</p></div>
+    </div>
+
+    <div class="offer reveal">
+      <div class="offer-card"><i class="fa-solid fa-route ic" aria-hidden="true"></i><div><h4>A single path</h4><p>Course order decided for you, with your position saved as you go.</p></div></div>
+      <div class="offer-card"><i class="fa-solid fa-code ic" aria-hidden="true"></i><div><h4>Exercises that check themselves</h4><p>Starter code, a hint when you want one, and the expected output to match.</p></div></div>
+      <div class="offer-card"><i class="fa-solid fa-clipboard-check ic" aria-hidden="true"></i><div><h4>Track assessments</h4><p>Questions pulled from a whole track, so nothing is memorised in order.</p></div></div>
+      <div class="offer-card"><i class="fa-solid fa-users ic" aria-hidden="true"></i><div><h4>A community</h4><p>Challenges, a monthly leaderboard, and people working through the same stage.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sponsors">
+  <div class="wrap">
+    <article class="sponsor-one reveal">
+      <p class="spec">sponsors</p>
+      <h2 class="mt-m">Support the next generation of tech talent</h2>
+      <a class="btn btn-primary btn-lg" href="#contact">Become a sponsor <i class="fa-solid fa-arrow-right-long ic arr" aria-hidden="true"></i></a>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Reach out to us</h2>
+      <p class="lead">Have a question, an idea, or a project you want to put in front of learners? Send it over,
+        everything lands in the same inbox.</p>
+    </div>
+
+    <div class="contact-grid mt-l">
+      <form class="contact-form contact-bare reveal" id="contact-form" novalidate>
+        <div class="alert" id="contact-alert" hidden>
+          <i class="fa-solid fa-circle-exclamation ic" aria-hidden="true"></i>
+          <div><b>Almost.</b> <span id="contact-alert-text">Check the highlighted fields.</span></div>
+        </div>
+
+        <div class="two-up">
+          <label class="field">
+            <span class="label">Your name</span>
+            <input class="input" id="c-name" type="text" name="name" autocomplete="name" placeholder="Your name" required minlength="2">
+            <span class="err" id="c-name-err" hidden><i class="fa-solid fa-circle-exclamation ic" aria-hidden="true"></i><span>Tell us who you are.</span></span>
+          </label>
+          <label class="field">
+            <span class="label">Email</span>
+            <input class="input" id="c-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+            <span class="err" id="c-email-err" hidden><i class="fa-solid fa-circle-exclamation ic" aria-hidden="true"></i><span>Enter a valid email address.</span></span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="label">Message</span>
+          <textarea class="textarea" id="c-message" name="message" rows="6" placeholder="What's on your mind" required minlength="10"></textarea>
+          <span class="err" id="c-message-err" hidden><i class="fa-solid fa-circle-exclamation ic" aria-hidden="true"></i><span>A little more detail, please.</span></span>
+        </label>
+
+        <div class="row-between mt-l">
+          <p class="spec">we reply within two working days</p>
+          <button class="btn btn-primary" type="submit" id="c-submit">Send message <i class="fa-solid fa-paper-plane ic" aria-hidden="true"></i></button>
+        </div>
+      </form>
+
+      <aside class="contact-side reveal">
+        <div class="card card-pad contact-block">
+          <span class="contact-glyph"><i class="fa-solid fa-envelope ic" aria-hidden="true"></i></span>
+          <div>
+            <h4>Email</h4>
+            <a class="contact-value soft" href="mailto:contact@delmx.com">contact@delmx.com</a>
+          </div>
+        </div>
+
+        <div class="card card-pad contact-block">
+          <span class="contact-glyph"><i class="fa-solid fa-location-dot ic" aria-hidden="true"></i></span>
+          <div>
+            <h4>Location</h4>
+            <p class="contact-value soft">Nouakchott, Mauritania</p>
+          </div>
+        </div>
+
+        <div class="card card-pad">
+          <h4>Follow us</h4>
+          <ul class="social-row mt-m">
+            <li><a class="ibtn" href="#contact" aria-label="DELMX on LinkedIn"><i class="fa-brands fa-linkedin-in ic" aria-hidden="true"></i></a></li>
+            <li><a class="ibtn" href="https://www.instagram.com/del_xm" target="_blank" rel="noopener noreferrer" aria-label="DELMX on Instagram"><i class="fa-brands fa-instagram ic" aria-hidden="true"></i></a></li>
+            <li><a class="ibtn" href="overview.html" aria-label="DELMX on Discord"><i class="fa-brands fa-discord ic" aria-hidden="true"></i></a></li>
+            <li><a class="ibtn" href="overview.html" aria-label="DELMX on WhatsApp"><i class="fa-brands fa-whatsapp ic" aria-hidden="true"></i></a></li>
+            <li><a class="ibtn" href="#contact" aria-label="DELMX on TikTok"><i class="fa-brands fa-tiktok ic" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer home-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="DELMX home"><img class="mark" src="assets/brand/delmx-mark.png" width="512" height="504" alt="" decoding="async">
+        <span class="wordmark">DELM<svg class="wx" viewBox="0 0 100 120" fill="none" aria-hidden="true" focusable="false">
+          <path d="M0 0h30l20 34.3L70 0h30L65 60l35 60H70l-20-34.3L30 120H0l35-60z"
+                stroke="currentColor" stroke-width="10" stroke-linejoin="round"/>
+        </svg><span class="sr">X</span></span></a>
+      <p class="foot-desc">We build data enthusiasts. Curious beginners in, confident builders out.
+        No experience needed.</p>
+      <ul class="foot-icons">
+        <li><a class="ibtn" href="overview.html" aria-label="DELMX on Discord"><i class="fa-brands fa-discord ic" aria-hidden="true"></i></a></li>
+        <li><a class="ibtn" href="overview.html" aria-label="DELMX on WhatsApp"><i class="fa-brands fa-whatsapp ic" aria-hidden="true"></i></a></li>
+        <li><a class="ibtn" href="#contact" aria-label="DELMX on LinkedIn"><i class="fa-brands fa-linkedin-in ic" aria-hidden="true"></i></a></li>
+        <li><a class="ibtn" href="mailto:contact@delmx.com" aria-label="Email DELMX"><i class="fa-solid fa-envelope ic" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+
+    <nav class="foot-cols" aria-label="Footer">
+      <div>
+        <h4>Learn</h4>
+        <a href="courses.html">Courses</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="assessments.html">Assessments</a>
+      </div>
+      <div>
+        <h4>Materials</h4>
+        <a href="resources.html">Write-ups</a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="path.html">Path</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>© 2026 DELMX All Rights Reserved</span>
+    <span>Building Elite Data Engineers</span>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>

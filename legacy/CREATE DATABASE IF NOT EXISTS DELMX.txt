@@ -1,0 +1,643 @@
+CREATE DATABASE IF NOT EXISTS DELMX
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE DELMX;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP VIEW IF EXISTS leaderboard;
+
+DROP TABLE IF EXISTS
+user_activity_log,
+user_challenge_completions,
+challenges,
+user_certificates,
+achievement_tiers,
+assessment_attempt_answers,
+assessment_attempts,
+assessment_choices,
+assessment_questions,
+assessments,
+quiz_attempt_answers,
+quiz_choices,
+quiz_questions,
+user_quiz_attempts,
+quizzes,
+user_course_progress,
+user_stage_progress,
+lessons,
+modules,
+courses,
+stages,
+password_resets,
+eleves;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE eleves (
+    user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(190) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    profile_image VARCHAR(255) DEFAULT NULL,
+    role ENUM('student','admin') NOT NULL DEFAULT 'student',
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE password_resets (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    expires_at DATETIME NOT NULL,
+    used_at DATETIME DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_password_resets_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    INDEX idx_password_resets_user (user_id),
+    INDEX idx_password_resets_expires (expires_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE stages (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    slug VARCHAR(150) NOT NULL UNIQUE,
+    description TEXT DEFAULT NULL,
+    icon VARCHAR(100) DEFAULT NULL,
+    color VARCHAR(20) DEFAULT NULL,
+    display_order INT NOT NULL DEFAULT 0,
+    is_active TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE courses (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    stage_id INT UNSIGNED NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    slug VARCHAR(200) NOT NULL UNIQUE,
+    description TEXT DEFAULT NULL,
+    short_description VARCHAR(500) DEFAULT NULL,
+    thumbnail VARCHAR(255) DEFAULT NULL,
+    difficulty ENUM('Beginner','Intermediate','Advanced')
+        NOT NULL DEFAULT 'Beginner',
+    estimated_hours DECIMAL(5,2) DEFAULT NULL,
+    display_order INT NOT NULL DEFAULT 0,
+    is_published TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_courses_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_courses_stage (stage_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE modules (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    course_id INT UNSIGNED NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    slug VARCHAR(200) NOT NULL,
+    description TEXT DEFAULT NULL,
+    display_order INT NOT NULL DEFAULT 0,
+    is_published TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_modules_course
+        FOREIGN KEY (course_id) REFERENCES courses(id)
+        ON DELETE CASCADE,
+
+    UNIQUE KEY uq_modules_course_slug (course_id, slug),
+    INDEX idx_modules_course_order (course_id, display_order)
+) ENGINE=InnoDB;
+
+CREATE TABLE lessons (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    module_id INT UNSIGNED NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    slug VARCHAR(200) NOT NULL,
+    description TEXT DEFAULT NULL,
+    content LONGTEXT NOT NULL,
+    video_url VARCHAR(500) DEFAULT NULL,
+    duration_minutes INT UNSIGNED DEFAULT NULL,
+    display_order INT NOT NULL DEFAULT 0,
+    is_free TINYINT(1) NOT NULL DEFAULT 0,
+    is_published TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_lessons_module
+        FOREIGN KEY (module_id) REFERENCES modules(id)
+        ON DELETE CASCADE,
+
+    UNIQUE KEY uq_lessons_module_slug (module_id, slug),
+    INDEX idx_lessons_module_order (module_id, display_order)
+) ENGINE=InnoDB;
+
+CREATE TABLE user_stage_progress (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    stage_id INT UNSIGNED NOT NULL,
+    progress_percentage DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+    completed_courses INT UNSIGNED NOT NULL DEFAULT 0,
+    total_courses INT UNSIGNED NOT NULL DEFAULT 0,
+    completed_at DATETIME DEFAULT NULL,
+    last_accessed_at DATETIME DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_usp_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_usp_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        ON DELETE CASCADE,
+
+    UNIQUE KEY uq_user_stage (user_id, stage_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE user_course_progress (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    course_id INT UNSIGNED NOT NULL,
+    progress_percentage DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+    completed_lessons INT UNSIGNED NOT NULL DEFAULT 0,
+    total_lessons INT UNSIGNED NOT NULL DEFAULT 0,
+    started_at DATETIME DEFAULT NULL,
+    completed_at DATETIME DEFAULT NULL,
+    last_accessed_at DATETIME DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_ucp_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_ucp_course
+        FOREIGN KEY (course_id) REFERENCES courses(id)
+        ON DELETE CASCADE,
+
+    UNIQUE KEY uq_user_course (user_id, course_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE quizzes (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    course_id INT UNSIGNED DEFAULT NULL,
+    module_id INT UNSIGNED DEFAULT NULL,
+    lesson_id INT UNSIGNED DEFAULT NULL,
+    title VARCHAR(200) NOT NULL,
+    description TEXT DEFAULT NULL,
+    time_limit_minutes INT UNSIGNED DEFAULT NULL,
+    question_count INT UNSIGNED NOT NULL DEFAULT 0,
+    total_points INT UNSIGNED NOT NULL DEFAULT 0,
+    passing_percentage DECIMAL(5,2) NOT NULL DEFAULT 60.00,
+    max_attempts INT UNSIGNED NOT NULL DEFAULT 3,
+    max_xp INT UNSIGNED NOT NULL DEFAULT 20,
+    is_published TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_quizzes_course
+        FOREIGN KEY (course_id) REFERENCES courses(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_quizzes_module
+        FOREIGN KEY (module_id) REFERENCES modules(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_quizzes_lesson
+        FOREIGN KEY (lesson_id) REFERENCES lessons(id)
+        ON DELETE SET NULL,
+
+    INDEX idx_quizzes_course (course_id),
+    INDEX idx_quizzes_module (module_id),
+    INDEX idx_quizzes_lesson (lesson_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE quiz_questions (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    quiz_id INT UNSIGNED NOT NULL,
+    question_text TEXT NOT NULL,
+    explanation TEXT DEFAULT NULL,
+    points INT UNSIGNED NOT NULL DEFAULT 1,
+    display_order INT NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_quiz_questions_quiz
+        FOREIGN KEY (quiz_id) REFERENCES quizzes(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_quiz_questions_quiz_order (quiz_id, display_order)
+) ENGINE=InnoDB;
+
+CREATE TABLE quiz_choices (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    question_id INT UNSIGNED NOT NULL,
+    choice_text TEXT NOT NULL,
+    is_correct TINYINT(1) NOT NULL DEFAULT 0,
+    display_order INT NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_quiz_choices_question
+        FOREIGN KEY (question_id) REFERENCES quiz_questions(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_quiz_choices_question (question_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE user_quiz_attempts (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    quiz_id INT UNSIGNED NOT NULL,
+    started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at DATETIME DEFAULT NULL,
+    status ENUM(
+        'in_progress',
+        'completed',
+        'expired',
+        'abandoned'
+    ) NOT NULL DEFAULT 'in_progress',
+    score INT UNSIGNED NOT NULL DEFAULT 0,
+    percentage DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+    xp_earned INT UNSIGNED NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_uqa_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_uqa_quiz
+        FOREIGN KEY (quiz_id) REFERENCES quizzes(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_uqa_user_quiz (user_id, quiz_id),
+    INDEX idx_uqa_status (status)
+) ENGINE=InnoDB;
+
+CREATE TABLE quiz_attempt_answers (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    attempt_id BIGINT UNSIGNED NOT NULL,
+    question_id INT UNSIGNED NOT NULL,
+    choice_id INT UNSIGNED DEFAULT NULL,
+    is_correct TINYINT(1) NOT NULL DEFAULT 0,
+    points_earned INT UNSIGNED NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_qaa_attempt
+        FOREIGN KEY (attempt_id) REFERENCES user_quiz_attempts(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_qaa_question
+        FOREIGN KEY (question_id) REFERENCES quiz_questions(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_qaa_choice
+        FOREIGN KEY (choice_id) REFERENCES quiz_choices(id)
+        ON DELETE SET NULL,
+
+    UNIQUE KEY uq_quiz_attempt_question (attempt_id, question_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE assessments (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    stage_id INT UNSIGNED NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    description TEXT DEFAULT NULL,
+    time_limit_minutes INT UNSIGNED NOT NULL,
+    question_count INT UNSIGNED NOT NULL,
+    total_points INT UNSIGNED NOT NULL DEFAULT 100,
+    passing_percentage DECIMAL(5,2) NOT NULL DEFAULT 60.00,
+    max_xp INT UNSIGNED NOT NULL DEFAULT 100,
+    max_attempts INT UNSIGNED NOT NULL DEFAULT 1,
+    is_published TINYINT(1) NOT NULL DEFAULT 1,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_assessments_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        ON DELETE CASCADE,
+
+    UNIQUE KEY uq_assessment_stage (stage_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE assessment_questions (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    assessment_id INT UNSIGNED NOT NULL,
+    question_text TEXT NOT NULL,
+    explanation TEXT DEFAULT NULL,
+    points INT UNSIGNED NOT NULL DEFAULT 1,
+    display_order INT NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_assessment_questions_assessment
+        FOREIGN KEY (assessment_id) REFERENCES assessments(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_assessment_questions_order
+        (assessment_id, display_order)
+) ENGINE=InnoDB;
+
+CREATE TABLE assessment_choices (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    question_id INT UNSIGNED NOT NULL,
+    choice_text TEXT NOT NULL,
+    is_correct TINYINT(1) NOT NULL DEFAULT 0,
+    display_order INT NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_assessment_choices_question
+        FOREIGN KEY (question_id) REFERENCES assessment_questions(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_assessment_choices_question (question_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE assessment_attempts (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    assessment_id INT UNSIGNED NOT NULL,
+    started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at DATETIME DEFAULT NULL,
+    status ENUM(
+        'in_progress',
+        'completed',
+        'expired',
+        'abandoned'
+    ) NOT NULL DEFAULT 'in_progress',
+    score INT UNSIGNED NOT NULL DEFAULT 0,
+    percentage DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+    xp_earned INT UNSIGNED NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_assessment_attempts_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_assessment_attempts_assessment
+        FOREIGN KEY (assessment_id) REFERENCES assessments(id)
+        ON DELETE CASCADE,
+
+    INDEX idx_assessment_attempts_user (user_id),
+    INDEX idx_assessment_attempts_assessment (assessment_id),
+    INDEX idx_assessment_attempts_status (status)
+) ENGINE=InnoDB;
+
+CREATE TABLE assessment_attempt_answers (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    attempt_id BIGINT UNSIGNED NOT NULL,
+    question_id INT UNSIGNED NOT NULL,
+    choice_id INT UNSIGNED DEFAULT NULL,
+    is_correct TINYINT(1) NOT NULL DEFAULT 0,
+    points_earned INT UNSIGNED NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_assessment_answers_attempt
+        FOREIGN KEY (attempt_id) REFERENCES assessment_attempts(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_assessment_answers_question
+        FOREIGN KEY (question_id) REFERENCES assessment_questions(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_assessment_answers_choice
+        FOREIGN KEY (choice_id) REFERENCES assessment_choices(id)
+        ON DELETE SET NULL,
+
+    UNIQUE KEY uq_assessment_attempt_question
+        (attempt_id, question_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE challenges (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    slug VARCHAR(200) NOT NULL UNIQUE,
+    description TEXT DEFAULT NULL,
+    difficulty ENUM(
+        'Easy',
+        'Medium',
+        'Hard',
+        'Expert'
+    ) NOT NULL DEFAULT 'Easy',
+    points INT UNSIGNED NOT NULL DEFAULT 0,
+    xp_reward INT UNSIGNED NOT NULL DEFAULT 0,
+    category VARCHAR(100) DEFAULT NULL,
+    content LONGTEXT DEFAULT NULL,
+    is_published TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE user_challenge_completions (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    challenge_id INT UNSIGNED NOT NULL,
+    completed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    score INT UNSIGNED NOT NULL DEFAULT 0,
+    xp_earned INT UNSIGNED NOT NULL DEFAULT 0,
+
+    CONSTRAINT fk_ucc_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_ucc_challenge
+        FOREIGN KEY (challenge_id) REFERENCES challenges(id)
+        ON DELETE CASCADE,
+
+    UNIQUE KEY uq_user_challenge (user_id, challenge_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE achievement_tiers (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    tier_key VARCHAR(50) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    min_xp INT UNSIGNED NOT NULL DEFAULT 0,
+    couleur VARCHAR(20) DEFAULT NULL,
+    icone VARCHAR(100) DEFAULT NULL,
+    display_order INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+CREATE TABLE user_certificates (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    stage_id INT UNSIGNED NOT NULL,
+    certificate_code VARCHAR(100) NOT NULL UNIQUE,
+    issued_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    score DECIMAL(5,2) DEFAULT NULL,
+    certificate_file VARCHAR(255) DEFAULT NULL,
+
+    CONSTRAINT fk_certificates_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_certificates_stage
+        FOREIGN KEY (stage_id) REFERENCES stages(id)
+        ON DELETE CASCADE,
+
+    UNIQUE KEY uq_user_stage_certificate (user_id, stage_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE user_activity_log (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    activity_type VARCHAR(100) NOT NULL,
+    activity_description VARCHAR(500) DEFAULT NULL,
+    reference_type VARCHAR(100) DEFAULT NULL,
+    reference_id BIGINT UNSIGNED DEFAULT NULL,
+    xp_earned INT UNSIGNED NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_activity_user
+        FOREIGN KEY (user_id) REFERENCES eleves(user_id)
+        ON DELETE CASCADE,
+
+    INDEX idx_activity_user_date (user_id, created_at),
+    INDEX idx_activity_type (activity_type)
+) ENGINE=InnoDB;
+
+INSERT INTO stages
+(
+    name,
+    slug,
+    description,
+    icon,
+    color,
+    display_order
+)
+VALUES
+(
+    'Data Engineering',
+    'data-engineering',
+    'Learn how to collect, transform, store and manage data at scale.',
+    'fa-database',
+    '#F2A838',
+    1
+),
+(
+    'Machine Learning',
+    'machine-learning',
+    'Build machine learning models and understand the complete ML workflow.',
+    'fa-brain',
+    '#4C8EF7',
+    2
+),
+(
+    'MLOps',
+    'mlops',
+    'Learn how to deploy, monitor and maintain machine learning systems.',
+    'fa-gears',
+    '#A466E8',
+    3
+),
+(
+    'Real Projects',
+    'real-projects',
+    'Apply your knowledge through realistic end-to-end engineering projects.',
+    'fa-code',
+    '#2FBF9F',
+    4
+);
+
+INSERT INTO achievement_tiers
+(
+    tier_key,
+    name,
+    min_xp,
+    couleur,
+    icone,
+    display_order
+)
+VALUES
+('novice', 'Novice', 0, '#8A6157', 'fa-seedling', 1),
+('apprentice', 'Apprentice', 30, '#4C8EF7', 'fa-book', 2),
+('explorer', 'Explorer', 80, '#2FBF9F', 'fa-compass', 3),
+('builder', 'Builder', 150, '#A466E8', 'fa-hammer', 4),
+('engineer', 'Engineer', 300, '#F2A838', 'fa-gear', 5),
+('elite', 'Elite', 500, '#F4C542', 'fa-crown', 6);
+
+INSERT INTO assessments
+(
+    stage_id,
+    title,
+    description,
+    time_limit_minutes,
+    question_count,
+    total_points,
+    passing_percentage,
+    max_xp,
+    max_attempts
+)
+SELECT
+    id,
+    CONCAT(name, ' Assessment'),
+    CONCAT(
+        'Final assessment for the ',
+        name,
+        ' learning path.'
+    ),
+    CASE slug
+        WHEN 'data-engineering' THEN 30
+        WHEN 'machine-learning' THEN 35
+        WHEN 'mlops' THEN 30
+        WHEN 'real-projects' THEN 40
+    END,
+    CASE slug
+        WHEN 'data-engineering' THEN 20
+        WHEN 'machine-learning' THEN 25
+        WHEN 'mlops' THEN 20
+        WHEN 'real-projects' THEN 25
+    END,
+    100,
+    60.00,
+    CASE slug
+        WHEN 'data-engineering' THEN 100
+        WHEN 'machine-learning' THEN 125
+        WHEN 'mlops' THEN 100
+        WHEN 'real-projects' THEN 150
+    END,
+    1
+FROM stages;
+
+CREATE OR REPLACE VIEW leaderboard AS
+SELECT
+    e.user_id,
+    e.username,
+    COALESCE(a.assessment_points, 0)
+        + COALESCE(c.challenge_points, 0) AS total_points,
+    COALESCE(a.assessment_points, 0) AS assessment_points,
+    COALESCE(c.challenge_points, 0) AS challenge_points,
+    COALESCE(a.assessment_xp, 0)
+        + COALESCE(c.challenge_xp, 0) AS total_xp,
+    COALESCE(a.assessment_xp, 0) AS assessment_xp,
+    COALESCE(c.challenge_xp, 0) AS challenge_xp
+FROM eleves e
+LEFT JOIN
+(
+    SELECT
+        user_id,
+        SUM(score) AS assessment_points,
+        SUM(xp_earned) AS assessment_xp
+    FROM assessment_attempts
+    WHERE status = 'completed'
+    GROUP BY user_id
+) a
+ON a.user_id = e.user_id
+LEFT JOIN
+(
+    SELECT
+        user_id,
+        SUM(score) AS challenge_points,
+        SUM(xp_earned) AS challenge_xp
+    FROM user_challenge_completions
+    GROUP BY user_id
+) c
+ON c.user_id = e.user_id;
+
+SET FOREIGN_KEY_CHECKS = 1;

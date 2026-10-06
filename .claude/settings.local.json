@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(sed -i \"s|scrollIntoView\\({block:'start'}\\)|scrollIntoView\\({block:'center'}\\)|\" ov2.mjs)",
+      "Bash(sed -i \"s|document.querySelector\\('.join-card'\\)\\\\.scroll|document.querySelectorAll\\('h2'\\)[document.querySelectorAll\\('h2'\\).length-3].scroll|\" ov2.mjs)",
+      "Bash(node ov2.mjs light 1440x1100)",
+      "Bash(node ov2.mjs dark 390x844)",
+      "Bash(npm run *)",
+      "Bash(node react-sweep.mjs http://localhost:5173 dark 1440x900)",
+      "Bash(node set.mjs light)",
+      "Bash(node react-sweep.mjs http://localhost:5173 light 390x844)",
+      "Bash(python -)",
+      "Bash(node final.mjs light)"
+    ]
+  }
+}

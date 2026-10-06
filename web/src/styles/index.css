@@ -1,0 +1,9 @@
+/* DEMLX styles — plain CSS, no framework.
+   Import order matters: tokens, then base, then layout, then components,
+   then the responsive overrides, then page-level compositions. */
+@import './variables.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './responsive.css';
+@import './pages.css';

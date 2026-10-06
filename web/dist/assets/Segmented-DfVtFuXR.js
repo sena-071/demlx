@@ -1,0 +1,1 @@
+import{n as e}from"./usePageTitle-Dj1kIfP0.js";var t=e();function n({options:e,value:n,onChange:r,label:i}){return(0,t.jsx)(`div`,{className:`seg`,role:`tablist`,"aria-label":i,children:e.map(e=>(0,t.jsx)(`button`,{role:`tab`,type:`button`,"aria-selected":e.value===n,onClick:()=>r(e.value),children:e.label},e.value))})}export{n as t};

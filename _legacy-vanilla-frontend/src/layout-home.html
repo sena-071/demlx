@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}} · DELMX</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#0A0A0B">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('delmx.theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}})();</script>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body class="public {{BODYCLASS}}">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="homebar" id="homebar">
+  <a class="brand" href="index.html" aria-label="DELMX home">{{BRAND}}</a>
+
+  <nav class="homelinks" id="homelinks" aria-label="Main">
+    <a href="#route">Route</a>
+    <a href="#sponsors">Sponsors</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="homeacts">
+    <button class="icon-btn theme-btn" id="theme-btn" type="button" aria-label="Switch to light mode" aria-pressed="false">
+      {{icon:moon:moon}}{{icon:sun:sun}}
+    </button>
+    <a class="signin" href="login.html" id="home-cta">Sign in</a>
+    <button class="icon-btn homebar-toggle" id="homebar-toggle" type="button"
+            aria-label="Open menu" aria-expanded="false" aria-controls="homelinks">{{icon:menu}}</button>
+  </div>
+  <span class="progress-line" aria-hidden="true"></span>
+</header>
+
+<main class="page public-page" id="content" tabindex="-1">
+{{CONTENT}}
+</main>
+
+<footer class="footer home-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="DELMX home">{{BRAND}}</a>
+      <p class="foot-desc">We build data enthusiasts. Curious beginners in, confident builders out.
+        No experience needed.</p>
+      <ul class="foot-icons">
+        <li><a class="ibtn" href="overview.html" aria-label="DELMX on Discord">{{icon:discord}}</a></li>
+        <li><a class="ibtn" href="overview.html" aria-label="DELMX on WhatsApp">{{icon:whatsapp}}</a></li>
+        <li><a class="ibtn" href="#contact" aria-label="DELMX on LinkedIn">{{icon:linkedin}}</a></li>
+        <li><a class="ibtn" href="mailto:contact@delmx.com" aria-label="Email DELMX">{{icon:mail}}</a></li>
+      </ul>
+    </div>
+
+    <nav class="foot-cols" aria-label="Footer">
+      <div>
+        <h4>Learn</h4>
+        <a href="courses.html">Courses</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="assessments.html">Assessments</a>
+      </div>
+      <div>
+        <h4>Materials</h4>
+        <a href="resources.html">Write-ups</a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="path.html">Path</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>© 2026 DELMX All Rights Reserved</span>
+    <span>Building Elite Data Engineers</span>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/app.js"></script>
+{{SCRIPT}}
+</body>
+</html>

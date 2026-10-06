@@ -1,0 +1,1 @@
+function e(e){let t=e,n=new Set;return{get:()=>t,set(e){Object.is(e,t)||(t=e,n.forEach(e=>e()))},subscribe(e){return n.add(e),()=>{n.delete(e)}}}}var t={get(e){try{return localStorage.getItem(e)}catch{return null}},set(e,t){try{localStorage.setItem(e,t)}catch{}},remove(e){try{localStorage.removeItem(e)}catch{}}};export{t as n,e as t};

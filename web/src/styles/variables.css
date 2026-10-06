@@ -1,0 +1,119 @@
+/* ============================================================
+   DEMLX — design tokens
+   Colours, type, spacing and motion. Dark is primary, light is designed.
+   ============================================================ */
+
+/* ---------- tokens: dark (primary) ---------- */
+:root{
+  color-scheme:dark;
+
+  /* brand */
+  --red:#FF0000;
+  --red-600:#E00000;
+  --red-700:#AA0000;
+  --grad:linear-gradient(95deg,#FF0000,#AA0000);
+  --red-ink:#FF2323;          /* red used as text on dark */
+  --red-wash:rgba(255,0,0,.10);
+  --red-line:rgba(255,0,0,.34);
+  --red-glow:rgba(255,0,0,.55);
+
+  /* surfaces */
+  --bg:#0A0A0B;
+  --bg-sunken:#050506;
+  --surface:#111113;
+  --surface-2:#161619;
+  --surface-3:#1C1C20;
+  --hover:rgba(255,255,255,.045);
+  --pressed:rgba(255,255,255,.07);
+
+  /* lines */
+  --line:#232327;
+  --line-2:#2E2E34;
+  --line-strong:#6C6C74;
+  --grid-line:rgba(255,255,255,.035);
+
+  /* text */
+  --ink:#FFFFFF;
+  --ink-body:#D3D3D8;
+  --ink-2:#9C9CA5;
+  --ink-3:#818189;
+
+  /* code */
+  --code-bg:#0E0E10;
+  --code-ink:#C2C2C8;
+  --code-str:#FFFFFF;
+
+  /* elevation */
+  --shadow-1:0 1px 0 rgba(255,255,255,.03) inset,0 10px 24px -18px rgba(0,0,0,.9);
+  --shadow-2:0 1px 0 rgba(255,255,255,.04) inset,0 26px 50px -28px rgba(0,0,0,1);
+  --shadow-pop:0 24px 60px -28px rgba(0,0,0,1),0 0 0 1px var(--line);
+
+  /* descent canvas */
+  --dot-rgb:255,255,255;
+  --dot-glow:.9;
+
+  /* metrics */
+  --sidebar:232px;
+  --rail:76px;
+  --topbar:62px;
+  --page:1160px;
+  --gutter:40px;
+
+  /* radii: restrained */
+  --r-xs:4px;
+  --r-sm:7px;
+  --r-md:10px;
+  --r-lg:14px;
+  --r-pill:999px;
+
+  /* motion */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --t-fast:.16s;
+  --t:.26s;
+  --t-slow:.5s;
+
+  /* type: Plus Jakarta Sans for display, IBM Plex Sans for text, Plex Mono for code */
+  --display-font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* ---------- tokens: light (designed, not inverted) ---------- */
+:root[data-theme="light"]{
+  color-scheme:light;
+
+  --red-ink:#B20000;
+  --red-wash:rgba(255,0,0,.07);
+  --red-line:rgba(178,0,0,.3);
+  --red-glow:rgba(255,0,0,.32);
+
+  --bg:#F6F6F7;
+  --bg-sunken:#EDEDEF;
+  --surface:#FFFFFF;
+  --surface-2:#FAFAFA;
+  --surface-3:#F2F2F4;
+  --hover:rgba(10,10,11,.04);
+  --pressed:rgba(10,10,11,.07);
+
+  --line:#E5E5E8;
+  --line-2:#D8D8DC;
+  --line-strong:#8A8A92;
+  --grid-line:rgba(10,10,11,.09);
+
+  --ink:#0A0A0B;
+  --ink-body:#2A2A2E;
+  --ink-2:#55555C;
+  --ink-3:#6A6A72;
+
+  --code-bg:#FAFAFA;
+  --code-ink:#3A3A40;
+  --code-str:#0A0A0B;
+
+  --shadow-1:0 1px 2px rgba(10,10,11,.04),0 8px 20px -16px rgba(10,10,11,.3);
+  --shadow-2:0 1px 2px rgba(10,10,11,.05),0 20px 44px -26px rgba(10,10,11,.35);
+  --shadow-pop:0 24px 60px -30px rgba(10,10,11,.4),0 0 0 1px var(--line);
+
+  --dot-rgb:14,14,20;
+  --dot-glow:.92;
+}

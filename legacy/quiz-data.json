@@ -1,0 +1,172 @@
+{
+  "quizzes": [
+    {
+      "id": "q1",
+      "title": "Module Quiz: Control Flow",
+      "course_id": "python-foundations",
+      "course_title": "Python Foundations",
+      "stage": "Data Engineering",
+      "difficulty": "Beginner",
+      "question_count": 10,
+      "duration_minutes": 15,
+      "url": "quiz.php?id=q1"
+    },
+    {
+      "id": "q2",
+      "title": "Final Quiz: Functions, Data Structures & Files",
+      "course_id": "python-foundations",
+      "course_title": "Python Foundations",
+      "stage": "Data Engineering",
+      "difficulty": "Beginner",
+      "question_count": 10,
+      "duration_minutes": 20,
+      "url": "quiz.php?id=q2"
+    },
+    {
+      "id": "sql-q1",
+      "title": "Module Quiz",
+      "course_id": "sql-fundamentals",
+      "course_title": "SQL Fundamentals",
+      "stage": "Data Engineering",
+      "difficulty": "Beginner",
+      "question_count": 5,
+      "duration_minutes": 10,
+      "url": "quiz.php?id=sql-q1"
+    },
+    {
+      "id": "sql-q2",
+      "title": "Final Quiz",
+      "course_id": "sql-fundamentals",
+      "course_title": "SQL Fundamentals",
+      "stage": "Data Engineering",
+      "difficulty": "Beginner",
+      "question_count": 10,
+      "duration_minutes": 15,
+      "url": "quiz.php?id=sql-q2"
+    },
+    {
+      "id": "pd-q1",
+      "title": "Module Quiz",
+      "course_id": "data-cleaning-pandas",
+      "course_title": "Data Cleaning with Pandas",
+      "stage": "Data Engineering",
+      "difficulty": "Intermediate",
+      "question_count": 7,
+      "duration_minutes": 12,
+      "url": "quiz.php?id=pd-q1"
+    },
+    {
+      "id": "pd-q2",
+      "title": "Final Quiz",
+      "course_id": "data-cleaning-pandas",
+      "course_title": "Data Cleaning with Pandas",
+      "stage": "Data Engineering",
+      "difficulty": "Intermediate",
+      "question_count": 8,
+      "duration_minutes": 15,
+      "url": "quiz.php?id=pd-q2"
+    },
+    {
+      "id": "dp-q1",
+      "title": "Module Quiz",
+      "course_id": "data-pipelines",
+      "course_title": "Data Pipelines",
+      "stage": "Data Engineering",
+      "difficulty": "Intermediate",
+      "question_count": 6,
+      "duration_minutes": 12,
+      "url": "quiz.php?id=dp-q1"
+    },
+    {
+      "id": "dp-q2",
+      "title": "Final Quiz",
+      "course_id": "data-pipelines",
+      "course_title": "Data Pipelines",
+      "stage": "Data Engineering",
+      "difficulty": "Intermediate",
+      "question_count": 9,
+      "duration_minutes": 18,
+      "url": "quiz.php?id=dp-q2"
+    },
+    {
+      "id": "st-q1",
+      "title": "Module Quiz",
+      "course_id": "statistics-for-ml",
+      "course_title": "Statistics for ML",
+      "stage": "Machine Learning",
+      "difficulty": "Intermediate",
+      "question_count": 8,
+      "duration_minutes": 15,
+      "url": "quiz.php?id=st-q1"
+    },
+    {
+      "id": "st-q2",
+      "title": "Final Quiz",
+      "course_id": "statistics-for-ml",
+      "course_title": "Statistics for ML",
+      "stage": "Machine Learning",
+      "difficulty": "Intermediate",
+      "question_count": 10,
+      "duration_minutes": 18,
+      "url": "quiz.php?id=st-q2"
+    },
+    {
+      "id": "ca-q1",
+      "title": "Module Quiz",
+      "course_id": "core-ml-algorithms",
+      "course_title": "Core ML Algorithms",
+      "stage": "Machine Learning",
+      "difficulty": "Intermediate",
+      "question_count": 7,
+      "duration_minutes": 14,
+      "url": "quiz.php?id=ca-q1"
+    },
+    {
+      "id": "ca-q2",
+      "title": "Final Quiz",
+      "course_id": "core-ml-algorithms",
+      "course_title": "Core ML Algorithms",
+      "stage": "Machine Learning",
+      "difficulty": "Intermediate",
+      "question_count": 9,
+      "duration_minutes": 18,
+      "url": "quiz.php?id=ca-q2"
+    },
+    {
+      "id": "tm-q1",
+      "title": "Module Quiz",
+      "course_id": "training-first-model",
+      "course_title": "Training Your First Model",
+      "stage": "Real Projects",
+      "difficulty": "Advanced",
+      "question_count": 8,
+      "duration_minutes": 16,
+      "url": "quiz.php?id=tm-q1"
+    },
+    {
+      "id": "tm-q2",
+      "title": "Final Quiz",
+      "course_id": "training-first-model",
+      "course_title": "Training Your First Model",
+      "stage": "Real Projects",
+      "difficulty": "Advanced",
+      "question_count": 10,
+      "duration_minutes": 20,
+      "url": "quiz.php?id=tm-q2"
+    }
+  ],
+  "summary": {
+    "total_quizzes": 14,
+    "by_stage": {
+      "Data Engineering": 8,
+      "Machine Learning": 4,
+      "Real Projects": 2
+    },
+    "by_difficulty": {
+      "Beginner": 4,
+      "Intermediate": 8,
+      "Advanced": 2
+    },
+    "total_questions": 117
+  }
+}
