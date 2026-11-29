@@ -8,6 +8,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { isEmail, isStrongPassword } from '@/lib/format';
 import { progress } from '@/services/progress';
 import { session } from '@/services/session';
+import { welcome } from '@/services/welcome';
 
 const PASSWORD_RULE =
   'Password must be 8-32 characters with uppercase, lowercase, number, and special character';
@@ -52,6 +53,7 @@ export default function Register() {
     window.setTimeout(() => {
       const who = name.trim();
       progress.saveProfile({ name: who, handle: who.toLowerCase().replace(/[^a-z0-9]+/g, '') });
+      welcome.arm();
       session.signIn({ email: email.trim(), name: who });
       toast('Account created in this preview');
       navigate('/path', { replace: true });

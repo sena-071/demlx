@@ -1,0 +1,17 @@
+/* ============================================================
+   The welcome after sign-in - see components/layout/WelcomeTransition.tsx
+   The veil is the app's own background, so it matches either theme.
+   ============================================================ */
+.wt{position:fixed;inset:0;z-index:250}
+.wt-veil{position:absolute;inset:0;background:var(--bg)}
+.wt-stage{position:absolute;inset:0;pointer-events:none}
+.wt-mark{position:fixed!important;margin:0!important;transform-origin:50% 50%;will-change:transform,opacity,filter;
+  pointer-events:none}
+/* the centred mark, used where the app shows no mark to fly to */
+.wt-solo{position:absolute;left:50%;top:50%;translate:-50% -50%;display:block;opacity:0;will-change:transform,opacity,filter}
+.wt-solo .mark{display:block;height:clamp(88px,24vw,150px);width:auto;color:var(--red)}
+/* the signal rings behind the mark, sized to it, rippling out from the
+   centre of the screen */
+.wt-rings{position:absolute;left:50%;top:50%;width:clamp(150px,30vmin,260px);aspect-ratio:1;translate:-50% -50%}
+.wt-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--red);opacity:0;will-change:transform,opacity;
+  box-shadow:0 0 18px rgba(255,0,0,.35),inset 0 0 18px rgba(255,0,0,.2)}

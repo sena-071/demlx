@@ -35,6 +35,7 @@ export function LessonFlow() {
     <section className="section-tight">
       <div className="wrap">
         <Reveal className="section-head">
+          <p className="spec">{t.eyebrows.flow}</p>
           <h2>{t.flow.head}</h2>
         </Reveal>
 
@@ -42,6 +43,7 @@ export function LessonFlow() {
           {t.flow.steps.map((step, i) => (
             <div className={`flow-step${i < lit ? ' lit' : ''}`} key={step.t}>
               <div className="flow-top">
+                <span className="flow-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h4>{step.t}</h4>
               </div>
               <p>{step.p}</p>
@@ -52,7 +54,7 @@ export function LessonFlow() {
         <Reveal className="offer">
           {t.flow.offer.map((card, i) => (
             <div className="offer-card" key={card.t}>
-              <Icon name={(['path', 'code', 'assessment', 'users'] as const)[i]} />
+              <span className="offer-tile" aria-hidden="true"><Icon name={(['path', 'code', 'assessment', 'users'] as const)[i]} /></span>
               <div><h4>{card.t}</h4><p>{card.p}</p></div>
             </div>
           ))}

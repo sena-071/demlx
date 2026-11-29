@@ -9,6 +9,8 @@ import { HeroStage } from '@/features/home/HeroStage';
 import { RouteRail } from '@/features/home/RouteRail';
 import { LessonFlow } from '@/features/home/LessonFlow';
 import { StatStrip } from '@/features/home/StatStrip';
+import { CatalogSection } from '@/features/home/CatalogSection';
+import { JoinBand } from '@/features/home/JoinBand';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useCopy } from '@/hooks/useLocale';
 
@@ -47,7 +49,7 @@ export default function Home() {
   }, []);
 
   return (
-    <>
+    <div className="home">
       <section className={`hero hero-public${settled ? ' is-settled' : ''}`}>
         <div className="hero-inner">
           <Reveal className="hero-copy">
@@ -68,6 +70,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap">
           <Reveal className="section-head">
+            <p className="spec">{t.eyebrows.pillars}</p>
             <h2>{t.pillars.head}</h2>
             <p className="lead">{t.pillars.lead}</p>
           </Reveal>
@@ -75,6 +78,7 @@ export default function Home() {
           <Reveal className="pillars mt-l">
             {t.pillars.items.map((item, i) => (
               <article className="pillar" key={item.t}>
+                <span className="pillar-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="pillar-glyph">
                   <Icon name={(['database', 'brain', 'target'] as const)[i]} />
                 </span>
@@ -85,6 +89,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <CatalogSection />
 
       <RouteRail />
 
@@ -100,6 +106,7 @@ export default function Home() {
       <section className="section" id="about">
         <div className="wrap">
           <Reveal className="section-head">
+            <p className="spec">{t.eyebrows.about}</p>
             <h2>{t.about.head}</h2>
           </Reveal>
 
@@ -114,16 +121,28 @@ export default function Home() {
             </ul>
 
             <div className="about-text">
-              <Icon name="school" className="about-mark" />
+              <span className="about-tile" aria-hidden="true"><Icon name="school" className="about-mark" /></span>
               <p>{t.about.body}</p>
             </div>
           </Reveal>
         </div>
       </section>
 
+      <JoinBand />
+
       <section className="section" id="sponsors">
         <div className="wrap">
           <Reveal as="article" className="sponsor-one">
+            {/* a hand holding a heart, in a medallion: a slow orbit carries
+                two dots around it, and the heart beats */}
+            <span className="sponsor-glyph" aria-hidden="true">
+              <svg className="sg-orbit" viewBox="0 0 100 100" focusable="false">
+                <circle className="sg-track" cx="50" cy="50" r="47" />
+                <circle className="sg-dot" cx="50" cy="3" r="3.2" />
+                <circle className="sg-dot is-small" cx="50" cy="97" r="2.2" />
+              </svg>
+              <span className="sg-core"><Icon name="sponsor" /></span>
+            </span>
             <p className="spec">{t.sponsors.spec}</p>
             <h2 className="mt-m">{t.sponsors.head}</h2>
             <a className="btn btn-primary btn-lg" href="#contact">
@@ -136,6 +155,6 @@ export default function Home() {
       <FaqSection />
 
       <ContactSection />
-    </>
+    </div>
   );
 }

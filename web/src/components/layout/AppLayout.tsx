@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SkipLink } from '@/components/layout/SkipLink';
+import { WelcomeTransition } from '@/components/layout/WelcomeTransition';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from '@/components/navigation/Sidebar';
 import { Topbar } from '@/components/navigation/Topbar';
@@ -52,6 +53,10 @@ export function AppLayout() {
         </main>
         <MinimalFooter />
       </div>
+      {/* on entering the student space - sign-in, or any refresh: the logo
+          mark, centred, flies home; last, so the sidebar and top bar it
+          lands in are already on the page */}
+      <WelcomeTransition />
     </>
   );
 }

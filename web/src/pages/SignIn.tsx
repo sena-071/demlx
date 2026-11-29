@@ -9,6 +9,7 @@ import { useCopy, useLocale } from '@/hooks/useLocale';
 import { isRtl } from '@/services/locale';
 import { isEmail } from '@/lib/format';
 import { session } from '@/services/session';
+import { welcome } from '@/services/welcome';
 
 /** Where to land after signing in: back where they were headed, or Path. */
 function safeNext(raw: string | null): string {
@@ -47,6 +48,7 @@ export default function SignIn() {
     setAlert(false);
     setBusy(true);
     window.setTimeout(() => {
+      welcome.arm();
       session.signIn({ email: email.trim() });
       toast('Signed in for this preview');
       navigate(safeNext(params.get('next')), { replace: true });

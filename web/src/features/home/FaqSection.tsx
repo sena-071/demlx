@@ -1,4 +1,5 @@
 import { Accordion } from '@/components/ui/Accordion';
+import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { useCopy, useLocale } from '@/hooks/useLocale';
 import { FAQ } from '@/data/faq';
@@ -21,6 +22,7 @@ export function FaqSection() {
         </Reveal>
 
         <Reveal className="faq-ask mt-xl">
+          <span className="faq-ask-tile" aria-hidden="true"><Icon name="idea" /></span>
           <h3>{t.faq.askHead}</h3>
           <p>{t.faq.askBody}</p>
           <a className="btn btn-primary" href="#contact">{t.faq.askCta}</a>

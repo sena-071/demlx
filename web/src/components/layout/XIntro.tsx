@@ -16,8 +16,9 @@
    transform or opacity on one clock, scheduled up front: it composites on
    the GPU and cannot stall while the page below is busy loading.
 
-   Plays once per browser session, only when the session starts on the
-   homepage. No visible control: a click or tap anywhere skips it, as do
+   Plays on every visit to the homepage - each time the site is opened or
+   reloaded there - and never on moving between pages inside the site, nor
+   when a visit starts on another page. No visible control: a click or tap anywhere skips it, as do
    Escape, Enter and Space. Under
    prefers-reduced-motion it shows the lockup and fades, nothing moves.
    ============================================================ */
@@ -25,7 +26,6 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { WordmarkX } from '@/components/ui/Brand';
 
-const SESSION_KEY = 'demlx.intro.v1';
 
 /* Resolves the moment the homepage starts to show: as the halves begin to
    part, on a skip, or at once when no intro plays. The hero waits on it so
@@ -63,10 +63,10 @@ const easeInOutSine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 const ZOOM_STEPS = 24;
 
 /**
- * Decide once, at boot, whether this page load gets the intro, and claim
- * the session so no later navigation or reload plays it again. Landing on
- * any other page also claims it: the intro is an opening, not a homepage
- * feature. Add ?intro to the URL to see it again.
+ * Decide once, at boot, whether this page load gets the intro: every load
+ * of the homepage does. Moving between pages inside the site never loads
+ * the site again, so it never replays the intro. ?intro forces it on any
+ * page, for review.
  */
 export function claimIntro(): boolean {
   const plays = decide();
@@ -77,12 +77,6 @@ export function claimIntro(): boolean {
 function decide(): boolean {
   if (typeof window === 'undefined') return false;
   const forced = new URLSearchParams(window.location.search).has('intro');
-  try {
-    if (!forced && window.sessionStorage.getItem(SESSION_KEY)) return false;
-    window.sessionStorage.setItem(SESSION_KEY, '1');
-  } catch {
-    return false; // storage blocked: never risk playing it on every page
-  }
   return forced || window.location.pathname === '/';
 }
 
@@ -301,16 +295,25 @@ export function XIntro() {
         ));
       }
 
-      // the hero may start its own entrance as the halves begin to part
-      window.setTimeout(markSettled, T.splitAt);
-
       // 4b. the halves fly out along the X's arm, each turning slightly
-      await Promise.all([
+      const parting = Promise.all([
         play(hl!, [{ transform: 'none' }, { transform: `translate(${-flyX}px, ${-flyY}px) rotate(${-TURN}deg)` }],
           { duration: T.split, delay: T.splitAt, easing: EASE_FLY }),
         play(hr!, [{ transform: 'none' }, { transform: `translate(${flyX}px, ${flyY}px) rotate(${TURN}deg)` }],
           { duration: T.split, delay: T.splitAt, easing: EASE_FLY }),
       ]);
+
+      // the headline may rise as the halves begin to part. Timed from the
+      // split animation's own clock, not from now: on a busy load the
+      // animations start late, and a plain timer would let the headline
+      // appear while the intro still covers it.
+      const split = live[live.length - 1];
+      split.ready.then(() => {
+        const elapsed = Number(split.currentTime ?? 0);
+        window.setTimeout(markSettled, Math.max(0, T.splitAt - elapsed));
+      }, markSettled);
+
+      await parting;
       end();
     }
 

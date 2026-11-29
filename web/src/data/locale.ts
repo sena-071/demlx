@@ -25,6 +25,15 @@ export interface HomeCopy {
   route: { spec: string; head: string; lead: string };
   flow: { head: string; steps: Pair[]; offer: Pair[] };
   about: { head: string; facts: Pair[]; body: string };
+  /** the small labels above the section headings */
+  eyebrows: { pillars: string; flow: string; about: string };
+  catalog: {
+    spec: string; head: string; lead: string; all: string;
+    tracks: Record<'Data Engineering' | 'Machine Learning', string>;
+    levels: Record<'Beginner' | 'Intermediate' | 'Advanced' | 'Mixed', string>;
+    modules: string; lessons: string; open: string; loading: string;
+  };
+  join: { spec: string; head: string; lead: string; cta: string; alt: string; points: string[] };
   sponsors: { spec: string; head: string; cta: string };
   faq: { spec: string; head: string; lead: string; askHead: string; askBody: string; askCta: string };
   footer: { desc: string; learn: string; materials: string; explore: string };
@@ -97,6 +106,20 @@ const en: HomeCopy = {
       { t: 'No clocks, no deadlines', p: 'Take as long as a topic needs. Nothing here is timed.' },
     ],
     body: 'DEMLX is a school for data engineering and machine learning, built in Mauritania for people starting without a background in either. Every course is written from scratch and ordered the way the work actually happens, so you always know what comes next and why you are learning it.',
+  },
+  eyebrows: { pillars: 'what you learn', flow: 'how it works', about: 'who we are' },
+  catalog: {
+    spec: 'the catalogue', head: 'Courses written from the first line.',
+    lead: 'Every course on the route, in the order you take them. Pick a track to narrow it down.',
+    all: 'All courses', tracks: { 'Data Engineering': 'Data engineering', 'Machine Learning': 'Machine learning' },
+    levels: { Beginner: 'Beginner', Intermediate: 'Intermediate', Advanced: 'Advanced', Mixed: 'Mixed' },
+    modules: 'modules', lessons: 'lessons', open: 'Start this course', loading: 'Loading the catalogue…',
+  },
+  join: {
+    spec: 'start today', head: 'Your first lesson is one click away.',
+    lead: 'Create an account and open Python from the very first line. No background needed.',
+    cta: 'Create a free account', alt: 'See the route',
+    points: ['Free trial', 'English, French, Arabic', 'Learn at your own pace'],
   },
   sponsors: { spec: 'sponsors', head: 'Support the next generation of tech talent', cta: 'Become a sponsor' },
   faq: {
@@ -200,6 +223,20 @@ const fr: HomeCopy = {
     ],
     body: 'DEMLX est une école d’ingénierie des données et de machine learning, née en Mauritanie pour celles et ceux qui démarrent sans bagage dans l’un ni dans l’autre. Chaque cours est écrit de zéro et ordonné comme le travail se fait réellement : vous savez toujours ce qui vient ensuite, et pourquoi vous l’apprenez.',
   },
+  eyebrows: { pillars: 'ce que vous apprenez', flow: 'comment ça marche', about: 'qui sommes-nous' },
+  catalog: {
+    spec: 'le catalogue', head: 'Des cours écrits dès la première ligne.',
+    lead: 'Tous les cours du parcours, dans l’ordre où vous les suivez. Choisissez une filière pour affiner.',
+    all: 'Tous les cours', tracks: { 'Data Engineering': 'Ingénierie des données', 'Machine Learning': 'Machine learning' },
+    levels: { Beginner: 'Débutant', Intermediate: 'Intermédiaire', Advanced: 'Avancé', Mixed: 'Mixte' },
+    modules: 'modules', lessons: 'leçons', open: 'Commencer ce cours', loading: 'Chargement du catalogue…',
+  },
+  join: {
+    spec: 'commencez aujourd’hui', head: 'Votre première leçon est à un clic.',
+    lead: 'Créez un compte et ouvrez Python dès la première ligne. Aucun prérequis.',
+    cta: 'Créer un compte gratuit', alt: 'Voir le parcours',
+    points: ['Essai gratuit', 'Anglais, français, arabe', 'À votre rythme'],
+  },
   sponsors: { spec: 'partenaires', head: 'Soutenez la prochaine génération de talents tech', cta: 'Devenir partenaire' },
   faq: {
     spec: 'faq', head: 'Ce que vous vous demandez sans doute',
@@ -302,6 +339,20 @@ const ar: HomeCopy = {
       { t: 'بلا توقيت ولا مواعيد', p: 'خذ وقتك مع كل موضوع. لا شيء هنا محدود بزمن.' },
     ],
     body: 'DEMLX مدرسة لهندسة البيانات والتعلّم الآلي، أُسِّست في موريتانيا لمن يبدأ بلا خلفية سابقة في أيٍّ منهما. كل مقرَّر مكتوب من الصفر ومرتَّب بالترتيب الذي يجري به العمل فعلًا، فتعرف دائمًا ما التالي ولماذا تتعلّمه.',
+  },
+  eyebrows: { pillars: 'ماذا ستتعلّم', flow: 'كيف يعمل', about: 'من نحن' },
+  catalog: {
+    spec: 'الفهرس', head: 'مقرّرات مكتوبة من السطر الأول.',
+    lead: 'كل مقرّرات المسار، بالترتيب الذي تدرسها به. اختر مسارًا لتضييق القائمة.',
+    all: 'كل المقرّرات', tracks: { 'Data Engineering': 'هندسة البيانات', 'Machine Learning': 'تعلّم الآلة' },
+    levels: { Beginner: 'مبتدئ', Intermediate: 'متوسط', Advanced: 'متقدّم', Mixed: 'متنوّع' },
+    modules: 'وحدات', lessons: 'دروس', open: 'ابدأ هذا المقرّر', loading: 'جارٍ تحميل الفهرس…',
+  },
+  join: {
+    spec: 'ابدأ اليوم', head: 'درسك الأول على بُعد نقرة.',
+    lead: 'أنشئ حسابًا وابدأ Python من السطر الأول. لا يلزم أي خلفية سابقة.',
+    cta: 'أنشئ حسابًا مجانيًا', alt: 'اطّلع على المسار',
+    points: ['تجربة مجانية', 'الإنجليزية والفرنسية والعربية', 'بالسرعة التي تناسبك'],
   },
   sponsors: { spec: 'الرعاة', head: 'ادعم الجيل القادم من المواهب التقنية', cta: 'كن راعيًا' },
   faq: {
