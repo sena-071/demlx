@@ -1,6 +1,7 @@
-import { Button, LinkButton } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
+import { SOCIALS } from '@/data/socials';
 import { Reveal } from '@/components/ui/Reveal';
 import { useToast } from '@/app/ToastProvider';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -94,49 +95,44 @@ export default function Overview() {
           </p>
         </Reveal>
 
-        <Reveal className="contact-strip mt-l">
-          <div className="cstrip">
-            <span className="contact-glyph"><Icon name="linkedin" /></span>
-            <h4>LinkedIn</h4>
-            <p className="small muted mt-s">Releases, write-ups and what we are building next.</p>
-            <Button
-              className="mt-m"
-              size="sm"
-              variant="quiet"
-              onClick={() => toast('The LinkedIn page goes live with the next release.', 'info')}
-            >
-              Follow <Icon name="arrow" className="arr" />
-            </Button>
-          </div>
+        <Reveal className="socials mt-l">
+          {SOCIALS.map(social => {
+            const live = Boolean(social.url);
+            const inner = (
+              <>
+                <span className="social-glyph" aria-hidden="true"><Icon name={social.icon} /></span>
 
-          <div className="cstrip">
-            <span className="contact-glyph"><Icon name="instagram" /></span>
-            <h4>Instagram</h4>
-            <p className="small muted mt-s">The short version: what a lesson looks like from the inside.</p>
-            <LinkButton
-              className="mt-m"
-              size="sm"
-              variant="quiet"
-              to="https://www.instagram.com/del_xm"
-              external
-            >
-              Follow <Icon name="external" />
-            </LinkButton>
-          </div>
+                <span className="social-id">
+                  <b>{social.name}</b>
+                  {social.handle ? <span className="social-handle">{social.handle}</span> : null}
+                </span>
 
-          <div className="cstrip">
-            <span className="contact-glyph"><Icon name="tiktok" /></span>
-            <h4>TikTok</h4>
-            <p className="small muted mt-s">Small explainers, one idea at a time, in under a minute.</p>
-            <Button
-              className="mt-m"
-              size="sm"
-              variant="quiet"
-              onClick={() => toast('The TikTok account goes live with the next release.', 'info')}
-            >
-              Follow <Icon name="arrow" className="arr" />
-            </Button>
-          </div>
+                <span className="social-note">{social.note}</span>
+
+                <span className="social-foot">
+                  {live
+                    ? <span className="social-go">Follow <Icon name="external" /></span>
+                    : <span className="social-soon">Not live yet</span>}
+                </span>
+              </>
+            );
+
+            /* an account that exists is a link; one that does not is a card
+               that says so, rather than a button that only raises a toast */
+            return live ? (
+              <a
+                className="social is-live"
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {inner}
+              </a>
+            ) : (
+              <div className="social" key={social.name}>{inner}</div>
+            );
+          })}
         </Reveal>
       </section>
 

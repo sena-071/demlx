@@ -4,7 +4,6 @@ import { Icon } from '@/components/ui/Icon';
 import { GlobalSearch } from './GlobalSearch';
 import { NotificationBell } from './NotificationBell';
 import { ThemeToggle } from './ThemeToggle';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
 
 interface TopbarProps {
   onOpenMenu: () => void;
@@ -15,7 +14,6 @@ interface TopbarProps {
 
 /** The internal bar: search, Write-ups, Mentor, notifications, theme. */
 export function Topbar({ onOpenMenu, sidebarHidden, onShowSidebar }: TopbarProps) {
-  const progressRef = useScrollProgress();
 
   return (
     <header className="topbar">
@@ -55,7 +53,6 @@ export function Topbar({ onOpenMenu, sidebarHidden, onShowSidebar }: TopbarProps
 
       <NotificationBell />
       <ThemeToggle />
-      <span className="progress-line" aria-hidden="true" ref={progressRef} />
     </header>
   );
 }

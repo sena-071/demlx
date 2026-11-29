@@ -28,7 +28,7 @@ export default function About() {
         <div className="first-facts mt-l">
           <div><span className="spec">based in</span><b>Nouakchott, Mauritania</b></div>
           <div><span className="spec">languages</span><b>English, French and Arabic</b></div>
-          <div><span className="spec">price</span><b>Free to start</b></div>
+          <div><span className="spec">price</span><b>Free trial, then paid</b></div>
         </div>
       </Reveal>
 

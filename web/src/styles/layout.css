@@ -121,7 +121,6 @@
 .topbar .topbrand{flex:none;margin-right:4px}
 .topbar .topbrand .mark{height:26px}
 .topbar .topbrand .wordmark{font-size:17px}
-.progress-line{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad);transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
 
 /* global search */
 .topsearch{position:relative;flex:1;min-width:0;max-width:440px;display:flex;align-items:center}
@@ -144,7 +143,11 @@
 .search-item[aria-selected="true"] .ic{color:var(--red)}
 .search-none{padding:20px 12px;text-align:center;color:var(--ink-2);font-size:14px}
 
-/* notifications */
+/* notifications
+   The panel and the /notifications page share their rows, so the row
+   rules live here once and the page only widens them. A row is a flat
+   band between hairlines rather than a card: the list reads as one
+   column, which is what makes a stack of them scannable. */
 .bellbox{position:relative;flex:none}
 .bell-btn{position:relative;overflow:visible}
 .bell-btn.has-unread{color:var(--ink)}
@@ -152,35 +155,94 @@
   display:grid;place-items:center;border-radius:var(--r-pill);
   background:var(--red);color:#fff;border:2px solid var(--bg);
   font:600 10.5px/1 var(--sans);letter-spacing:-.01em}
+
 .notif-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:70;
-  width:min(370px,calc(100vw - 28px));max-height:min(70vh,520px);display:flex;flex-direction:column;
+  width:min(372px,calc(100vw - 28px));max-height:min(72vh,512px);display:flex;flex-direction:column;
   border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);
-  box-shadow:var(--shadow-pop);animation:pop .18s var(--ease) both}
-.notif-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-  padding:14px 14px 12px;border-bottom:1px solid var(--line)}
-.notif-head h2{font:600 15px/1.2 var(--display-font);letter-spacing:-.015em;color:var(--ink)}
-.notif-clear{padding:5px 8px;border:0;border-radius:var(--r-xs);background:none;cursor:pointer;
-  font:500 12.5px/1 var(--sans);color:var(--ink-2);
+  box-shadow:var(--shadow-pop);animation:pop .18s var(--ease) both;overflow:hidden}
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-bottom:1px solid var(--line)}
+.notif-head h2{font:600 14.5px/1.2 var(--display-font);letter-spacing:-.015em;color:var(--ink)}
+.notif-unread{font:600 11.5px/1 var(--sans);color:var(--red)}
+.notif-list{flex:1;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.notif-list::-webkit-scrollbar{width:9px}
+.notif-list::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:9px;
+  background:var(--line-2);background-clip:content-box}
+.notif-list::-webkit-scrollbar-thumb:hover{background:var(--ink-3);background-clip:content-box}
+.notif-none{padding:30px 18px;text-align:center;color:var(--ink-2);font-size:13px;line-height:1.6}
+.notif-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border-top:1px solid var(--line)}
+.notif-link{padding:4px 2px;border:0;background:none;cursor:pointer;
+  font:500 11.8px/1 var(--sans);color:var(--ink-2);
+  transition:color var(--t-fast) var(--ease)}
+.notif-link:hover:not(:disabled){color:var(--ink)}
+.notif-all{color:var(--red)}
+.notif-all:hover{color:var(--red-ink)}
+.notif-link:disabled{opacity:.42;cursor:default}
+
+/* ---------- the opt-in at the head of the list ---------- */
+.pushcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;
+  padding:13px 14px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--red-wash),transparent)}
+.pushcard-glyph{grid-row:1/span 2;display:grid;place-items:center;align-self:start;
+  width:38px;height:38px;border-radius:var(--r-sm);
+  border:1px solid var(--red-line);background:var(--surface);color:var(--red)}
+.pushcard-mark{width:21px;height:auto;color:var(--red)}
+.pushcard-copy b{display:block;font:600 13.2px/1.35 var(--sans);color:var(--ink)}
+.pushcard-copy p{margin-top:4px;font-size:12.1px;line-height:1.5;color:var(--ink-3)}
+.pushcard-acts{grid-column:2;display:flex;align-items:center;gap:5px;margin-top:10px}
+.pushcard-yes{padding:7px 13px;border:1px solid var(--red);border-radius:var(--r-xs);
+  background:var(--red-wash);cursor:pointer;
+  font:600 12px/1 var(--sans);color:var(--red);
+  transition:background-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.pushcard-yes:hover{background:var(--red);color:#fff}
+.pushcard-yes:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pushcard-no{padding:6px 9px;border:0;border-radius:var(--r-xs);background:none;cursor:pointer;
+  font:500 11.8px/1 var(--sans);color:var(--ink-3);
   transition:color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
-.notif-clear:hover{color:var(--red-ink);background:var(--hover)}
-.notif-list{flex:1;overflow-y:auto;padding:6px}
-.notif{display:flex;gap:11px;width:100%;padding:11px 10px;border:0;border-radius:var(--r-sm);
-  background:none;text-align:left;cursor:pointer;
+.pushcard-no:hover{color:var(--ink);background:var(--hover)}
+
+/* ---------- a row, in either surface ---------- */
+.nrow{position:relative;border-bottom:1px solid var(--line);
   transition:background-color var(--t-fast) var(--ease)}
-.notif+.notif{margin-top:2px}
-.notif:hover{background:var(--hover)}
-.notif-glyph{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;
-  background:var(--surface-3);color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
-.notif-glyph .ic{font-size:12.5px}
-.notif.unread .notif-glyph{background:var(--red-wash);color:var(--red-ink)}
-.notif-copy{display:grid;gap:3px;min-width:0;flex:1}
-.notif-copy b{font:600 13.6px/1.4 var(--sans);color:var(--ink-2)}
-.notif.unread .notif-copy b{color:var(--ink)}
-.notif-body{font-size:13px;line-height:1.55;color:var(--ink-3)}
-.notif-meta{margin-top:2px;font:500 11px/1 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
-.notif-dot{flex:none;align-self:center;width:7px;height:7px;border-radius:50%;background:var(--red)}
-.notif-none{padding:26px 16px;text-align:center;color:var(--ink-2);font-size:13.5px;line-height:1.6}
-.notif-foot{padding:8px;border-top:1px solid var(--line);text-align:center}
+.nrow:last-child{border-bottom:0}
+.nrow:hover{background:var(--hover)}
+.nrow-hit{display:block;width:100%;padding:11px 34px 12px 14px;border:0;border-radius:0;
+  background:none;text-align:left;cursor:pointer;color:inherit}
+.nrow-hit:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+
+/* the chips run inline with the title, so a long title wraps around them */
+.nrow-chips{display:block;line-height:1.45}
+.chip-new,.chip-kind,.chip-todo{display:inline-block;vertical-align:1px;margin-right:6px;
+  padding:1.5px 5px;border-radius:var(--r-xs);
+  font:700 9px/1.4 var(--sans);letter-spacing:.06em}
+.chip-new{background:var(--red);color:#fff}
+.chip-kind{border:1px solid var(--line-2);color:var(--ink-3)}
+.chip-todo{background:var(--red-wash);color:var(--red-ink)}
+.nrow-title{font:600 13.2px/1.45 var(--sans);color:var(--ink-2)}
+.nrow.unread .nrow-title{color:var(--ink)}
+
+.nrow-body{margin-top:4px;font-size:12.3px;line-height:1.55;color:var(--ink-3);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.nrow-full .nrow-body{display:block;max-width:76ch}
+
+.nrow-foot{display:flex;align-items:center;gap:12px;margin-top:7px;
+  font:500 10.8px/1 var(--sans);color:var(--ink-3)}
+.nrow-act{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink-3);
+  transition:color var(--t-fast) var(--ease)}
+.nrow-act .ic{font-size:12px;transition:transform var(--t) var(--ease)}
+.nrow:hover .nrow-act{color:var(--red)}
+.nrow:hover .nrow-act .ic{transform:translateX(3px)}
+
+.nrow-x{position:absolute;top:9px;right:8px;display:grid;place-items:center;
+  width:22px;height:22px;border:0;border-radius:var(--r-xs);background:none;cursor:pointer;
+  color:var(--ink-3);opacity:0;
+  transition:opacity var(--t-fast) var(--ease),color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease)}
+.nrow-x .ic{font-size:12px}
+.nrow:hover .nrow-x,.nrow-x:focus-visible{opacity:1}
+.nrow-x:hover{background:var(--surface-3);color:var(--ink)}
 
 /* the bar's own controls: no box, red on hover */
 .topbar .bell-btn,.topbar .theme-btn,.homebar .theme-btn{border-color:transparent;background:none}
@@ -213,6 +275,11 @@ body.public{display:flex;flex-direction:column;min-height:100vh}
   backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);
   border-bottom:1px solid var(--line);
 }
+/* The spacer that pushes everything else away from the mark.
+   This cannot be `margin-inline-end`: the brand is pinned to direction:ltr
+   so the DEMLX lockup keeps its order, and a logical margin resolves
+   against the element's OWN direction, which would make it margin-right in
+   Arabic too and drag the mark into the middle of the bar. */
 .homebar .brand{margin-right:auto}
 .homelinks{display:flex;align-items:center;gap:6px}
 .homelinks a{position:relative;padding:9px 14px;border-radius:var(--r-sm);
@@ -240,4 +307,3 @@ body.public{display:flex;flex-direction:column;min-height:100vh}
 .homebar .signin:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 .homebar .homebar-toggle{display:none}
-.homebar .progress-line{bottom:-1px}

@@ -24,6 +24,7 @@ const NotFound = lazy(() => import('@/pages/NotFound'));
 const Overview = lazy(() => import('@/pages/Overview'));
 const Path = lazy(() => import('@/pages/Path'));
 const Profile = lazy(() => import('@/pages/Profile'));
+const Notifications = lazy(() => import('@/pages/Notifications'));
 const QuizRunner = lazy(() => import('@/pages/QuizRunner'));
 const Quizzes = lazy(() => import('@/pages/Quizzes'));
 const Register = lazy(() => import('@/pages/Register'));
@@ -80,6 +81,7 @@ export function AppRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/mentor" element={<Mentor />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/notifications" element={<Notifications />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

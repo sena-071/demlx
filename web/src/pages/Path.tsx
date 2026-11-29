@@ -1,17 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
-import { Card } from '@/components/ui/Card';
 import { CertificateGlyph } from '@/components/ui/CertificateGlyph';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Icon } from '@/components/ui/Icon';
 import { LinkButton } from '@/components/ui/Button';
-import { ProgressBar, ProgressRing } from '@/components/ui/Progress';
 import { Reveal } from '@/components/ui/Reveal';
 import { Segmented } from '@/components/ui/Segmented';
 import { PageLoading } from '@/components/ui/Skeleton';
 import { COURSE_ICON } from '@/data/icons';
-import { ASSESSMENT_UNLOCK_PCT, TRACKS } from '@/data/tracks';
+import { ASSESSMENT_UNLOCK_PCT, TRACKS, TRACK_ICON } from '@/data/tracks';
 import { useContent } from '@/hooks/useContent';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useProgress } from '@/hooks/useProgress';
@@ -82,8 +80,10 @@ function TrackClose({ track, pct, result }: {
 
   return (
     <footer className={`track-close${tone}`}>
+      {/* the glyph says which track this is; the pill on the right says
+          whether it is open, so the lock does not need to be here too */}
       <span className="track-close-glyph" aria-hidden="true">
-        <Icon name={ready ? 'assessment' : 'lock'} />
+        <Icon name={TRACK_ICON[track.id]} />
       </span>
 
       <div>
@@ -96,7 +96,7 @@ function TrackClose({ track, pct, result }: {
             ? 'Sat and recorded. Take it again whenever you want a better mark — the highest one is kept.'
             : ready
               ? 'Open now. Questions are drawn from every module in the track, not from one course.'
-              : `Opens at ${ASSESSMENT_UNLOCK_PCT}% of the track, ${ASSESSMENT_UNLOCK_PCT - pct}% from here.`}
+              : `Opens once ${ASSESSMENT_UNLOCK_PCT}% of the track is behind you. Questions come from every module, not from one course.`}
         </p>
       </div>
 
@@ -127,15 +127,6 @@ function TrackSection({ track, library, profile }: {
           <h2>{track.name}</h2>
           <p className="track-blurb">{track.blurb}</p>
         </div>
-
-        <div className="track-meter">
-          <div className="row-between">
-            <span className="spec">track progress</span>
-            <b>{t.pct}%</b>
-          </div>
-          <ProgressBar className="mt-s" value={t.pct / 100} />
-          <p className="spec mt-s">{t.complete} of {t.count} courses · {t.done}/{t.total} items</p>
-        </div>
       </header>
 
       <ol className="rail">
@@ -160,19 +151,13 @@ export default function Path() {
   if (error || !library) return <ErrorState error={error ?? new Error('No content')} />;
 
   const courses = Object.values(library.courses);
-  let done = 0, items = 0, finished = 0;
-  courses.forEach(course => {
-    const p = courseProgress(profile, course.id, library.curricula[course.id]);
-    done += p.done; items += p.total;
-    if (p.complete) finished += 1;
-  });
-  const pct = items ? Math.round((done / items) * 100) : 0;
+  /* the only thing the page still asks of progress: which door to open */
+  const started = courses.some(c => courseProgress(profile, c.id, library.curricula[c.id]).done > 0);
 
   /* the first thing still undone, anywhere on the path */
   const open = courses.find(c => !courseProgress(profile, c.id, library.curricula[c.id]).complete);
   const next = open ? nextItem(profile, library.curricula[open.id]) : null;
 
-  const passed = TRACKS.filter(t => profile.quizzes[`assessment:${t.id}`]).length;
   const tracks = TRACKS.filter(t => filter === 'all' || t.name === filter);
   const shown = tracks.reduce((n, t) => n + trackProgress(profile, library, t.name).count, 0);
 
@@ -186,6 +171,24 @@ export default function Path() {
           happens. Follow it top to bottom, or drop into the piece you need — your progress follows
           you either way.
         </p>
+
+        {/* the door back in; what you have done is read on the profile */}
+        <div className="mt-l">
+          {next && open ? (
+            <>
+              <LinkButton to={next.type === 'quiz' ? `/quizzes/${next.id}` : `/lessons/${next.id}`}>
+                {started ? 'Continue' : 'Start the path'} <Icon name="arrow" className="arr" />
+              </LinkButton>
+              {/* .spec is inline, so it needs a block of its own to sit under the button */}
+              <div className="mt-s"><span className="spec">{next.title} · in {open.title}</span></div>
+            </>
+          ) : (
+            <>
+              <LinkButton to="/assessments" variant="quiet">Sit an assessment</LinkButton>
+              <div className="mt-s"><span className="spec">every course finished</span></div>
+            </>
+          )}
+        </div>
       </header>
 
       {/* somebody arriving with nothing installed needs the guide first */}
@@ -195,59 +198,11 @@ export default function Path() {
           <b>Completely new to this? Set your machine up first.</b>
           <span>
             The courses are hands-on — you write and run the code yourself, on your own machine.
-            The setup guide gets everything installed and working in about twenty minutes, and you
-            only ever do it once.
+            The setup guide gets everything installed and working, and you only ever do it once.
           </span>
         </span>
         <span className="prereq-go" aria-hidden="true"><Icon name="arrow" /></span>
       </Link>
-
-      {/* where the learner stands, and the one door back in */}
-      <Card className="path-hero mt-l">
-        <ProgressRing pct={pct} size={116} />
-
-        <div className="path-hero-body">
-          <h2>
-            {done === 0
-              ? 'Nothing started yet.'
-              : pct === 100
-                ? 'The whole path is done.'
-                : `You are ${pct}% through the path.`}
-          </h2>
-
-          <dl className="path-facts mt-m">
-            <div>
-              <dt>Courses finished</dt>
-              <dd>{finished} of {courses.length}</dd>
-            </div>
-            <div>
-              <dt>Lessons and quizzes</dt>
-              <dd>{done} of {items}</dd>
-            </div>
-            <div>
-              <dt>Assessments sat</dt>
-              <dd>{passed} of {TRACKS.length}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div className="path-hero-cta">
-          {next && open ? (
-            <>
-              <LinkButton to={next.type === 'quiz' ? `/quizzes/${next.id}` : `/lessons/${next.id}`}>
-                {done ? 'Continue' : 'Start the path'} <Icon name="arrow" className="arr" />
-              </LinkButton>
-              <p className="spec mt-s">{next.title}</p>
-              <p className="spec">in {open.title}</p>
-            </>
-          ) : (
-            <>
-              <LinkButton to="/assessments" variant="quiet">Sit an assessment</LinkButton>
-              <p className="spec mt-s">every course finished</p>
-            </>
-          )}
-        </div>
-      </Card>
 
       <div className="path-tools">
         <Segmented options={FILTERS} value={filter} onChange={setFilter} label="Track filter" />

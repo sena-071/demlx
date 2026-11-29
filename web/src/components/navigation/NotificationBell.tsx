@@ -1,36 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '@/components/ui/Icon';
-import { fillName } from '@/data/notifications';
-import type { IconName } from '@/data/icons';
+import { NoticeRow } from '@/features/notifications/NoticeRow';
+import { PushCard } from '@/features/notifications/PushCard';
+import { useLocale } from '@/hooks/useLocale';
 import { useNotices } from '@/hooks/useNotices';
 import { usePreferences } from '@/hooks/usePreferences';
 import { useProgress } from '@/hooks/useProgress';
-import { timeAgo } from '@/lib/format';
 import { notices, unreadCount, visibleNotices } from '@/services/notifications';
-import type { Notice, NoticeKind } from '@/types';
 
-const KIND_ICON: Record<NoticeKind, IconName> = {
-  account: 'profile',
-  release: 'spark',
-  event: 'events',
-};
-
-const KIND_LABEL: Record<NoticeKind, string> = {
-  account: 'account',
-  release: 'update',
-  event: 'events',
-};
+/** How many fit in the panel before it is worth going to the page. */
+const PREVIEW = 6;
 
 /**
- * The bell in the internal bar. Account and platform notices, addressed
- * to the learner by username, with the unread count on the glyph.
- * The list is local until the API exists — see services/notifications.
+ * The bell in the internal bar: the most recent notices, the opt-in for
+ * browser alerts, and a way through to the whole list.
+ *
+ * The rows themselves are NoticeRow, shared with the page, so the two
+ * surfaces cannot drift. The list is local until the API exists — see
+ * services/notifications.
  */
 export function NotificationBell() {
   const all = useNotices();
   const prefs = usePreferences();
   const profile = useProgress();
+  const locale = useLocale();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -39,6 +33,7 @@ export function NotificationBell() {
   const username = profile.name.trim() || 'there';
   const list = useMemo(() => visibleNotices(all, prefs), [all, prefs]);
   const unread = unreadCount(list);
+  const shown = list.slice(0, PREVIEW);
 
   /* Escape closes and hands focus back; a click outside just closes */
   useEffect(() => {
@@ -58,13 +53,6 @@ export function NotificationBell() {
       document.removeEventListener('click', onClick);
     };
   }, [open]);
-
-  const openNotice = (notice: Notice) => {
-    notices.markRead(notice.id);
-    if (!notice.to) return;
-    setOpen(false);
-    navigate(notice.to);
-  };
 
   return (
     <div className="bellbox" ref={boxRef}>
@@ -92,55 +80,44 @@ export function NotificationBell() {
       >
         <div className="notif-head">
           <h2 id="bell-title">Notifications</h2>
-          {unread > 0 ? (
-            <button className="notif-clear" type="button" onClick={() => notices.markAllRead()}>
-              Mark all read
-            </button>
-          ) : null}
+          {unread > 0 ? <span className="notif-unread">{unread} unread</span> : null}
         </div>
 
         <div className="notif-list">
-          {list.length === 0 ? (
+          <PushCard />
+
+          {shown.length === 0 ? (
             <p className="notif-none">
               Nothing yet, {username}. Account and platform updates land here.
             </p>
           ) : (
-            list.map(notice => {
-              const body = (
-                <>
-                  <span className="notif-glyph"><Icon name={KIND_ICON[notice.kind]} /></span>
-                  <span className="notif-copy">
-                    <b>{fillName(notice.title, username)}</b>
-                    <span className="notif-body">{fillName(notice.body, username)}</span>
-                    <span className="notif-meta">
-                      {KIND_LABEL[notice.kind]} · {timeAgo(notice.at)}
-                    </span>
-                  </span>
-                  {notice.read ? null : <span className="notif-dot" aria-label="Unread" />}
-                </>
-              );
-
-              return (
-                <button
-                  className={`notif${notice.read ? '' : ' unread'}`}
-                  key={notice.id}
-                  type="button"
-                  onClick={() => openNotice(notice)}
-                >
-                  {body}
-                </button>
-              );
-            })
+            shown.map(notice => (
+              <NoticeRow
+                key={notice.id}
+                notice={notice}
+                username={username}
+                locale={locale}
+                onOpen={() => setOpen(false)}
+              />
+            ))
           )}
         </div>
 
         <div className="notif-foot">
           <button
-            className="notif-clear"
+            className="notif-link"
             type="button"
-            onClick={() => { setOpen(false); navigate('/profile#settings'); }}
+            disabled={unread === 0}
+            onClick={() => notices.markAllRead()}
           >
-            Notification settings
+            Mark all as read
+          </button>
+          <button
+            className="notif-link notif-all"
+            type="button"
+            onClick={() => { setOpen(false); navigate('/notifications'); }}
+          >
+            See all notifications
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SkipLink } from '@/components/layout/SkipLink';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from '@/components/navigation/Sidebar';
 import { Topbar } from '@/components/navigation/Topbar';
@@ -32,7 +33,7 @@ export function AppLayout() {
 
   return (
     <>
-      <a className="skip" href="#content">Skip to content</a>
+      <SkipLink />
       <Sidebar
         open={menuOpen}
         onClose={() => setMenuOpen(false)}

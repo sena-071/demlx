@@ -17,6 +17,36 @@
   --red-line:rgba(255,0,0,.34);
   --red-glow:rgba(255,0,0,.55);
 
+  /* medals: the only colours outside red and white, and they are used
+     in one place — the three ranks on the leaderboard. */
+  --gold:#FFD700;
+  --gold-ink:#FFD54F;
+  --gold-wash:rgba(255,215,0,.11);
+  --gold-line:rgba(255,215,0,.48);
+  --gold-glow:rgba(255,215,0,.65);
+  --silver:#C0C0C8;
+  --silver-ink:#D6DAE2;
+  --silver-line:rgba(192,192,200,.45);
+  --silver-glow:rgba(192,192,200,.5);
+  --bronze:#CD7F32;
+  --bronze-ink:#E09348;
+  --bronze-line:rgba(205,127,50,.45);
+  --bronze-glow:rgba(205,127,50,.55);
+
+  /* correctness. The only green on DEMLX: it marks a right answer and
+     nothing else. Red stays the brand colour everywhere except here,
+     where red already means "wrong" to every learner alive. */
+  --ok:#1DB954;
+  --ok-ink:#3DDC6B;
+  --ok-wash:rgba(29,185,84,.12);
+  --ok-line:rgba(29,185,84,.45);
+
+  /* the metal itself: a highlight, the metal at 45%, then its shadow.
+     135deg so the sheen runs corner to corner however it is applied. */
+  --gold-metal:linear-gradient(135deg,#FFF3B0,#FFD700 45%,#E0A500);
+  --silver-metal:linear-gradient(135deg,#FFFFFF,#C0C0C8 45%,#8A8F99);
+  --bronze-metal:linear-gradient(135deg,#F3D3AE,#CD7F32 45%,#95571C);
+
   /* surfaces */
   --bg:#0A0A0B;
   --bg-sunken:#050506;
@@ -87,6 +117,33 @@
   --red-wash:rgba(255,0,0,.07);
   --red-line:rgba(178,0,0,.3);
   --red-glow:rgba(255,0,0,.32);
+
+  /* darkened so they hold their own against white */
+  --gold:#D4A000;
+  --gold-ink:#8A6D00;
+  --gold-wash:rgba(212,160,0,.12);
+  --gold-line:rgba(212,160,0,.45);
+  --gold-glow:rgba(212,160,0,.42);
+  --silver:#8A909C;
+  --silver-ink:#6E7481;
+  --silver-line:rgba(138,144,156,.42);
+  --silver-glow:rgba(138,144,156,.38);
+  --bronze:#A35F22;
+  --bronze-ink:#8A4F1B;
+  --bronze-line:rgba(163,95,34,.42);
+  --bronze-glow:rgba(163,95,34,.4);
+
+  /* darkened so it holds against white */
+  --ok:#0F8A3C;
+  --ok-ink:#0B6E2F;
+  --ok-wash:rgba(15,138,60,.10);
+  --ok-line:rgba(15,138,60,.42);
+
+  /* the same three metals, pulled down so they read against white —
+     the dark set's highlight end is all but invisible there */
+  --gold-metal:linear-gradient(135deg,#E8C65A,#C9A000 45%,#7A6000);
+  --silver-metal:linear-gradient(135deg,#B9BEC9,#8A909C 45%,#5C616C);
+  --bronze-metal:linear-gradient(135deg,#C98B52,#A35F22 45%,#6F3F12);
 
   --bg:#F6F6F7;
   --bg-sunken:#EDEDEF;

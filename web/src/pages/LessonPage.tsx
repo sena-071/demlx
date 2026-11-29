@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { Icon } from '@/components/ui/Icon';
 import { LessonBlocks } from '@/components/learning/LessonBlocks';
+import { LessonIntro, LessonSources } from '@/components/learning/LessonFrame';
 import { PageLoading } from '@/components/ui/Skeleton';
 import { useToast } from '@/app/ToastProvider';
 import { useContent } from '@/hooks/useContent';
@@ -172,9 +173,13 @@ export default function LessonPage() {
               </div>
             </header>
 
+            <LessonIntro lesson={lesson} />
+
             <div className="lesson-body">
               <LessonBlocks blocks={lesson.blocks} lessonId={lessonId} />
             </div>
+
+            <LessonSources lesson={lesson} library={library} />
 
             <div className="row mt-xl" style={{ gap: 12, flexWrap: 'wrap' }}>
               <Button variant={done ? 'quiet' : 'primary'} onClick={toggleComplete}>

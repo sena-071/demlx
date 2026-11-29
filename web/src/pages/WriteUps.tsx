@@ -9,7 +9,7 @@ export default function WriteUps() {
   return (
     <div className="wrap">
       <Reveal as="section" className="soon">
-        <span className="soon-glyph" aria-hidden="true"><Icon name="fileLines" /></span>
+        <span className="soon-glyph" aria-hidden="true"><Icon name="erase" /></span>
         <h1>Write-ups are coming soon.</h1>
         <p>Short pieces on how the work is really done. Nothing published yet.</p>
       </Reveal>

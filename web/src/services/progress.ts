@@ -43,22 +43,38 @@ function asRecord<T>(value: unknown, fallback: T): T {
  * falling back to it, and the first lookup through it then throws during
  * render - which blanks the entire app rather than losing one number. So
  * every collection is checked instead of trusted.
+ *
+ * This runs on anything from outside the store, which is storage AND the
+ * file an learner hands to Restore - the same shape arrives from both, so
+ * the same guard has to cover both.
  */
+function sanitise(saved: unknown): Profile {
+  const merged = { ...BLANK_PROFILE, ...asRecord<Partial<Profile>>(saved, {}) };
+  const text = (value: unknown, fallback: string): string =>
+    typeof value === 'string' ? value : fallback;
+  return {
+    ...merged,
+    /* strings are read with .trim() during render, so a null here throws
+       exactly like a null collection does */
+    name: text(merged.name, BLANK_PROFILE.name),
+    handle: text(merged.handle, BLANK_PROFILE.handle),
+    bio: text(merged.bio, BLANK_PROFILE.bio),
+    avatar: text(merged.avatar, BLANK_PROFILE.avatar),
+    joined: text(merged.joined, BLANK_PROFILE.joined),
+    lessons: asRecord(merged.lessons, {}),
+    exercises: asRecord(merged.exercises, {}),
+    quizzes: asRecord(merged.quizzes, {}),
+    enrolled: Array.isArray(merged.enrolled) ? merged.enrolled.filter(id => typeof id === 'string') : [],
+    xp: Number.isFinite(merged.xp) ? Math.max(0, Number(merged.xp)) : 0,
+    streak: Number.isFinite(merged.streak) ? Math.max(0, Number(merged.streak)) : 1,
+  };
+}
+
 function read(): Profile {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { ...BLANK_PROFILE };
-    const saved = JSON.parse(raw) as Partial<Profile>;
-    const merged = { ...BLANK_PROFILE, ...asRecord<Partial<Profile>>(saved, {}) };
-    return {
-      ...merged,
-      lessons: asRecord(merged.lessons, {}),
-      exercises: asRecord(merged.exercises, {}),
-      quizzes: asRecord(merged.quizzes, {}),
-      enrolled: Array.isArray(merged.enrolled) ? merged.enrolled : [],
-      xp: Number.isFinite(merged.xp) ? merged.xp : 0,
-      streak: Number.isFinite(merged.streak) ? merged.streak : 1,
-    };
+    return sanitise(JSON.parse(raw) as Partial<Profile>);
   } catch {
     return { ...BLANK_PROFILE };
   }
@@ -92,9 +108,15 @@ export const progress = {
     return update(current => ({ ...current, ...patch }));
   },
 
-  /** Puts back a profile read from an export file, filling any gaps. */
+  /**
+   * Puts back a profile read from an export file, filling any gaps.
+   * The file came off somebody's disk and may have been edited by hand,
+   * so it goes through the same guard as stored state rather than being
+   * trusted: a `"lessons": null` in the file used to be written straight
+   * through and throw on the next render.
+   */
   restore(saved: Partial<Profile>) {
-    return update(() => ({ ...BLANK_PROFILE, ...saved }));
+    return update(() => sanitise(saved));
   },
 
   /* ---------- enrolment ---------- */

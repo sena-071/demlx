@@ -1,0 +1,18 @@
+# DEMLX front end — static Vite build, no backend yet.
+# `base` makes every other path here relative to web/, so `publish = "dist"`
+# means web/dist.
+[build]
+  base    = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# The app is a single-page app: react-router owns every path below the root,
+# so any unknown path has to be handed to index.html instead of 404ing.
+# Without this, /login and /lessons/st-l8 return Netlify's own 404 page.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

@@ -54,8 +54,9 @@ export function SettingsPanel() {
           preferences?: Partial<Preferences>;
         };
         if (!payload.profile && !payload.preferences) throw new Error('nothing to restore');
+        /* restore() guards the contents; set() would write them through */
         if (payload.profile) progress.restore(payload.profile);
-        if (payload.preferences) preferences.set(payload.preferences);
+        if (payload.preferences) preferences.restore(payload.preferences);
         toast('Progress restored');
       })
       .catch(() => toast('That file is not a DEMLX export.', 'info'));

@@ -52,6 +52,7 @@ export const SEARCHABLE_PAGES: Array<[label: string, to: string]> = [
   ['Challenges', '/challenges'],
   ['Leaderboard', '/leaderboard'],
   ['Events', '/events'],
+  ['Notifications', '/notifications'],
   ['Resources', '/resources'],
   ['Write-ups', '/write-ups'],
   ['About', '/about'],

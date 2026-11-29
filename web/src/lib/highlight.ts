@@ -14,10 +14,18 @@ export const escapeHtml = (value: string): string =>
 export function highlight(code: string, lang = 'text'): string {
   let out = escapeHtml(code);
   const stash: string[] = [];
-  /* The placeholder has to be something code can never contain. Spaces round
-     the index are not safe: `10 + 3` then looks like a stashed token and the
-     restore turns the 10 into stash[10], i.e. "undefined". */
-  const keep = (html: string) => `\u0000${stash.push(html) - 1}\u0000`;
+  /* The placeholder has to be something code can never contain, AND something
+     the later passes cannot match. A plain decimal index fails the second
+     test: the number pass below wraps the index itself in a <span>, which
+     breaks the placeholder so the stashed string never comes back and the
+     reader sees a bare digit where their code had a string. So the index is
+     written with private-use characters, which are neither digits, word
+     characters nor letters, and therefore invisible to every pass. */
+  const DIGITS = '';
+  const enc = (n: number) => String(n).replace(/\d/g, d => DIGITS[Number(d)]);
+  const dec = (s: string) => s.replace(/[-]/g, c =>
+    String(c.charCodeAt(0) - 0xE000));
+  const keep = (html: string) => `\u0000${enc(stash.push(html) - 1)}\u0000`;
 
   // strings first, then comments, so quoted hashes survive
   out = out.replace(/(&quot;|&#39;)(?:(?!\1)[\s\S])*?\1/g, m => keep(`<span class="tok-s">${m}</span>`));
@@ -31,5 +39,14 @@ export function highlight(code: string, lang = 'text'): string {
     out = out.replace(SQL, m => `<span class="tok-k">${m}</span>`);
     out = out.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-n">$1</span>');
   }
-  return out.replace(/\u0000(\d+)\u0000/g, (whole, i: string) => stash[Number(i)] ?? whole);
+  /* Strings are stashed before comments, so a comment containing a quote has
+     a placeholder nested inside its own stashed HTML. replace() does not
+     rescan what it inserts, so one pass would leave that inner placeholder in
+     the output and the quoted text would simply disappear. Repeat until no
+     placeholder is left; the stash only ever shrinks, so this terminates. */
+  for (let pass = 0; pass <= stash.length && out.includes('\u0000'); pass += 1) {
+    out = out.replace(/\u0000([-]+)\u0000/g,
+      (whole, i: string) => stash[Number(dec(i))] ?? whole);
+  }
+  return out;
 }

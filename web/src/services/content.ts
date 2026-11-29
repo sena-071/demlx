@@ -3,7 +3,7 @@
    Reads the course library once and caches it for the session.
    [BACKEND] swap the bodies of these functions for API calls.
    ============================================================ */
-import type { ContentLibrary, Course, Curriculum, Lesson, Quiz } from '@/types';
+import type { Citation, ContentLibrary, Course, Curriculum, Lesson, Quiz, Source } from '@/types';
 import { getJson, staticUrl } from './api';
 
 let libraryPromise: Promise<ContentLibrary> | null = null;
@@ -16,7 +16,13 @@ export function loadLibrary(): Promise<ContentLibrary> {
       getJson<Record<string, Curriculum>>(staticUrl('curricula.json')),
       getJson<Record<string, Lesson>>(staticUrl('lessons.json')),
       getJson<Record<string, Quiz>>(staticUrl('quizzes.json')),
-    ]).then(([courses, curricula, lessons, quizzes]) => ({ courses, curricula, lessons, quizzes }));
+      /* the registry is additive: content written before it existed has no
+         citations, so a missing or empty file must not fail the load */
+      getJson<{ sources?: Record<string, Source> }>(staticUrl('sources.json'))
+        .then(d => d.sources ?? {})
+        .catch(() => ({} as Record<string, Source>)),
+    ]).then(([courses, curricula, lessons, quizzes, sources]) =>
+      ({ courses, curricula, lessons, quizzes, sources }));
     // a failed load must not be cached, otherwise a retry can never succeed
     libraryPromise.catch(() => { libraryPromise = null; });
   }
@@ -48,4 +54,40 @@ export function libraryCounts(lib: ContentLibrary) {
       .reduce((n, l) => n + l.blocks.filter(b => b.type === 'exercise').length, 0),
     questions: Object.values(lib.quizzes).reduce((n, q) => n + q.questions.length, 0),
   };
+}
+
+
+/* ---------- provenance ---------- */
+
+/** Resolve a citation against the registry. Unknown ids resolve to null. */
+export function resolveCitation(lib: ContentLibrary, cite: Citation): (Source & { locator?: string }) | null {
+  const src = lib.sources?.[cite.sourceId];
+  return src ? { ...src, locator: cite.locator } : null;
+}
+
+/**
+ * Every citation in the library that does not resolve to a registry entry.
+ *
+ * This is the guard behind "never invent a source": content may only point
+ * at something that was fetched and recorded, so a citation invented in a
+ * lesson shows up here instead of rendering as an authoritative link.
+ */
+export function danglingCitations(lib: ContentLibrary): Array<{ where: string; sourceId: string }> {
+  const bad: Array<{ where: string; sourceId: string }> = [];
+  const known = lib.sources ?? {};
+
+  Object.values(lib.lessons).forEach(lesson => {
+    (lesson.references ?? []).forEach(ref => {
+      if (!known[ref.sourceId]) bad.push({ where: `lesson:${lesson.id}`, sourceId: ref.sourceId });
+    });
+  });
+
+  Object.values(lib.quizzes).forEach(quiz => {
+    quiz.questions.forEach((question, i) => {
+      const ref = question.reference;
+      if (ref && !known[ref.sourceId]) bad.push({ where: `quiz:${quiz.id}#${i + 1}`, sourceId: ref.sourceId });
+    });
+  });
+
+  return bad;
 }

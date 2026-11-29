@@ -1,0 +1,692 @@
+{
+ "_comment": "DEMLX source registry. An entry may only be added after its URL has been fetched and its title, publisher and structure confirmed against the document itself. Content cites by id; an id that is not here fails danglingCitations() in services/content.ts. Never add an entry from memory.",
+ "_verified": "2026-11-21",
+ "sources": {
+  "mml-book": {
+   "id": "mml-book",
+   "title": "Mathematics for Machine Learning",
+   "org": "Deisenroth, Faisal and Ong — Cambridge University Press",
+   "url": "https://mml-book.github.io/book/mml-book.pdf",
+   "kind": "academic",
+   "retrieved": "2026-11-21",
+   "edition": "2020",
+   "structure": {
+    "1": {
+     "title": "Introduction and Motivation",
+     "page": 11
+    },
+    "2": {
+     "title": "Linear Algebra",
+     "page": 17,
+     "sections": {
+      "2.1": {
+       "title": "Systems of Linear Equations",
+       "page": 19
+      },
+      "2.2": {
+       "title": "Matrices",
+       "page": 22
+      },
+      "2.3": {
+       "title": "Solving Systems of Linear Equations",
+       "page": 27
+      },
+      "2.4": {
+       "title": "Vector Spaces",
+       "page": 35
+      },
+      "2.5": {
+       "title": "Linear Independence",
+       "page": 40
+      },
+      "2.6": {
+       "title": "Basis and Rank",
+       "page": 44
+      },
+      "2.7": {
+       "title": "Linear Mappings",
+       "page": 48
+      },
+      "2.8": {
+       "title": "Affine Spaces",
+       "page": 61
+      }
+     }
+    },
+    "3": {
+     "title": "Analytic Geometry",
+     "page": 70,
+     "sections": {
+      "3.1": {
+       "title": "Norms",
+       "page": 71
+      },
+      "3.2": {
+       "title": "Inner Products",
+       "page": 72
+      },
+      "3.3": {
+       "title": "Lengths and Distances",
+       "page": 75
+      },
+      "3.4": {
+       "title": "Angles and Orthogonality",
+       "page": 76
+      },
+      "3.5": {
+       "title": "Orthonormal Basis",
+       "page": 78
+      },
+      "3.6": {
+       "title": "Orthogonal Complement",
+       "page": 79
+      },
+      "3.7": {
+       "title": "Inner Product of Functions",
+       "page": 80
+      },
+      "3.8": {
+       "title": "Orthogonal Projections",
+       "page": 81
+      },
+      "3.9": {
+       "title": "Rotations",
+       "page": 91
+      }
+     }
+    },
+    "4": {
+     "title": "Matrix Decompositions",
+     "page": 98,
+     "sections": {
+      "4.1": {
+       "title": "Determinant and Trace",
+       "page": 99
+      },
+      "4.2": {
+       "title": "Eigenvalues and Eigenvectors",
+       "page": 105
+      },
+      "4.3": {
+       "title": "Cholesky Decomposition",
+       "page": 114
+      },
+      "4.4": {
+       "title": "Eigendecomposition and Diagonalization",
+       "page": 115
+      },
+      "4.5": {
+       "title": "Singular Value Decomposition",
+       "page": 119
+      },
+      "4.6": {
+       "title": "Matrix Approximation",
+       "page": 129
+      },
+      "4.7": {
+       "title": "Matrix Phylogeny",
+       "page": 134
+      }
+     }
+    },
+    "5": {
+     "title": "Vector Calculus",
+     "page": 139,
+     "sections": {
+      "5.1": {
+       "title": "Differentiation of Univariate Functions",
+       "page": 141
+      },
+      "5.2": {
+       "title": "Partial Differentiation and Gradients",
+       "page": 146
+      },
+      "5.3": {
+       "title": "Gradients of Vector-Valued Functions",
+       "page": 149
+      },
+      "5.4": {
+       "title": "Gradients of Matrices",
+       "page": 155
+      },
+      "5.5": {
+       "title": "Useful Identities for Computing Gradients",
+       "page": 158
+      },
+      "5.6": {
+       "title": "Backpropagation and Automatic Differentiation",
+       "page": 159
+      },
+      "5.7": {
+       "title": "Higher-Order Derivatives",
+       "page": 164
+      },
+      "5.8": {
+       "title": "Linearization and Multivariate Taylor Series",
+       "page": 165
+      }
+     }
+    },
+    "6": {
+     "title": "Probability and Distributions",
+     "page": 172,
+     "sections": {
+      "6.1": {
+       "title": "Construction of a Probability Space",
+       "page": 172
+      },
+      "6.2": {
+       "title": "Discrete and Continuous Probabilities",
+       "page": 178
+      },
+      "6.3": {
+       "title": "Sum Rule, Product Rule, and Bayes' Theorem",
+       "page": 183
+      },
+      "6.4": {
+       "title": "Summary Statistics and Independence",
+       "page": 186
+      },
+      "6.5": {
+       "title": "Gaussian Distribution",
+       "page": 197
+      },
+      "6.6": {
+       "title": "Conjugacy and the Exponential Family",
+       "page": 205
+      },
+      "6.7": {
+       "title": "Change of Variables/Inverse Transform",
+       "page": 214
+      }
+     }
+    },
+    "7": {
+     "title": "Continuous Optimization",
+     "page": 225,
+     "sections": {
+      "7.1": {
+       "title": "Optimization Using Gradient Descent",
+       "page": 227
+      },
+      "7.2": {
+       "title": "Constrained Optimization and Lagrange Multipliers",
+       "page": 233
+      },
+      "7.3": {
+       "title": "Convex Optimization",
+       "page": 236
+      }
+     }
+    },
+    "8": {
+     "title": "When Models Meet Data",
+     "page": 251
+    },
+    "9": {
+     "title": "Linear Regression",
+     "page": 289
+    },
+    "10": {
+     "title": "Dimensionality Reduction with Principal Component Analysis",
+     "page": 317
+    },
+    "11": {
+     "title": "Density Estimation with Gaussian Mixture Models",
+     "page": 348
+    },
+    "12": {
+     "title": "Classification with Support Vector Machines",
+     "page": 370
+    },
+    "_note": "Chapter and section titles with the page numbers PRINTED IN THE BOOK, read from the document's own table of contents and confirmed against the chapter opening pages."
+   },
+   "note": "Chapter list verified against the official companion site on 2026-11-21: Part I — 1 Introduction and Motivation, 2 Linear Algebra, 3 Analytic Geometry, 4 Matrix Decompositions, 5 Vector Calculus, 6 Probability and Distribution, 7 Continuous Optimization; Part II — 8 When Models Meet Data, 9 Linear Regression, 10 Dimensionality Reduction with PCA, 11 Density Estimation with Gaussian Mixture Models, 12 Classification with Support Vector Machines. Chapters are cited; section numbers are not, as the PDF was not on hand to confirm them."
+  },
+  "py-tutorial": {
+   "id": "py-tutorial",
+   "title": "The Python Tutorial",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/tutorial/",
+   "kind": "documentation",
+   "retrieved": "2026-11-11",
+   "edition": "Python 3.15.2 documentation, last updated 11 Nov 2026"
+  },
+  "py-controlflow": {
+   "id": "py-controlflow",
+   "title": "4. More Control Flow Tools",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-11",
+   "edition": "Python 3.15.2 documentation",
+   "structure": {
+    "_note": "Section numbers and anchors as printed on the page.",
+    "4.1": {
+     "title": "if Statements",
+     "anchor": "#if-statements"
+    },
+    "4.2": {
+     "title": "for Statements",
+     "anchor": "#for-statements"
+    },
+    "4.3": {
+     "title": "The range() Function",
+     "anchor": "#the-range-function"
+    },
+    "4.4": {
+     "title": "break and continue Statements",
+     "anchor": "#break-and-continue-statements"
+    },
+    "4.5": {
+     "title": "else Clauses on Loops",
+     "anchor": "#else-clauses-on-loops"
+    },
+    "4.6": {
+     "title": "pass Statements",
+     "anchor": "#pass-statements"
+    },
+    "4.7": {
+     "title": "match Statements",
+     "anchor": "#match-statements"
+    },
+    "4.8": {
+     "title": "Defining Functions",
+     "anchor": "#defining-functions"
+    },
+    "4.9": {
+     "title": "More on Defining Functions",
+     "anchor": "#more-on-defining-functions"
+    },
+    "4.10": {
+     "title": "Intermezzo: Coding Style",
+     "anchor": "#intermezzo-coding-style"
+    }
+   }
+  },
+  "py-datastructures": {
+   "id": "py-datastructures",
+   "title": "5. Data Structures",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-11",
+   "edition": "Python 3.15.2 documentation",
+   "structure": {
+    "5.1": {
+     "title": "More on Lists",
+     "anchor": "#more-on-lists"
+    },
+    "5.2": {
+     "title": "The del statement",
+     "anchor": "#the-del-statement"
+    },
+    "5.3": {
+     "title": "Tuples and Sequences",
+     "anchor": "#tuples-and-sequences"
+    },
+    "5.4": {
+     "title": "Sets",
+     "anchor": "#sets"
+    },
+    "5.5": {
+     "title": "Dictionaries",
+     "anchor": "#dictionaries"
+    },
+    "5.6": {
+     "title": "Looping Techniques",
+     "anchor": "#looping-techniques"
+    },
+    "5.7": {
+     "title": "More on Conditions",
+     "anchor": "#more-on-conditions"
+    },
+    "5.8": {
+     "title": "Comparing Sequences and Other Types",
+     "anchor": "#comparing-sequences-and-other-types"
+    }
+   }
+  },
+  "py-builtins": {
+   "id": "py-builtins",
+   "title": "Built-in functions",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/functions.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-11",
+   "edition": "Python 3.15.2 documentation",
+   "_note": "Entries are alphabetical and unnumbered. Cite a specific function by its anchor, e.g. #print."
+  },
+  "pep-8": {
+   "id": "pep-8",
+   "title": "PEP 8 – Style Guide for Python Code",
+   "org": "Guido van Rossum, Barry Warsaw and Alyssa Coghlan — Python Software Foundation",
+   "url": "https://peps.python.org/pep-0008/",
+   "kind": "organisation",
+   "retrieved": "2026-11-11",
+   "edition": "Status: Active. Type: Process. Created 05-Jul-2001.",
+   "structure": {
+    "_note": "Sections are unnumbered; anchors as printed on the page.",
+    "code-layout": {
+     "title": "Code Lay-out",
+     "anchor": "#code-lay-out"
+    },
+    "whitespace": {
+     "title": "Whitespace in Expressions and Statements",
+     "anchor": "#whitespace-in-expressions-and-statements"
+    },
+    "comments": {
+     "title": "Comments",
+     "anchor": "#comments"
+    },
+    "naming": {
+     "title": "Naming Conventions",
+     "anchor": "#naming-conventions"
+    },
+    "recommendations": {
+     "title": "Programming Recommendations",
+     "anchor": "#programming-recommendations"
+    }
+   }
+  },
+  "pg-tutorial": {
+   "id": "pg-tutorial",
+   "title": "PostgreSQL 17 Documentation — Chapter 2: The SQL Language",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/tutorial-sql.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "17",
+   "note": "Sections verified by opening each page: 2.5 Querying a Table (tutorial-select.html), 2.6 Joins Between Tables (tutorial-join.html), 2.7 Aggregate Functions (tutorial-agg.html)."
+  },
+  "pg-queries": {
+   "id": "pg-queries",
+   "title": "PostgreSQL 17 Documentation — Chapter 7: Queries",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/queries.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "17",
+   "note": "Sections verified by opening each page: 7.2 Table Expressions (queries-table-expressions.html), 7.8 WITH Queries (Common Table Expressions) (queries-with.html)."
+  },
+  "pg-select": {
+   "id": "pg-select",
+   "title": "PostgreSQL 17 Documentation — SELECT (command reference)",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/sql-select.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "17"
+  },
+  "pg-functions": {
+   "id": "pg-functions",
+   "title": "PostgreSQL 17 Documentation — 9.21. Aggregate Functions",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/functions-aggregate.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "17"
+  },
+  "sqlite-select": {
+   "id": "sqlite-select",
+   "title": "SQLite Documentation — SELECT",
+   "org": "SQLite Consortium",
+   "url": "https://www.sqlite.org/lang_select.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "note": "Cited only where SQLite's behaviour differs from PostgreSQL's. SQLite 3.50.4 is also the engine every example in this course was executed against."
+  },
+  "mysql-select": {
+   "id": "mysql-select",
+   "title": "MySQL 8.4 Reference Manual — 15.2.13 SELECT Statement",
+   "org": "Oracle Corporation",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/select.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "8.4"
+  },
+  "mysql-join": {
+   "id": "mysql-join",
+   "title": "MySQL 8.4 Reference Manual — 15.2.13.2 JOIN Clause",
+   "org": "Oracle Corporation",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/join.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "8.4"
+  },
+  "mysql-with": {
+   "id": "mysql-with",
+   "title": "MySQL 8.4 Reference Manual — 15.2.20 WITH (Common Table Expressions)",
+   "org": "Oracle Corporation",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/with.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "8.4"
+  },
+  "mysql-agg": {
+   "id": "mysql-agg",
+   "title": "MySQL 8.4 Reference Manual — 14.19.1 Aggregate Function Descriptions",
+   "org": "Oracle Corporation",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "8.4"
+  },
+  "pg-subquery": {
+   "id": "pg-subquery",
+   "title": "PostgreSQL 17 Documentation — 9.24. Subquery Expressions",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/functions-subquery.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-18",
+   "edition": "17"
+  },
+  "sqlbolt": {
+   "id": "sqlbolt",
+   "title": "SQLBolt — Interactive SQL Lessons and Exercises",
+   "org": "SQLBolt",
+   "url": "https://sqlbolt.com/",
+   "kind": "organisation",
+   "retrieved": "2026-11-18",
+   "note": "Cited as a supplementary interactive practice resource only, never as the authority for behaviour — the engine documentation is used for that."
+  },
+  "pandas-io": {
+   "id": "pandas-io",
+   "title": "pandas 3.1 User Guide — IO tools (text, CSV, HDF5, …)",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/io.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.1"
+  },
+  "pandas-missing": {
+   "id": "pandas-missing",
+   "title": "pandas 3.1 User Guide — Working with missing data",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.1"
+  },
+  "pandas-indexing": {
+   "id": "pandas-indexing",
+   "title": "pandas 3.1 User Guide — Indexing and selecting data",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/indexing.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.1"
+  },
+  "pandas-dupes": {
+   "id": "pandas-dupes",
+   "title": "pandas 3.1 User Guide — Duplicate Labels",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/duplicates.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.1"
+  },
+  "pandas-basics": {
+   "id": "pandas-basics",
+   "title": "pandas 3.1 User Guide — Essential basic functionality",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/basics.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.1"
+  },
+  "numpy-basics": {
+   "id": "numpy-basics",
+   "title": "NumPy v2.5 Manual — NumPy: the absolute basics for beginners",
+   "org": "NumPy Developers",
+   "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "2.5",
+   "note": "Used for array statistics in the ML track."
+  },
+  "airflow-dags": {
+   "id": "airflow-dags",
+   "title": "Apache Airflow 3.4.0 Documentation — Core Concepts: Dags",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.4.0"
+  },
+  "airflow-tasks": {
+   "id": "airflow-tasks",
+   "title": "Apache Airflow 3.4.0 Documentation — Core Concepts: Tasks",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.4.0"
+  },
+  "airflow-cron": {
+   "id": "airflow-cron",
+   "title": "Apache Airflow 3.4.0 Documentation — Cron & Time Intervals",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/cron.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "edition": "3.4.0"
+  },
+  "dbt-tests": {
+   "id": "dbt-tests",
+   "title": "dbt Developer Hub — Add data tests to your DAG",
+   "org": "dbt Labs",
+   "url": "https://docs.getdbt.com/docs/build/data-tests",
+   "kind": "documentation",
+   "retrieved": "2026-11-19",
+   "note": "The documented path /docs/build/tests redirects here; this is the URL the site resolves to."
+  },
+  "dbt-incremental": {
+   "id": "dbt-incremental",
+   "title": "dbt Developer Hub — Configure incremental models",
+   "org": "dbt Labs",
+   "url": "https://docs.getdbt.com/docs/build/incremental-models",
+   "kind": "documentation",
+   "retrieved": "2026-11-21"
+  },
+  "pg-isolation": {
+   "id": "pg-isolation",
+   "title": "PostgreSQL 17 Documentation — 13.2. Transaction Isolation",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/transaction-iso.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-21",
+   "edition": "17"
+  },
+  "airflow-dagrun": {
+   "id": "airflow-dagrun",
+   "title": "Apache Airflow 3.4.0 Documentation — Core Concepts: Dag Runs",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-21",
+   "edition": "3.4.0"
+  },
+  "openintro-ims": {
+   "id": "openintro-ims",
+   "title": "Introduction to Modern Statistics (2nd edition)",
+   "org": "Mine Cetinkaya-Rundel and Johanna Hardin — OpenIntro",
+   "url": "https://openintro-ims.netlify.app/",
+   "kind": "academic",
+   "retrieved": "2026-11-21",
+   "edition": "2e"
+  },
+  "isl": {
+   "id": "isl",
+   "title": "An Introduction to Statistical Learning",
+   "org": "James, Witten, Hastie and Tibshirani",
+   "url": "https://www.statlearning.com/",
+   "kind": "academic",
+   "retrieved": "2026-11-21",
+   "note": "Available free from the authors in R and Python editions."
+  },
+  "scipy-stats": {
+   "id": "scipy-stats",
+   "title": "Statistical functions (scipy.stats) - SciPy v1.18.0 Manual",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-21",
+   "version": "1.18.0"
+  },
+  "scipy-bootstrap": {
+   "id": "scipy-bootstrap",
+   "title": "scipy.stats.bootstrap - SciPy v1.18.0 Manual",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-21",
+   "version": "1.18.0"
+  },
+  "sklearn-linear": {
+   "id": "sklearn-linear",
+   "title": "1.1. Linear Models — scikit-learn 1.9.1 documentation",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-28",
+   "version": "1.9.1"
+  },
+  "sklearn-metrics": {
+   "id": "sklearn-metrics",
+   "title": "3.4. Metrics and scoring: quantifying the quality of predictions — scikit-learn 1.9.1 documentation",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-28",
+   "version": "1.9.1"
+  },
+  "sklearn-tree": {
+   "id": "sklearn-tree",
+   "title": "1.10. Decision Trees — scikit-learn 1.9.1 documentation",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/tree.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-28",
+   "version": "1.9.1"
+  },
+  "sklearn-cv": {
+   "id": "sklearn-cv",
+   "title": "3.1. Cross-validation: evaluating estimator performance — scikit-learn 1.9.1 documentation",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-28",
+   "version": "1.9.1"
+  },
+  "sklearn-pitfalls": {
+   "id": "sklearn-pitfalls",
+   "title": "12. Common pitfalls and recommended practices — scikit-learn 1.9.1 documentation",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+   "kind": "documentation",
+   "retrieved": "2026-11-28",
+   "version": "1.9.1"
+  }
+ }
+}

@@ -3,16 +3,16 @@ import { BrandMark } from '@/components/ui/BrandMark';
 
 /* The X keeps the original DEMLX treatment: outlined, hollow interior,
    never a solid glyph. It is drawn rather than typed so it survives any
-   font stack. */
-function WordmarkX() {
+   font stack. The geometry is exported so the opening transition draws
+   exactly this X, never an approximation of it. */
+export const X_VIEWBOX = '0 0 100 120';
+export const X_PATH = 'M0 0h30l20 34.3L70 0h30L65 60l35 60H70l-20-34.3L30 120H0l35-60z';
+export const X_STROKE = 10;
+
+export function WordmarkX({ className = 'wx' }: { className?: string }) {
   return (
-    <svg className="wx" viewBox="0 0 100 120" fill="none" aria-hidden="true" focusable="false">
-      <path
-        d="M0 0h30l20 34.3L70 0h30L65 60l35 60H70l-20-34.3L30 120H0l35-60z"
-        stroke="currentColor"
-        strokeWidth="10"
-        strokeLinejoin="round"
-      />
+    <svg className={className} viewBox={X_VIEWBOX} fill="none" aria-hidden="true" focusable="false">
+      <path d={X_PATH} stroke="currentColor" strokeWidth={X_STROKE} strokeLinejoin="round" />
     </svg>
   );
 }

@@ -2,32 +2,38 @@ import { Link } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LinkButton } from '@/components/ui/Button';
+import { useCopy, useLocale } from '@/hooks/useLocale';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useSession } from '@/hooks/useSession';
+import { isRtl } from '@/services/locale';
 
 /** Nothing at this address. */
 export default function NotFound() {
-  usePageTitle('Page not found');
+  const t = useCopy().lost;
+  const dir = isRtl(useLocale()) ? 'rtl' : 'ltr';
+  usePageTitle(t.title);
   const session = useSession();
 
   return (
     <div className="auth">
-      <Link className="btn-back" to="/">Back to home</Link>
+      <Link className="btn-back" to="/" dir={dir}>{t.back}</Link>
       <div className="wrap" style={{ maxWidth: 560 }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 26 }}>
           <Brand to="/" />
         </div>
-        <EmptyState
-          icon="info"
-          title="There is nothing at this address."
-          action={
-            <LinkButton to={session ? '/path' : '/'}>
-              {session ? 'Back to the path' : 'Back to home'}
-            </LinkButton>
-          }
-        >
-          The link may be out of date. Everything published is reachable from the path and the course library.
-        </EmptyState>
+        <div dir={dir}>
+          <EmptyState
+            icon="info"
+            title={t.title}
+            action={
+              <LinkButton to={session ? '/path' : '/'}>
+                {session ? t.path : t.back}
+              </LinkButton>
+            }
+          >
+            {t.body}
+          </EmptyState>
+        </div>
       </div>
     </div>
   );

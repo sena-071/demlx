@@ -18,8 +18,10 @@ function AchievementCard({ name, min, xp, current }: {
 
   return (
     <article className={`achv ${state}`}>
+      {/* every rank wears its own emblem, reached or not. Locked is said
+          by the dimming and by the XP still to go, not by a padlock. */}
       <span className="achv-glyph">
-        <Icon name={unlocked ? meta.icon : 'lock'} />
+        <Icon name={meta.icon} />
       </span>
       <b>{name}</b>
       <span className="achv-xp">{min.toLocaleString('en-GB')} XP</span>

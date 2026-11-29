@@ -62,3 +62,87 @@
   .tabs{gap:18px;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
 }
+
+/* ============================================================
+   language
+   The switcher, and the handful of places that assume a direction.
+   Most of the layout is flexbox and logical-ish, so it mirrors on its
+   own once dir="rtl" is set; what follows is the remainder.
+   ============================================================ */
+/* the language picker: the product Select, shrunk to a pill in the bar.
+   The trigger carries a globe and the short code; the panel still lists
+   each language by its own full name. */
+.lang-sel{flex:none}
+.lang-sel .sel-trigger{height:29px;gap:6px;min-width:0;padding:0 8px;border-radius:999px;
+  font:600 11px/1 var(--mono);letter-spacing:.03em;background:var(--surface-2)}
+.lang-sel .sel-value{white-space:nowrap;text-align:center}
+.lang-sel .lang-glyph{font-size:12px;color:var(--ink-3);flex:none;
+  transition:color var(--t-fast) var(--ease)}
+.lang-sel .sel-trigger:hover .lang-glyph{color:var(--ink-2)}
+.lang-sel .sel-caret .ic{font-size:9px}
+.lang-sel .sel-panel{min-width:160px}
+
+/* ---------- right to left ---------- */
+/* Arabic is cursive: its letters join, so the small-label treatment that
+   suits Latin - the mono face, the tracking, the uppercasing - pulls the
+   glyphs apart and has to come off. Everything else about the layout is
+   unchanged, so the sections read in the same order as the English. */
+[dir="rtl"] .spec,[dir="rtl"] .num,[dir="rtl"] .eyebrow,[dir="rtl"] .rule-v,
+[dir="rtl"] .stat .k,[dir="rtl"] .foot-cols h4,[dir="rtl"] .foot-bottom,
+[dir="rtl"] .about-facts b,[dir="rtl"] .qz-n,[dir="rtl"] .step-index,
+[dir="rtl"] .route-card .stage,[dir="rtl"] .notif-when{
+  font-family:var(--sans);letter-spacing:normal;text-transform:none}
+/* numerals and brand names stay Latin wherever they appear */
+[dir="rtl"] .track-mark,[dir="rtl"] .flow-step h4{letter-spacing:normal}
+/* The wordmark is a name, not a sentence: it keeps its own direction. */
+[dir="rtl"] .brand,[dir="rtl"] .wordmark{direction:ltr}
+/* Only the public site is translated, so the product and the auth screens
+   stay left to right even while the chosen language is Arabic. */
+[dir="rtl"] .sidebar,[dir="rtl"] .main,[dir="rtl"] .auth{direction:ltr}
+/* ...except the sign-in form, which is translated and sets its own */
+[dir="rtl"] .auth-card [dir="rtl"]{direction:rtl}
+/* Arabic reads better a touch larger, and its glyphs need more leading. */
+[dir="rtl"] body{font-feature-settings:normal}
+[dir="rtl"] .lead,[dir="rtl"] .about-text p,[dir="rtl"] .pillar p,
+[dir="rtl"] .flow-step p,[dir="rtl"] .offer-card p,[dir="rtl"] .about-facts span{line-height:1.9}
+
+/* anything that was pinned to a physical edge has to swap */
+[dir="rtl"] .about-facts li{padding:15px 18px 15px 0}
+[dir="rtl"] .about-facts li::before{left:auto;right:0}
+[dir="rtl"] .about-facts li:hover{padding-right:23px;padding-left:0}
+[dir="rtl"] .flow-top::before,[dir="rtl"] .flow-top::after{transform-origin:right}
+[dir="rtl"] .homelinks a::after{transform-origin:right}
+[dir="rtl"] .btn .arr{transform:scaleX(-1)}
+[dir="rtl"] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}
+[dir="rtl"] .foot-cols a:hover{transform:translateX(-3px)}
+[dir="rtl"] .steps{border-left:0;border-right:2px solid var(--red)}
+
+/* the logo is never the thing that gives way when the bar is tight */
+.homebar .brand{flex:none}
+.lang-in-menu{display:none}
+
+@media (max-width:860px){
+  /* the bar keeps the theme toggle and sign in; language moves inside */
+  .homeacts .lang-sel{display:none}
+  .lang-in-menu{display:block;align-self:flex-start;margin-top:8px}
+}
+
+/* the route rail leans its cards away from the centre; in Arabic the two
+   sides swap, so the sign of the lean swaps with them */
+[dir="rtl"] .route-step{--away:1}
+
+/* ...and the mirrored half of that spacer */
+[dir="rtl"] .homebar .brand{margin-right:0;margin-left:auto}
+
+/* the way back points toward the start of the line, whichever side that is */
+[dir="rtl"].btn-back .arr-back{transform:scaleX(-1)}
+
+/* notification rows: the corner the dismiss sits in, and the chip gap */
+[dir="rtl"] .nrow-hit{padding:14px 16px 14px 38px}
+[dir="rtl"] .ngroup .nrow-hit{padding-right:2px;padding-left:40px}
+[dir="rtl"] .nrow-x{right:auto;left:10px}
+[dir="rtl"] .ngroup .nrow-x{left:2px}
+[dir="rtl"] .chip-new,[dir="rtl"] .chip-kind,[dir="rtl"] .chip-todo{margin-right:0;margin-left:7px}
+[dir="rtl"] .nrow-act .ic{transform:scaleX(-1)}
+[dir="rtl"] .nrow:hover .nrow-act .ic{transform:scaleX(-1) translateX(3px)}
+[dir="rtl"] .pushcard-glyph{grid-row:1/span 2}

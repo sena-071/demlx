@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -72,12 +72,19 @@ function TrackCertificate({ library, trackName, learner, onName }: {
   const t = trackProgress(profile, library, trackName);
   const earned = t.count > 0 && t.complete === t.count;
 
-  const fields: CertificateFields = {
+  /* The canvas repaints whenever this object's identity changes, and a
+     plain literal is a new object on every render - with a fresh
+     new Date() inside it, so it could never be compared equal either.
+     Held steady, the certificate is drawn when something on it actually
+     changes: the name as it is typed, or the track's contents. */
+  const issued = useMemo(() => fullDate(new Date().toISOString()), []);
+  const summary = useMemo(() => trackSummary(library, trackName), [library, trackName]);
+  const fields: CertificateFields = useMemo(() => ({
     name: learner.trim() || 'Your name',
     track: trackName,
-    summary: trackSummary(library, trackName),
-    date: fullDate(new Date().toISOString()),
-  };
+    summary,
+    date: issued,
+  }), [learner, trackName, summary, issued]);
 
   const print = () => {
     document.body.dataset.printing = 'on';

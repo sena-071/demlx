@@ -5,6 +5,8 @@ import { Field, FormAlert, PasswordField } from '@/components/ui/Field';
 import { Icon } from '@/components/ui/Icon';
 import { useToast } from '@/app/ToastProvider';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { useCopy, useLocale } from '@/hooks/useLocale';
+import { isRtl } from '@/services/locale';
 import { isEmail } from '@/lib/format';
 import { session } from '@/services/session';
 
@@ -22,6 +24,8 @@ function safeNext(raw: string | null): string {
  * shell can appear. Real auth arrives with the backend.
  */
 export default function SignIn() {
+  const t = useCopy().auth;
+  const dir = isRtl(useLocale()) ? 'rtl' : 'ltr';
   usePageTitle('Sign in');
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -50,17 +54,15 @@ export default function SignIn() {
   };
 
   return (
-    <>
-      <h1>Welcome back</h1>
-      <p className="lead auth-lead">Sign in to continue.</p>
+    <div dir={dir}>
+      <h1>{t.head}</h1>
+      <p className="lead auth-lead">{t.lead}</p>
 
       <form className="mt-l" noValidate onSubmit={submit}>
-        <FormAlert show={alert} title="That did not work.">
-          Check the email and password and try again.
-        </FormAlert>
+        <FormAlert show={alert} title={t.badTitle}>{t.badBody}</FormAlert>
 
         <Field
-          label="Email"
+          label={t.email}
           icon="mail"
           id="email"
           type="email"
@@ -69,13 +71,13 @@ export default function SignIn() {
           required
           value={email}
           showError={errors.email}
-          error="Enter a valid email address."
+          error={t.badEmail}
           onChange={e => { setEmail(e.target.value); if (errors.email) setErrors(x => ({ ...x, email: false })); }}
           onBlur={() => { if (email.trim()) setErrors(x => ({ ...x, email: !isEmail(email) })); }}
         />
 
         <PasswordField
-          label="Password"
+          label={t.password}
           id="password"
           autoComplete="current-password"
           required
@@ -85,7 +87,7 @@ export default function SignIn() {
           onToggle={() => setShown(v => !v)}
           onChange={value => { setPassword(value); if (errors.password) setErrors(x => ({ ...x, password: false })); }}
           showError={errors.password}
-          error="Passwords are at least 8 characters."
+          error={t.badPassword}
           trailing={
             <button
               className="btn btn-link"
@@ -93,31 +95,31 @@ export default function SignIn() {
               type="button"
               onClick={() => toast('Password reset arrives with the backend phase', 'info')}
             >
-              Forgot password?
+              {t.forgot}
             </button>
           }
         />
 
         <label className="check mt-m">
           <input type="checkbox" defaultChecked />
-          <span>Keep me signed in on this device</span>
+          <span>{t.keep}</span>
         </label>
 
-        <Button className="mt-l" type="submit" block loading={busy}>Sign in</Button>
+        <Button className="mt-l" type="submit" block loading={busy}>{t.submit}</Button>
 
-        <div className="auth-sep">or</div>
+        <div className="auth-sep">{t.or}</div>
         <Button
           variant="ghost"
           block
           onClick={() => toast('Google sign-in is wired up in the backend phase', 'info')}
         >
-          <Icon name="google" /> Continue with Google
+          <Icon name="google" /> {t.google}
         </Button>
 
         <p className="small muted mt-l" style={{ textAlign: 'center' }}>
-          New here? <Link className="btn btn-link" to="/register">Create an account</Link>
+          {t.newHere} <Link className="btn btn-link" to="/register">{t.create}</Link>
         </p>
       </form>
-    </>
+    </div>
   );
 }

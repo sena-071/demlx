@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
+import { useCopy } from '@/hooks/useLocale';
 
 const STEPS = [
   { title: 'Read', copy: 'A short explanation in plain words, with the idea stated before the syntax.' },
@@ -11,6 +12,7 @@ const STEPS = [
 
 /** The four moves of every lesson. The nodes light in sequence on arrival. */
 export function LessonFlow() {
+  const t = useCopy();
   const ref = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(0);
 
@@ -33,36 +35,27 @@ export function LessonFlow() {
     <section className="section-tight">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2>Every lesson has the same shape, so you always know where you are.</h2>
+          <h2>{t.flow.head}</h2>
         </Reveal>
 
         <div className="flow" id="flow" ref={ref}>
-          {STEPS.map((step, i) => (
-            <div className={`flow-step${i < lit ? ' lit' : ''}`} key={step.title}>
-              <span className="node" aria-hidden="true" />
-              <h4>{step.title}</h4>
-              <p>{step.copy}</p>
+          {t.flow.steps.map((step, i) => (
+            <div className={`flow-step${i < lit ? ' lit' : ''}`} key={step.t}>
+              <div className="flow-top">
+                <h4>{step.t}</h4>
+              </div>
+              <p>{step.p}</p>
             </div>
           ))}
         </div>
 
         <Reveal className="offer">
-          <div className="offer-card">
-            <Icon name="path" />
-            <div><h4>A single path</h4><p>Course order decided for you, with your position saved as you go.</p></div>
-          </div>
-          <div className="offer-card">
-            <Icon name="code" />
-            <div><h4>Exercises that check themselves</h4><p>Starter code, a hint when you want one, and the expected output to match.</p></div>
-          </div>
-          <div className="offer-card">
-            <Icon name="assessment" />
-            <div><h4>Track assessments</h4><p>Questions pulled from a whole track, so nothing is memorised in order.</p></div>
-          </div>
-          <div className="offer-card">
-            <Icon name="users" />
-            <div><h4>A community</h4><p>Challenges, a monthly leaderboard, and people working through the same stage.</p></div>
-          </div>
+          {t.flow.offer.map((card, i) => (
+            <div className="offer-card" key={card.t}>
+              <Icon name={(['path', 'code', 'assessment', 'users'] as const)[i]} />
+              <div><h4>{card.t}</h4><p>{card.p}</p></div>
+            </div>
+          ))}
         </Reveal>
       </div>
     </section>

@@ -2,29 +2,25 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
 import { Icon } from '@/components/ui/Icon';
+import { LocaleSwitch } from './LocaleSwitch';
 import { ThemeToggle } from './ThemeToggle';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useCopy } from '@/hooks/useLocale';
 
-const SECTIONS = [
-  { id: 'route', label: 'Route' },
-  { id: 'sponsors', label: 'Sponsors' },
-  { id: 'faq', label: 'FAQ' },
-  { id: 'contact', label: 'Contact' },
-];
+const SECTION_IDS = ['route', 'sponsors', 'faq', 'contact'] as const;
 
 /**
  * The public bar. Links jump to sections of the home page and mark
  * themselves as you scroll past; on phones they collapse into a panel.
  */
 export function HomeNavbar() {
+  const t = useCopy();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
-  const progressRef = useScrollProgress();
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
-    const targets = SECTIONS
-      .map(s => document.getElementById(s.id))
+    const targets = SECTION_IDS
+      .map(id => document.getElementById(id))
       .filter((n): n is HTMLElement => Boolean(n));
     if (!targets.length) return;
 
@@ -46,21 +42,24 @@ export function HomeNavbar() {
       <Brand to="/" />
 
       <nav className={`homelinks${open ? ' open' : ''}`} id="homelinks" aria-label="Main">
-        {SECTIONS.map(section => (
+        {SECTION_IDS.map(id => (
           <a
-            key={section.id}
-            href={`#${section.id}`}
-            className={active === section.id ? 'on' : undefined}
-            onClick={e => { e.preventDefault(); jump(section.id); }}
+            key={id}
+            href={`#${id}`}
+            className={active === id ? 'on' : undefined}
+            onClick={e => { e.preventDefault(); jump(id); }}
           >
-            {section.label}
+            {t.nav[id]}
           </a>
         ))}
+        {/* on phones the bar has no room for it, so it rides in the panel */}
+        <LocaleSwitch className="lang-in-menu" />
       </nav>
 
       <div className="homeacts">
+        <LocaleSwitch />
         <ThemeToggle />
-        <Link className="signin" id="home-cta" to="/login">Sign in</Link>
+        <Link className="signin" id="home-cta" to="/login">{t.nav.signIn}</Link>
         <button
           className="icon-btn homebar-toggle"
           id="homebar-toggle"
@@ -74,7 +73,6 @@ export function HomeNavbar() {
         </button>
       </div>
 
-      <span className="progress-line" aria-hidden="true" ref={progressRef} />
     </header>
   );
 }

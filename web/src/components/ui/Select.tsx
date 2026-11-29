@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Icon } from '@/components/ui/Icon';
 
 export interface SelectOption<T extends string> {
@@ -16,13 +17,19 @@ export interface SelectOption<T extends string> {
  * arrows and Home/End move, Enter picks, Escape closes, focus comes back
  * to the trigger, and a click anywhere else dismisses it.
  */
-export function Select<T extends string>({ options, value, onChange, label, id }: {
+export function Select<T extends string>({
+  options, value, onChange, label, id, leading, triggerLabel,
+}: {
   options: SelectOption<T>[];
   value: T;
   onChange: (value: T) => void;
   /** names the control for screen readers */
   label: string;
   id?: string;
+  /** something to sit before the value, e.g. a glyph */
+  leading?: ReactNode;
+  /** a shorter face for the trigger; the panel still shows full labels */
+  triggerLabel?: string;
 }) {
   const auto = useId();
   const listId = id ?? `sel-${auto}`;
@@ -123,7 +130,8 @@ export function Select<T extends string>({ options, value, onChange, label, id }
           }
         }}
       >
-        <span className="sel-value">{current?.label}</span>
+        {leading}
+        <span className="sel-value">{triggerLabel ?? current?.label}</span>
         <span className="sel-caret"><Icon name="chevron" /></span>
       </button>
 

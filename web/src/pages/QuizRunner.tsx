@@ -198,6 +198,10 @@ export default function QuizRunner({ mode = 'quiz' }: { mode?: 'quiz' | 'assessm
   const question = quiz.questions[step];
   const chosen = answers[step] ?? null;
   const [head, ...rest] = question.q.split('\n');
+  /* older questions embed their snippet after a newline inside `q`;
+     newer ones carry it in `code`, which is the shape the brief asks for */
+  const snippet = question.code ?? (rest.length ? rest.join('\n') : '');
+  const snippetLang = question.lang ?? 'python';
 
   return (
     <div className="wrap" style={{ paddingTop: 34, paddingBottom: 64 }}>
@@ -221,17 +225,23 @@ export default function QuizRunner({ mode = 'quiz' }: { mode?: 'quiz' | 'assessm
 
         <div className="card question mt-l">
           <div className="qtext">{head}</div>
-          {rest.length ? (
+          {snippet ? (
             <pre
               className="code"
               style={{ marginTop: 14, padding: '14px 16px', font: '400 13.2px/1.7 var(--mono)', overflowX: 'auto' }}
-              dangerouslySetInnerHTML={{ __html: highlight(rest.join('\n'), 'python') }}
+              dangerouslySetInnerHTML={{ __html: highlight(snippet, snippetLang) }}
             />
           ) : null}
 
           <div className="options">
             {question.choices.map((choice, i) => {
-              const state = chosen === null ? '' : i === question.correct ? ' correct' : i === chosen ? ' wrong' : '';
+              /* once answered: the right one is always revealed, the learner's
+                 wrong pick is marked, and the rest simply fade */
+              const state = chosen === null
+                ? ''
+                : i === question.correct ? ' correct'
+                : i === chosen ? ' wrong'
+                : ' spent';
               return (
                 <button
                   key={i}
@@ -243,14 +253,23 @@ export default function QuizRunner({ mode = 'quiz' }: { mode?: 'quiz' | 'assessm
                 >
                   <span className="key">{LETTERS[i]}</span>
                   <span>{choice}</span>
+                  {chosen !== null && i === question.correct ? (
+                    <span className="opt-mark" aria-label="correct answer"><Icon name="ok" /></span>
+                  ) : null}
+                  {chosen !== null && i === chosen && i !== question.correct ? (
+                    <span className="opt-mark" aria-label="your answer, incorrect"><Icon name="close" /></span>
+                  ) : null}
                 </button>
               );
             })}
           </div>
 
           {chosen !== null ? (
-            <div className="explain">
-              <b>{chosen === question.correct ? 'correct' : 'not quite'}</b>
+            <div className={`explain${chosen === question.correct ? ' is-correct' : ''}`}>
+              <b>
+                <Icon name={chosen === question.correct ? 'ok' : 'alert'} />
+                {chosen === question.correct ? 'correct' : 'not quite'}
+              </b>
               <span>{question.explanation}</span>
             </div>
           ) : null}

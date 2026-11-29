@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Badge, Chip, LevelMeter } from '@/components/ui/Badge';
+import { Badge, LevelMeter } from '@/components/ui/Badge';
 import { Button, LinkButton } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -31,7 +31,8 @@ function ModuleBlock({ module, index, profile, openByDefault, currentId }: {
   const done = module.lessons.filter(i =>
     i.type === 'quiz' ? Boolean(profile.quizzes[i.id]) : Boolean(profile.lessons[i.id])).length;
   const total = module.lessons.length;
-  const complete = done === total;
+  /* a module with nothing in it is not a finished module */
+  const complete = total > 0 && done === total;
   const state = complete ? 'done' : done ? 'current' : 'todo';
 
   return (
@@ -43,13 +44,15 @@ function ModuleBlock({ module, index, profile, openByDefault, currentId }: {
         aria-controls={`mod-${module.id}`}
         onClick={() => setOpen(v => !v)}
       >
-        <span className="mod-n" aria-hidden="true">
-          {complete ? <Icon name="check" /> : pad2(index + 1)}
-        </span>
-
         <span className="mod-id">
+          <span className="mod-eyebrow">
+            <span className="mod-n">
+              {complete ? <><Icon name="check" />complete</> : `module ${pad2(index + 1)}`}
+            </span>
+            <span className="mod-sep" aria-hidden="true">·</span>
+            <span>{total} {total === 1 ? 'item' : 'items'}</span>
+          </span>
           <span className="mod-title">{module.title}</span>
-          <span className="spec mod-meta">{total} {total === 1 ? 'item' : 'items'}</span>
         </span>
 
         <span className="mod-gauge">
@@ -61,21 +64,36 @@ function ModuleBlock({ module, index, profile, openByDefault, currentId }: {
       </button>
 
       <div className="module-body" id={`mod-${module.id}`} hidden={!open}>
-        {module.lessons.map(item => {
+        {module.lessons.map((item, n) => {
           const isQuiz = item.type === 'quiz';
           const result = isQuiz ? profile.quizzes[item.id] : null;
           const itemDone = isQuiz ? Boolean(result) : Boolean(profile.lessons[item.id]);
-          const classes = `item${itemDone ? ' done' : ''}${currentId === item.id ? ' current' : ''}`;
+          /* "Assessment" means the track-level assessment on /assessments —
+             longer, drawn from every module. What closes a module here is a
+             quiz, so it says quiz. */
+          const kind = isQuiz ? 'quiz' : 'lesson';
+          const classes = `item is-${kind}${itemDone ? ' done' : ''}`
+            + (currentId === item.id ? ' current' : '');
 
           return (
             <Link key={item.id} className={classes} to={isQuiz ? `/quizzes/${item.id}` : `/lessons/${item.id}`}>
-              <span className="state" aria-hidden="true"><Icon name="check" /></span>
-              <span className="item-kind" aria-hidden="true">
+              <span className="item-n" aria-hidden="true">
+                {itemDone ? <Icon name="check" /> : pad2(n + 1)}
+              </span>
+
+              <span className="item-glyph" aria-hidden="true">
                 <Icon name={isQuiz ? 'quiz' : 'book'} />
               </span>
-              <span className="item-title">{item.title}</span>
+
+              <span className="item-id">
+                <span className="item-title">{item.title}</span>
+                <span className="item-kind-label">{kind}</span>
+              </span>
+
               {currentId === item.id ? <Badge tone="red">up next</Badge> : null}
-              {result ? <span className="kind">{result.pct}%</span> : null}
+              {result ? <span className="item-score">{result.pct}%</span> : null}
+
+              <span className="item-go" aria-hidden="true"><Icon name="chevronR" /></span>
             </Link>
           );
         })}
@@ -193,46 +211,21 @@ export default function CourseDetail() {
       </header>
 
       <div className="course-layout">
-        <div>
-          <div className="row-between" style={{ marginBottom: 16 }}>
-            <h2 className="with-glyph"><Icon name="courses" />Curriculum</h2>
-            <span className="spec">{p.done} of {p.total} complete</span>
-          </div>
-
-          {curriculum.map((module, i) => (
-            <ModuleBlock
-              key={module.id}
-              module={module}
-              index={i}
-              profile={profile}
-              openByDefault={next ? module.id === next.module : i === 0}
-              currentId={next?.id}
-            />
-          ))}
+        <div className="row-between" style={{ marginBottom: 16 }}>
+          <h2 className="with-glyph"><Icon name="courses" />Curriculum</h2>
+          <span className="spec">{p.done} of {p.total} complete</span>
         </div>
 
-        <aside className="course-aside">
-          <Card className="aside-card">
-            <h3 className="with-glyph"><Icon name="target" />What you&apos;ll be able to do</h3>
-            <ul className="checklist mt-m">
-              {(course.learn ?? []).map((line, i) => (
-                <li key={i}><span className="ic"><Icon name="check" /></span><span>{line}</span></li>
-              ))}
-            </ul>
-          </Card>
-
-          <Card className="aside-card">
-            <h3 className="with-glyph"><Icon name="spark" />Skills you build</h3>
-            <div className="chip-set mt-m">
-              {(course.skills ?? []).map(s => <Chip key={s}>{s}</Chip>)}
-            </div>
-
-            <h4 className="aside-sub">Tools you use</h4>
-            <div className="chip-set mt-s">
-              {(course.tools ?? []).map(s => <Chip key={s}>{s}</Chip>)}
-            </div>
-          </Card>
-        </aside>
+        {curriculum.map((module, i) => (
+          <ModuleBlock
+            key={module.id}
+            module={module}
+            index={i}
+            profile={profile}
+            openByDefault={next ? module.id === next.module : i === 0}
+            currentId={next?.id}
+          />
+        ))}
       </div>
     </div>
   );

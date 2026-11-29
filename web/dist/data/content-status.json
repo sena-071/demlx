@@ -1,0 +1,505 @@
+{
+ "_comment": "Content build tracker. One entry per module. A module may only be marked 'done' when every gate below passes. Written by hand as each pass completes; read by scripts/check-content.mjs.",
+ "_gates": [
+  "every lesson has objectives, prerequisites and references",
+  "every reference resolves to an entry in sources.json (danglingCitations === 0)",
+  "lesson word count >= 1200 (Beginner) / 1800 (Intermediate) / 2000 (Advanced)",
+  "every lesson has at least one code example and one exercise",
+  "every question has a non-empty explanation",
+  "module quiz exists with at least 3 distinct question formats"
+ ],
+ "_order": "Dependency order, chosen 2026-11-11: Python -> SQL -> pandas -> pipelines -> production, then Statistics -> Core ML -> Training -> Models in production.",
+ "modules": {
+  "python-foundations/m1": {
+   "title": "Python Basics",
+   "lessons": [
+    "l1",
+    "l2",
+    "l3",
+    "l4"
+   ],
+   "status": "done",
+   "words_before": 780,
+   "words_after": 5090,
+   "pass": 1,
+   "completed": "2026-11-11",
+   "quizzes": [
+    "pf-m1-assess"
+   ],
+   "questions": 16,
+   "sources": [
+    "py-tutorial",
+    "py-builtins",
+    "py-controlflow",
+    "pep-8"
+   ],
+   "gates": "all pass",
+   "exercises_guided": 4,
+   "exercises_independent": 2,
+   "code_verified": "2026-11-18: every snippet executed on CPython; every exercise solution executed and its output compared with the stated expected_output"
+  },
+  "python-foundations/m2": {
+   "title": "Control Flow",
+   "lessons": [
+    "l5",
+    "l6",
+    "l7",
+    "l8"
+   ],
+   "status": "done",
+   "words_before": 569,
+   "words_after": 5026,
+   "pass": 2,
+   "completed": "2026-11-11",
+   "quizzes": [
+    "pf-m2-assess"
+   ],
+   "questions": 23,
+   "sources": [
+    "py-controlflow",
+    "py-tutorial",
+    "py-builtins",
+    "py-datastructures",
+    "pep-8"
+   ],
+   "gates": "all pass",
+   "note": "The pre-existing q1 'Module Quiz: Control Flow' was kept and promoted to pf-m2-assess, with 5 varied-format questions added.",
+   "exercises_guided": 4,
+   "exercises_independent": 2,
+   "code_verified": "2026-11-18: every snippet executed on CPython; every exercise solution executed and its output compared with the stated expected_output"
+  },
+  "python-foundations/m3": {
+   "title": "Functions",
+   "lessons": [
+    "l9",
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "status": "done",
+   "words_before": 551,
+   "words_after": 4961,
+   "pass": 3,
+   "completed": "2026-11-18",
+   "quizzes": [
+    "pf-m3-assess"
+   ],
+   "questions": 16,
+   "sources": [
+    "py-controlflow",
+    "pep-8",
+    "py-tutorial",
+    "py-builtins"
+   ],
+   "gates": "all pass",
+   "exercises_guided": 8,
+   "exercises_independent": 2,
+   "code_verified": "2026-11-18: every snippet executed on CPython; every exercise solution executed and its output compared with the stated expected_output"
+  },
+  "python-foundations/m4": {
+   "title": "Data Structures",
+   "lessons": [
+    "l13",
+    "l14",
+    "l15",
+    "l16"
+   ],
+   "status": "done",
+   "words_before": 479,
+   "words_after": 4969,
+   "pass": 4,
+   "completed": "2026-11-18",
+   "quizzes": [
+    "pf-m4-assess"
+   ],
+   "questions": 16,
+   "sources": [
+    "py-datastructures",
+    "py-builtins",
+    "py-tutorial"
+   ],
+   "gates": "all pass",
+   "note": "First module written with two exercises per lesson instead of one. Code examples are reviewed by reading, not executed; that limitation applies to m1-m4 alike.",
+   "exercises_guided": 8,
+   "exercises_independent": 2,
+   "code_verified": "2026-11-18: every snippet executed on CPython; every exercise solution executed and its output compared with the stated expected_output"
+  },
+  "python-foundations/m5": {
+   "title": "Python for Data Engineering",
+   "lessons": [
+    "l17",
+    "l18",
+    "l19",
+    "l20"
+   ],
+   "status": "done",
+   "words_before": 651,
+   "words_after": 4885,
+   "pass": 5,
+   "completed": "2026-11-18",
+   "quizzes": [
+    "pf-m5-assess",
+    "q2"
+   ],
+   "questions": 32,
+   "exercises_guided": 8,
+   "exercises_independent": 2,
+   "sources": [
+    "py-tutorial",
+    "py-builtins",
+    "pep-8",
+    "py-datastructures",
+    "py-controlflow"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-18: verified by executing the lesson's own setup block in a clean directory, then running every snippet and exercise solution against the files it produced. 1 defect found and fixed (a miscounted character length).",
+   "note": "The existing course-wide 'Final Quiz' (q2) was kept and upgraded in place — a type, difficulty, explanation and citation added to all 16 questions, embedded code moved into the code field, and the legacy quiz.php url dropped. No question was reworded."
+  },
+  "data-cleaning-pandas": {
+   "status": "todo",
+   "modules": 3,
+   "lessons": 9,
+   "research": "pandas / NumPy docs not yet verified"
+  },
+  "data-pipelines": {
+   "status": "todo",
+   "modules": 3,
+   "lessons": 9,
+   "research": "pandas docs not yet verified"
+  },
+  "production-pipelines": {
+   "status": "todo",
+   "modules": 3,
+   "lessons": 6,
+   "research": "pytest docs not yet verified"
+  },
+  "statistics-for-ml/m1": {
+   "title": "Descriptive Statistics",
+   "lessons": [
+    "st-l1",
+    "st-l2",
+    "st-l3"
+   ],
+   "status": "done",
+   "words_after": 5269,
+   "completed": "2026-11-28",
+   "quizzes": [
+    "st-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises_guided": 8,
+   "exercises_independent": 0,
+   "sources": [
+    "openintro-ims",
+    "mml-book",
+    "numpy-basics",
+    "pandas-basics",
+    "isl"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-28: every Python snippet executed on CPython 3.14.3 with numpy/pandas/scipy imported, printed output compared with the comment annotations; every exercise solution run and compared with expected_output. Continuation snippets that rely on the previous block were checked by reading.",
+   "note": "New module quiz st-m1-quiz (10 questions). st-l2 exercise st-ex2 had prose for an expected output (\"Approximately 4.9\"); it now states its rounding and expects 4.899."
+  },
+  "statistics-for-ml/m2": {
+   "title": "Probability Foundations",
+   "lessons": [
+    "st-l4",
+    "st-l5",
+    "st-l6"
+   ],
+   "status": "done",
+   "words_after": 5322,
+   "completed": "2026-11-28",
+   "quizzes": [
+    "st-q1"
+   ],
+   "questions": 11,
+   "exercises_guided": 6,
+   "exercises_independent": 0,
+   "sources": [
+    "mml-book",
+    "openintro-ims",
+    "numpy-basics",
+    "isl",
+    "scipy-stats"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-28: every Python snippet executed on CPython 3.14.3 with numpy/pandas/scipy imported, printed output compared with the comment annotations; every exercise solution run and compared with expected_output. Continuation snippets that rely on the previous block were checked by reading.",
+   "note": "Legacy st-q1 kept and upgraded in place: type, difficulty, explanation and citation added to its 5 questions, url dropped, 6 questions added. No original question was reworded."
+  },
+  "statistics-for-ml/m3": {
+   "title": "Statistics for Model Evaluation",
+   "lessons": [
+    "st-l7",
+    "st-l8",
+    "st-l9"
+   ],
+   "status": "done",
+   "words_after": 8711,
+   "completed": "2026-11-28",
+   "quizzes": [
+    "st-q2"
+   ],
+   "questions": 11,
+   "exercises_guided": 6,
+   "exercises_independent": 0,
+   "sources": [
+    "openintro-ims",
+    "isl",
+    "scipy-stats",
+    "mml-book",
+    "numpy-basics",
+    "scipy-bootstrap"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-28: every Python snippet executed on CPython 3.14.3 with numpy/pandas/scipy imported, printed output compared with the comment annotations; every exercise solution run and compared with expected_output. Continuation snippets that rely on the previous block were checked by reading.",
+   "note": "st-l9 rewritten from a 125-word stub. Legacy st-q2 upgraded in place like st-q1, with 6 questions added."
+  },
+  "core-ml-algorithms/m1": {
+   "title": "Regression",
+   "lessons": [
+    "ca-l1",
+    "ca-l2",
+    "ca-l3"
+   ],
+   "status": "done",
+   "words_after": 5938,
+   "completed": "2026-11-28",
+   "quizzes": [
+    "ca-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises_guided": 6,
+   "exercises_independent": 0,
+   "sources": [
+    "isl",
+    "mml-book",
+    "sklearn-linear",
+    "sklearn-cv",
+    "sklearn-metrics",
+    "sklearn-pitfalls"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-28: every code block generated by executing it on CPython 3.14.3 with scikit-learn 1.9.1, numpy 2.4.4, pandas 3.0.2 and its printed output captured, not typed; then re-extracted from lessons.json and re-executed, 0 mismatches. Every exercise solution run and compared with expected_output; every check confirmed present in the solution and absent from the starter. Every code-output quiz answer executed. Every number quoted in the prose checked against the captured output.",
+   "note": "All nine lessons rewritten from stubs of 87-237 words. New module quiz ca-m1-quiz (10 questions). scikit-learn registered as five sources after fetching each User Guide page and confirming its numbered headings verbatim."
+  },
+  "core-ml-algorithms/m2": {
+   "title": "Classification",
+   "lessons": [
+    "ca-l4",
+    "ca-l5",
+    "ca-l6"
+   ],
+   "status": "done",
+   "words_after": 6055,
+   "completed": "2026-11-28",
+   "quizzes": [
+    "ca-q1"
+   ],
+   "questions": 11,
+   "exercises_guided": 6,
+   "exercises_independent": 0,
+   "sources": [
+    "sklearn-linear",
+    "sklearn-metrics",
+    "isl",
+    "mml-book",
+    "sklearn-pitfalls",
+    "sklearn-cv"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-28: every code block generated by executing it on CPython 3.14.3 with scikit-learn 1.9.1, numpy 2.4.4, pandas 3.0.2 and its printed output captured, not typed; then re-extracted from lessons.json and re-executed, 0 mismatches. Every exercise solution run and compared with expected_output; every check confirmed present in the solution and absent from the starter. Every code-output quiz answer executed. Every number quoted in the prose checked against the captured output.",
+   "note": "Legacy ca-q1 upgraded in place (type, difficulty, explanation, citation; url dropped) and 6 questions added. No original question was reworded."
+  },
+  "core-ml-algorithms/m3": {
+   "title": "Decision Trees",
+   "lessons": [
+    "ca-l7",
+    "ca-l8",
+    "ca-l9"
+   ],
+   "status": "done",
+   "words_after": 5785,
+   "completed": "2026-11-28",
+   "quizzes": [
+    "ca-q2"
+   ],
+   "questions": 11,
+   "exercises_guided": 6,
+   "exercises_independent": 0,
+   "sources": [
+    "sklearn-tree",
+    "isl",
+    "sklearn-pitfalls",
+    "mml-book",
+    "sklearn-cv"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-28: every code block generated by executing it on CPython 3.14.3 with scikit-learn 1.9.1, numpy 2.4.4, pandas 3.0.2 and its printed output captured, not typed; then re-extracted from lessons.json and re-executed, 0 mismatches. Every exercise solution run and compared with expected_output; every check confirmed present in the solution and absent from the starter. Every code-output quiz answer executed. Every number quoted in the prose checked against the captured output.",
+   "note": "Legacy ca-q2 upgraded in place like ca-q1, with 6 questions added. The overfitting demo dataset (flip_y=0.3) was chosen after a sweep showed the first candidate did not overfit: its unrestricted tree had the best test score."
+  },
+  "training-first-model": {
+   "status": "todo",
+   "modules": 3,
+   "lessons": 9,
+   "research": "scikit-learn not yet verified"
+  },
+  "models-in-production": {
+   "status": "todo",
+   "modules": 3,
+   "lessons": 6,
+   "research": "scikit-learn not yet verified"
+  },
+  "sql-fundamentals/m1": {
+   "title": "SQL Basics",
+   "lessons": [
+    "sql-l1",
+    "sql-l2",
+    "sql-l3",
+    "sql-l4"
+   ],
+   "status": "done",
+   "words_after": 4870,
+   "completed": "2026-11-19",
+   "quizzes": [
+    "sql-m1-assess"
+   ],
+   "questions": 16,
+   "exercises_guided": 8,
+   "exercises_independent": 0,
+   "sources": [
+    "pg-tutorial",
+    "pg-select",
+    "sqlite-select",
+    "pg-queries",
+    "mysql-select",
+    "sqlbolt"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-19: every SQL block classified and executed on SQLite 3.50.4; 161 claimed results compared with actual output, 0 mismatches; all exercise solutions run."
+  },
+  "sql-fundamentals/m2": {
+   "title": "Aggregating Data",
+   "lessons": [
+    "sql-l5",
+    "sql-l6",
+    "sql-l7"
+   ],
+   "status": "done",
+   "words_after": 3662,
+   "completed": "2026-11-19",
+   "quizzes": [
+    "sql-q1"
+   ],
+   "questions": 16,
+   "exercises_guided": 6,
+   "exercises_independent": 0,
+   "sources": [
+    "pg-tutorial",
+    "pg-functions",
+    "mysql-agg",
+    "pg-queries",
+    "pg-select",
+    "mysql-select",
+    "sqlbolt"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-19: every SQL block classified and executed on SQLite 3.50.4; 161 claimed results compared with actual output, 0 mismatches; all exercise solutions run."
+  },
+  "sql-fundamentals/m3": {
+   "title": "Joining Tables",
+   "lessons": [
+    "sql-l8",
+    "sql-l9",
+    "sql-l10",
+    "sql-l11"
+   ],
+   "status": "done",
+   "words_after": 4878,
+   "completed": "2026-11-19",
+   "quizzes": [
+    "sql-m3-assess"
+   ],
+   "questions": 16,
+   "exercises_guided": 8,
+   "exercises_independent": 0,
+   "sources": [
+    "pg-tutorial",
+    "pg-queries",
+    "mysql-join",
+    "pg-select",
+    "sqlbolt",
+    "pg-functions"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-19: every SQL block classified and executed on SQLite 3.50.4; 161 claimed results compared with actual output, 0 mismatches; all exercise solutions run."
+  },
+  "sql-fundamentals/m4": {
+   "title": "Real-World SQL",
+   "lessons": [
+    "sql-l12",
+    "sql-l13",
+    "sql-l14"
+   ],
+   "status": "done",
+   "words_after": 3755,
+   "completed": "2026-11-19",
+   "quizzes": [
+    "sql-m4-assess",
+    "sql-q2"
+   ],
+   "questions": 30,
+   "exercises_guided": 6,
+   "exercises_independent": 0,
+   "sources": [
+    "pg-subquery",
+    "pg-queries",
+    "sqlbolt",
+    "mysql-with",
+    "pg-select",
+    "mysql-select",
+    "mysql-join",
+    "pg-tutorial"
+   ],
+   "gates": "all pass",
+   "code_verified": "2026-11-19: every SQL block classified and executed on SQLite 3.50.4; 161 claimed results compared with actual output, 0 mismatches; all exercise solutions run."
+  }
+ },
+ "_verification": {
+  "date": "2026-11-18",
+  "method": "Every Python snippet in lessons.json and quizzes.json written to a file and run with `python -I -X utf8`, with a 10s timeout. Printed output compared against the `# comment` annotations. Every exercise solution run and its stdout compared with its expected_output, and checked against its own `checks` using a port of ExerciseBlock.passes().",
+  "snippets_executed": 369,
+  "exercise_solutions_executed": 32,
+  "defects_found_and_fixed": [
+   "l6: the delete-while-iterating warning used non-adjacent BAD entries, so no item was ever skipped and the claimed output was one Python never produces — the example disproved its own warning.",
+   "l16: three claims of a specific set display order. A set's repr order is hash-based and varies between runs, so the claim was wrong for some students and contradicted the lesson's own point.",
+   "15 exercises carried the expected OUTPUT in `checks`, which the UI matches against the student's CODE — a correct answer was rejected while a hardcoded literal passed.",
+   "5 further exercises had checks so loose that a hardcoded answer passed; 3 of those accepted the untouched starter code, awarding XP for nothing."
+  ],
+  "known_limitations": [
+   "Exercise answers are validated by substring matching, not by running the student's code. A valid solution in an unanticipated shape can still be rejected. Real validation needs the backend.",
+   "Snippets that need a library, a data file or stdin cannot be executed here and are verified by reading only.",
+   "No human has reviewed the prose."
+  ]
+ },
+ "_sql_note": "Expected results in SQL lessons are GENERATED by executing the query, not typed. MySQL was not reachable (port 3306 refused), so dialect differences are documented from the vendor manuals but executed only on SQLite.",
+ "_assessment_model": "2026-11-19: one general quiz per module, not one per lesson. The 34 per-lesson checks were merged into their module quiz (its own questions plus two from each lesson check), so no question was discarded and every lesson is still examined.",
+ "_execution_environment": {
+  "recorded": "2026-11-20",
+  "python": "3.14.3",
+  "libraries": {
+   "pandas": "3.0.2",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.8",
+   "scikit-learn": "1.9.1",
+   "scipy": "1.18.1",
+   "sqlite3": "3.50.4"
+  },
+  "note": "Examples in Python Foundations, SQL Fundamentals, Data Cleaning with pandas and Data Pipelines are executed against these versions and their printed output is captured, not typed. scikit-learn and scipy were installed on 2026-11-20, so the machine-learning courses can be held to the same standard.",
+  "not_executed": [
+   "Airflow and dbt examples (cited for concepts, not run)",
+   "snippets needing a network, a credential or a service"
+  ]
+ },
+ "_quiz_choice_order": "2026-11-28: QuizRunner shows choices in stored order and never shuffles, and most quizzes had the correct answer at index 1 (B) 80-100% of the time. The choices of st-m1-quiz, st-q1, st-q2, ca-m1-quiz, ca-q1 and ca-q2 were permuted deterministically (sha1 of question+choice); true/false left in order. Scoring is by index and only scores are stored, so no saved progress is affected. Every other quiz still has the problem."
+}

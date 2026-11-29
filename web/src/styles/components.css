@@ -51,16 +51,16 @@
 .btn-ghost.is-loading::after,.btn-quiet.is-loading::after{border-color:var(--line-2);border-top-color:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* sign out: quiet by default, unmistakably red on approach */
-.signout{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;margin-left:auto;flex:none;
+.signout{display:inline-flex;align-items:center;gap:8px;height:33px;padding:0 12px;margin-left:auto;flex:none;
   border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;
-  color:var(--ink-2);font:600 14px/1 var(--sans);
+  color:var(--ink-2);font:600 12.5px/1 var(--sans);
   transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),
              background-color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
-.signout .ic{font-size:14px;color:var(--ink-3);transition:color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
+.signout .ic{font-size:12.5px;color:var(--ink-3);transition:color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
 .signout:hover{color:var(--red-ink);border-color:var(--red-line);background:var(--red-wash);transform:translateY(-1px)}
 .signout:hover .ic{color:var(--red);transform:translateX(2px)}
 .signout:active{transform:translateY(0)}
-@media (max-width:520px){.signout span{display:none}.signout{width:40px;padding:0;justify-content:center}}
+@media (max-width:520px){.signout span{display:none}.signout{width:33px;padding:0;justify-content:center}}
 
 .icon-btn{
   width:38px;height:38px;display:inline-grid;place-items:center;border-radius:var(--r-sm);

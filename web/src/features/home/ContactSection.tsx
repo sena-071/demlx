@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { FieldError, FormAlert } from '@/components/ui/Field';
 import { useToast } from '@/app/ToastProvider';
+import { useCopy } from '@/hooks/useLocale';
 import { isEmail } from '@/lib/format';
 
 type FieldName = 'name' | 'email' | 'message';
@@ -15,19 +16,17 @@ const VALIDATORS: Record<FieldName, (value: string) => boolean> = {
   message: v => v.trim().length >= 10,
 };
 
-const MESSAGES: Record<FieldName, string> = {
-  name: 'Tell us who you are.',
-  email: 'Enter a valid email address.',
-  message: 'A little more detail, please.',
-};
-
 /**
  * The contact form, centred, with the ways to reach DEMLX in a strip
  * beneath it. Nothing is sent yet: the submit is simulated until the
  * backend exists, which the success state says plainly.
  */
 export function ContactSection() {
+  const t = useCopy();
   const toast = useToast();
+  const messages: Record<FieldName, string> = {
+    name: t.contact.errName, email: t.contact.errEmail, message: t.contact.errMessage,
+  };
   const [values, setValues] = useState<Record<FieldName, string>>({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState<Partial<Record<FieldName, boolean>>>({});
   const [alert, setAlert] = useState(false);
@@ -59,7 +58,7 @@ export function ContactSection() {
     window.setTimeout(() => {
       setSending(false);
       setSent(true);
-      toast('Thanks. Your message is queued.');
+      toast(t.contact.toast);
     }, 900);
   };
 
@@ -67,9 +66,9 @@ export function ContactSection() {
     <section className="section" id="contact">
       <div className="wrap">
         <Reveal className="section-head">
-          <p className="spec">contact</p>
-          <h2>Reach out to us</h2>
-          <p className="lead">Have a question or an idea? Drop us a message.</p>
+          <p className="spec">{t.contact.spec}</p>
+          <h2>{t.contact.head}</h2>
+          <p className="lead">{t.contact.lead}</p>
         </Reveal>
 
         <div className="contact-body mt-l">
@@ -77,68 +76,65 @@ export function ContactSection() {
             <div className="contact-form contact-bare">
               <div className="sent">
                 <span className="sent-glyph"><Icon name="check" /></span>
-                <h3>Message sent</h3>
-                <p className="lead" style={{ textAlign: 'center' }}>
-                  We reply within two working days. In this preview the message is not delivered yet,
-                  it will be once the backend is connected.
-                </p>
+                <h3>{t.contact.sentHead}</h3>
+                <p className="lead" style={{ textAlign: 'center' }}>{t.contact.sentBody}</p>
                 <Button className="mt-l" variant="quiet" onClick={() => {
                   setSent(false);
                   setValues({ name: '', email: '', message: '' });
                 }}>
-                  Write another
+                  {t.contact.another}
                 </Button>
               </div>
             </div>
           ) : (
             <form className="contact-form contact-bare reveal in done" noValidate onSubmit={submit}>
-              <FormAlert show={alert} title="Almost.">Check the highlighted fields and send again.</FormAlert>
+              <FormAlert show={alert} title={t.contact.alertTitle}>{t.contact.alertBody}</FormAlert>
 
               <div className="two-up">
                 <label className="field">
-                  <span className="label">Your name</span>
+                  <span className="label">{t.contact.name}</span>
                   <input
                     className="input" id="c-name" type="text" name="name" autoComplete="name"
-                    placeholder="Your name" required minLength={2}
+                    placeholder={t.contact.namePh} required minLength={2}
                     value={values.name}
                     aria-invalid={errors.name ? true : undefined}
                     onChange={e => set('name', e.target.value)}
                     onBlur={() => leave('name')}
                   />
-                  <FieldError show={Boolean(errors.name)}>{MESSAGES.name}</FieldError>
+                  <FieldError show={Boolean(errors.name)}>{messages.name}</FieldError>
                 </label>
 
                 <label className="field">
-                  <span className="label">Email</span>
+                  <span className="label">{t.contact.email}</span>
                   <input
                     className="input" id="c-email" type="email" name="email" autoComplete="email"
-                    inputMode="email" placeholder="Your email" required
+                    inputMode="email" placeholder={t.contact.emailPh} required
                     value={values.email}
                     aria-invalid={errors.email ? true : undefined}
                     onChange={e => set('email', e.target.value)}
                     onBlur={() => leave('email')}
                   />
-                  <FieldError show={Boolean(errors.email)}>{MESSAGES.email}</FieldError>
+                  <FieldError show={Boolean(errors.email)}>{messages.email}</FieldError>
                 </label>
               </div>
 
               <label className="field">
-                <span className="label">Message</span>
+                <span className="label">{t.contact.message}</span>
                 <textarea
                   className="textarea" id="c-message" name="message" rows={6}
-                  placeholder="What's on your mind" required minLength={10}
+                  placeholder={t.contact.messagePh} required minLength={10}
                   value={values.message}
                   aria-invalid={errors.message ? true : undefined}
                   onChange={e => set('message', e.target.value)}
                   onBlur={() => leave('message')}
                 />
-                <FieldError show={Boolean(errors.message)}>{MESSAGES.message}</FieldError>
+                <FieldError show={Boolean(errors.message)}>{messages.message}</FieldError>
               </label>
 
               <div className="row-between mt-l">
-                <p className="spec">we reply within two working days</p>
+                <p className="spec">{t.contact.note}</p>
                 <Button type="submit" id="c-submit" loading={sending} disabled={sending}>
-                  Send message <Icon name="send" />
+                  {t.contact.send} <Icon name="send" />
                 </Button>
               </div>
             </form>
@@ -148,19 +144,19 @@ export function ContactSection() {
         <Reveal className="contact-strip mt-xl">
           <div className="cstrip">
             <span className="contact-glyph"><Icon name="mail" /></span>
-            <h4>Email</h4>
+            <h4>{t.contact.emailCard}</h4>
             <a className="contact-value soft" href="mailto:contact@demlx.com">contact@demlx.com</a>
           </div>
 
           <div className="cstrip">
             <span className="contact-glyph"><Icon name="pin" /></span>
-            <h4>Location</h4>
-            <p className="contact-value soft">Nouakchott, Mauritania</p>
+            <h4>{t.contact.locationCard}</h4>
+            <p className="contact-value soft">{t.contact.location}</p>
           </div>
 
           <div className="cstrip">
             <span className="contact-glyph"><Icon name="nodes" /></span>
-            <h4>Follow DEMLX on socials</h4>
+            <h4>{t.contact.socialCard}</h4>
             <ul className="social-row">
               <li><a className="ibtn" href="#contact" aria-label="DEMLX on LinkedIn"><Icon name="linkedin" /></a></li>
               <li>

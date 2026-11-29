@@ -7,6 +7,8 @@
 
 /* ---------- content ---------- */
 
+import type { IconName } from '@/data/icons';
+
 export type TrackId = 'data-engineering' | 'machine-learning';
 export type TrackName = 'Data Engineering' | 'Machine Learning';
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced' | 'Mixed';
@@ -59,6 +61,42 @@ export interface Exercise {
   hint?: string;
 }
 
+/* ---------- provenance ----------
+   Every educational claim has to be traceable. A lesson or a question
+   never carries a URL of its own: it points at an entry in the source
+   registry (data/sources.json), which is the only place a source may be
+   defined. That makes "never cite what was not verified" checkable —
+   an unknown id fails validation instead of shipping a plausible lie. */
+
+export type SourceKind =
+  /** official documentation published by the technology's own maintainers */
+  | 'documentation'
+  /** peer-reviewed or university-published academic material */
+  | 'academic'
+  /** a recognised technical organisation or standards body */
+  | 'organisation';
+
+export interface Source {
+  id: string;
+  title: string;
+  /** the publishing organisation or the authors */
+  org: string;
+  url: string;
+  kind: SourceKind;
+  /** ISO date the URL was last fetched and confirmed to exist */
+  retrieved: string;
+  /** edition or version, where the source states one */
+  edition?: string;
+}
+
+/** A pointer from a piece of content to a place inside a Source. */
+export interface Citation {
+  /** must match a Source.id in the registry */
+  sourceId: string;
+  /** the section, chapter or page the claim comes from */
+  locator?: string;
+}
+
 export type BlockType =
   | 'heading' | 'paragraph' | 'list' | 'code'
   | 'tip' | 'warning' | 'summary' | 'table' | 'exercise'
@@ -86,14 +124,38 @@ export interface Lesson {
   id: string;
   title: string;
   course: string;
+  module?: string;
+  /** what the learner can do once the lesson is finished */
+  objectives?: string[];
+  /** lesson ids, or plain prose, the learner should have behind them */
+  prerequisites?: string[];
   blocks: LessonBlock[];
+  /** where the material came from; empty means original explanation */
+  references?: Citation[];
 }
+
+/* The corpus is currently all multiple choice; the others are the
+   formats the curriculum brief calls for. `choices` + `correct` carry
+   every one of them: a true/false question is two choices, a code or
+   output question puts the stem in `code`. */
+export type QuestionKind =
+  | 'mcq' | 'true-false' | 'code-output' | 'find-the-bug' | 'math' | 'scenario';
 
 export interface Question {
   q: string;
   choices: string[];
   correct: number;
   explanation: string;
+  /** absent means 'mcq', which is what every existing question is */
+  type?: QuestionKind;
+  difficulty?: Difficulty;
+  /** a snippet the question is about, shown above the choices */
+  code?: string;
+  lang?: string;
+  /** why each wrong choice is wrong, indexed like `choices` */
+  distractors?: string[];
+  /** where the answer is documented */
+  reference?: Citation;
 }
 
 export interface Quiz {
@@ -105,12 +167,18 @@ export interface Quiz {
   difficulty: Difficulty;
   duration_minutes: number;
   questions: Question[];
+  /** set when the quiz belongs to one lesson rather than a whole course */
+  lesson_id?: string;
+  /** set on a module assessment */
+  module_id?: string;
   /** true for a track assessment assembled from the whole question bank */
   isAssessment?: boolean;
 }
 
 /** Everything the content layer hands to the UI, keyed by id. */
 export interface ContentLibrary {
+  /** the source registry: the only place a citation may resolve to */
+  sources?: Record<string, Source>;
   courses: Record<string, Course>;
   curricula: Record<string, Curriculum>;
   lessons: Record<string, Lesson>;
@@ -204,6 +272,8 @@ export interface Preferences {
   notifyReleases: boolean;
   notifyEvents: boolean;
   notifyDigest: boolean;
+  /** the learner has answered the browser-notification opt-in, either way */
+  pushAsked: boolean;
   showOnBoard: boolean;
   showBio: boolean;
 }
@@ -218,6 +288,8 @@ export interface BoardEntry {
   joined: string;
   avatar?: string;
   you?: boolean;
+  /** a seeded placeholder, not a real learner; the row is marked in the UI */
+  demo?: boolean;
 }
 
 /* ---------- ui ---------- */
@@ -259,7 +331,15 @@ export interface Notice {
   at: string;
   /** where the row leads, when it leads anywhere */
   to?: string;
+  /** the verb on the row's action link; only meaningful with `to` */
+  action?: string;
+  /** a glyph for this notice specifically, where the kind's own is too vague */
+  icon?: IconName;
+  /** the learner still has to do something about this one */
+  todo?: boolean;
   read: boolean;
+  /** cleared from the list by the learner */
+  dismissed?: boolean;
 }
 
 export interface FaqItem {

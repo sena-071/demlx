@@ -6,15 +6,17 @@
    which are inlined in BrandGlyphs.
    ============================================================ */
 import {
-  Award, Bell, BookOpen, Brain, Brush, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert,
-  CircleCheck, ClipboardCheck, Clock, Code, Compass, Copy,
+  Award, Bell, BookMarked, BookOpen, Brain, BrushCleaning, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert,
+  CircleCheck, Clock, Code, Compass, Copy,
   Database, Download, ExternalLink, Eye, EyeOff, FileCode2, FileText, Flag,
-  Flame, FolderOpen, HandHeart, House, IdCard, Info, Layers, Lock, LogOut,
+  Flame, FolderOpen, HandHeart, House, IdCard, Info, Lock, LogOut,
   Mail, MapPin, Megaphone, Menu, MoveLeft,
-  MoveRight, Play, RotateCw, Search, Send, Settings, Share2,
-  Sprout, Star, Sun, Moon, Target, Terminal, Trash2, Trophy, Upload, Users, Workflow, X, Calendar, ListChecks, Swords, UserRound, Waypoints,
-Sparkles, Lightbulb, Bug, WandSparkles, SendHorizontal, Eraser,
+  MoveRight, Network, Play, RotateCw, Search, Send, Settings, Share2,
+  Zap, Star, Sun, Moon, Target, Terminal, Trash2, Trophy, Upload, Users, Workflow, X, Calendar, Swords, UserRound, Sparkles, Lightbulb, Bug, WandSparkles, SendHorizontal, Eraser,
+Blocks, CircleHelp, Crown, PencilRuler, Route, ScrollText, Sprout, Wrench,
 KeyRound,
+GraduationCap,
+Globe,
 } from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
 import {
@@ -31,10 +33,10 @@ export type Glyph = ComponentType<SVGProps<SVGSVGElement>>;
  */
 export const ICONS = {
   home: House,
-  path: Waypoints,
-  courses: Layers,
-  quiz: ListChecks,
-  assessment: ClipboardCheck,
+  path: Route,
+  courses: BookOpen,
+  quiz: CircleHelp,
+  assessment: ScrollText,
   challenge: Swords,
   leaderboard: Trophy,
   resources: FolderOpen,
@@ -63,9 +65,19 @@ export const ICONS = {
   copy: Copy,
   search: Search,
   play: Play,
-  spark: Sprout,
+  spark: Zap,
+  /* the rank ladder: six emblems, one per rank, each its own shape so a
+     locked rank is still recognisable rather than another padlock */
+  'rank-novice': Sprout,
+  'rank-apprentice': PencilRuler,
+  'rank-explorer': Compass,
+  'rank-builder': Blocks,
+  'rank-engineer': Wrench,
+  'rank-elite': Crown,
   star: Star,
-  book: BookOpen,
+  book: BookMarked,
+  school: GraduationCap,
+  globe: Globe,
   code: Code,
   database: Database,
   brain: Brain,
@@ -96,10 +108,11 @@ export const ICONS = {
   terminal: Terminal,
   users: Users,
   fileLines: FileText,
-  broom: Brush,
+  broom: BrushCleaning,
   pipeline: Workflow,
   chart: ChartColumn,
   nodes: Share2,
+  network: Network,
   python: FileCode2,
 
   /* Mentor */
@@ -120,7 +133,7 @@ export const COURSE_ICON: Record<string, IconName> = {
   'data-cleaning-pandas': 'broom',
   'data-pipelines': 'pipeline',
   'statistics-for-ml': 'chart',
-  'core-ml-algorithms': 'nodes',
+  'core-ml-algorithms': 'network',
   'training-first-model': 'brain',
   'production-pipelines': 'gear',
   'models-in-production': 'target',

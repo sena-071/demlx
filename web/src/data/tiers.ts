@@ -15,27 +15,27 @@ export interface TierMeta {
 
 export const TIER_META: Record<string, TierMeta> = {
   novice: {
-    icon: 'spark',
+    icon: 'rank-novice',
     note: 'You opened the first lesson. Most people never do.',
   },
   apprentice: {
-    icon: 'book',
+    icon: 'rank-apprentice',
     note: 'Syntax is starting to stick. You read code without flinching.',
   },
   explorer: {
-    icon: 'overview',
+    icon: 'rank-explorer',
     note: 'You can follow code you did not write and work out what it does.',
   },
   builder: {
-    icon: 'code',
+    icon: 'rank-builder',
     note: 'You finish things. Exercises turn into work that runs.',
   },
   engineer: {
-    icon: 'pipeline',
+    icon: 'rank-engineer',
     note: 'You design it first, then make it run without you watching.',
   },
   elite: {
-    icon: 'certificate',
+    icon: 'rank-elite',
     note: 'The whole path is behind you. Data problems are just problems now.',
   },
 };
