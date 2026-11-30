@@ -137,37 +137,14 @@
 .home .section-head .lead{font-size:clamp(16px,1.2vw,18px)}
 /* the eyebrow: red, letter-spaced text between two hairlines that fade
    out away from it; no box. A left-aligned head keeps only the line after. */
-.home .section-head .spec,.join .spec,.home .sponsor-one .spec{margin:0;padding:0;background:none;box-shadow:none;gap:14px;
+.home .section-head .spec,.home .sponsor-one .spec{margin:0;padding:0;background:none;box-shadow:none;gap:14px;
   font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--red-ink)}
-.home .section-head .spec::before,.home .section-head .spec::after,.home .sponsor-one .spec::before,.home .sponsor-one .spec::after,.join .spec::after{
+.home .section-head .spec::before,.home .section-head .spec::after,.home .sponsor-one .spec::before,.home .sponsor-one .spec::after{
   content:"";width:clamp(24px,4vw,44px);height:1px;border-radius:1px;box-shadow:none;
   background:linear-gradient(90deg,transparent,var(--red))}
-.home .section-head .spec::after,.home .sponsor-one .spec::after,.join .spec::after{background:linear-gradient(90deg,var(--red),transparent)}
-:root[dir="rtl"] .join .spec::after{background:linear-gradient(270deg,var(--red),transparent)}
+.home .section-head .spec::after,.home .sponsor-one .spec::after{background:linear-gradient(90deg,var(--red),transparent)}
 .home .sponsor-one h2{font:700 clamp(26px,2.8vw,38px)/1.12 var(--display-font);letter-spacing:-.03em}
 
-/* ---------- the closing call to action ---------- */
-.join{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) auto;align-items:center;gap:clamp(24px,4vw,56px);
-  padding:clamp(32px,5vw,64px);border-radius:calc(var(--r-lg) + 6px);overflow:hidden;isolation:isolate;
-  background:radial-gradient(900px 420px at 0% 0%,rgba(255,0,0,.22),transparent 60%),
-             radial-gradient(700px 380px at 100% 100%,rgba(255,0,0,.12),transparent 60%),var(--surface);
-  border:1px solid var(--red-line)}
-.join-grid{position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:36px 36px;mask-image:radial-gradient(ellipse at 70% 50%,#000,transparent 70%)}
-.join-copy{display:grid;justify-items:start;gap:14px}
-.join h2{font:700 clamp(28px,3.4vw,48px)/1.06 var(--display-font);letter-spacing:-.04em;max-width:16ch}
-.join .lead{max-width:46ch}
-.join-points{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:4px}
-.join-points li{display:inline-flex;align-items:center;gap:8px;font:500 14px/1.3 var(--sans);color:var(--ink)}
-.join-points .ic{font-size:14px;color:var(--ok, #22c55e)}
-.join-actions{display:grid;gap:12px;min-width:240px}
-.join-actions .btn{justify-content:center}
-
-@media (max-width:760px){
-  .join{grid-template-columns:1fr}
-  .join-actions{min-width:0}
-}
 @media (prefers-reduced-motion:reduce){
 }
 
@@ -228,10 +205,9 @@
 .sponsor-glyph.glyph::before{background:radial-gradient(closest-side,rgba(255,0,0,.12),transparent)}
 
 /* section labels: grey text, grey hairlines */
-.home .section-head .spec,.join .spec,.home .sponsor-one .spec{color:var(--ink-3)}
+.home .section-head .spec,.home .sponsor-one .spec{color:var(--ink-3)}
 .home .section-head .spec::before,.home .sponsor-one .spec::before{background:linear-gradient(90deg,transparent,var(--line-strong))}
-.home .section-head .spec::after,.home .sponsor-one .spec::after,.join .spec::after{background:linear-gradient(90deg,var(--line-strong),transparent)}
-:root[dir="rtl"] .join .spec::after{background:linear-gradient(270deg,var(--line-strong),transparent)}
+.home .section-head .spec::after,.home .sponsor-one .spec::after{background:linear-gradient(90deg,var(--line-strong),transparent)}
 
 /* stats: no red bar, no glowing dots */
 .stat-strip::before{display:none}
@@ -241,10 +217,6 @@
 .about-text::before,.faq-ask::before{display:none}
 .pillar::before{background:radial-gradient(420px 220px at 0% 0%,rgba(255,0,0,.05),transparent 70%)}
 .acc-item.open .acc-sign,.acc-btn:hover .acc-sign{background:var(--surface-2)}
-
-/* the closing band: a quiet glow in one corner, a neutral edge */
-.join{background:radial-gradient(800px 380px at 0% 0%,rgba(255,0,0,.09),transparent 60%),var(--surface);border-color:var(--line)}
-.join-points .ic{color:var(--ink-3)}
 
 /* footer: a thin dim rule, no haze */
 .home-footer,:root[data-theme="light"] .home-footer{background:none}

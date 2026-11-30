@@ -59,7 +59,10 @@ export function HomeNavbar() {
       <div className="homeacts">
         <LocaleSwitch />
         <ThemeToggle />
-        <Link className="signin" id="home-cta" to="/login">{t.nav.signIn}</Link>
+        <Link className="signin" id="home-cta" to="/login">
+          {t.nav.signIn}
+          <span className="signin-go" aria-hidden="true"><Icon name="arrow" /></span>
+        </Link>
         <button
           className="icon-btn homebar-toggle"
           id="homebar-toggle"

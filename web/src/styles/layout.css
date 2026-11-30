@@ -295,15 +295,29 @@ body.public{display:flex;flex-direction:column;min-height:100vh}
 /* Inverted rather than red: the hero already owns the red call to action,
    so a second solid-red block would split the eye. Both colours are brand
    tokens, so it flips with the theme - white on dark, near-black on light. */
-.homebar .signin{position:relative;display:inline-flex;align-items:center;justify-content:center;
-  height:38px;padding:0 20px;border-radius:var(--r-sm);border:1px solid transparent;
+/* A pill: the label, then a small inverted disc carrying the arrow, which
+   slides forward on hover while a soft sheen crosses the face. */
+.homebar .signin{position:relative;display:inline-flex;align-items:center;gap:10px;isolation:isolate;overflow:hidden;
+  height:40px;padding:0 5px 0 18px;border-radius:var(--r-pill);border:1px solid transparent;
   font:600 14.5px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;
   color:var(--bg);background:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -10px rgba(0,0,0,.6);
   transition:transform .18s var(--ease),box-shadow var(--t) var(--ease),
     background-color var(--t-fast) var(--ease)}
+.homebar .signin::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--bg) 9%,transparent) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s var(--ease)}
+.signin-go{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;
+  color:var(--ink);background:var(--bg);transition:transform var(--t) var(--ease)}
+.signin-go .ic{font-size:13px;transition:transform var(--t) var(--ease)}
 .homebar .signin:hover{transform:translateY(-1px);
-  box-shadow:0 10px 22px -12px rgba(0,0,0,.65),0 0 0 1px var(--line) inset}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 28px -14px rgba(0,0,0,.7)}
+.homebar .signin:hover::before{transform:translateX(120%)}
+.homebar .signin:hover .signin-go .ic{transform:translateX(2px)}
 .homebar .signin:active{transform:translateY(1px) scale(.988)}
 .homebar .signin:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+[dir="rtl"] .signin-go .ic{transform:scaleX(-1)}
+[dir="rtl"] .homebar .signin:hover .signin-go .ic{transform:scaleX(-1) translateX(2px)}
+@media (prefers-reduced-motion:reduce){.homebar .signin::before{display:none}}
 
 .homebar .homebar-toggle{display:none}

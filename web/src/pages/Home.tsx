@@ -9,7 +9,6 @@ import { HeroStage } from '@/features/home/HeroStage';
 import { RouteRail } from '@/features/home/RouteRail';
 import { LessonFlow } from '@/features/home/LessonFlow';
 import { StatStrip } from '@/features/home/StatStrip';
-import { JoinBand } from '@/features/home/JoinBand';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useCopy } from '@/hooks/useLocale';
 
@@ -124,8 +123,6 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-
-      <JoinBand />
 
       <section className="section" id="sponsors">
         <div className="wrap">

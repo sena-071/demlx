@@ -27,7 +27,6 @@ export interface HomeCopy {
   about: { head: string; facts: Pair[]; body: string };
   /** the small labels above the section headings */
   eyebrows: { pillars: string; flow: string; about: string };
-  join: { spec: string; head: string; lead: string; cta: string; alt: string; points: string[] };
   sponsors: { spec: string; head: string; cta: string };
   faq: { spec: string; head: string; lead: string; askHead: string; askBody: string; askCta: string };
   footer: { desc: string; learn: string; materials: string; explore: string };
@@ -96,18 +95,12 @@ const en: HomeCopy = {
     facts: [
       { t: 'First of its kind in Mauritania', p: 'Powering our country’s AI future.' },
       { t: 'Free trial, then paid', p: 'Start without paying. A plan is needed to carry on.' },
-      { t: 'English, French and Arabic', p: 'Learn in the language you actually think in.' },
+      { t: 'Lessons in English', p: 'Every lesson is in English for now, the language of the tools and their docs.' },
       { t: 'No clocks, no deadlines', p: 'Take as long as a topic needs. Nothing here is timed.' },
     ],
     body: 'DEMLX is your way into the world of AI: a school for data engineering and machine learning, built in Mauritania for people starting without a background in either. Every course is written from scratch and ordered the way the work actually happens, so you always know what comes next and why you are learning it.',
   },
   eyebrows: { pillars: 'what you learn', flow: 'how it works', about: 'who we are' },
-  join: {
-    spec: 'start today', head: 'Your first lesson is one click away.',
-    lead: 'Create an account and open Python from the very first line. No background needed.',
-    cta: 'Create a free account', alt: 'See the route',
-    points: ['Free trial', 'English, French, Arabic', 'Learn at your own pace'],
-  },
   sponsors: { spec: 'sponsors', head: 'Support the next generation of tech talent', cta: 'Become a sponsor' },
   faq: {
     spec: 'faq', head: 'What you’re probably wondering',
@@ -205,18 +198,12 @@ const fr: HomeCopy = {
     facts: [
       { t: 'Une première en Mauritanie', p: 'Au service de l’avenir de l’IA dans notre pays.' },
       { t: 'Essai gratuit, puis payant', p: 'Commencez sans payer. Un abonnement est nécessaire pour continuer.' },
-      { t: 'Anglais, français et arabe', p: 'Apprenez dans la langue dans laquelle vous pensez vraiment.' },
+      { t: 'Cours en anglais', p: 'Pour l’instant, toutes les leçons sont en anglais, la langue des outils et de leur documentation.' },
       { t: 'Ni horloge, ni échéance', p: 'Prenez le temps qu’un sujet demande. Rien ici n’est chronométré.' },
     ],
     body: 'DEMLX est votre chemin vers le monde de l’IA : une école d’ingénierie des données et de machine learning, née en Mauritanie pour celles et ceux qui démarrent sans bagage dans l’un ni dans l’autre. Chaque cours est écrit de zéro et ordonné comme le travail se fait réellement : vous savez toujours ce qui vient ensuite, et pourquoi vous l’apprenez.',
   },
   eyebrows: { pillars: 'ce que vous apprenez', flow: 'comment ça marche', about: 'qui sommes-nous' },
-  join: {
-    spec: 'commencez aujourd’hui', head: 'Votre première leçon est à un clic.',
-    lead: 'Créez un compte et ouvrez Python dès la première ligne. Aucun prérequis.',
-    cta: 'Créer un compte gratuit', alt: 'Voir le parcours',
-    points: ['Essai gratuit', 'Anglais, français, arabe', 'À votre rythme'],
-  },
   sponsors: { spec: 'partenaires', head: 'Soutenez la prochaine génération de talents tech', cta: 'Devenir partenaire' },
   faq: {
     spec: 'faq', head: 'Ce que vous vous demandez sans doute',
@@ -315,18 +302,12 @@ const ar: HomeCopy = {
     facts: [
       { t: 'الأولى من نوعها في موريتانيا', p: 'في خدمة مستقبل الذكاء الاصطناعي في بلدنا.' },
       { t: 'تجربة مجانية ثم اشتراك', p: 'ابدأ بلا دفع، ويلزم اشتراك للمتابعة.' },
-      { t: 'بالإنجليزية والفرنسية والعربية', p: 'تعلَّم باللغة التي تفكّر بها.' },
+      { t: 'الدروس بالإنجليزية', p: 'كل الدروس بالإنجليزية حاليًا، لغة الأدوات وتوثيقها.' },
       { t: 'بلا توقيت ولا مواعيد', p: 'خذ وقتك مع كل موضوع. لا شيء هنا محدود بزمن.' },
     ],
     body: 'DEMLX طريقك إلى عالم الذكاء الاصطناعي: مدرسة لهندسة البيانات والتعلّم الآلي، أُسِّست في موريتانيا لمن يبدأ بلا خلفية سابقة في أيٍّ منهما. كل مقرَّر مكتوب من الصفر ومرتَّب بالترتيب الذي يجري به العمل فعلًا، فتعرف دائمًا ما التالي ولماذا تتعلّمه.',
   },
   eyebrows: { pillars: 'ماذا ستتعلّم', flow: 'كيف يعمل', about: 'من نحن' },
-  join: {
-    spec: 'ابدأ اليوم', head: 'درسك الأول على بُعد نقرة.',
-    lead: 'أنشئ حسابًا وابدأ Python من السطر الأول. لا يلزم أي خلفية سابقة.',
-    cta: 'أنشئ حسابًا مجانيًا', alt: 'اطّلع على المسار',
-    points: ['تجربة مجانية', 'الإنجليزية والفرنسية والعربية', 'بالسرعة التي تناسبك'],
-  },
   sponsors: { spec: 'الرعاة', head: 'ادعم الجيل القادم من المواهب التقنية', cta: 'كن راعيًا' },
   faq: {
     spec: 'الأسئلة الشائعة', head: 'ما قد يدور في ذهنك',

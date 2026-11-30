@@ -20,10 +20,9 @@ const en: FaqItem[] = [
   },
   {
     q: 'What language is the content in?',
-    a: 'We teach with written documentation, in English, French and Arabic. Every lesson is '
-      + 'readable in English right now, and the French and Arabic versions are being prepared. '
-      + 'English stays alongside them either way, because it is the language of the tools, the '
-      + 'error messages and the docs you will meet every day after this.',
+    a: 'English, for now. We teach with written documentation, and every lesson is in English, '
+      + 'because it is the language of the tools, the error messages and the docs you will meet '
+      + 'every day after this. The site itself can be read in French and Arabic.',
   },
   {
     q: 'How much does it cost?',
@@ -63,10 +62,9 @@ const fr: FaqItem[] = [
   },
   {
     q: 'Dans quelle langue est le contenu ?',
-    a: 'Nous enseignons par la documentation écrite, en anglais, en français et en arabe. '
-      + 'Chaque leçon est déjà lisible en anglais, et les versions française et arabe sont '
-      + 'en préparation. L’anglais reste présent dans tous les cas, car c’est la langue des '
-      + 'outils, des messages d’erreur et de la documentation que vous croiserez tous les jours ensuite.',
+    a: 'En anglais, pour l’instant. Nous enseignons par la documentation écrite, et chaque leçon '
+      + 'est en anglais, car c’est la langue des outils, des messages d’erreur et de la documentation '
+      + 'que vous croiserez tous les jours ensuite. Le site lui-même se lit en français et en arabe.',
   },
   {
     q: 'Combien cela coûte-t-il ?',
@@ -107,9 +105,8 @@ const ar: FaqItem[] = [
   },
   {
     q: 'بأي لغة المحتوى؟',
-    a: 'نُدرّس عبر وثائق مكتوبة بالإنجليزية والفرنسية والعربية. كل درس متاح بالإنجليزية الآن، '
-      + 'والنسختان الفرنسية والعربية قيد الإعداد. تبقى الإنجليزية حاضرة في الحالتين، لأنها لغة الأدوات '
-      + 'ورسائل الخطأ والتوثيق الذي ستتعامل معه يوميًا بعد ذلك.',
+    a: 'بالإنجليزية حاليًا. نُدرّس عبر وثائق مكتوبة، وكل الدروس بالإنجليزية، لأنها لغة الأدوات '
+      + 'ورسائل الخطأ والتوثيق الذي ستتعامل معه يوميًا بعد ذلك. أما الموقع نفسه فيُقرأ بالفرنسية والعربية.',
   },
   {
     q: 'كم تبلغ التكلفة؟',
