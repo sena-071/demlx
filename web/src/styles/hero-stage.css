@@ -333,14 +333,54 @@
 /* ---------- motion budget ---------- */
 .hstage.is-off *{animation-play-state:paused!important}
 
-/* ---------- small screens: the phone first, the fields cropped ----------
-   The rig is wider than a phone's screen, so the hero's own overflow crops
-   the fields and only the parts nearest the device remain, quieter. */
+/* ---------- phones: a type-led hero ----------
+   Below 760px the rig is not rendered (HeroStage) - it would be ~2.5
+   screens wide, its story cropped to the middle. The copy carries the
+   hero instead: left-aligned, the whole first screen, the headline's
+   word-by-word reveal unchanged; behind it a few beams of red light
+   drift on a long loop. Transform and opacity only, so it stays on the
+   compositor. The desktop rules above are untouched. */
 @media (max-width:760px){
-  .hstage.is-in .hs-wing{opacity:.7}
+  .hstage{display:none}  /* a guard; the component does not render it */
+  /* the hero, not its padded inner box, holds the beams, so they reach
+     every edge; isolation keeps them above the page and under the copy */
+  .hero.hero-public{min-height:calc(100svh - var(--topbar));align-items:center;isolation:isolate}
+  .hero-public .hero-inner{position:static;padding-top:clamp(40px,9vh,72px);padding-bottom:clamp(48px,10vh,80px)}
+  .hero-public .hero-copy{text-align:start;margin-inline:0;max-width:34rem}
+  .hero-public .display-hero{font-size:clamp(38px,11.4vw,52px);line-height:1.02}
+  .hero-public .lead{margin:clamp(22px,4vh,32px) 0 0;max-width:36ch;font-size:17px;line-height:1.6}
+  .hero-public .hero-cta{justify-content:flex-start;margin-top:clamp(30px,5vh,44px)}
+  .hero-public .hero-cta .btn-lg{min-width:0;width:auto;padding-inline:28px}
 }
 
+/* the beams: large soft gradients, sized past the hero so their edges are
+   never seen, each on its own slow loop (24s, 31s, 38s) so they never
+   line up the same way twice in a visit */
+.hs-beams{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  /* fade out before the hero ends, so the light has no edge at the seam */
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.hs-beam{position:absolute;display:block;will-change:transform,opacity}
+/* a long diagonal shaft from the top right, behind the headline */
+.hs-beam.is-a{top:-60%;right:-70%;width:180%;height:200%;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,0,0,.16) 50%,transparent 62%);
+  animation:hs-beam-a 24s ease-in-out infinite alternate}
+/* a wide pool of light low on the left, under the call to action */
+.hs-beam.is-b{left:-60%;bottom:-25%;width:160%;height:85%;
+  background:radial-gradient(closest-side,rgba(255,0,0,.20),rgba(255,0,0,.06) 55%,transparent);
+  animation:hs-beam-b 31s ease-in-out infinite alternate}
+/* a fainter, narrower shaft crossing the other way */
+.hs-beam.is-c{top:-60%;left:-70%;width:200%;height:200%;
+  background:linear-gradient(70deg,transparent 44%,rgba(255,0,0,.09) 50%,transparent 56%);
+  animation:hs-beam-c 38s ease-in-out infinite alternate}
+@keyframes hs-beam-a{0%{transform:translate3d(0,0,0) rotate(0);opacity:.75}100%{transform:translate3d(-14%,8%,0) rotate(-5deg);opacity:1}}
+@keyframes hs-beam-b{0%{transform:translate3d(0,0,0) scale(1);opacity:.8}100%{transform:translate3d(18%,-10%,0) scale(1.12);opacity:.55}}
+@keyframes hs-beam-c{0%{transform:translate3d(0,0,0) rotate(0);opacity:.5}100%{transform:translate3d(12%,-6%,0) rotate(4deg);opacity:.9}}
+/* by day the same light, a touch softer on the pale surface */
+.hs-beams{opacity:.65}
+:root[data-theme="light"] .hs-beams{opacity:.5}
+
 @media (prefers-reduced-motion:reduce){
+  .hs-beam{animation:none}
   .hs-enter,.hs-wing,.hs-glow{transition:none}
   .hs-tilt{transform:none}
   /* the global rule shortens every animation but keeps its delay: each
@@ -348,4 +388,22 @@
   .pl *,.hs-glass::after{animation-delay:0s!important}
   .pl-caret{animation:none}
   .hw{filter:none!important}
+}
+
+/* ---------- phones and touch screens ----------
+   iOS Safari can drop a whole subtree that mixes a 3D perspective, a
+   preserved-3D tilt, rounded clipping and a backdrop blur - the phone
+   simply never paints. On small or touch screens the device is therefore
+   flat: no perspective, no tilt, a plain slide-up entrance, and a solid
+   app bar instead of frosted glass. It looks the same at that size. */
+@media (max-width:760px),(hover:none) and (pointer:coarse){
+  .hstage .hs-rig{perspective:none}
+  .hs-enter{transform:translateY(40px)}
+  .hs-tilt{transform-style:flat;transform:none}
+  .hstage .pl-bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+}
+/* Safari before 16 has no container units: size the screen's text from
+   the viewport instead, which tracks the phone's width closely enough */
+@supports not (font-size:1cqw){
+  .pl{font-size:clamp(6.45px,1.834vw,8.34px)}
 }

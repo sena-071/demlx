@@ -1,7 +1,8 @@
 /* ============================================================
    The X Transition - see components/layout/XIntro.tsx
-   Always dark, whatever the theme: it is the opening, and the brand red
-   reads at its strongest on near-black.
+   It follows the theme: near-black panels with white lettering at night,
+   the page's light grey with near-black lettering by day. The X and the
+   mark stay brand red in both.
    ============================================================ */
 .xintro{position:fixed;inset:0;z-index:300;overflow:hidden;contain:strict;
   -webkit-tap-highlight-color:transparent}
@@ -48,3 +49,12 @@
 .xintro-cut{position:absolute;top:0;bottom:0;left:50%;z-index:1;width:2px;margin-left:-1px;
   background:#fff;opacity:0;transform:scaleY(0);transform-origin:50% 0;pointer-events:none;
   will-change:transform,opacity}
+
+/* ---------- day ----------
+   The same opening in the light theme: the panels take the page's own
+   light background, so the halves part onto a page of the same colour,
+   the name is set in ink, and the cut is a dark hairline. */
+:root[data-theme="light"] .xintro-half{background:#F6F6F7}
+:root[data-theme="light"] .xintro-lockup .brand,
+:root[data-theme="light"] .xintro-lockup .wordmark{color:#0A0A0B}
+:root[data-theme="light"] .xintro-cut{background:#0A0A0B}

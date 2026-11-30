@@ -146,3 +146,8 @@
 [dir="rtl"] .nrow-act .ic{transform:scaleX(-1)}
 [dir="rtl"] .nrow:hover .nrow-act .ic{transform:scaleX(-1) translateX(3px)}
 [dir="rtl"] .pushcard-glyph{grid-row:1/span 2}
+/* the language switch, opened or focused: a plain white edge (dark text
+   colour in the light theme), no red and no glow around it */
+.lang-sel .sel-trigger:focus-visible,.lang-sel.is-open .sel-trigger,
+.lang-sel .sel.is-open .sel-trigger{border-color:var(--ink);box-shadow:none}
+.lang-sel.is-open .sel-caret,.lang-sel .sel.is-open .sel-caret{color:var(--ink)}

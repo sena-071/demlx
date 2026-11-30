@@ -6,6 +6,7 @@
    which are inlined in BrandGlyphs.
    ============================================================ */
 import {
+  Rocket,
   Award, Bell, BookMarked, BookOpen, Brain, BrushCleaning, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert,
   CircleCheck, Clock, Code, Compass, Copy,
   Database, Download, ExternalLink, Eye, EyeOff, FileCode2, FileText, Flag,
@@ -104,6 +105,7 @@ export const ICONS = {
   tiktok: TiktokMark,
   google: GoogleMark,
   sponsor: HandHeart,
+  launch: Rocket,
   megaphone: Megaphone,
   terminal: Terminal,
   users: Users,

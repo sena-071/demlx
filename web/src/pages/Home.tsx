@@ -9,7 +9,6 @@ import { HeroStage } from '@/features/home/HeroStage';
 import { RouteRail } from '@/features/home/RouteRail';
 import { LessonFlow } from '@/features/home/LessonFlow';
 import { StatStrip } from '@/features/home/StatStrip';
-import { CatalogSection } from '@/features/home/CatalogSection';
 import { JoinBand } from '@/features/home/JoinBand';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useCopy } from '@/hooks/useLocale';
@@ -90,8 +89,6 @@ export default function Home() {
         </div>
       </section>
 
-      <CatalogSection />
-
       <RouteRail />
 
       <section className="section-tight">
@@ -133,19 +130,12 @@ export default function Home() {
       <section className="section" id="sponsors">
         <div className="wrap">
           <Reveal as="article" className="sponsor-one">
-            {/* a hand holding a heart, in a medallion: a slow orbit carries
-                two dots around it, and the heart beats */}
-            <span className="sponsor-glyph" aria-hidden="true">
-              <svg className="sg-orbit" viewBox="0 0 100 100" focusable="false">
-                <circle className="sg-track" cx="50" cy="50" r="47" />
-                <circle className="sg-dot" cx="50" cy="3" r="3.2" />
-                <circle className="sg-dot is-small" cx="50" cy="97" r="2.2" />
-              </svg>
-              <span className="sg-core"><Icon name="sponsor" /></span>
-            </span>
+            {/* a rocket - launching the next generation - lit from behind; it
+                lifts a little now and then */}
+            <span className="sponsor-glyph glyph" aria-hidden="true"><Icon name="launch" /></span>
             <p className="spec">{t.sponsors.spec}</p>
             <h2 className="mt-m">{t.sponsors.head}</h2>
-            <a className="btn btn-primary btn-lg" href="#contact">
+            <a className="btn btn-primary" href="#contact">
               {t.sponsors.cta} <Icon name="arrow" className="arr" />
             </a>
           </Reveal>

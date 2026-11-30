@@ -16,9 +16,13 @@ import { useCopy } from '@/hooks/useLocale';
 
    Everything is laid out in one coordinate system measured in phone units
    (the phone is 300 x 650 in a 1100 x 700 rig), so the pipes meet the
-   phone's edges exactly at every screen size. On a phone the rig is wider
-   than the screen: the hero crops the fields and only the parts nearest
-   the device remain, which is the mobile composition.
+   phone's edges exactly at every screen size.
+
+   Below COMPACT (a phone) the rig is not rendered at all: at that width it
+   is about two and a half screens wide, so only its middle would show and
+   the story it tells - sources, pipeline, phone, model, prediction - would
+   be lost. The hero is type-led there instead, and this component renders
+   only a few soft beams of red light that drift slowly behind the copy.
 
    Motion: an entrance timed to the opening intro, a slow float, data
    flowing, synapses pulsing, a tilt that flattens as you scroll, and the
@@ -27,11 +31,42 @@ import { useCopy } from '@/hooks/useLocale';
    ============================================================ */
 
 
+/* the phone breakpoint, the same as hero-stage.css's small-screen rules */
+const COMPACT = '(max-width: 760px)';
+
+/** whether the viewport is phone-sized, read synchronously on first render
+ *  so the rig is never mounted, even for a frame, on a phone */
+function useCompact() {
+  const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.matchMedia(COMPACT).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(COMPACT);
+    const on = () => setCompact(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return compact;
+}
+
+/** The phone hero's backdrop: ambient light, nothing literal. Decorative. */
+function HeroBeams() {
+  return (
+    <div className="hs-beams" aria-hidden="true">
+      <i className="hs-beam is-a" />
+      <i className="hs-beam is-b" />
+      <i className="hs-beam is-c" />
+    </div>
+  );
+}
+
 /* how long the phone waits behind the headline, in ms */
 const PHONE_AFTER_TITLE = 900;
+/* and the latest it may appear, whatever happens to the intro: the phone
+   must never be left hidden because a signal arrived late or not at all */
+const PHONE_AT_LATEST = 4000;
 
 export function HeroStage() {
   const t = useCopy();
+  const compact = useCompact();
   const stage = useRef<HTMLDivElement>(null);
   const [entered, setEntered] = useState(false);
   // enter just after the headline, which rises as the intro's halves part
@@ -40,13 +75,14 @@ export function HeroStage() {
     // the headline leads; the phone follows it by a beat
     let timer = 0;
     introSettled.then(() => { timer = window.setTimeout(() => { if (live) setEntered(true); }, PHONE_AFTER_TITLE); });
-    return () => { live = false; window.clearTimeout(timer); };
+    const latest = window.setTimeout(() => { if (live) setEntered(true); }, PHONE_AT_LATEST);
+    return () => { live = false; window.clearTimeout(timer); window.clearTimeout(latest); };
   }, []);
 
   // pause everything off screen; flatten the tilt as the page scrolls
   useEffect(() => {
     const el = stage.current;
-    if (!el) return;
+    if (compact || !el) return;
     const io = new IntersectionObserver(([e]) => el.classList.toggle('is-off', !e.isIntersecting));
     io.observe(el);
 
@@ -65,7 +101,9 @@ export function HeroStage() {
       window.removeEventListener('scroll', onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [compact]);
+
+  if (compact) return <HeroBeams />;
 
   return (
     <div className={`hstage${entered ? ' is-in' : ''}`} ref={stage}>
