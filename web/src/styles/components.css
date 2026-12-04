@@ -38,6 +38,7 @@
   transform:scaleX(0);transform-origin:right;transition:transform var(--t) var(--ease)}
 .btn-link:hover::after{transform:scaleX(1);transform-origin:left}
 .btn-link:active{transform:none}
+.btn-link::before{content:"";position:absolute;inset:-7px -4px}
 .btn-sm{height:36px;padding:0 14px;font-size:13.5px;border-radius:var(--r-xs)}
 .btn-sm .ic{font-size:13px}
 .btn-lg{height:54px;padding:0 30px;font-size:16px;border-radius:var(--r-md)}
@@ -167,7 +168,7 @@ a.specrow:hover .go{color:var(--red);transform:translateX(3px)}
 .ring .fill{stroke:var(--red);stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:calc(var(--c) - var(--c) * var(--v,0));
   transition:stroke-dashoffset 1s var(--ease);filter:drop-shadow(0 0 6px var(--red-glow))}
 .ring .val{position:absolute;font:600 15px/1 var(--sans);color:var(--ink)}
-.ring .val small{font:500 10px/1 var(--mono);color:var(--ink-3);display:block;margin-top:3px;text-align:center}
+.ring .val small{font:500 12px/1 var(--mono);color:var(--ink-3);display:block;margin-top:3px;text-align:center}
 
 /* ============================================================
    forms
@@ -235,8 +236,9 @@ a.specrow:hover .go{color:var(--red);transform:translateX(3px)}
 .switch.is-locked input{cursor:not-allowed}
 
 /* segmented control */
-.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);gap:2px}
-.seg button{height:32px;padding:0 14px;border:0;border-radius:var(--r-xs);background:transparent;color:var(--ink-2);
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:3px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2);gap:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;white-space:nowrap;height:32px;padding:0 14px;border:0;border-radius:var(--r-xs);background:transparent;color:var(--ink-2);
   font:500 13.5px/1 var(--sans);cursor:pointer;transition:color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
@@ -250,6 +252,12 @@ a.specrow:hover .go{color:var(--red);transform:translateX(3px)}
 .tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);
   transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
 .tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+.tabs button{flex:none;white-space:nowrap}
+.tabs[data-more="right"]{mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.tabs[data-more="left"]{mask-image:linear-gradient(270deg,#000 calc(100% - 48px),transparent)}
+.tabs[data-more="both"]{mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.stat-strip.is-fresh .v{color:var(--ink-3)}
+.stat-hint{margin-top:10px;font-size:14px;color:var(--ink-2)}
 .tabpanel[hidden]{display:none}
 
 /* ============================================================

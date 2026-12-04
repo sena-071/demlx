@@ -340,7 +340,7 @@ a.contact-value:hover{color:var(--red-ink)}
 .step+.step{margin-top:10px}
 
 .step-card{position:relative;overflow:hidden;
-  display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:clamp(13px,1.5vw,20px);align-items:start;
+  display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:clamp(13px,1.5vw,20px);align-items:start;
   padding:19px 20px 19px 28px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);
   transition:border-color var(--t) var(--ease),transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
 a.step-card:hover{transform:translateX(4px);box-shadow:var(--shadow-1)}
@@ -354,7 +354,7 @@ a.step-card:hover .step-edge{background:var(--red-700)}
   transition:height .9s var(--ease)}
 .step-done .step-edge i{box-shadow:0 0 16px var(--red-glow)}
 
-.step-index{font:600 22px/1 var(--mono);color:var(--line-2);letter-spacing:-.02em;padding-top:2px}
+.step-index{font:600 22px/1 var(--mono);color:var(--ink-3);letter-spacing:-.02em;padding-top:2px}
 .step-current .step-index{color:var(--red-ink)}
 .step-done .step-index{color:var(--red)}
 
@@ -428,7 +428,7 @@ a.step-card:hover .step-go .ic{transform:translateX(3px)}
 
 /* every card runs the same rows in the same order, so a column of them
    can be compared straight down instead of read one at a time */
-.course-card{display:grid;grid-template-rows:auto auto 1fr auto auto;height:100%;padding:22px;gap:0}
+.course-card{display:grid;grid-template-rows:auto auto auto 1fr auto auto;height:100%;padding:22px;gap:0;overflow:hidden}
 .cc-top{display:flex;align-items:center;gap:12px}
 .cc-glyph{display:grid;place-items:center;color:var(--red);line-height:1}
 .cc-glyph .ic{font-size:22px}
@@ -554,7 +554,7 @@ a.item:hover .item-glyph{color:var(--ink-2)}
    so the label can go out to the right instead of crowding the title */
 .item-id{display:contents}
 .item-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item-kind-label{justify-self:end;font:500 10px/1 var(--mono);letter-spacing:.1em;
+.item-kind-label{justify-self:end;font:500 12px/1 var(--mono);letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink-3);opacity:.75}
 /* finished work recedes, but stays readable: done is earned, not disabled */
 .item.done .item-title{color:var(--ink-2)}
@@ -1824,3 +1824,108 @@ svg.about-mark{display:block;font-size:34px;color:var(--red);margin-bottom:20px}
   border:1px dashed var(--red-line);background:var(--red-wash)}
 .src-bad b{color:var(--red-ink);font:600 12.5px/1.4 var(--sans)}
 .src-bad span{color:var(--ink-3);font-size:12.6px}
+
+
+/* ============================================================
+   THE DESCENT — the path drawn as the loss curve it is named after
+   ============================================================ */
+.path-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,3.4vw,48px);align-items:center}
+.path-hero .page-head{padding-bottom:clamp(16px,2vw,28px)}
+@media (max-width:1100px){.path-hero{grid-template-columns:1fr;gap:0}}
+
+.descent{margin:0;padding:clamp(16px,1.8vw,22px) clamp(14px,1.6vw,20px) 6px;border:1px solid var(--line);
+  border-radius:var(--r-lg);background:var(--surface)}
+.descent-read{display:flex;align-items:center;gap:16px;padding:0 4px 6px}
+.descent-loss{font:600 clamp(34px,3.6vw,46px)/1 var(--mono);letter-spacing:-.04em;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.descent-what{display:grid;gap:4px;font:400 14px/1.5 var(--sans);color:var(--ink-2);max-width:44ch}
+.descent-what b{font:600 14px/1.2 var(--sans);color:var(--ink)}
+.descent-svg{display:block;width:100%;height:auto;overflow:visible}
+.descent-axis{stroke:var(--line-2);stroke-width:1}
+.descent-tick{font:500 12px var(--mono);fill:var(--ink-3)}
+.descent-track{font:500 12px var(--sans);fill:var(--ink-2)}
+.descent-split{stroke:var(--line-2);stroke-dasharray:3 5}
+.descent-ahead{fill:none;stroke:var(--ink-3);stroke-width:1.6;stroke-dasharray:2 6;stroke-linecap:round}
+.descent-behind{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.descent-hit{fill:transparent}
+.descent-node{fill:var(--surface);stroke:var(--ink-3);stroke-width:1.6;transition:r var(--t-fast) var(--ease)}
+.descent-step.is-current .descent-node{stroke:var(--red);stroke-width:2.4}
+.descent-step.is-done .descent-node{fill:var(--red);stroke:var(--red)}
+.descent-step:hover .descent-node{stroke:var(--ink)}
+.descent-n{font:500 12px var(--mono);fill:var(--ink-3)}
+.descent-step.is-current .descent-n,.descent-step:hover .descent-n{fill:var(--ink)}
+.descent-you-dot{fill:var(--red);stroke:var(--bg);stroke-width:2.5}
+.descent-you-halo{fill:var(--red);opacity:.18;transform-box:fill-box;transform-origin:center;animation:descent-pulse 2.4s var(--ease) infinite}
+@keyframes descent-pulse{0%,100%{transform:scale(.7);opacity:.28}50%{transform:scale(1.15);opacity:.08}}
+@media (prefers-reduced-motion:reduce){.descent-you-halo{animation:none}}
+
+/* a course drawn from its curriculum: one bar per module, filled as it is done */
+.mbars{display:flex;align-items:flex-end;gap:3px;height:34px}
+.mbar{position:relative;width:7px;height:calc(max(.18,var(--h)) * 100%);border-radius:2px;
+  background:color-mix(in srgb,var(--ink) 22%,transparent);overflow:hidden}
+.mbar i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--f) * 100%);background:var(--red)}
+.step-bars{align-self:center}
+@media (max-width:720px){.step-bars{display:none}}
+
+/* course cover: glyph + module bars on a quiet field */
+.cc-cover{position:relative;display:flex;align-items:flex-end;justify-content:space-between;
+  height:104px;margin:-22px -22px 18px;padding:16px 20px;border-bottom:1px solid var(--line);
+  border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--red) 10%,transparent),transparent 60%),
+    repeating-linear-gradient(0deg,transparent 0 11px,color-mix(in srgb,var(--line) 60%,transparent) 11px 12px),
+    var(--surface-2)}
+.cc-cover-glyph{position:absolute;right:-10px;top:-14px;font-size:96px;line-height:1;color:var(--ink);opacity:.06}
+.cc-cover-glyph .ic{font-size:96px}
+.cc-cover-bars{height:56px;gap:4px}
+.cc-cover-bars .mbar{width:10px}
+.cc-cover .cc-index{position:relative;font:600 28px/1 var(--mono);color:var(--ink-3);letter-spacing:-.03em}
+.course-card.is-done .cc-cover .cc-index,.course-card.is-current .cc-cover .cc-index{color:var(--red-ink)}
+
+
+/* ---------- auth: the route beside the card ---------- */
+.auth-split{display:grid;grid-template-columns:minmax(0,1fr)}
+.auth-aside{display:none}
+@media (min-width:1000px){
+  .auth-split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .auth-aside{position:relative;display:flex;flex-direction:column;justify-content:center;gap:28px;
+    min-height:100vh;padding:clamp(48px,7vh,90px) clamp(40px,5vw,80px);overflow:hidden;
+    border-right:1px solid var(--line);
+    background:
+      radial-gradient(700px 480px at 0% 0%,var(--red-wash),transparent 70%),
+      repeating-linear-gradient(90deg,transparent 0 47px,color-mix(in srgb,var(--line) 55%,transparent) 47px 48px),
+      repeating-linear-gradient(0deg,transparent 0 47px,color-mix(in srgb,var(--line) 55%,transparent) 47px 48px),
+      var(--bg)}
+}
+.auth-aside-head{font:700 clamp(30px,3.1vw,44px)/1.04 var(--display-font);letter-spacing:-.035em;color:var(--ink);max-width:16ch}
+.auth-aside-head em{font-style:normal;color:var(--red)}
+.auth-route{position:relative;width:min(420px,100%);aspect-ratio:380/400;flex:none}
+.auth-descent{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.auth-descent-line{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:auth-draw 1.6s var(--ease) .2s forwards}
+.auth-descent circle{fill:var(--bg);stroke:var(--ink-3);stroke-width:1.6}
+.auth-descent .is-start circle{fill:var(--red);stroke:var(--red)}
+@keyframes auth-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.auth-descent-line{animation:none;stroke-dashoffset:0}}
+.auth-stages{position:absolute;inset:0;list-style:none;margin:0;padding:0}
+.auth-stages li{position:absolute;left:calc(var(--x) + 16px);top:var(--y);transform:translateY(-50%);
+  display:grid;gap:2px;width:calc(100% - var(--x) - 20px)}
+.auth-stages li span{font:500 12px/1 var(--mono);color:var(--ink-3)}
+.auth-stages li b{font:600 14.5px/1.3 var(--sans);color:var(--ink)}
+.auth-stages li:first-child b{color:var(--red-ink)}
+
+
+/* ---------- profile banner ---------- */
+.profile-banner{position:relative;overflow:hidden;padding:clamp(20px,2.6vw,30px);border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  background:
+    radial-gradient(520px 260px at 0% 0%,var(--red-wash),transparent 70%),
+    repeating-linear-gradient(90deg,transparent 0 39px,color-mix(in srgb,var(--line) 45%,transparent) 39px 40px),
+    var(--surface)}
+.avatar-ring{display:grid;place-items:center;padding:4px;border-radius:50%;flex:none;
+  background:conic-gradient(var(--red) calc(var(--p) * 1turn),var(--line-2) 0)}
+.avatar-ring .avatar{width:72px;height:72px;font-size:24px;border:3px solid var(--surface)}
+.tier-meter{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.tier-meter-bar{width:min(220px,60vw);height:6px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.tier-meter-bar i{display:block;height:100%;width:calc(max(.03,var(--p)) * 100%);border-radius:inherit;background:var(--red)}
+.pf-bio.unwritten .btn-link{font-style:normal;margin-left:4px}

@@ -133,6 +133,8 @@ export default function Courses() {
                   course={course}
                   index={group.all.indexOf(course)}
                   progress={courseProgress(profile, course.id, library.curricula[course.id])}
+                  curriculum={library.curricula[course.id]}
+                  profile={profile}
                 />
               ))}
             </div>

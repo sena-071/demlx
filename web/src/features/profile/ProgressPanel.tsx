@@ -124,21 +124,25 @@ export function ProgressPanel({ library }: { library: ContentLibrary }) {
   const finished = Object.values(library.courses)
     .filter(c => courseProgress(profile, c.id, library.curricula[c.id]).complete).length;
 
-  const tierFill = tier.next
-    ? Math.min(1, (profile.xp - tier.current.min) / (tier.next.min - tier.current.min))
-    : 1;
+  // a brand-new learner: show the numbers as "not started yet", not as a score of zero
+  const fresh = profile.xp === 0 && Object.keys(profile.lessons).length === 0 && Object.keys(profile.quizzes).length === 0;
 
   return (
     <>
       {/* one thing to do next, before any numbers */}
       <ResumeCard library={library} />
 
-      <div className="stat-strip mt-l">
+      <div className={`stat-strip mt-l${fresh ? ' is-fresh' : ''}`}>
         <Stat value={profile.xp} label="xp" icon="star" />
         <Stat value={Object.keys(profile.lessons).length} label="lessons" icon="book" />
         <Stat value={Object.keys(profile.quizzes).length} label="quizzes" icon="quiz" />
         <Stat value={`${profile.streak}d`} label="streak" icon="fire" />
       </div>
+      {fresh ? (
+        <p className="stat-hint">
+          These fill in as you go: your first finished lesson earns XP and starts your streak.
+        </p>
+      ) : null}
 
       <Card className="goal mt-l">
         <div className="row-between">
@@ -188,7 +192,7 @@ export function ProgressPanel({ library }: { library: ContentLibrary }) {
                   {tier.next ? `${tier.toNext} XP to ${tier.next.name}` : 'top tier reached'}
                 </span>
               </div>
-              <ProgressBar className="mt-s" value={tierFill} />
+              <ProgressBar className="mt-s" value={tier.fill} />
             </div>
           </div>
         </Card>

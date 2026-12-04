@@ -5,7 +5,7 @@
    React needs; when the API arrives only the read/persist pair change.
    ============================================================ */
 import type {
-  CourseProgress, Curriculum, NextItem, Profile, QuizResult, TierState, Totals,
+  CourseProgress, Curriculum, CurriculumItem, Module, NextItem, Profile, QuizResult, TierState, Totals,
   Course, ContentLibrary,
 } from '@/types';
 import { createStore } from '@/lib/store';
@@ -191,10 +191,24 @@ export const progress = {
    can call them during render without touching storage.
    ------------------------------------------------------------------ */
 
+/** The items that count towards progress, split by kind: anything that is not a lesson or a quiz is left out. */
+function countable(items: CurriculumItem[]) {
+  return {
+    lessons: items.filter(i => (i.type ?? 'lesson') === 'lesson'),
+    quizzes: items.filter(i => i.type === 'quiz'),
+  };
+}
+
+/** One module's progress, counted by the same rules as courseProgress. */
+export function moduleProgress(profile: Profile, module: Module): { total: number; done: number } {
+  const { lessons, quizzes } = countable(module.lessons);
+  const done = lessons.filter(l => Boolean(profile.lessons[l.id])).length
+    + quizzes.filter(q => Boolean(profile.quizzes[q.id])).length;
+  return { total: lessons.length + quizzes.length, done };
+}
+
 export function courseProgress(profile: Profile, courseId: string, curriculum: Curriculum = []): CourseProgress {
-  const items = curriculum.flatMap(m => m.lessons);
-  const lessons = items.filter(i => (i.type ?? 'lesson') === 'lesson');
-  const quizzes = items.filter(i => i.type === 'quiz');
+  const { lessons, quizzes } = countable(curriculum.flatMap(m => m.lessons));
   const doneLessons = lessons.filter(l => Boolean(profile.lessons[l.id])).length;
   const doneQuizzes = quizzes.filter(q => Boolean(profile.quizzes[q.id])).length;
   const total = lessons.length + quizzes.length;
@@ -253,7 +267,8 @@ const TIERS = [
 export function tierOf(profile: Profile): TierState {
   const current = [...TIERS].reverse().find(t => profile.xp >= t.min) ?? TIERS[0];
   const next = TIERS[TIERS.indexOf(current) + 1] ?? null;
-  return { tiers: TIERS, current, next, toNext: next ? next.min - profile.xp : 0 };
+  const fill = next ? Math.min(1, Math.max(0, (profile.xp - current.min) / (next.min - current.min))) : 1;
+  return { tiers: TIERS, current, next, toNext: next ? next.min - profile.xp : 0, fill };
 }
 
 /** Courses grouped by track with their aggregate progress. */

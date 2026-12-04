@@ -244,6 +244,8 @@ export interface TierState {
   current: Tier;
   next: Tier | null;
   toNext: number;
+  /** how far from the current tier to the next one, 0 to 1 (1 at the top tier) */
+  fill: number;
 }
 
 export interface NextItem extends CurriculumItem {

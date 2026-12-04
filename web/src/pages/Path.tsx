@@ -9,6 +9,8 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Segmented } from '@/components/ui/Segmented';
 import { PageLoading } from '@/components/ui/Skeleton';
 import { COURSE_ICON } from '@/data/icons';
+import { DescentChart } from '@/components/learning/DescentChart';
+import { ModuleBars } from '@/components/learning/ModuleBars';
 import { ASSESSMENT_UNLOCK_PCT, TRACKS, TRACK_ICON } from '@/data/tracks';
 import { useContent } from '@/hooks/useContent';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -20,7 +22,7 @@ import type { ContentLibrary, Course, CourseProgress, Profile, QuizResult, Track
 type Filter = 'all' | 'Data Engineering' | 'Machine Learning';
 
 const FILTERS = [
-  { value: 'all' as const, label: 'Both tracks' },
+  { value: 'all' as const, label: 'All' },
   { value: 'Data Engineering' as const, label: 'Data engineering' },
   { value: 'Machine Learning' as const, label: 'Machine learning' },
 ];
@@ -61,6 +63,8 @@ function CourseStep({ course, index, profile, library }: {
             {p.done ? <span className="tally">· {p.done}/{p.total} done</span> : null}
           </p>
         </div>
+
+        <ModuleBars curriculum={library.curricula[course.id]} profile={profile} className="step-bars" />
 
         <span className="step-go">
           <span className="step-verb">{p.complete ? 'Review' : p.started ? 'Continue' : 'Start'}</span>
@@ -163,6 +167,7 @@ export default function Path() {
 
   return (
     <div className="wrap">
+      <div className="path-hero">
       <header className="page-head">
         <p className="spec">learning path</p>
         <h1 className="mt-s">The descent, course by course.</h1>
@@ -190,6 +195,8 @@ export default function Path() {
           )}
         </div>
       </header>
+      <DescentChart library={library} profile={profile} />
+      </div>
 
       {/* somebody arriving with nothing installed needs the guide first */}
       <Link className="prereq" to="/guide">

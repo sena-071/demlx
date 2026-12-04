@@ -25,3 +25,8 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# TypeScript build cache (web/)
+web/*.tsbuildinfo
+# Vite build output (Netlify builds its own)
+web/dist/

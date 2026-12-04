@@ -19,10 +19,31 @@ export function Tabs({ items, active, onChange, label }: {
 }) {
   const listRef = useRef<HTMLDivElement>(null);
 
+  // On narrow screens the tab row scrolls: fade the edge that hides more tabs,
+  // and keep the active tab in view (horizontally only, the page never jumps).
+  const syncEdges = () => {
+    const list = listRef.current;
+    if (!list) return;
+    const left = list.scrollLeft > 2;
+    const right = list.scrollLeft + list.clientWidth < list.scrollWidth - 2;
+    list.dataset.more = left && right ? 'both' : left ? 'left' : right ? 'right' : '';
+  };
+
   useEffect(() => {
-    const node = listRef.current?.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]');
+    const list = listRef.current;
+    const node = list?.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]');
     node?.setAttribute('tabindex', '0');
+    if (list && node && list.scrollWidth > list.clientWidth) {
+      const target = node.offsetLeft - (list.clientWidth - node.offsetWidth) / 2;
+      list.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    }
+    syncEdges();
   }, [active]);
+
+  useEffect(() => {
+    window.addEventListener('resize', syncEdges);
+    return () => window.removeEventListener('resize', syncEdges);
+  }, []);
 
   const move = (step: number) => {
     const index = items.findIndex(i => i.id === active);
@@ -35,7 +56,7 @@ export function Tabs({ items, active, onChange, label }: {
 
   return (
     <div>
-      <div className="tabs" role="tablist" aria-label={label} ref={listRef}>
+      <div className="tabs" role="tablist" aria-label={label} ref={listRef} onScroll={syncEdges}>
         {items.map(item => (
           <button
             key={item.id}

@@ -54,9 +54,13 @@ export default function Profile() {
   return (
     <div className="wrap">
       <header className="page-head">
+        <div className="profile-banner">
         <div className="profile-head">
-          <span className="avatar avatar-lg" aria-hidden="true">
-            {profile.avatar ? <img src={profile.avatar} alt="" /> : initials(profile.name)}
+          {/* the ring around the avatar is the way to the next tier */}
+          <span className="avatar-ring" style={{ ['--p' as string]: String(tier.fill) }} aria-hidden="true">
+            <span className="avatar avatar-lg">
+              {profile.avatar ? <img src={profile.avatar} alt="" /> : initials(profile.name)}
+            </span>
           </span>
 
           <div style={{ minWidth: 0 }}>
@@ -65,14 +69,25 @@ export default function Profile() {
               <span className="tier">{tier.current.name}</span>
               <span className="spec">joined {monthYear(profile.joined)}</span>
             </div>
-            <p className={`pf-bio${profile.bio.trim() ? '' : ' unwritten'}`}>
-              {profile.bio.trim() || 'No bio yet'}
-            </p>
+            {profile.bio.trim() ? (
+              <p className="pf-bio">{profile.bio.trim()}</p>
+            ) : (
+              <p className="pf-bio unwritten">
+                No bio yet. <a className="btn btn-link" href="#account">Add one in Account</a>
+              </p>
+            )}
+            <div className="tier-meter">
+              <div className="tier-meter-bar"><i style={{ ['--p' as string]: String(tier.fill) }} /></div>
+              <span className="spec">
+                {tier.next ? `${tier.toNext} XP to ${tier.next.name}` : 'Top tier reached'}
+              </span>
+            </div>
           </div>
 
           <button className="signout" type="button" onClick={signOut}>
             <Icon name="logout" /><span>Log out</span>
           </button>
+        </div>
         </div>
       </header>
 
