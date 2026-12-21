@@ -23,7 +23,8 @@ before(async () => {
  import worker from './src/index.ts'
  export default {
   fetch(request,env,ctx) {
-   return worker.fetch(request,{...env,EDGE:{limit:async()=>({success:true})},
+   const staged=request.headers.has("X-Test-Staging")
+   return worker.fetch(request,{...env,...(staged?{STAGE:"staging",STAGING_TOKEN:"x".repeat(48)}:{}),EDGE:{limit:async()=>({success:true})},
     EMAIL:{send:m=>env.OUTBOX.fetch("https://test.invalid",{method:"POST",body:JSON.stringify(m)})}},ctx)
   },scheduled:worker.scheduled
  }`,
@@ -454,4 +455,26 @@ test("track eligibility, one participation certificate, deletion and revocation"
         (await db.prepare("PRAGMA foreign_key_check").all()).results,
         [],
     );
+});
+test("staging protects the API and assets independently of account sessions", async () => {
+    const headers = { "X-Test-Staging": "1" };
+    for (const path of [
+        "/",
+        "/data/quizzes.json",
+        "/api/v1/profile",
+        "/api/v1/certificates/example",
+    ]) {
+        const r = await mf.dispatchFetch(origin + path, { headers });
+        assert.equal(r.status, 403);
+        assert.equal((await r.json()).error.code, "staging_access_required");
+    }
+    await req("/health", { headers });
+    await req("/profile", {
+        headers: { ...headers, Authorization: "Bearer " + "x".repeat(48) },
+        status: 401,
+    });
+    await req("/profile", {
+        headers: { ...headers, Authorization: "Bearer " + "y".repeat(48) },
+        status: 403,
+    });
 });

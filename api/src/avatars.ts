@@ -29,7 +29,12 @@ function squareJPEG(data: Uint8Array) {
 }
 export const avatarUrl = (key: string | null) =>
     key ? "/api/v1/profile/avatar?v=" + key : "";
+function bucket(env: Env) {
+    requireThat(env.AVATARS, 503, "storage_unavailable");
+    return env.AVATARS;
+}
 api.put("/profile/avatar", async (c) => {
+    const storage = bucket(c.env);
     const { avatar } = await input(
         c,
         z.strictObject({
@@ -58,7 +63,7 @@ api.put("/profile/avatar", async (c) => {
         "INSERT INTO discarded_avatars(object_key,due) VALUES(?,unixepoch()+3600)",
         key,
     ).run();
-    await c.env.AVATARS.put(key, image, {
+    await storage.put(key, image, {
         httpMetadata: { contentType: "image/jpeg" },
     });
     const [r] = await db.batch([
@@ -75,9 +80,10 @@ api.put("/profile/avatar", async (c) => {
     return c.json({ avatar: avatarUrl(key) });
 });
 api.get("/profile/avatar", async (c) => {
+    const storage = bucket(c.env);
     const key = c.get("user").avatar_key;
     requireThat(key, 404, "not_found");
-    const obj = await c.env.AVATARS.get(key);
+    const obj = await storage.get(key);
     requireThat(obj, 404, "not_found");
     return c.body(obj.body, 200, {
         "Content-Type": "image/jpeg",
@@ -85,6 +91,7 @@ api.get("/profile/avatar", async (c) => {
     });
 });
 api.delete("/profile/avatar", async (c) => {
+    bucket(c.env);
     await input(c, z.strictObject({}));
     await sql(
         c.env.DB,
@@ -94,6 +101,7 @@ api.delete("/profile/avatar", async (c) => {
     return c.body(null, 204);
 });
 export async function cleanup(env: Env) {
+    if (!env.AVATARS) return;
     const rows = await env.DB.prepare(
         "SELECT object_key FROM discarded_avatars WHERE due<=unixepoch() ORDER BY due LIMIT 500",
     ).all<{ object_key: string }>();

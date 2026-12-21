@@ -15,15 +15,40 @@ Use Node 24 and the locked dependencies. Run `npm run setup` then `npm run build
 3. Run `npm run dev`. Use the Worker origin for both browser and API requests. Local email uses the [Cloudflare simulator](https://developers.cloudflare.com/email-service/observability/local-development/sending/). Treat local output and any captured mail as sensitive.
 4. Check `GET /api/v1/health`, the homepage and a direct visit to /login. See [the contract](contract.md) before enabling account and grading flows. Do not import demo progress or restore client-provided grades.
 
-## Provisioning and rollout
+## Cloudflare staging
 
-No remote environment is provisioned by local tests. Confirm the account and plan with `npx wrangler whoami`. Use `npx wrangler login` interactively if needed. For automation scope the token to the necessary account, Workers, D1 and buckets. Keep credentials in the deployment secret store. Confirm approval before incurring charges or publishing production.
+The staging Worker uses the [demlx-staging health probe](https://demlx-staging.demlx-api.workers.dev/api/v1/health). Only this GET endpoint is public. Everything else, including the asset binding, requires a tester bearer token in addition to any learner session. A browser without it receives 403. Keep the token in a trusted development proxy or test harness. Never put it in Vite variables, a query string or a client bundle. The production environment has no workers.dev route.
 
-- Set up distinct staging and production environments. For staging, create or select `demlx-staging` in D1 and a private `demlx-staging-avatars` R2 bucket. Commands for new resources are `npx wrangler d1 create demlx-staging` and `npx wrangler r2 bucket create demlx-staging-avatars`. Record the D1 UUID in the matching environment binding in wrangler.jsonc. Verify the account's rate-limit namespace IDs are unique. Never share the production database, bucket or secrets with staging.
-- Configure a verified sending domain and authorized sender in [Cloudflare Email Service](https://developers.cloudflare.com/workers/wrangler/configuration/#email-bindings). Use verified test recipients while evaluating plan restrictions. Confirm the sender, DNS records and delivery before opening registration. No password or password reset is required.
-- Configure the three required secrets through the Worker dashboard or interactive `npx wrangler secret put AUTH_SECRET --env staging`, repeated for MAIL_FROM and GROQ_API_KEY. Use an isolated [Groq](https://console.groq.com/docs/api-reference) project with provider-side spend limits. The configured model is [GPT-OSS 20B](https://console.groq.com/docs/model/openai/gpt-oss-20b). Do not pass secrets on the command line or set any VITE-prefixed secrets.
-- Public preview URLs and workers.dev are disabled. Set a specific staging hostname in the staging routes, restrict it to testers using Cloudflare Access, then review `npx wrangler deploy --dry-run --env staging`. Inspect the database and bucket names in the output. Before the first staging deployment apply `npx wrangler d1 migrations apply DB --remote --env staging`, then use `npx wrangler deploy --env staging`. Test with disposable users. Run account, cross-user access, avatar, lesson, retake, certificate, email and Mentor smoke tests. Confirm browser logs and application logs contain no secrets.
-- Before production, integrate Claude's client against this API, replace every demo authorization and scoring path, confirm privacy copy and verify the candidate build on staging. Record the release SHA and obtain production approval. Repeat provisioning with `production` and the `demlx-production` resource names. Verify the exact hostname, Worker version, rate limits, migrations, backup bookmark and rollback owner before routing traffic. No push to main or existing hosting change is needed for local work.
+The staging D1 database is pinned by UUID in wrangler.jsonc. Check the target with `npx wrangler whoami` and `npx wrangler d1 migrations list DB --env staging --remote`. From api/, run `npm run check` before a release. Check a D1 backup bookmark, then use `npx wrangler d1 migrations apply DB --remote --env staging` for new migrations and `npx wrangler deploy --env staging` to deploy. The two required staging secrets are AUTH_SECRET and STAGING_TOKEN. Manage them through [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Do not reuse production secrets.
+
+### Complete staging integrations
+
+1. For Mentor, issue a separate [Groq API key](https://console.groq.com/keys) with provider-side usage limits. Run `npx wrangler secret put GROQ_API_KEY --env staging` and paste the key at the masked prompt. The Worker uses [GPT-OSS 20B](https://console.groq.com/docs/model/openai/gpt-oss-20b). An absent key yields 503. An upstream failure yields 502.
+2. For OTP, use [Cloudflare Email Service](https://developers.cloudflare.com/email-service/get-started/send-emails/) to onboard a sending domain. Verify a test recipient through the emailed link. The [free plan](https://developers.cloudflare.com/email-service/platform/pricing/) supports verified recipients only. Run `npx wrangler secret put MAIL_FROM --env staging` and enter the sender address on that domain. The sender and the recipient are separate. Do not change inbound MX records for outbound-only setup.
+3. Before enabling storage, review [R2 subscription terms](https://developers.cloudflare.com/r2/get-started/). When enabled, select or create the private bucket with `npx wrangler r2 bucket create demlx-staging-avatars`. Bind only that bucket to AVATARS in env.staging.r2_buckets. With an empty array, Wrangler warns about the omitted binding and avatar requests return 503. Never substitute the production bucket. Keep public access disabled. Rerun checks and deploy staging after binding changes.
+
+### Repeat live tests
+
+The staging tester token on the provisioning computer is encrypted with Windows DPAPI at `%LOCALAPPDATA%\DEMLX\staging.dpapi` for the Windows user who created it. Under that account run the following from PowerShell in api/.
+
+```powershell
+.\scripts\test-staging.ps1
+.\scripts\test-staging.ps1 -Email
+```
+
+The first command creates two short-lived fixture sessions directly in staging D1, exercises the HTTPS API and removes only the generated users. It checks R2 when bound and makes one small Groq request if configured. Inspect SKIP lines. These tests do not establish email delivery. The second command sends one code to the test address you enter. Type it only at the masked prompt. It verifies ownership and signs out an existing account without registering a new learner. No real email is sent by the automated local suite.
+
+If the provisioning profile is unavailable, rotate STAGING_TOKEN to a new random 32-byte value encoded as 64 hex characters via Wrangler. Refresh the local Windows file with a secure prompt under the new operator account.
+
+```powershell
+$vault = Join-Path $env:LOCALAPPDATA 'DEMLX'
+New-Item -ItemType Directory -Force -Path $vault | Out-Null
+Read-Host 'New staging token' -AsSecureString | ConvertFrom-SecureString | Set-Content -LiteralPath (Join-Path $vault 'staging.dpapi') -Encoding ASCII -NoNewline
+```
+
+## Production rollout
+
+Before production, verify the account and plan and obtain deployment and billing approvals. Keep separate D1, R2, signing and provider credentials for production. Test Claude's UI on staging against the documented API with no simulated sign-in or scoring. Review privacy disclosures, data retention, monitor alerts and rollback ownership. Confirm the exact production hostname and bind it to the production Worker only after approval. No push to main or existing hosting change is needed for staging.
 
 ## Access, privacy and abuse controls
 

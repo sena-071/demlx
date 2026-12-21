@@ -34,6 +34,38 @@ app.use("*", async (c, next) => {
         "rate_limited",
     );
     const url = new URL(c.req.url);
+    // Staging is reachable on workers.dev. Only the database health probe
+    // is public. This gate is independent of learner sessions and roles.
+    if (
+        c.env.STAGE === "staging" &&
+        !(url.pathname === "/api/v1/health" && c.req.method === "GET")
+    ) {
+        const token = c.env.STAGING_TOKEN;
+        const provided = c.req.header("Authorization") ?? "";
+        const encoder = new TextEncoder();
+        const expected = encoder.encode("Bearer " + token);
+        const actual = encoder.encode(provided);
+        requireThat(
+            token &&
+                token.length >= 32 &&
+                expected.length === actual.length &&
+                crypto.subtle.timingSafeEqual(expected, actual),
+            403,
+            "staging_access_required",
+        );
+        if (
+            c.req.method === "GET" &&
+            !url.pathname.startsWith("/api/") &&
+            url.pathname !== "/api"
+        ) {
+            // Do not forward test credentials or account cookies to the asset binding.
+            const asset = await c.env.ASSETS.fetch(new Request(url));
+            const response = new Response(asset.body, asset);
+            response.headers.set("Cache-Control", "private, no-store");
+            response.headers.set("X-Robots-Tag", "noindex");
+            return response;
+        }
+    }
     if (!["GET", "HEAD"].includes(c.req.method)) {
         requireThat(
             c.req.header("origin") === url.origin,

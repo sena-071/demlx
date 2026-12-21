@@ -1,5 +1,7 @@
 # DEMLX API v1 · frontend handoff
 
+On staging only, all routes except GET /health require a tester bearer token. See [staging access](operations.md#cloudflare-staging). Use a trusted server-side proxy for staging tests. Keep the tester token out of browser code. The email login flow requires a configured sender and verified destination.
+
 The browser and Worker share an origin. Use `/api/v1` as the base. All paths below are relative to it. In development, serve the compiled UI from Wrangler or proxy `/api` from the Vite origin while preserving Host and Origin. Each mutation needs the browser's matching Origin and JSON, including `{}` for empty requests. Normal request limit is 32 KiB. Send cookies with same-origin requests. Keep session identifiers out of JS. A 204 has no body.
 
 ```ts
