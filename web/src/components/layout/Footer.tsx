@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
 import { Icon } from '@/components/ui/Icon';
-import { useCopy } from '@/hooks/useLocale';
+import { GiantWordmark } from '@/components/ui/GiantWordmark';
+import { SOCIALS } from '@/data/socials';
+import { useLanding } from '@/hooks/useLanding';
 
 /**
  * Every internal page: two lines, nothing else.
@@ -26,53 +28,65 @@ export function MinimalFooter() {
 }
 
 /**
- * Home only: the full footer. A lit rule along its top, the mission line
- * and the columns, the page's own sections under Explore.
+ * Home only. The working footer first: who this is, where to go, how to
+ * reach us. Then the wordmark, edge to edge, as the last thing on the page.
  */
 export function HomeFooter() {
-  const t = useCopy();
+  const { footer: t, nav } = useLanding();
+  const instagram = SOCIALS.find(social => social.name === 'Instagram')?.url;
+
   return (
-    <footer className="footer home-footer">
-      <span className="foot-glow" aria-hidden="true" />
-      <div className="wrap foot-grid">
-        <div className="foot-brand">
+    <footer className="lp-footer">
+      <div className="lp-wrap lp-foot-grid">
+        <div className="lp-foot-brand">
           <Brand to="/" />
-          <p className="foot-desc">{t.footer.desc}</p>
-          <ul className="foot-icons">
-            <li><Link className="ibtn" to="/overview" aria-label="DEMLX on Discord"><Icon name="discord" /></Link></li>
-            <li><Link className="ibtn" to="/overview" aria-label="DEMLX on WhatsApp"><Icon name="whatsapp" /></Link></li>
-            <li><a className="ibtn" href="#contact" aria-label="DEMLX on LinkedIn"><Icon name="linkedin" /></a></li>
-            <li><a className="ibtn" href="mailto:contact@demlx.com" aria-label="Email DEMLX"><Icon name="mail" /></a></li>
-          </ul>
+          <p>{t.desc}</p>
+          {instagram ? (
+            <ul className="foot-icons">
+              <li>
+                <a className="ibtn" href={instagram} target="_blank" rel="noopener noreferrer" aria-label={t.follow}>
+                  <Icon name="instagram" />
+                </a>
+              </li>
+            </ul>
+          ) : null}
         </div>
 
-        <nav className="foot-cols" aria-label="Footer">
+        <nav className="lp-foot-cols" aria-label={t.label}>
           <div>
-            <h4>{t.footer.learn}</h4>
-            <Link to="/courses">{t.links.courses}</Link>
-            <Link to="/quizzes">{t.links.quizzes}</Link>
-            <Link to="/assessments">{t.links.assessments}</Link>
+            <h2>{t.page}</h2>
+            <ul>
+              <li><a href="#curriculum">{nav.curriculum}</a></li>
+              <li><a href="#try">{nav.try}</a></li>
+              <li><a href="#projects">{nav.projects}</a></li>
+              <li><a href="#about">{t.about}</a></li>
+              <li><a href="#faq">{nav.faq}</a></li>
+              <li><a href="#contact">{t.contact}</a></li>
+            </ul>
           </div>
           <div>
-            <h4>{t.footer.materials}</h4>
-            <Link to="/resources">{t.links.resources}</Link>
-            <Link to="/write-ups">{t.links.writeups}</Link>
+            <h2>{t.inside}</h2>
+            <ul>
+              <li><Link to="/path">{t.path}</Link></li>
+              <li><Link to="/courses">{t.courses}</Link></li>
+              <li><Link to="/quizzes">{t.quizzes}</Link></li>
+              <li><Link to="/resources">{t.resources}</Link></li>
+              <li><Link to="/write-ups">{t.writeups}</Link></li>
+            </ul>
+            <p>{t.insideNote}</p>
           </div>
           <div>
-            <h4>{t.footer.explore}</h4>
-            <Link to="/path">{t.links.path}</Link>
-            <a href="#sponsors">{t.nav.sponsors}</a>
-            <a href="#faq">{t.nav.faq}</a>
-            <a href="#contact">{t.nav.contact}</a>
+            <h2>{t.account}</h2>
+            <ul>
+              <li><Link to="/register">{t.create}</Link></li>
+              <li><Link to="/login">{nav.signIn}</Link></li>
+            </ul>
           </div>
         </nav>
       </div>
 
-      <div className="wrap foot-bottom">
-        <span>{t.links.rights}</span>
-        <span className="foot-tag">{t.links.tagline}</span>
-      </div>
-
+      <p className="lp-wrap lp-rights">{t.rights}</p>
+      <GiantWordmark />
     </footer>
   );
 }

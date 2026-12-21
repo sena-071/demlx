@@ -3,9 +3,11 @@
    Content only, one list per language. The section that renders it
    lives in features/home/FaqSection.tsx.
 
-   The answers live here rather than in data/locale.ts because they
-   are long-form prose, not interface labels; keeping them apart
-   stops the dictionary turning into an article.
+   The answers live here rather than in data/landing.ts because they
+   are long-form prose, not interface labels.
+
+   An answer states what is true today. Pricing and the community are
+   not decided or not open, so both say exactly that.
    ============================================================ */
 
 import type { FaqItem } from '@/types';
@@ -14,124 +16,117 @@ import type { Locale } from '@/services/locale';
 const en: FaqItem[] = [
   {
     q: 'Do I need experience to start?',
-    a: 'No. The path opens at your first line of Python and assumes nothing before it: no degree, '
-      + 'no prior code, no paid tools and no cohort to wait for. A browser and an hour at a time is '
-      + 'the whole entry requirement.',
+    a: 'No. The first lesson assumes you have never written code: no degree, no earlier course and no '
+      + 'group to wait for. A browser and some regular time are enough to begin.',
   },
   {
-    q: 'What language is the content in?',
-    a: 'English, for now. We teach with written documentation, and every lesson is in English, '
-      + 'because it is the language of the tools, the error messages and the docs you will meet '
-      + 'every day after this. The site itself can be read in French and Arabic.',
-  },
-  {
-    q: 'How much does it cost?',
-    a: 'There is a free trial, so you can create an account and begin the path without paying. '
-      + 'After the trial a paid plan is needed to carry on. Your progress is kept either way, '
-      + 'and you work through the path at your own pace.',
-  },
-  {
-    q: 'How long does it take?',
-    a: 'As long as you need it to. Nothing is timed and nothing expires: progress is counted in lessons, '
-      + 'exercises, quizzes and track assessments, so an hour a day moves you as surely as a whole weekend.',
-  },
-  {
-    q: 'Do I need to install anything?',
-    a: 'Not to begin. The lessons, the exercises and the quizzes all run here in the browser, so you can '
-      + 'start on whatever machine you already have in front of you.',
+    q: 'What language are the lessons in?',
+    a: 'English, for now. It is the language of the tools, the error messages and the documentation you '
+      + 'will use every day. This site itself can also be read in French and Arabic.',
   },
   {
     q: 'Which track should I start with?',
-    a: 'Either one. Data Engineering and Machine Learning share the same foundations, so the first '
-      + 'courses are identical whichever you pick. Follow the path and choose a side once the ground '
-      + 'under both feels familiar.',
+    a: 'Start with Python Foundations. It opens the Data Engineering track, and the Machine Learning '
+      + 'courses are written in Python too, so you need it either way. After that, follow the track that '
+      + 'interests you more.',
+  },
+  {
+    q: 'Do I need to install anything?',
+    a: 'Not to read lessons or to answer exercises and quizzes: those work in the browser. DEMLX checks '
+      + 'your code by comparing it with the steps the exercise needs, and does not run it. To run code '
+      + 'yourself you need Python and an editor, and the setup guide inside DEMLX takes you through both.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'It depends on you. Nothing is timed and nothing expires. Progress is counted in lessons, exercises '
+      + 'and quizzes finished, so short regular sessions work well.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'Prices have not been announced, and nothing on this site asks you to pay.',
   },
   {
     q: 'Is there a community?',
-    a: 'Yes, and it is free and open to every learner on the platform. The Discord and WhatsApp groups '
-      + 'go live with the next release, and the community pages tell you the moment they open.',
+    a: 'Not yet. Discord and WhatsApp groups are planned but not open. Until then, you can reach us on '
+      + 'Instagram.',
   },
 ];
 
 const fr: FaqItem[] = [
   {
-    q: 'Faut-il de l’expérience pour commencer ?',
-    a: 'Non. Le parcours démarre à votre première ligne de Python et ne suppose rien avant : '
-      + 'ni diplôme, ni code antérieur, ni outil payant, ni promotion à attendre. '
-      + 'Un navigateur et une heure à la fois suffisent.',
+    q: 'Faut-il de l’expérience pour commencer ?',
+    a: 'Non. La première leçon suppose que vous n’avez jamais écrit de code : ni diplôme, ni cours '
+      + 'préalable, ni groupe à attendre. Un navigateur et un peu de temps régulier suffisent.',
   },
   {
-    q: 'Dans quelle langue est le contenu ?',
-    a: 'En anglais, pour l’instant. Nous enseignons par la documentation écrite, et chaque leçon '
-      + 'est en anglais, car c’est la langue des outils, des messages d’erreur et de la documentation '
-      + 'que vous croiserez tous les jours ensuite. Le site lui-même se lit en français et en arabe.',
+    q: 'Dans quelle langue sont les leçons ?',
+    a: 'En anglais, pour l’instant. C’est la langue des outils, des messages d’erreur et de la '
+      + 'documentation que vous utiliserez tous les jours. Le site lui-même se lit aussi en français et en arabe.',
   },
   {
-    q: 'Combien cela coûte-t-il ?',
-    a: 'Il y a un essai gratuit : vous pouvez créer un compte et commencer le parcours sans payer. '
-      + 'Après l’essai, un abonnement est nécessaire pour continuer. Votre progression est '
-      + 'conservée dans tous les cas, et vous avancez à votre rythme.',
+    q: 'Par quel parcours commencer ?',
+    a: 'Par Python Foundations. Ce cours ouvre le parcours d’ingénierie des données, et les cours de '
+      + 'machine learning sont eux aussi écrits en Python : il vous le faut dans les deux cas. Ensuite, '
+      + 'suivez le parcours qui vous attire le plus.',
   },
   {
-    q: 'Combien de temps faut-il ?',
-    a: 'Le temps qu’il vous faudra. Rien n’est chronométré et rien n’expire : la progression '
-      + 'se compte en leçons, exercices, quiz et évaluations de parcours, si bien qu’une heure '
-      + 'par jour vous mène aussi sûrement qu’un week-end entier.',
+    q: 'Dois-je installer quelque chose ?',
+    a: 'Pas pour lire les leçons ni pour répondre aux exercices et aux quiz : tout cela fonctionne dans le '
+      + 'navigateur. DEMLX vérifie votre code en le comparant aux étapes que demande l’exercice, sans '
+      + 'l’exécuter. Pour exécuter du code vous-même, il vous faut Python et un éditeur ; le guide '
+      + 'd’installation de DEMLX vous accompagne pour les deux.',
   },
   {
-    q: 'Dois-je installer quelque chose ?',
-    a: 'Pas pour commencer. Les leçons, les exercices et les quiz s’exécutent ici, dans le '
-      + 'navigateur ; vous pouvez donc démarrer sur la machine que vous avez déjà sous la main.',
+    q: 'Combien de temps faut-il ?',
+    a: 'Cela dépend de vous. Rien n’est chronométré et rien n’expire. La progression se compte en leçons, '
+      + 'exercices et quiz terminés : de courtes séances régulières conviennent très bien.',
   },
   {
-    q: 'Par quel parcours commencer ?',
-    a: 'L’un ou l’autre. L’ingénierie des données et l’apprentissage automatique partagent '
-      + 'les mêmes fondations : les premiers cours sont identiques quel que soit votre choix. Suivez le '
-      + 'parcours et choisissez un camp quand le terrain vous sera familier des deux côtés.',
+    q: 'Combien cela coûte-t-il ?',
+    a: 'Aucun tarif n’a été annoncé, et rien sur ce site ne vous demande de payer.',
   },
   {
-    q: 'Y a-t-il une communauté ?',
-    a: 'Oui, gratuite et ouverte à tous les apprenants de la plateforme. Les groupes Discord et '
-      + 'WhatsApp ouvriront avec la prochaine version, et les pages communauté vous préviendront '
-      + 'dès leur ouverture.',
+    q: 'Y a-t-il une communauté ?',
+    a: 'Pas encore. Des groupes Discord et WhatsApp sont prévus, mais ils ne sont pas ouverts. En '
+      + 'attendant, vous pouvez nous joindre sur Instagram.',
   },
 ];
 
 const ar: FaqItem[] = [
   {
     q: 'هل أحتاج خبرة سابقة للبدء؟',
-    a: 'لا. يبدأ المسار من أول سطر Python تكتبه، ولا يفترض شيئًا قبله: لا شهادة، ولا برمجة سابقة، '
-      + 'ولا أدوات مدفوعة، ولا دفعة تنتظر انطلاقها. متصفّح وساعة في كل مرّة هو كل ما يلزم.',
+    a: 'لا. يفترض الدرس الأول أنك لم تكتب كودًا من قبل: لا شهادة ولا مقرَّر سابق ولا دفعة تنتظرها. '
+      + 'يكفيك متصفّح ووقت منتظم.',
   },
   {
-    q: 'بأي لغة المحتوى؟',
-    a: 'بالإنجليزية حاليًا. نُدرّس عبر وثائق مكتوبة، وكل الدروس بالإنجليزية، لأنها لغة الأدوات '
-      + 'ورسائل الخطأ والتوثيق الذي ستتعامل معه يوميًا بعد ذلك. أما الموقع نفسه فيُقرأ بالفرنسية والعربية.',
-  },
-  {
-    q: 'كم تبلغ التكلفة؟',
-    a: 'هناك فترة تجريبية مجانية، فتستطيع إنشاء حساب وبدء المسار دون دفع. بعدها يلزم اشتراك لمواصلة '
-      + 'الطريق. يُحفظ تقدّمك في الحالتين، وتتقدّم في المسار بالوتيرة التي تناسبك.',
-  },
-  {
-    q: 'كم يستغرق الأمر؟',
-    a: 'بالقدر الذي تحتاجه. لا شيء مؤقّت ولا شيء ينتهي: يُحتسب التقدّم بالدروس والتمارين والاختبارات '
-      + 'وتقييمات المسار، فساعة في اليوم تُوصلك كما يوصلك أسبوع كامل.',
-  },
-  {
-    q: 'هل أحتاج إلى تثبيت شيء؟',
-    a: 'ليس للبداية. الدروس والتمارين والاختبارات تعمل هنا في المتصفّح، فتستطيع الانطلاق من الجهاز '
-      + 'الموجود أمامك الآن.',
+    q: 'بأي لغة الدروس؟',
+    a: 'بالإنجليزية حاليًا، فهي لغة الأدوات ورسائل الخطأ والتوثيق الذي ستستعمله كل يوم. أمّا هذا الموقع '
+      + 'فيُقرأ بالفرنسية والعربية أيضًا.',
   },
   {
     q: 'بأي مسار أبدأ؟',
-    a: 'بأيّهما شئت. هندسة البيانات والتعلّم الآلي يشتركان في الأساسيات نفسها، فالمقرَّرات الأولى واحدة '
-      + 'مهما اخترت. اتبع المسار واختر جهة حين تصبح الأرضية مألوفة لديك في الاثنين.',
+    a: 'ابدأ بمقرَّر Python Foundations. به يُفتتح مسار هندسة البيانات، ومقرَّرات التعلّم الآلي مكتوبة '
+      + 'بلغة Python أيضًا، فأنت تحتاجه في الحالتين. بعد ذلك تابع المسار الذي يشدّك أكثر.',
+  },
+  {
+    q: 'هل أحتاج إلى تثبيت شيء؟',
+    a: 'ليس لقراءة الدروس ولا لحلّ التمارين والاختبارات، فكلّها تعمل في المتصفّح. يتحقّق DEMLX من الكود '
+      + 'بمقارنته بالخطوات التي يتطلّبها التمرين، ولا يشغّله. ولتشغيل الكود بنفسك تحتاج إلى Python ومحرّر، '
+      + 'ودليل الإعداد داخل DEMLX يرافقك في الاثنين.',
+  },
+  {
+    q: 'كم يستغرق الأمر؟',
+    a: 'هذا يعتمد عليك. لا شيء محدود بزمن ولا شيء تنتهي صلاحيته. يُحتسب التقدّم بالدروس والتمارين '
+      + 'والاختبارات التي أنهيتها، والجلسات القصيرة المنتظمة مناسبة جدًّا.',
+  },
+  {
+    q: 'كم تبلغ التكلفة؟',
+    a: 'لم تُعلَن أي أسعار، ولا شيء في هذا الموقع يطلب منك الدفع.',
   },
   {
     q: 'هل هناك مجتمع؟',
-    a: 'نعم، وهو مجاني ومفتوح لكل متعلّم على المنصّة. مجموعتا Discord وWhatsApp تنطلقان مع الإصدار '
-      + 'القادم، وصفحات المجتمع ستخبرك لحظة فتحهما.',
+    a: 'ليس بعد. مجموعتا Discord وWhatsApp مخطَّط لهما لكنهما غير مفتوحتين. إلى ذلك الحين يمكنك '
+      + 'مراسلتنا على Instagram.',
   },
 ];
 

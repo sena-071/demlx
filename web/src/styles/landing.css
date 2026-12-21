@@ -1,0 +1,302 @@
+/* ============================================================
+   DEMLX — the public home page and its footer
+   Everything here is scoped to .lp (the page) and .lp-footer, so no
+   other route can pick it up. Buttons, tabs, accordions, the header and
+   every colour come from the shared sheets and are not restyled here.
+
+   The foundation, reusable by the next public page:
+     --lp-width   the content width
+     --lp-gap     the space above and below a section
+     two columns  a narrow one that names, a wide one that shows
+     type         h1, h2, h3, then body at 16.5px; one mono, for code
+   ============================================================ */
+.lp,.lp-footer{
+  --lp-width:1240px;
+  --lp-gap:clamp(62px,7.3vw,108px);
+  --lp-col:clamp(32px,5.4vw,80px);
+  font-size:16.5px;
+}
+.lp-wrap{width:min(var(--lp-width),100%);margin-inline:auto}
+
+/* Arabic: Plex's own companion for the letters the two Latin faces lack */
+:root[lang="ar"] body.public{
+  --sans:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display-font:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Consolas,monospace;
+}
+/* the sign-in pill's own padding, mirrored so its arrow still sits at the end */
+@media (min-width:721px){:root[dir="rtl"] .homebar .signin{padding:0 18px 0 5px}}
+
+/* the bar on the narrowest phones: the theme button moves into the menu */
+.menu-prefs{display:contents}
+.homebar .theme-in-menu{display:none}
+@media (max-width:860px){.menu-prefs{display:flex;align-items:center;gap:10px;margin-top:8px;padding-inline:14px}
+  .menu-prefs .lang-in-menu{margin-top:0}}
+@media (max-width:380px){
+  .homebar,.homeacts{gap:8px}
+  .homeacts .theme-btn{display:none}
+  .homebar .theme-in-menu{display:inline-grid}
+}
+
+/* ---------- sections ---------- */
+.lp-section{padding-block:var(--lp-gap);scroll-margin-top:calc(34px - var(--lp-gap))}
+.lp-old-anchor{position:absolute;scroll-margin-top:34px}
+.lp h2{font:600 clamp(30px,3.7vw,50px)/1.1 var(--display-font);letter-spacing:-.038em;text-wrap:balance}
+.lp h3{font:600 clamp(19px,1.75vw,23px)/1.3 var(--display-font);letter-spacing:-.022em;text-wrap:balance}
+.lp .acc-head{font:inherit;font-size:15.75px;letter-spacing:normal} /* what the accordion was built on, not the heading size */
+.lp-head{max-width:760px;margin-bottom:clamp(32px,3.8vw,52px)}
+.lp-head p{margin-top:16px;max-width:62ch;color:var(--ink-2);font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6;text-wrap:balance}
+.lp-from{color:var(--ink-3);font-size:14.5px;line-height:1.55}
+.lp-title{color:var(--ink-2)}
+.lp-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;
+  margin-top:clamp(36px,4vw,56px)}
+.lp-next p{color:var(--ink-2)}
+
+/* program text and its result, always left to right */
+.lp-code{direction:ltr;text-align:left}
+.lp-code pre,.lp-proof pre,.lp-alert pre{margin:0;font:400 14.5px/1.75 var(--mono);color:var(--code-ink);tab-size:2;
+  overflow-x:auto;scrollbar-width:thin}
+.lp-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--line);color:var(--ink-3);font-size:14.5px;text-align:left}
+.lp-out output{font:500 14.5px/1.6 var(--mono);color:var(--ink)}
+
+/* ============================================================
+   hero: the promise across the full width, then the two ways in
+   beside the lesson window
+   ============================================================ */
+.lp-hero{padding-block:clamp(30px,4.2vw,60px) var(--lp-gap)}
+.lp-hero h1{font:700 clamp(37px,5.75vw,78px)/1.05 var(--display-font);letter-spacing:-.046em;text-wrap:balance}
+.lp-hero h1 span{color:var(--red)}
+.lp-hero-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--lp-col);
+  margin-top:clamp(24px,3.2vw,46px)}
+.lp-lead{color:var(--ink-body);font-size:clamp(17px,1.4vw,19.5px);line-height:1.6;text-wrap:pretty}
+.lp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-block:clamp(22px,2.4vw,32px) 18px}
+
+.lp-window{display:flex;flex-direction:column;align-self:start;min-width:0;border:1px solid var(--line-2);border-radius:var(--r-lg);
+  background:var(--code-bg);overflow:hidden}
+.lp-stage-tabs{align-items:center;gap:12px;overflow:visible;padding-inline:clamp(18px,1.8vw,26px);background:var(--surface)}
+.lp-stage-tabs button{height:52px;font-size:15.5px}
+.lp-stage-next{color:var(--ink-3);font-size:14px}
+[dir="rtl"] .lp-stage-next{transform:scaleX(-1)}
+/* every panel holds the same cell, so the window is always as tall as its
+   tallest one and switching never moves the page */
+.lp-panels{display:grid;flex:1}
+.lp-panel{grid-area:1/1;display:flex;flex-direction:column;min-width:0;padding:clamp(18px,1.6vw,24px) clamp(18px,1.8vw,26px);
+  visibility:hidden;opacity:0}
+.lp-panel.is-on{visibility:visible;opacity:1;transition:opacity .18s var(--ease)}
+.lp-say{margin-bottom:14px;color:var(--ink);font-size:16.5px;line-height:1.5;text-wrap:pretty}
+.lp-panel .lp-from{margin-top:auto;padding-top:18px}
+.lp-panel .lp-code pre{font-size:clamp(13px,1.15vw,16px);line-height:1.9}
+
+.lp-rows{font:400 14.5px/1.4 var(--mono);color:var(--ink-body)}
+.lp-rows caption{margin-bottom:2px;color:var(--ink-3);text-align:left}
+.lp-rows th{padding:7px 12px 7px 0;color:var(--ink-3);font:500 14px/1.4 var(--sans);text-align:left}
+.lp-rows td{padding:6px 12px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.lp-rows .is-out td{color:var(--ink-3)}
+.lp-rows .is-out .lp-verdict{color:var(--red-ink)}
+.lp-empty{display:inline-block;width:42px;border-bottom:1px dashed var(--line-strong)}
+.lp-verdict .ic{display:inline-block;margin-inline-end:8px;font-size:13px;vertical-align:-1px}
+/* the verdicts land one row after another when the panel is opened: 0.4s in all */
+.lp-panel.is-on .lp-verdict .ic{animation:lp-stamp .2s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes lp-stamp{from{opacity:0;transform:scale(1.9)}}
+
+/* the plot: strokes do not scale with the box, so dots stay round */
+.lp-plot{display:flex;flex-direction:column;flex:1;gap:8px;color:var(--ink-3);font-size:13.5px;line-height:1.3;text-align:left}
+.lp-plot-area{position:relative;flex:1;min-height:200px;margin:4px 0 22px 26px;border-left:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.lp-plot svg,.lp-drift svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lp-plot path,.lp-drift path{fill:none;vector-effect:non-scaling-stroke}
+.lp-plot-grid{stroke:var(--line);stroke-width:1}
+.lp-plot-ideal{stroke:var(--line-strong);stroke-width:1.5}
+.lp-plot-guess{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
+.lp-plot-dots{stroke:var(--red);stroke-width:7;stroke-linecap:round;opacity:.82}
+.lp-tick-x,.lp-tick-y{position:absolute;font-style:normal;font-variant-numeric:tabular-nums}
+.lp-tick-y{right:calc(100% + 8px);transform:translateY(50%)}
+.lp-tick-x{top:calc(100% + 6px);transform:translateX(-50%)}
+.lp-plot-x{align-self:flex-end}
+.lp-plot-label{position:absolute;padding:2px 6px;border-radius:var(--r-xs);background:var(--code-bg);color:var(--ink-body);font-weight:500}
+.lp-plot-label.is-ideal{top:3%;right:15%}
+.lp-plot-label.is-guess{left:1.5%;bottom:calc(55.6% + 5px)}
+
+/* ============================================================
+   outcomes: a claim on one side, the output that backs it on the other
+   ============================================================ */
+.lp-ledger>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px var(--lp-col);align-items:start;
+  padding-block:clamp(22px,2.4vw,32px);border-top:1px solid var(--line-2)}
+.lp-ledger>li:last-child{padding-bottom:0}
+.lp-proof{min-width:0}
+.lp-proof pre{color:var(--ink);text-align:left}
+.lp-proof .lp-from{margin-top:10px;text-align:left}
+
+/* ============================================================
+   curriculum: the track named once, its courses beside it
+   ============================================================ */
+.lp-track{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px var(--lp-col);align-items:start}
+.lp-track+.lp-track{margin-top:clamp(52px,6vw,88px)}
+.lp-track-head{position:sticky;top:104px}
+.lp-track-head h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
+.lp-track-head p{margin-top:12px;max-width:34ch;color:var(--ink-2)}
+.lp-track-head .lp-track-size{display:flex;flex-wrap:wrap;gap:0 18px;color:var(--ink-3);font-size:15px}
+.lp-course,.lp-course.open{background:none}
+.lp-course .acc-btn{padding:20px 0}
+.lp-course-name{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;min-width:0}
+.lp-course .acc-q{flex:0 1 auto;font-size:clamp(18px,1.6vw,21px)}
+.lp-course-meta{display:grid;grid-template-columns:7em 5.8em 5.4em;gap:4px 10px;color:var(--ink-2);font:400 14.5px/1.4 var(--sans)}
+.lp-course-body{padding:2px 0 30px}
+.lp-course-body>p{max-width:62ch;color:var(--ink-body)}
+.lp-modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:24px 28px;margin-top:22px}
+.lp-modules h5{margin-bottom:8px;font:600 15px/1.4 var(--sans);color:var(--ink)}
+.lp-modules li li{padding-block:4px;color:var(--ink-2);font-size:15px;line-height:1.45}
+.lp-modules .lp-module-quiz{color:var(--ink-3)}
+
+/* ============================================================
+   the sample lesson: the one raised band on the page
+   ============================================================ */
+.lp-band{margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);
+  border-block:1px solid var(--line);background:var(--surface)}
+.lp-method>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px var(--lp-col);
+  padding-block:clamp(30px,3.6vw,48px);border-top:1px solid var(--line-2)}
+.lp-method>li:last-child{border-bottom:1px solid var(--line-2)}
+.lp .lp-step h3{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.036em}
+.lp-step p{margin-top:10px;max-width:30ch;color:var(--ink-2)}
+.lp-step-body{min-width:0;max-width:720px}
+.lp-reading p{color:var(--ink-body);font-size:18px;line-height:1.68;max-width:62ch}
+.lp-reading p+p{margin-top:1em}
+.lp-step-body [lang="en"]{text-align:left}
+.lp-task{color:var(--ink);font-size:18px;line-height:1.6;text-wrap:pretty}
+.lp-editor-label{display:block;margin:20px 0 8px;color:var(--ink-2);font-size:14.5px;font-weight:500}
+.lp .lp-editor{min-height:164px;background:var(--code-bg);color:var(--ink);font-size:15px;line-height:1.75;text-align:left}
+.lp-step-body .lp-actions{margin-block:20px 0;gap:12px 14px}
+.lp-hint{margin-top:18px;padding-inline-start:14px;border-inline-start:2px solid var(--line-strong);color:var(--ink-body)}
+.lp-verdict-box{margin-top:18px;padding-inline-start:14px;border-inline-start:2px solid var(--red);color:var(--ink-body)}
+.lp-verdict-box.is-right{border-color:var(--ok)}
+.lp-verdict-box>p:first-child{color:var(--ink);font-weight:500}
+.lp-verdict-box>p+p,.lp-verdict-box ul+p{margin-top:8px}
+.lp-verdict-box li{display:flex;align-items:center;gap:10px;margin-top:7px;color:var(--ink-2)}
+.lp-verdict-box li .ic{font-size:14px;color:var(--red-ink)}
+.lp-verdict-box li.is-there .ic{color:var(--ok-ink)}
+.lp-step-body>.lp-from{margin-top:18px}
+.lp-quiz{min-width:0;margin:0;padding:0;border:0}
+.lp-quiz legend{margin-bottom:14px;padding:0;color:var(--ink);font-size:18px;line-height:1.5}
+.lp-option{display:flex;align-items:center;gap:12px;min-height:50px;padding:11px 16px;border:1px solid var(--line-2);
+  border-radius:var(--r-sm);cursor:pointer;transition:border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
+.lp-option+.lp-option{margin-top:10px}
+.lp-option:hover{border-color:var(--line-strong);background:var(--hover)}
+.lp-option input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--red)}
+.lp-option span{flex:1}
+.lp-option:has(:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.lp-option input:focus-visible{outline:none}
+.lp-option.is-right{border-color:var(--ok-line);background:var(--ok-wash)}
+.lp-option.is-right .ic{color:var(--ok-ink)}
+.lp-option.is-wrong{border-color:var(--red-line)}
+.lp-option.is-wrong .ic{color:var(--red-ink)}
+
+/* ============================================================
+   projects
+   ============================================================ */
+.lp-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,2.8vw,40px)}
+.lp-figure{height:248px;margin-bottom:22px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--code-bg);overflow:hidden}
+.lp-projects li>p{margin-top:10px;color:var(--ink-2)}
+.lp-projects li>.lp-from{margin-top:14px;color:var(--ink-3)}
+.lp-alert{height:100%;padding:18px 20px;text-align:left;font:400 13.5px/1.55 var(--mono);color:var(--code-ink)}
+.lp-alert b{display:block;margin-bottom:12px;color:var(--ink);font-weight:500}
+.lp-alert dl{margin:0}
+.lp-alert dl div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px}
+.lp-alert dl div+div{margin-top:4px}
+.lp-alert dt{color:var(--ink-3)}
+.lp-alert dd{margin:0}
+.lp-alert pre{font-size:13.5px;line-height:1.5}
+.lp-drift{display:flex;flex-direction:column;height:100%;min-height:214px;padding:18px 20px}
+.lp-drift-key{display:flex;flex-wrap:wrap;gap:2px 18px;color:var(--ink-body);font-size:14px;line-height:1.5}
+.lp-drift-key span::before{content:"";display:inline-block;width:16px;height:2px;margin-inline-end:8px;vertical-align:4px;background:var(--ink-2)}
+.lp-drift-key .is-live::before{background:var(--red)}
+.lp-drift-area{position:relative;flex:1;margin-top:14px;border-bottom:1px solid var(--line-2)}
+.lp-drift .lp-drift-fill{fill:var(--red);fill-opacity:.1}
+.lp-drift-train{stroke:var(--ink-2);stroke-width:2}
+.lp-drift-live{stroke:var(--red);stroke-width:2}
+.lp-drift-mark{stroke:var(--line-strong);stroke-width:1}
+
+/* ============================================================
+   about, questions, contact
+   ============================================================ */
+.lp-about{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px var(--lp-col);align-items:start}
+.lp-about>div>p{margin-top:20px;max-width:58ch;color:var(--ink-2);font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.65}
+.lp-about h2+p{color:var(--ink-body)}
+.lp-counts{margin:14px 0 0}
+.lp-counts div{display:flex;flex-direction:row-reverse;align-items:baseline;justify-content:flex-end;gap:18px;padding-block:11px;border-top:1px solid var(--line-2)}
+.lp-counts dt{color:var(--ink-2)}
+.lp-counts dd{flex:none;width:2.4em;margin:0;font:600 30px/1.1 var(--display-font);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lp-about .lp-counts+.lp-from{margin-top:14px;font-size:14.5px;color:var(--ink-3)}
+.lp-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 var(--lp-col);align-items:start}
+.lp-faq h2{font-size:clamp(28px,2.9vw,40px)}
+.lp-contact{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:44px var(--lp-col);align-items:start}
+.lp-contact h2+p{margin:16px 0 26px;max-width:58ch;color:var(--ink-2);font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6}
+.lp-contact h3+p{margin-top:8px;color:var(--ink-2)}
+
+/* ============================================================
+   footer: the working part, then the wordmark edge to edge
+   ============================================================ */
+.lp-footer{padding-top:clamp(48px,5.4vw,76px);border-top:1px solid var(--line);color:var(--ink-2);overflow:hidden}
+.lp-footer>.lp-wrap{width:min(var(--lp-width),100% - 2 * var(--gutter))}
+.lp-foot-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px var(--lp-col)}
+.lp-foot-brand p{margin-top:18px;max-width:36ch;font-size:15.5px;line-height:1.6}
+.lp-foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.lp-foot-cols h2{margin-bottom:8px;font:600 15px/1.4 var(--sans);letter-spacing:0;color:var(--ink)}
+.lp-foot-cols a{display:inline-block;padding-block:6px;font-size:15.5px;color:var(--ink-2);
+  text-decoration:underline transparent;text-underline-offset:4px;
+  transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
+.lp-foot-cols a:hover{color:var(--ink);text-decoration-color:var(--red)}
+.lp-foot-cols p{margin-top:8px;color:var(--ink-3);font-size:14.5px}
+.lp-rights{margin-top:clamp(36px,4vw,56px);color:var(--ink-3);font-size:14.5px}
+.giant-wordmark{width:auto;max-width:none;height:auto;direction:ltr;
+  margin:clamp(44px,6vw,96px) clamp(12px,1.6vw,28px) calc(clamp(12px,1.6vw,28px) + env(safe-area-inset-bottom))}
+.gw-letters{fill:var(--ink)}
+.gw-x{stroke:var(--red)}
+
+/* ============================================================
+   Arabic: no tracking on joined letters, and room for the marks
+   ============================================================ */
+:root[lang="ar"] :is(.lp,.lp-footer) :is(h1,h2,h3,h4,h5,.acc-q,dd){letter-spacing:0}
+:root[lang="ar"] .lp-hero h1{line-height:1.28;font-size:clamp(36px,5.5vw,74px)}
+:root[lang="ar"] .lp h2{line-height:1.32}
+:root[lang="ar"] .lp h3{line-height:1.45}
+:root[lang="ar"] .lp :is(p,.acc-a){line-height:1.85}
+:root[lang="ar"] .acc-a{padding:0 4px 22px 54px}
+
+/* ============================================================
+   narrower screens: one column, the name above what it names
+   ============================================================ */
+@media (max-width:1080px){
+  .lp-projects{grid-template-columns:minmax(0,1fr);gap:44px}
+  .lp-projects>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,44px);align-content:start}
+  .lp-projects .lp-figure{grid-row:1/span 5;height:auto;min-height:248px;margin:0}
+  .lp-projects h3{align-self:end;grid-row:1}
+}
+@media (max-width:900px){
+  .lp-hero-body,.lp-ledger>li,.lp-track,.lp-method>li,.lp-about,.lp-faq,.lp-contact,.lp-foot-grid{grid-template-columns:minmax(0,1fr)}
+  .lp-track-head{position:static}
+  .lp-track-head p,.lp-step p{max-width:56ch}
+  .lp-lead{max-width:60ch}
+}
+@media (max-width:680px){
+  .lp-hero .lp-actions .btn{width:100%}
+  .lp-next .btn{width:100%}
+  .lp-projects>li{display:block}
+  .lp-projects .lp-figure{height:auto;min-height:216px;margin-bottom:20px}
+  .lp-rows{font-size:13.5px}
+  .lp-rows th,.lp-rows td{padding-inline-end:8px}
+  .lp-course-meta{display:flex;flex-wrap:wrap;gap:2px 18px}
+  .lp-course-name{flex-direction:column;align-items:flex-start}
+  .lp-modules{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:22px 18px}
+  .lp-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-foot-cols a{padding-block:9px}
+  .acc-a{padding-inline-end:8px}
+  .lp-proof pre{white-space:pre-wrap;font-size:13.5px}
+}
+
+@media (max-width:360px){
+  /* the names are the one column the point does not need */
+  .lp-rows :is(th,td):nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .lp-panel.is-on,.lp-panel.is-on .lp-verdict .ic{animation:none;transition:none}
+}
