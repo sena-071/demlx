@@ -96,10 +96,16 @@
       "secrets": {
         "required": [
           "AUTH_SECRET",
+          "GROQ_API_KEY",
           "STAGING_TOKEN"
         ]
       },
-      "r2_buckets": [],
+      "r2_buckets": [
+        {
+          "binding": "AVATARS",
+          "bucket_name": "demlx-staging-avatars"
+        }
+      ],
       "workers_dev": true,
       "preview_urls": false,
       "assets": {

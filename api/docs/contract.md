@@ -52,8 +52,8 @@ Use an eight-digit string for the email code, preserving leading zeros. Five wro
 | GET /assessments | Metadata array including track slug, pct and unlocked |
 | GET /profile or /progress | Current Profile matching web/src/types/index.ts |
 | PATCH /profile | Any nonempty subset of name (2–80), handle (3–30 letters, digits, underscore or dash), bio (up to 500). Returns Profile |
-| PUT /profile/avatar | `{avatar}` using AccountPanel's 256×256 JPEG data URL, up to 96 KiB decoded. Returns a private avatar URL |
-| GET or DELETE /profile/avatar | Private JPEG or removal with `{}` returning 204 |
+| PUT /profile/avatar | `{avatar}` using AccountPanel's 256×256 JPEG data URL, up to 96 KiB decoded. Returns `{avatar:"/api/v1/profile/avatar?v=<version>"}`. Use this same-origin URL as returned |
+| GET or DELETE /profile/avatar | GET returns the signed-in learner's private JPEG. A replaced or deleted version returns 404. DELETE takes `{}` and returns 204 |
 | POST /progress | `{action:"enroll",courseId}` returns `{enrolled:true}`. Use `{action:"complete",lessonId}` or `{action:"undo",lessonId}` for `{completed,xpDelta}` |
 | POST /lessons/:lesson/exercises/:id/solution | `{}` returns `{solution}` and permanently marks this exercise revealed for that user |
 | POST /lessons/:lesson/exercises/:id/submit | `{code}` up to 16,000 characters, or `{completed:true}` for offline practice. Returns `{correct,xpDelta}` |

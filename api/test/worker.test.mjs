@@ -363,9 +363,18 @@ test("rate limits, profile edits, private avatar and removal", async () => {
         body: { avatar: "data:image/jpeg;base64,AAAA" },
         status: 400,
     });
-    const jpeg = Buffer.from([
+    const headerOnly = Buffer.from([
         255, 216, 255, 192, 0, 11, 8, 1, 0, 1, 0, 1, 1, 17, 0, 255, 217,
     ]);
+    await req("/profile/avatar", {
+        method: "PUT",
+        cookie: alice,
+        body: {
+            avatar: "data:image/jpeg;base64," + headerOnly.toString("base64"),
+        },
+        status: 400,
+    });
+    const jpeg = readFileSync("test/avatar.jpg");
     const upload = await req("/profile/avatar", {
         method: "PUT",
         cookie: alice,
@@ -383,6 +392,13 @@ test("rate limits, profile edits, private avatar and removal", async () => {
         status: 204,
     });
     await read("/profile/avatar", alice, 404);
+    const bucket = await mf.getR2Bucket("AVATARS");
+    assert.equal((await bucket.list()).objects.length, 0);
+    // Simulate an abandoned upload and exercise the independent cron retry.
+    await bucket.put("orphan", jpeg);
+    await db
+        .prepare("INSERT INTO discarded_avatars(object_key) VALUES('orphan')")
+        .run();
     assert.equal(
         (
             await db

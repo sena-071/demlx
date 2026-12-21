@@ -11,19 +11,32 @@ function squareJPEG(data: Uint8Array) {
     )
         return false;
     const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
-    for (let i = 2; i + 9 < data.length;) {
-        if (data[i] !== 255) return false;
+    // Require the 8-bit frame, quantization table and a scan with actual
+    // bytes. A dimension header alone is not a JPEG. Do not decode pixels.
+    let frame = false,
+        quantized = false;
+    for (let i = 2; i + 4 < data.length;) {
+        if (data[i] !== 0xff) return false;
         const tag = data[i + 1],
             len = view.getUint16(i + 2);
-        if (len < 2 || i + 2 + len > data.length) return false;
-        if (tag === 192 || tag === 194)
-            return (
-                len >= 11 &&
-                view.getUint16(i + 5) === 256 &&
-                view.getUint16(i + 7) === 256
-            );
-        if (tag === 218) return false;
-        i += len + 2;
+        const next = i + 2 + len;
+        if (len < 2 || next > data.length - 2) return false;
+        if (tag === 0xdb) quantized = true;
+        if (tag === 0xc0 || tag === 0xc2) {
+            if (
+                frame ||
+                len < 11 ||
+                data[i + 4] !== 8 ||
+                len !== 8 + 3 * data[i + 9]! ||
+                view.getUint16(i + 5) !== 256 ||
+                view.getUint16(i + 7) !== 256
+            )
+                return false;
+            frame = true;
+        }
+        if (tag === 0xda)
+            return frame && quantized && len >= 8 && next < data.length - 2;
+        i = next;
     }
     return false;
 }
@@ -77,12 +90,18 @@ api.put("/profile/avatar", async (c) => {
         ),
     ]);
     requireThat(r!.meta.changes, 401, "sign_in_required");
+    await purgePrevious(c.env, c.get("user").avatar_key);
     return c.json({ avatar: avatarUrl(key) });
 });
 api.get("/profile/avatar", async (c) => {
     const storage = bucket(c.env);
     const key = c.get("user").avatar_key;
-    requireThat(key, 404, "not_found");
+    const version = c.req.query("v");
+    requireThat(
+        key && (version === undefined || version === key),
+        404,
+        "not_found",
+    );
     const obj = await storage.get(key);
     requireThat(obj, 404, "not_found");
     return c.body(obj.body, 200, {
@@ -98,8 +117,25 @@ api.delete("/profile/avatar", async (c) => {
         "UPDATE users SET avatar_key=NULL WHERE id=?",
         c.get("user").id,
     ).run();
+    await purgePrevious(c.env, c.get("user").avatar_key);
     return c.body(null, 204);
 });
+
+// The D1 trigger has already detached the old key. Leave its cleanup
+// record intact on a transient failure so the hourly job can retry.
+export async function purgePrevious(env: Env, key: string | null) {
+    if (!key || !env.AVATARS) return;
+    try {
+        await env.AVATARS.delete(key);
+        await sql(
+            env.DB,
+            "DELETE FROM discarded_avatars WHERE object_key=?",
+            key,
+        ).run();
+    } catch {
+        console.warn(JSON.stringify({ event: "avatar_cleanup_deferred" }));
+    }
+}
 export async function cleanup(env: Env) {
     if (!env.AVATARS) return;
     const rows = await env.DB.prepare(

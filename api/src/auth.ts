@@ -1,3 +1,4 @@
+import { purgePrevious } from "./avatars";
 import { setCookie } from "hono/cookie";
 import { z } from "zod";
 import {
@@ -167,6 +168,7 @@ api.delete("/account", async (c) => {
         sql(c.env.DB, "DELETE FROM challenges WHERE email=?", u.email),
         sql(c.env.DB, "DELETE FROM users WHERE id=?", u.id),
     ]);
+    await purgePrevious(c.env, u.avatar_key);
     setCookie(c, cookie, "", { ...cookieFlags, maxAge: 0 });
     return c.body(null, 204);
 });

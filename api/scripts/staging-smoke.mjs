@@ -218,41 +218,45 @@ try {
     log(
         "full Machine Learning track, 12-question assessment and certificate verification",
     );
-    if (configuration.r2_buckets.length) {
-        const jpeg = Buffer.from([
-            255, 216, 255, 192, 0, 11, 8, 1, 0, 1, 0, 1, 1, 17, 0, 255, 217,
-        ]);
-        const uploaded = await api("/profile/avatar", {
+    assert.equal(
+        configuration.r2_buckets[0].bucket_name,
+        "demlx-staging-avatars",
+    );
+    const jpeg = readFileSync("test/avatar.jpg");
+    const upload = () =>
+        api("/profile/avatar", {
             method: "PUT",
             body: {
                 avatar: "data:image/jpeg;base64," + jpeg.toString("base64"),
             },
         });
-        assert.ok(uploaded.avatar.startsWith("/api/v1/profile/avatar?"));
-        assert.ok(jpeg.equals(await hit(uploaded.avatar)));
-        await api("/profile/avatar", { key: two, status: 404 });
-        await api("/profile/avatar", {
-            method: "DELETE",
-            body: {},
-            status: 204,
-        });
-        log("private avatar upload, isolation and deletion");
-    } else {
-        const feature = await api("/profile/avatar", { status: 503 });
-        assert.equal(feature.error.code, "storage_unavailable");
-        log("unconfigured R2 returns 503");
-    }
-    const mentor = await post(
-        "/mentor",
-        { text: "Explain a SQL join in one sentence.", intent: "explain" },
-        [200, 503],
+    const { avatar } = await upload();
+    assert.match(avatar, /^\/api\/v1\/profile\/avatar\?v=[a-f0-9-]+$/);
+    assert.ok(jpeg.equals(await hit(avatar)));
+    await hit(avatar, { key: null, status: 401 });
+    await hit(avatar, { key: two, status: 404 });
+    const replacement = await upload();
+    assert.notEqual(replacement.avatar, avatar);
+    await hit(avatar, { status: 404 });
+    assert.ok(jpeg.equals(await hit(replacement.avatar)));
+    await api("/profile/avatar", { method: "DELETE", body: {}, status: 204 });
+    await hit(replacement.avatar, { status: 404 });
+    log(
+        "private R2 upload, byte equality, cross-user isolation, replacement and deletion",
     );
-    if (mentor.role === "assistant" && mentor.text?.length)
-        log("Groq completion");
-    else {
-        assert.equal(mentor.error.code, "mentor_unavailable");
-        console.log("SKIP live Groq: no staging key");
-    }
+
+    const mentor = await post("/mentor", {
+        text: "Explain what SQL INNER JOIN does in one sentence. Mention matching rows from both tables.",
+        intent: "explain",
+    });
+    assert.equal(mentor.role, "assistant");
+    assert.ok(
+        mentor.text?.length > 10 &&
+            /match|both|shared|common/i.test(mentor.text),
+    );
+    assert.ok(!/gsk_|<think>|Bearer /i.test(mentor.text));
+    assert.deepEqual(Object.keys(mentor).sort(), ["at", "role", "text"]);
+    log("Groq Mentor completion and public response shape");
     await post("/auth/logout", { all: true }, 204);
     await api("/auth/session", { status: 401 });
     await api("/account", {
