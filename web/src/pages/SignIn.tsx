@@ -107,7 +107,10 @@ export default function SignIn() {
           <span>{t.keep}</span>
         </label>
 
-        <Button className="mt-l" type="submit" block loading={busy}>{t.submit}</Button>
+        <Button className="mt-l auth-submit" type="submit" block loading={busy}>
+          <span>{t.submit}</span>
+          <span className="auth-submit-go" aria-hidden="true"><Icon name="arrow" /></span>
+        </Button>
 
         <div className="auth-sep">{t.or}</div>
         <Button

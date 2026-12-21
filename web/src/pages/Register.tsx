@@ -152,7 +152,10 @@ export default function Register() {
         </label>
         <FieldError show={Boolean(errors.terms)}>Please accept the terms to continue.</FieldError>
 
-        <Button className="mt-l" type="submit" block loading={busy}>Create account</Button>
+        <Button className="mt-l auth-submit" type="submit" block loading={busy}>
+          <span>Create account</span>
+          <span className="auth-submit-go" aria-hidden="true"><Icon name="arrow" /></span>
+        </Button>
 
         <p className="small muted mt-l" style={{ textAlign: 'center' }}>
           Already have an account? <Link className="btn btn-link" to="/login">Sign in</Link>
