@@ -1,0 +1,158 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "invocation_logs": false,
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ],
+    "not_found_handling": "single-page-application"
+  },
+  "triggers": {
+    "crons": [
+      "17 * * * *"
+    ]
+  },
+  "name": "demlx-local",
+  "vars": {
+    "STAGE": "local",
+    "GROQ_MODEL": "openai/gpt-oss-20b"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "demlx-local",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "EDGE",
+      "namespace_id": "9100",
+      "simple": {
+        "limit": 180,
+        "period": 60
+      }
+    }
+  ],
+  "secrets": {
+    "required": [
+      "AUTH_SECRET",
+      "GROQ_API_KEY",
+      "MAIL_FROM"
+    ]
+  },
+  "env": {
+    "staging": {
+      "name": "demlx-staging",
+      "vars": {
+        "STAGE": "staging",
+        "GROQ_MODEL": "openai/gpt-oss-20b"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "demlx-staging",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "send_email": [
+        {
+          "name": "EMAIL"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "EDGE",
+          "namespace_id": "9101",
+          "simple": {
+            "limit": 180,
+            "period": 60
+          }
+        }
+      ],
+      "secrets": {
+        "required": [
+          "AUTH_SECRET",
+          "GROQ_API_KEY",
+          "MAIL_FROM"
+        ]
+      },
+      "r2_buckets": [
+        {
+          "binding": "AVATARS",
+          "bucket_name": "demlx-staging-avatars"
+        }
+      ]
+    },
+    "production": {
+      "name": "demlx-production",
+      "vars": {
+        "STAGE": "production",
+        "GROQ_MODEL": "openai/gpt-oss-20b"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "demlx-production",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "send_email": [
+        {
+          "name": "EMAIL"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "EDGE",
+          "namespace_id": "9102",
+          "simple": {
+            "limit": 180,
+            "period": 60
+          }
+        }
+      ],
+      "secrets": {
+        "required": [
+          "AUTH_SECRET",
+          "GROQ_API_KEY",
+          "MAIL_FROM"
+        ]
+      },
+      "r2_buckets": [
+        {
+          "binding": "AVATARS",
+          "bucket_name": "demlx-production-avatars"
+        }
+      ]
+    }
+  },
+  "r2_buckets": [
+    {
+      "binding": "AVATARS",
+      "bucket_name": "demlx-local-avatars"
+    }
+  ]
+}

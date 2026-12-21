@@ -1,0 +1,117 @@
+import { Hono } from "hono";
+import {
+    api,
+    type App,
+    open,
+    newId,
+    Problem,
+    requireThat,
+    ip,
+    sql,
+    iso,
+} from "./core";
+import "./auth";
+import "./account";
+import { cleanup } from "./avatars";
+import "./library";
+import "./learning";
+import "./quizzes";
+import "./mentor";
+
+const app = new Hono<App>();
+app.use("*", async (c, next) => {
+    const requestId = newId(),
+        start = Date.now();
+    c.set("requestId", requestId);
+    c.header("X-Request-Id", requestId);
+    c.header("Cache-Control", "private, no-store");
+    c.header("X-Content-Type-Options", "nosniff");
+    c.header("Referrer-Policy", "no-referrer");
+    c.header("Cross-Origin-Resource-Policy", "same-origin");
+    requireThat(
+        (await c.env.EDGE.limit({ key: ip(c) })).success,
+        429,
+        "rate_limited",
+    );
+    const url = new URL(c.req.url);
+    if (!["GET", "HEAD"].includes(c.req.method)) {
+        requireThat(
+            c.req.header("origin") === url.origin,
+            403,
+            "invalid_origin",
+        );
+        requireThat(
+            c.req
+                .header("content-type")
+                ?.split(";")[0]
+                ?.trim()
+                .toLowerCase() === "application/json",
+            415,
+            "json_required",
+        );
+        requireThat(
+            !c.req.header("content-encoding"),
+            415,
+            "unsupported_encoding",
+        );
+    }
+    await next();
+    console.log(
+        JSON.stringify({
+            requestId,
+            method: c.req.method,
+            status: c.res.status,
+            ms: Date.now() - start,
+        }),
+    );
+});
+app.onError((err, c) => {
+    const issue = err instanceof Problem ? err : null;
+    const status = issue?.status ?? 500,
+        code = issue?.code ?? "internal_error";
+    const requestId = c.get("requestId");
+    if (status >= 500)
+        console.error(JSON.stringify({ requestId, status, code }));
+    return c.json({ error: { code, requestId } }, status);
+});
+app.notFound((c) =>
+    c.json(
+        { error: { code: "not_found", requestId: c.get("requestId") } },
+        404,
+    ),
+);
+app.get("/api/v1/health", async (c) => {
+    await c.env.DB.prepare("SELECT id FROM users LIMIT 1").first();
+    return c.json({ status: "ok" });
+});
+app.get("/api/v1/certificates/:id", async (c) => {
+    const cert = await sql(
+        c.env.DB,
+        "SELECT id,name,track,issued FROM certificates WHERE id=?",
+        c.req.param("id"),
+    ).first<{ id: string; name: string; track: string; issued: number }>();
+    requireThat(cert, 404, "not_found");
+    return c.json({ ...cert, issued: iso(cert.issued), type: "participation" });
+});
+app.route("/", open);
+app.route("/", api);
+export default {
+    fetch(request, env, ctx) {
+        return app.fetch(request, env, ctx);
+    },
+    async scheduled(_event, env) {
+        const db = env.DB;
+        await db.batch(
+            ["sessions", "challenges", "quotas", "attempts"].map((table) =>
+                db.prepare(
+                    "DELETE FROM " +
+                        table +
+                        " WHERE rowid IN (SELECT rowid FROM " +
+                        table +
+                        " WHERE expires < unixepoch() LIMIT 5000)",
+                ),
+            ),
+        );
+        await cleanup(env);
+    },
+} satisfies ExportedHandler<Env>;
