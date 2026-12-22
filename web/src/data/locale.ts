@@ -20,7 +20,8 @@ export interface HomeCopy {
   nav: { route: string; sponsors: string; faq: string; contact: string; signIn: string; menu: string };
   hero: { lead: string; cta: string; a: string; b: string; and: string; c: string };
   /** the phone under the headline, described for screen readers */
-  stage: { label: string };
+  /** label: the desktop phone scene; mini: the phone-sized scene */
+  stage: { label: string; mini: string };
   pillars: { head: string; lead: string; items: Pair[] };
   route: { spec: string; head: string; lead: string };
   flow: { head: string; steps: Pair[]; offer: Pair[] };
@@ -43,8 +44,6 @@ export interface HomeCopy {
       open channel instead of a form that would only pretend to send */
   contact: {
     spec: string; head: string; lead: string;
-    channelHead: string; channelBody: string; channelCta: string;
-    locationCard: string; socialCard: string; location: string;
   };
   a11y: { skip: string };
   links: {
@@ -62,6 +61,7 @@ const en: HomeCopy = {
   },
   stage: {
     label: 'The DEMLX app on a phone, open on the lesson What Is a Data Pipeline?, with its exercise being solved, between a data pipeline and a brain.',
+    mini: 'A real DEMLX exercise from the lesson “What Is a Data Pipeline?”: data flows in from a table, a file and an API, the solution is typed and passes, and the result feeds a small neural network.',
   },
   pillars: {
     head: 'Built for people who are starting from nothing.',
@@ -104,7 +104,7 @@ const en: HomeCopy = {
     spec: 'faq', head: 'What you’re probably wondering',
     lead: 'Short answers about how DEMLX works, what it costs and what you need in front of you before the first lesson.',
     askHead: 'Have a different question? Still confused? Feel free to ask.',
-    askBody: 'Send it to us on Instagram, the channel that is open today.',
+    askBody: 'Ask us directly: the ways to reach us are just below.',
     askCta: 'Ask us',
   },
   footer: {
@@ -131,11 +131,6 @@ const en: HomeCopy = {
   stats: ['courses', 'written lessons', 'code exercises', 'quiz questions'],
   contact: {
     spec: 'contact', head: 'Reach out to us', lead: 'Have a question or an idea? Send us a message.',
-    channelHead: 'Write to us on Instagram',
-    channelBody: 'The contact form is not open yet. Until it is, send questions, ideas and sponsorship requests to @del_xm on Instagram.',
-    channelCta: 'Message us on Instagram',
-    locationCard: 'Location', socialCard: 'Follow DEMLX',
-    location: 'Nouakchott, Mauritania',
   },
   a11y: { skip: 'Skip to content' },
   links: {
@@ -159,6 +154,7 @@ const fr: HomeCopy = {
   },
   stage: {
     label: 'L\u2019application DEMLX sur un t\u00e9l\u00e9phone, ouverte sur la le\u00e7on \u00ab What Is a Data Pipeline? \u00bb dont l\u2019exercice est r\u00e9solu, entre un pipeline de donn\u00e9es et un cerveau.',
+    mini: 'Un vrai exercice DEMLX, tiré de la leçon « What Is a Data Pipeline? » : des données arrivent d’une table, d’un fichier et d’une API, la solution est saisie et validée, et le résultat alimente un petit réseau de neurones.',
   },
   pillars: {
     head: 'Conçu pour celles et ceux qui partent de zéro.',
@@ -201,7 +197,7 @@ const fr: HomeCopy = {
     spec: 'faq', head: 'Ce que vous vous demandez sans doute',
     lead: 'Des réponses courtes sur le fonctionnement de DEMLX, son coût, et ce qu’il vous faut devant vous avant la première leçon.',
     askHead: 'Une autre question ? Encore un doute ? Écrivez-nous.',
-    askBody: 'Envoyez-la-nous sur Instagram, le canal ouvert aujourd’hui.',
+    askBody: 'Posez-la-nous directement : nos coordonnées sont juste en dessous.',
     askCta: 'Posez votre question',
   },
   footer: {
@@ -228,11 +224,6 @@ const fr: HomeCopy = {
   stats: ['cours', 'le\u00E7ons \u00E9crites', 'exercices de code', 'questions de quiz'],
   contact: {
     spec: 'contact', head: 'Contactez-nous', lead: 'Une question ou une id\u00E9e\u00A0? \u00C9crivez-nous.',
-    channelHead: '\u00C9crivez-nous sur Instagram',
-    channelBody: 'Le formulaire de contact n\u2019est pas encore ouvert. En attendant, envoyez vos questions, vos id\u00E9es et vos demandes de partenariat \u00E0 @del_xm sur Instagram.',
-    channelCta: 'Nous \u00E9crire sur Instagram',
-    locationCard: 'Adresse', socialCard: 'Suivre DEMLX',
-    location: 'Nouakchott, Mauritanie',
   },
   a11y: { skip: 'Aller au contenu' },
   links: {
@@ -257,6 +248,7 @@ const ar: HomeCopy = {
   },
   stage: {
     label: 'تطبيق DEMLX على هاتف، مفتوح على درس What Is a Data Pipeline? وتمرينه يُحَلّ، بين خط بيانات ودماغ.',
+    mini: 'تمرين حقيقي من DEMLX من درس «\u2066What Is a Data Pipeline?\u2069»: تتدفّق البيانات من جدول وملف وواجهة برمجية، ويُكتب الحل وينجح، ثم تغذّي النتيجة شبكة عصبية صغيرة.',
   },
   pillars: {
     head: 'مبنيّ لمن يبدأ من الصفر.',
@@ -299,7 +291,7 @@ const ar: HomeCopy = {
     spec: 'الأسئلة الشائعة', head: 'ما قد يدور في ذهنك',
     lead: 'إجابات موجزة عن طريقة عمل DEMLX، وتكلفته، وما تحتاجه أمامك قبل الدرس الأول.',
     askHead: 'لديك سؤال آخر؟ لا تتردّد في طرحه.',
-    askBody: 'أرسله إلينا على Instagram، القناة المتاحة اليوم.',
+    askBody: 'اسألنا مباشرة: طرق التواصل معنا تجدها أدناه.',
     askCta: 'اسألنا',
   },
   footer: {
@@ -325,11 +317,6 @@ const ar: HomeCopy = {
   stats: ['مقرَّرات', 'دروس مكتوبة', 'تمارين برمجية', 'أسئلة اختبار'],
   contact: {
     spec: 'تواصل', head: 'تواصل معنا', lead: 'لديك سؤال أو فكرة؟ اكتب لنا.',
-    channelHead: 'راسلنا على Instagram',
-    channelBody: 'نموذج التواصل غير متاح بعد. إلى أن يُفتح، أرسل أسئلتك وأفكارك وطلبات الرعاية إلى \u2066@del_xm\u2069 على Instagram.',
-    channelCta: 'راسلنا على Instagram',
-    locationCard: 'الموقع', socialCard: 'تابع DEMLX',
-    location: 'نواكشوط، موريتانيا',
   },
   a11y: { skip: 'تخطَّ إلى المحتوى' },
   links: {

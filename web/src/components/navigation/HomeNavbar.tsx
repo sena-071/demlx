@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
 import { Icon } from '@/components/ui/Icon';
 import { LocaleSwitch } from './LocaleSwitch';
@@ -32,9 +32,14 @@ export function HomeNavbar() {
     return () => spy.disconnect();
   }, []);
 
+  const navigate = useNavigate();
+  // on the home page, glide to the section; on Privacy or Terms, go home
+  // to it (Home scrolls to the hash once it is in the page)
   const jump = (id: string) => {
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else navigate({ pathname: '/', hash: `#${id}` });
   };
 
   return (

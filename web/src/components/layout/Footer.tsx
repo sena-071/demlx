@@ -1,9 +1,14 @@
-import { Link } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
 import { GiantWordmark } from '@/components/ui/GiantWordmark';
 import { Icon } from '@/components/ui/Icon';
+import { useSiteCopy } from '@/data/siteCopy';
 import { SOCIALS } from '@/data/socials';
 import { useCopy } from '@/hooks/useLocale';
+import { onOpenCookieSettings, openCookieSettings } from '@/services/consent';
+
+const CookieSettings = lazy(() => import('./CookieSettings'));
 
 /**
  * Every internal page: two lines, nothing else.
@@ -32,12 +37,21 @@ export function MinimalFooter() {
 const LIVE_SOCIALS = SOCIALS.filter(s => s.url);
 
 /**
- * Home only: the full footer. A lit rule along its top, the mission line
- * and the columns, the page's own sections under Explore, the copyright,
- * and last the name, set across the whole width and faded into the page.
+ * The public pages' full footer (the home, Privacy, Terms). A lit rule
+ * along its top, the mission line and the columns, the home's sections
+ * under Explore, the copyright with Cookie settings and the policies, and
+ * last the name, set large and faded into the page.
  */
 export function HomeFooter() {
   const t = useCopy();
+  const legal = useSiteCopy().legal;
+  const onHome = useLocation().pathname === '/';
+  // a section of the home page: a plain anchor there, a route to it elsewhere
+  const section = (id: string, label: string) => (onHome
+    ? <a href={`#${id}`}>{label}</a>
+    : <Link to={{ pathname: '/', hash: `#${id}` }}>{label}</Link>);
+  const [cookies, setCookies] = useState(false);
+  useEffect(() => onOpenCookieSettings(() => setCookies(true)), []);
   return (
     <footer className="footer home-footer">
       <span className="foot-glow" aria-hidden="true" />
@@ -60,30 +74,38 @@ export function HomeFooter() {
 
         <nav className="foot-cols" aria-label="Footer">
           <div>
-            <h4>{t.footer.learn}</h4>
+            <h3>{t.footer.learn}</h3>
             <Link to="/courses">{t.links.courses}</Link>
             <Link to="/quizzes">{t.links.quizzes}</Link>
             <Link to="/assessments">{t.links.assessments}</Link>
           </div>
           <div>
-            <h4>{t.footer.materials}</h4>
+            <h3>{t.footer.materials}</h3>
             <Link to="/resources">{t.links.resources}</Link>
             <Link to="/write-ups">{t.links.writeups}</Link>
           </div>
           <div>
-            <h4>{t.footer.explore}</h4>
+            <h3>{t.footer.explore}</h3>
             <Link to="/path">{t.links.path}</Link>
-            <a href="#sponsors">{t.nav.sponsors}</a>
-            <a href="#faq">{t.nav.faq}</a>
-            <a href="#contact">{t.nav.contact}</a>
+            {section('sponsors', t.nav.sponsors)}
+            {section('faq', t.nav.faq)}
+            {section('contact', t.nav.contact)}
           </div>
         </nav>
       </div>
 
       <div className="wrap foot-bottom">
         <span>{t.links.rights}</span>
+        <nav className="foot-legal" aria-label={legal.nav}>
+          <button type="button" onClick={openCookieSettings}>{legal.cookies}</button>
+          <Link to="/privacy">{legal.privacy}</Link>
+          <Link to="/terms">{legal.terms}</Link>
+        </nav>
         <span className="foot-tag">{t.links.tagline}</span>
       </div>
+      {cookies ? (
+        <Suspense fallback={null}><CookieSettings onClose={() => setCookies(false)} /></Suspense>
+      ) : null}
 
       <div className="foot-signature" translate="no">
         <GiantWordmark className="foot-signature-mark" />

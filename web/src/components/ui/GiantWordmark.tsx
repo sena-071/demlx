@@ -13,10 +13,12 @@ const X_SCALE = CAP_HEIGHT / (120 + X_STROKE);
 const X_LEFT = 2821;
 const X_RIGHT = X_LEFT + (100 + X_STROKE) * X_SCALE;
 
-/** The DEMLX wordmark as the closing line of the home page, set large and
-    quiet: home.css tones it into the footer's background and fades it out
-    towards the bottom edge. Decorative: the header and the footer have
-    already named the site, so it is hidden from assistive technology. */
+/** The DEMLX wordmark as the closing line of the public pages, set large
+    and quiet: home-refine.css tones it into the footer's background and
+    fades it out towards the bottom edge. All five letters are one solid
+    tone: the X here is filled like the others, not the logo's red outline.
+    Decorative: the header and the footer have already named the site, so
+    it is hidden from assistive technology. */
 export function GiantWordmark({ className = 'giant-wordmark' }: { className?: string }) {
   return (
     <svg

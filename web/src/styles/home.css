@@ -160,7 +160,7 @@
 .home-footer .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 .home-footer .foot-desc{font-size:15px;color:var(--ink-2)}
 .home-footer .foot-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
-.home-footer .foot-cols h4{margin-bottom:16px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--ink)}
+.home-footer .foot-cols :is(h3,h4){margin-bottom:16px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--ink)}
 .home-footer .foot-cols a{position:relative;width:fit-content;padding:7px 0;font-size:14.5px;color:var(--ink-2)}
 /* a red underline draws in under the link pointed at */
 .home-footer .foot-cols a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--red);

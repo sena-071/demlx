@@ -90,7 +90,7 @@
    glyphs apart and has to come off. Everything else about the layout is
    unchanged, so the sections read in the same order as the English. */
 [dir="rtl"] .spec,[dir="rtl"] .num,[dir="rtl"] .eyebrow,[dir="rtl"] .rule-v,
-[dir="rtl"] .stat .k,[dir="rtl"] .foot-cols h4,[dir="rtl"] .foot-bottom,
+[dir="rtl"] .stat .k,[dir="rtl"] .foot-cols :is(h3,h4),[dir="rtl"] .foot-bottom,
 [dir="rtl"] .about-facts b,[dir="rtl"] .qz-n,[dir="rtl"] .step-index,
 [dir="rtl"] .route-card .stage,[dir="rtl"] .notif-when{
   font-family:var(--sans);letter-spacing:normal;text-transform:none}

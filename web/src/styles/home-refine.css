@@ -1,5 +1,5 @@
 /* ============================================================
-   DEMLX — refinements to the home page, section by section
+   DEMLX — refinements to the public pages (home, Privacy, Terms)
    The original home (home.css, hero-stage.css, pages.css) is kept as it
    was; this file only adjusts it, and only inside .home and the home
    footer. It sets no rule on any button or button-like control: the
@@ -56,10 +56,42 @@
      it on one line with a margin to spare, from 320px up */
   .hero-public .display-hero{font-size:clamp(28px,calc((100vw - var(--gutter) * 2) / 9),52px)}
 }
-/* reduced motion: the headline, the lead and the button are simply there,
-   with no staggered arrival to wait through */
+/* a phone held sideways: the screen is short, so the copy and the compact
+   visual sit side by side, both from the top: the title is sized by the
+   height there is and the button stays in the first screen, with the
+   visual beside it, running on below the fold */
+@media (max-height:540px) and (orientation:landscape){
+  .hero-public .hero-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;
+    column-gap:clamp(20px,4vw,48px);padding-top:clamp(12px,4vh,24px);padding-bottom:clamp(12px,4vh,24px)}
+  .hero-public .hero-copy{margin:clamp(4px,3vh,20px) 0 0;text-align:start}
+  .hero-public .display-hero{font-size:clamp(23px,7.4vh,40px);line-height:1.04}
+  :root[dir="rtl"] .hero-public .display-hero{line-height:1.22}
+  .hero-public .lead{margin:12px 0 0;max-width:46ch;font-size:14.5px;line-height:1.5}
+  .hero-public .hero-cta{margin-top:16px;justify-content:flex-start}
+  .hero-public .hm{width:min(100%,300px,74vh);margin:0 auto}
+}
+@media (max-height:340px) and (orientation:landscape){
+  .hero-public .hero-copy{margin-top:0}
+  .hero-public .lead{margin-top:8px;font-size:13.5px}
+  .hero-public .hero-cta{margin-top:12px}
+}
+/* reduced motion: the headline is simply there, in its final state */
 @media (prefers-reduced-motion:reduce){
-  .hero-public .hw,.hero-public .hero-copy>:not(h1){opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .hero-public .hw{animation:none!important;opacity:1!important;transform:none!important}
+}
+
+/* ---------- phones: the sections below the hero ----------
+   Desktop spacing shrunk for a narrow screen: a little less air between
+   sections, and the three learning themes as compact rows, the icon
+   beside the title instead of above it, so the three read in one screen. */
+@media (max-width:600px){
+  .home>.section{padding-block:clamp(44px,12vw,52px)}
+  .home>.section-tight{padding-block:clamp(30px,8vw,36px)}
+  .home .pillars{gap:12px}
+  .home .pillar{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:18px 18px 20px}
+  .home .pillar-glyph{margin-bottom:0}
+  .home .pillar h3{margin-bottom:0}
+  .home .pillar p{grid-column:1/-1;margin-top:10px}
 }
 
 /* ---------- stats ----------
@@ -71,52 +103,181 @@
 .home .stat .v-final{visibility:hidden}
 
 /* ---------- roadmap ----------
-   Each stage tucks up beside the one before it, on the other side of the
-   rail, instead of waiting a full row below it: the five stages read as
-   one descent, without a blank half-row between each pair. The overlap is
-   kept under half a card's height, so two cards on the same side never
-   meet, whatever the language. */
+   Desktop: each stage starts a little above the end of the one before it,
+   on the other side of the rail, so the five read as one descent with air
+   between them rather than a blank half-row each. Phones: one column
+   down a rail, a steady gap between cards, each card rising into place as
+   it reaches the reader (RouteRail.tsx; once; at once under reduced
+   motion). Native scrolling throughout. */
 @media (min-width:861px){
   .home .route-steps{gap:0}
-  .home .route-step+.route-step{margin-top:calc(clamp(36px,4.4vw,64px) * -1)}
+  .home .route-step+.route-step{margin-top:calc(clamp(14px,1.8vw,26px) * -1)}
   .home .route-step{align-items:start}
   .home .route-node{top:clamp(30px,3vw,40px)}
   .home .route-step.in .route-node{transform:translate(-50%,-50%) scale(1.12)}
+}
+@media (max-width:860px){
+  .home .route{margin-top:clamp(32px,8vw,44px)}
+  .home .route-steps{gap:clamp(26px,7vw,36px)}
+  .home .route-card{transform:translateY(22px)}
+  /* Arabic: the rail and the nodes move to the right edge, the text with them */
+  :root[dir="rtl"] .home .route{padding-left:0;padding-right:34px}
+  :root[dir="rtl"] .home .route-line{left:auto;right:8px}
+  :root[dir="rtl"] .home .route-end{left:auto;right:8px;transform:translateX(50%)}
+  :root[dir="rtl"] .home .route-node{left:auto;right:-26px;transform:translate(50%,0)}
+  :root[dir="rtl"] .home .route-step.in .route-node{transform:translate(50%,0) scale(1.12)}
+  :root[dir="rtl"] .home .route-step .route-card{text-align:right}
+  :root[dir="rtl"] .home .route-step .stage{justify-content:flex-start}
+  :root[dir="rtl"] .home .route-step .ghost{right:auto;left:18px}
+  :root[dir="rtl"] .home .route-step.in .route-card:hover{transform:translateX(-6px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .home .route-card{opacity:1;transform:none}
 }
 /* the stage number: still a watermark, a little easier to find */
 .home .route-card .ghost{opacity:.09}
 :root[data-theme="light"] .home .route-card .ghost{opacity:.08}
 
-/* ---------- contact ----------
-   One panel where the form stood, naming the open channel, then the strip
-   of ways to reach us, the two the same width so they read as one block. */
-.contact-channel{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
-  gap:clamp(18px,2.4vw,28px);max-width:880px;margin-inline:auto;padding:clamp(22px,2.8vw,32px) clamp(22px,3vw,36px);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
-.contact-channel h3{font-size:20px}
-.contact-channel p{margin-top:8px;color:var(--ink-2);font-size:15px;line-height:1.6;max-width:52ch}
-.contact-strip.contact-strip-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin-inline:auto}
-@media (max-width:720px){
-  .contact-channel{grid-template-columns:minmax(0,1fr);justify-items:start}
-  .contact-strip.contact-strip-2{grid-template-columns:minmax(0,1fr)}
-  .contact-strip-2 .cstrip{border-inline-end:0}
-  .contact-strip-2 .cstrip+.cstrip{border-top:1px solid var(--line)}
-}
-:root[dir="rtl"] .contact-channel p,:root[dir="rtl"] .contact-channel h3{line-height:1.8}
 
-/* ---------- footer: the signature ----------
-   The last thing on the page: DEMLX set across the footer's width in the
-   brand's own letterforms (GiantWordmark.tsx), toned down until it reads
-   as part of the background, and fading towards the bottom edge. The
-   letters take the page's ink and the X its own red; the whole mark is
-   then lowered together, so the X is a faint red among faint letters,
-   never a bright mark on its own. Decorative and hidden from assistive
-   technology; one line, left to right, in every language. */
-.foot-signature{direction:ltr;width:min(100%,1800px);margin:clamp(36px,5vw,72px) auto 0;
+/* ---------- contact ----------
+   The ways to reach us on one side, the form on the other, both set
+   straight on the page: no panel, no fill, no shadow. Lines do the
+   structuring. On a phone: heading, details, then the form. */
+.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,112px);align-items:start}
+.contact-aside h2{margin-top:14px;font-size:clamp(30px,3.6vw,46px);line-height:1.1}
+.contact-lead{margin-top:14px;max-width:38ch;color:var(--ink-2);font-size:16.5px;line-height:1.65}
+.contact-list{display:grid;margin:clamp(28px,3.4vw,40px) 0 0}
+.contact-list>div{display:grid;grid-template-columns:minmax(118px,auto) minmax(0,1fr);gap:6px 20px;align-items:baseline;
+  padding:16px 0;border-top:1px solid var(--line)}
+.contact-list>div:last-child{border-bottom:1px solid var(--line)}
+.contact-list dt{display:flex;align-items:center;gap:10px;font:500 12.5px/1.4 var(--mono);color:var(--ink-3)}
+.contact-list dt .ic{flex:none;font-size:14px;color:var(--red)}
+.contact-list dd{margin:0;min-width:0;color:var(--ink);font-size:15.5px;line-height:1.5}
+.contact-list dd a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px;
+  transition:text-decoration-color var(--t-fast) var(--ease)}
+.contact-list dd a:hover{text-decoration-color:var(--red)}
+.contact-soon{color:var(--ink-3)}
+.contact-tag{display:inline-block;margin-inline-start:6px;padding:3px 8px;border:1px solid var(--line-2);border-radius:var(--r-pill);
+  font:500 11px/1 var(--mono);color:var(--ink-3);vertical-align:middle}
+.contact-socials{display:flex;flex-wrap:wrap;gap:4px;margin:-6px 0 0 -8px;padding:0;list-style:none}
+:root[dir="rtl"] .contact-socials{margin:-6px -8px 0 0}
+.contact-socials .ibtn{width:44px;height:44px;background:transparent;border-color:transparent}
+.contact-socials .ibtn .ic{font-size:18px}
+/* not yet a link: no hover, no pointer, just the mark */
+.contact-socials .ibtn.is-pending{opacity:.5;cursor:default}
+.contact-socials .ibtn.is-pending:hover{color:var(--ink-3);border-color:transparent;background:transparent;transform:none}
+.contact-note{margin-top:4px;color:var(--ink-3);font-size:13px;line-height:1.5}
+
+.contact-form{min-width:0}
+.contact-fields{display:grid;gap:clamp(18px,2.2vw,24px);min-width:0;margin:0;padding:0;border:0}
+.contact-form .field+.field{margin-top:0}
+/* the fields are lines on the page: transparent, an underline each, the
+   red line of the rest of the site when focused or wrong */
+.contact-form .input,.contact-form .textarea{padding-inline:2px;background:transparent;border:0;border-bottom:1px solid var(--line-2);
+  border-radius:0;box-shadow:none}
+.contact-form .input{height:48px;font-size:16px}
+.contact-form .textarea{min-height:136px;padding-top:12px;font-family:var(--sans);font-size:16px;line-height:1.6}
+.contact-form .input:hover,.contact-form .textarea:hover{border-bottom-color:var(--line-strong)}
+/* #contact: outweighs the original form's focus ring in home.css */
+#contact .contact-form .input:focus,#contact .contact-form .textarea:focus,
+#contact .contact-form .input[aria-invalid="true"],#contact .contact-form .textarea[aria-invalid="true"]{border-bottom-color:var(--red);box-shadow:0 1px 0 0 var(--red)}
+.contact-form .input:disabled,.contact-form .textarea:disabled{background:transparent;opacity:.6}
+:root[dir="rtl"] .contact-form input[type="email"]{text-align:right}
+.contact-count{display:block;margin-top:7px;text-align:end;font:500 11.5px/1 var(--mono);color:var(--ink-3)}
+.contact-off{display:flex;gap:10px;align-items:flex-start;margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid var(--line);
+  color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.contact-off .ic,.contact-problem .ic{flex:none;margin-top:4px;color:var(--red)}
+.contact-off b{color:var(--ink);font-weight:600}
+.contact-off a{color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.contact-off a:hover{text-decoration-color:var(--red)}
+.contact-form .alert{margin-bottom:20px;background:transparent}
+/* Google's widget is 304 x 78; the space is held so nothing jumps */
+.captcha{margin-top:clamp(22px,2.6vw,28px);outline:none}
+.captcha-slot{min-height:78px}
+.captcha-off{display:flex;align-items:center;max-width:304px;min-height:78px;padding:0 16px;border:1px dashed var(--line-2);
+  border-radius:var(--r-sm);font:500 12.5px/1.4 var(--mono);color:var(--ink-3)}
+.captcha-ask p{max-width:52ch;color:var(--ink-2);font-size:14px;line-height:1.6}
+.captcha-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+.captcha-msg{margin-top:8px;color:var(--ink-3);font-size:13.5px;line-height:1.5}
+.captcha-msg.is-bad{color:var(--red-ink)}
+.contact-textbtn{padding:6px 0;background:none;border:0;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;
+  text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.contact-textbtn:hover{text-decoration-color:var(--red)}
+.contact-textbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
+.contact-problem{display:flex;gap:10px;margin-top:18px;color:var(--red-ink);font-size:14px;line-height:1.55}
+.contact-send{margin-top:clamp(22px,2.6vw,28px)}
+.contact-sent{display:grid;justify-items:start;gap:12px;padding:8px 0}
+.contact-sent-glyph{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red-wash);color:var(--red);font-size:20px}
+.contact-sent h3{font-size:22px}
+.contact-sent p{max-width:46ch;color:var(--ink-2);line-height:1.6}
+:root[dir="rtl"] .contact-aside h2{letter-spacing:0;line-height:1.35}
+/* the mono face has no Arabic letters; its fallback spaces them apart, so
+   Arabic labels and the message box use the text face instead */
+:root[dir="rtl"] .contact-list dt,:root[dir="rtl"] .captcha-off,
+:root[dir="rtl"] .contact-tag,:root[dir="rtl"] .cookie-on,:root[dir="rtl"] .legal-pending span{font-family:var(--sans);letter-spacing:0}
+:root[dir="rtl"] .contact-lead,:root[dir="rtl"] .contact-off,:root[dir="rtl"] .captcha-ask p{line-height:1.8}
+@media (max-width:860px){
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:clamp(36px,9vw,48px)}
+}
+@media (max-width:480px){
+  .contact-list>div{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+
+/* ---------- footer ----------
+   Cookie settings and the two policies sit with the copyright, in the
+   footer's own small type. */
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 20px}
+.foot-legal a,.foot-legal button{padding:4px 0;background:none;border:0;color:var(--ink-3);font:inherit;cursor:pointer;
+  text-decoration:none;transition:color var(--t-fast) var(--ease)}
+.foot-legal a:hover,.foot-legal button:hover{color:var(--ink)}
+.foot-legal a:focus-visible,.foot-legal button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+
+/* The signature: DEMLX set large as the page's last line, in the brand's
+   own letterforms (GiantWordmark.tsx). All five letters are one neutral
+   tone, the X filled like the rest: one mark, toned into the background
+   and fading towards the bottom edge as one. Centred, a little narrower
+   than the footer, with margins either side. Decorative and hidden from
+   assistive technology; one line, left to right, in every language. */
+.foot-signature{direction:ltr;width:min(86%,1560px);margin:clamp(36px,5vw,72px) auto 0;
   padding-bottom:clamp(4px,1vw,14px);color:var(--ink);opacity:.11;pointer-events:none;user-select:none;
   -webkit-mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.12) 100%);
           mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.12) 100%)}
 :root[data-theme="light"] .foot-signature{opacity:.1}
 .foot-signature-mark{display:block;width:100%;height:auto;overflow:visible}
 .foot-signature-mark .gw-letters{fill:currentColor}
-.foot-signature-mark .gw-x{stroke:var(--red)}
+.foot-signature-mark .gw-x{fill:currentColor;stroke:currentColor}
+
+/* ---------- Cookie settings (components/layout/CookieSettings.tsx) ---------- */
+.cookie-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(20px,3vw,28px);
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.cookie-dialog::backdrop{background:rgba(0,0,0,.55)}
+.cookie-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cookie-head h2{font-size:22px}
+.cookie-intro{margin-top:10px;color:var(--ink-2);font-size:14.5px;line-height:1.6}
+.cookie-list{margin:18px 0 0;padding:0;list-style:none}
+.cookie-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.cookie-list h3{font-size:15px}
+.cookie-list p{margin-top:5px;color:var(--ink-2);font-size:13.5px;line-height:1.55}
+.cookie-on{flex:none;padding-top:2px;font:500 11.5px/1.4 var(--mono);color:var(--ink-3);white-space:nowrap}
+.cookie-policy{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
+.cookie-policy a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.cookie-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
+:root[dir="rtl"] .cookie-intro,:root[dir="rtl"] .cookie-list p{line-height:1.8}
+
+/* ---------- Privacy Policy and Terms of Use (pages/Legal.tsx) ---------- */
+.legal-wrap{max-width:760px}
+.legal h1{font-size:clamp(32px,5vw,52px)}
+.legal-draft{display:flex;gap:10px;margin-top:22px;padding:14px 0;border-block:1px solid var(--line);
+  color:var(--ink-2);font-size:15px;line-height:1.6}
+.legal-draft .ic{flex:none;margin-top:4px;color:var(--red)}
+.legal-draft b{color:var(--ink);font-weight:600}
+.legal-part{margin-top:clamp(28px,4vw,40px)}
+.legal-part h2{font-size:clamp(19px,2.2vw,22px)}
+.legal-part p{max-width:68ch;margin-top:10px;color:var(--ink-2);font-size:16px;line-height:1.7}
+.legal-part .legal-pending{color:var(--ink-3);font-size:14.5px}
+.legal-pending span{display:inline-block;margin-inline-end:8px;padding:3px 8px;border:1px solid var(--line-2);border-radius:var(--r-pill);
+  font:500 11px/1 var(--mono);color:var(--ink-2);vertical-align:middle}
+:root[dir="rtl"] .legal h1,:root[dir="rtl"] .legal h2{letter-spacing:0;line-height:1.35}
+:root[dir="rtl"] .legal-part p,:root[dir="rtl"] .legal-draft{line-height:1.85}
+.contact-sent h3:focus{outline:none}
+.contact-sent h3:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}

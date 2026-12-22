@@ -13,33 +13,28 @@
 .hero-public .display-hero{font-size:clamp(40px,6.6vw,94px)}
 .hero-public .hero-cta{margin-top:28px}
 
-/* the headline is the first thing to appear. Its reveal is held while the
-   opening intro covers the page, then the title rises, the lead and the
-   call to action following it; the phone enters after them (HeroStage).
-   Stronger than .reveal's own rules so its stagger survives .done. */
-/* the title arrives word by word: each rises out of a soft blur with a
-   hint of tilt, in a short stagger; the red phrases flare once on landing */
-.hero-public .hero-copy>h1{opacity:1!important;transform:none!important;transition:none!important}
-.hw{display:inline-block;will-change:transform,opacity,filter}
-.hero-public:not(.is-settled) .hw{opacity:0;transform:translateY(.5em) rotate(3deg);filter:blur(14px)}
-.hero-public.is-settled .hw{transition:opacity .5s var(--ease),transform .75s cubic-bezier(.16,1,.3,1),filter .55s var(--ease);
-  transition-delay:calc(var(--w) * 45ms)}
-.hero-public.is-settled .red .hw{animation:hw-flare 1.3s ease-out both;animation-delay:calc(var(--w) * 45ms + 260ms)}
+/* The title rises word by word from the first paint: a short CSS
+   animation that no script has to start, so the words are readable in
+   their final place whatever happens (animations off, a slow phone, a
+   script that never runs). The red phrases rise a little further and
+   settle with the soft red light they keep. The lead and the button are
+   there from the start and do not wait for it. Each word takes 0.4s,
+   22ms after the one before: the last word is in place by about 0.6s. */
+.hw{display:inline-block}
+.hero-public .hw{animation:hw-rise .4s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--w) * 22ms)}
+.hero-public .red .hw{animation:hw-rise-red .45s cubic-bezier(.2,.75,.25,1) both,hw-flare .9s ease-out both;
+  animation-delay:calc(var(--w) * 22ms),calc(var(--w) * 22ms + 160ms)}
+@keyframes hw-rise{from{opacity:0;transform:translateY(.3em)}}
+@keyframes hw-rise-red{from{opacity:0;transform:translateY(.42em)}}
 @keyframes hw-flare{
   0%{text-shadow:0 0 0 rgba(255,0,0,0)}
   35%{text-shadow:0 0 34px rgba(255,0,0,.85),0 0 90px rgba(255,0,0,.45)}
   100%{text-shadow:0 0 42px rgba(255,0,0,.28)}}
-:root[data-theme="light"] .hero-public.is-settled .red .hw{animation-name:hw-flare-light}
+:root[data-theme="light"] .hero-public .red .hw{animation-name:hw-rise-red,hw-flare-light}
 @keyframes hw-flare-light{
   0%{text-shadow:0 0 0 rgba(255,0,0,0)}
   35%{text-shadow:0 0 28px rgba(255,0,0,.45)}
   100%{text-shadow:0 0 0 rgba(255,0,0,0)}}
-
-/* the lead and the call to action follow the title closely: the whole
-   copy is readable and the button usable within about a second */
-.hero-public:not(.is-settled) .hero-copy>:not(h1){opacity:0;transform:translateY(16px);transition:none}
-.hero-public.is-settled .hero-copy>:not(h1){transition:opacity .6s var(--ease),transform .75s var(--ease);
-  transition-delay:calc(220ms + var(--i,0) * 90ms)}
 
 /* ---------- the stage and its rig ----------
    --pw is the phone's width; the rig is 1100 x 700 phone-units, the phone
@@ -121,7 +116,7 @@
 .hs-enter{position:absolute;left:36.3636%;top:5.5%;width:27.2727%;aspect-ratio:300/615;
   opacity:0;transform:translateY(64px) rotateX(22deg) scale(.96);transform-origin:50% 100%;
   transition:opacity 1s var(--ease),transform 1.25s cubic-bezier(.16,1,.3,1)}
-.hstage.is-in .hs-enter{opacity:1;transform:none}
+.hstage.is-in .hs-enter{opacity:1;transform:none;transition-delay:.2s}
 /* a subtle camera angle: a few degrees of turn, a little tilt that eases
    flat as the page scrolls - a product shot, not a spinning object */
 .hs-tilt{position:relative;width:100%;height:100%;transform-origin:50% 100%;transform-style:preserve-3d;
@@ -337,12 +332,9 @@
 .hstage.is-off *{animation-play-state:paused!important}
 
 /* ---------- phones ----------
-   The same rig, scaled so the phone is about half the screen's width and
-   stays the focal point. The stage runs to both edges of the screen and
-   fades there: the pipeline's last step enters from one side and the
-   network's feature maps leave by the other, so the narrow screen still
-   reads data -> lesson -> model. The copy above it is centred, as on a
-   desktop, and the hero is only as tall as what is in it. */
+   The copy above the stage, sized for a narrow screen; the stage itself is
+   not the rig here but HeroMini (hero-mini.css). The hero is only as tall
+   as what is in it. */
 @media (max-width:760px){
   .hero.hero-public{min-height:0}
   .hero-public .hero-inner{padding-top:clamp(28px,8vw,44px);padding-bottom:clamp(20px,6vw,36px)}
@@ -350,10 +342,6 @@
   .hero-public .lead{margin-top:clamp(18px,5vw,24px);max-width:34ch;font-size:16.5px;line-height:1.6}
   .hero-public .hero-cta{margin-top:clamp(24px,7vw,32px)}
   .hero-public .hero-cta .btn-lg{min-width:0;width:auto;padding-inline:28px}
-  .hstage{--pw:clamp(150px,46vw,232px);margin-top:clamp(26px,8vw,40px);
-    margin-inline:calc(var(--gutter) * -1);
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
-            mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 }
 /* tablets: the rig is still a little wider than the screen; its ends fade
    into the edges rather than being cut by them */

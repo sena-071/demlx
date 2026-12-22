@@ -11,7 +11,7 @@ import {
   CircleCheck, Clock, Code, Compass, Copy,
   Database, Download, ExternalLink, Eye, EyeOff, FileCode2, FileText, Flag,
   Flame, FolderOpen, HandHeart, House, IdCard, Info, Lock, LogOut,
-  Mail, MapPin, Megaphone, Menu, MoveLeft,
+  Mail, MapPin, Megaphone, Menu, MoveLeft, Phone,
   MoveRight, Network, Play, RotateCw, Search, Send, Settings, Share2,
   Zap, Star, Sun, Moon, Target, Terminal, Trash2, Trophy, Upload, Users, Workflow, X, Calendar, Swords, UserRound, Sparkles, Lightbulb, Bug, WandSparkles, SendHorizontal, Eraser,
 Blocks, CircleHelp, Crown, PencilRuler, Route, ScrollText, Sprout, Wrench,
@@ -21,7 +21,7 @@ Globe,
 } from 'lucide-react';
 import type { ComponentType, SVGProps } from 'react';
 import {
-  DiscordMark, GoogleMark, InstagramMark, LinkedinMark, TiktokMark, WhatsappMark,
+  DiscordMark, FacebookMark, GoogleMark, InstagramMark, LinkedinMark, TiktokMark, WhatsappMark, YoutubeMark,
 } from '@/components/ui/BrandGlyphs';
 
 /** Anything that draws itself into an <svg> box: a Lucide icon or a brand mark. */
@@ -96,6 +96,7 @@ export const ICONS = {
   refresh: RotateCw,
   mail: Mail,
   pin: MapPin,
+  phone: Phone,
   send: Send,
   external: ExternalLink,
   instagram: InstagramMark,
@@ -103,6 +104,8 @@ export const ICONS = {
   discord: DiscordMark,
   whatsapp: WhatsappMark,
   tiktok: TiktokMark,
+  facebook: FacebookMark,
+  youtube: YoutubeMark,
   google: GoogleMark,
   sponsor: HandHeart,
   launch: Rocket,

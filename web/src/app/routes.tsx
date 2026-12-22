@@ -11,6 +11,7 @@ import Home from '@/pages/Home';
 /* Everything except the landing page is code split: a visitor who only
    reads the home page never downloads the product. */
 const About = lazy(() => import('@/pages/About'));
+const Legal = lazy(() => import('@/pages/Legal'));
 const Mentor = lazy(() => import('@/pages/Mentor'));
 const Assessments = lazy(() => import('@/pages/Assessments'));
 const Challenges = lazy(() => import('@/pages/Challenges'));
@@ -53,6 +54,9 @@ export function AppRoutes() {
         {/* public site */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
+          {/* drafts, marked as such on the page (data/legal.ts) */}
+          <Route path="/privacy" element={<Legal doc="privacy" />} />
+          <Route path="/terms" element={<Legal doc="terms" />} />
         </Route>
 
         {/* sign in and register */}

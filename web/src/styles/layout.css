@@ -41,7 +41,7 @@
 .ibtn .ic{font-size:16px}
 .ibtn:hover{color:var(--red);border-color:var(--red-line);background:var(--surface-2);transform:translateY(-2px)}
 .foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.foot-cols h4{margin-bottom:14px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.foot-cols :is(h3,h4){margin-bottom:14px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .foot-cols a{display:block;padding:6px 0;font-size:14.5px;color:var(--ink-2);
   transition:color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
 .foot-cols a:hover{color:var(--red-ink);transform:translateX(3px)}
