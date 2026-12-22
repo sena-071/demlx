@@ -37,10 +37,10 @@ export function MinimalFooter() {
 const LIVE_SOCIALS = SOCIALS.filter(s => s.url);
 
 /**
- * The public pages' full footer (the home, Privacy, Terms). A lit rule
- * along its top, the mission line and the columns, the home's sections
- * under Explore, the copyright with Cookie settings and the policies, and
- * last the name, set large and faded into the page.
+ * The public pages' full footer (the home, Privacy, Terms). A thin rule
+ * along its top, the mission line and three columns (Learn; Explore, the
+ * home's sections; Legal & Privacy, with Cookie Settings), the copyright,
+ * and last the name, set large and faded into the page.
  */
 export function HomeFooter() {
   const t = useCopy();
@@ -78,9 +78,7 @@ export function HomeFooter() {
             <Link to="/courses">{t.links.courses}</Link>
             <Link to="/quizzes">{t.links.quizzes}</Link>
             <Link to="/assessments">{t.links.assessments}</Link>
-          </div>
-          <div>
-            <h3>{t.footer.materials}</h3>
+            <Link to="/challenges">{t.links.challenges}</Link>
             <Link to="/resources">{t.links.resources}</Link>
             <Link to="/write-ups">{t.links.writeups}</Link>
           </div>
@@ -91,16 +89,18 @@ export function HomeFooter() {
             {section('faq', t.nav.faq)}
             {section('contact', t.nav.contact)}
           </div>
+          <div>
+            <h3>{legal.column}</h3>
+            <Link to="/terms">{legal.terms}</Link>
+            <Link to="/privacy">{legal.privacy}</Link>
+            {/* opens the same Cookie Settings panel as anywhere else on the site */}
+            <button type="button" className="foot-link" onClick={openCookieSettings}>{legal.cookies}</button>
+          </div>
         </nav>
       </div>
 
       <div className="wrap foot-bottom">
         <span>{t.links.rights}</span>
-        <nav className="foot-legal" aria-label={legal.nav}>
-          <button type="button" onClick={openCookieSettings}>{legal.cookies}</button>
-          <Link to="/privacy">{legal.privacy}</Link>
-          <Link to="/terms">{legal.terms}</Link>
-        </nav>
         <span className="foot-tag">{t.links.tagline}</span>
       </div>
       {cookies ? (

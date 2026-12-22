@@ -6,15 +6,17 @@ import { useSiteCopy } from '@/data/siteCopy';
 import { consent, useConsent } from '@/services/consent';
 
 /**
- * Cookie settings: what DEMLX keeps or loads, and the one thing that is
- * optional (Google reCAPTCHA on the contact form). A native modal dialog,
+ * Cookie Settings: what DEMLX keeps or loads, and the one thing a visitor
+ * can switch off (Cloudflare Turnstile, the human check on the contact
+ * form; on unless turned off, and without it the form cannot send). A
+ * native modal dialog,
  * so focus moves into it, Tab stays inside, Escape closes it; on close,
  * focus goes back to the control that opened it. Loaded on demand.
  */
 export default function CookieSettings({ onClose }: { onClose: () => void }) {
   const k = useSiteCopy().cookies;
   const saved = useConsent();
-  const [captcha, setCaptcha] = useState(saved.recaptcha);
+  const [check, setCheck] = useState(saved.turnstile);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -27,8 +29,8 @@ export default function CookieSettings({ onClose }: { onClose: () => void }) {
     };
   }, []);
 
-  const done = (recaptcha: boolean) => {
-    consent.set({ recaptcha });
+  const done = (turnstile: boolean) => {
+    consent.set({ turnstile });
     onClose();
   };
 
@@ -50,12 +52,12 @@ export default function CookieSettings({ onClose }: { onClose: () => void }) {
           <span className="cookie-on">{k.on}</span>
         </li>
         <li>
-          <div><h3 id="cookie-captcha">{k.captchaHead}</h3><p>{k.captchaBody}</p></div>
+          <div><h3 id="cookie-check">{k.checkHead}</h3><p id="cookie-check-body">{k.checkBody}</p></div>
           <label className="switch">
             <input
-              type="checkbox" role="switch" checked={captcha}
-              aria-label={k.captchaToggle} aria-describedby="cookie-captcha"
-              onChange={e => setCaptcha(e.target.checked)}
+              type="checkbox" role="switch" checked={check}
+              aria-label={k.checkToggle} aria-describedby="cookie-check-body"
+              onChange={e => setCheck(e.target.checked)}
             />
             <i aria-hidden="true" />
           </label>
@@ -66,7 +68,7 @@ export default function CookieSettings({ onClose }: { onClose: () => void }) {
 
       <div className="cookie-acts">
         <Button variant="ghost" onClick={() => done(false)}>{k.reject}</Button>
-        <Button variant="ghost" onClick={() => done(captcha)}>{k.save}</Button>
+        <Button variant="ghost" onClick={() => done(check)}>{k.save}</Button>
         <Button onClick={() => done(true)}>{k.accept}</Button>
       </div>
     </dialog>

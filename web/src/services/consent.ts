@@ -1,10 +1,11 @@
 /* ============================================================
-   DEMLX — what the visitor has allowed (Cookie settings)
+   DEMLX — what the visitor has chosen (Cookie Settings)
    The site keeps its own preferences in this browser (language, theme,
    and in this preview the demo session and progress); those are needed
-   for it to work and are not optional. The one optional third party is
-   Google reCAPTCHA on the contact form, which sets Google's own cookies:
-   it is loaded only after the visitor allows it, here or at the form.
+   for it to work and are not optional. The one third party a visitor can
+   switch off is Cloudflare Turnstile, the human check on the contact
+   form: it is on unless they turn it off, loads only when the form is
+   about to be seen, and without it the form cannot send.
 
    There is no analytics and no advertising on DEMLX, so there is no
    switch for them. Add a category here only when something real needs it.
@@ -12,23 +13,26 @@
 import { useSyncExternalStore } from 'react';
 
 export interface Consent {
-  /** Google reCAPTCHA on the contact form */
-  recaptcha: boolean;
+  /** Cloudflare Turnstile on the contact form */
+  turnstile: boolean;
   /** when the visitor last chose, in ms since epoch; 0 = never asked */
   at: number;
 }
 
-const KEY = 'demlx.consent.v1';
-const NONE: Consent = { recaptcha: false, at: 0 };
+const KEY = 'demlx.consent.v2';
+const DEFAULTS: Consent = { turnstile: true, at: 0 };
+
+// the reCAPTCHA choice of earlier previews no longer means anything
+try { localStorage.removeItem('demlx.consent.v1'); } catch { /* storage off */ }
 
 function read(): Consent {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return NONE;
+    if (!raw) return DEFAULTS;
     const v = JSON.parse(raw) as Partial<Consent>;
-    return { recaptcha: v.recaptcha === true, at: typeof v.at === 'number' ? v.at : 0 };
+    return { turnstile: v.turnstile !== false, at: typeof v.at === 'number' ? v.at : 0 };
   } catch {
-    return NONE;
+    return DEFAULTS;
   }
 }
 
@@ -58,10 +62,10 @@ if (typeof window !== 'undefined') {
 }
 
 export function useConsent(): Consent {
-  return useSyncExternalStore(consent.subscribe, consent.get, () => NONE);
+  return useSyncExternalStore(consent.subscribe, consent.get, () => DEFAULTS);
 }
 
-/* the Cookie settings dialog lives in the footer; anything can open it */
+/* the Cookie Settings panel lives in the footer; anything can open it */
 const OPEN = 'demlx:cookie-settings';
 export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN));
 export const onOpenCookieSettings = (fn: () => void) => {

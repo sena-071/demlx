@@ -56,9 +56,7 @@
   .foot-cols{grid-template-columns:1fr 1fr}
   .foot-bottom{flex-direction:column;align-items:flex-start;gap:8px}
   .footer-min .foot-bottom{gap:6px}
-  /* no room for the arrow disc beside the menu button */
   .homebar .signin{height:36px;padding:0 16px;font-size:14px}
-  .homebar .signin-go{display:none}
   .toasts{left:16px;right:16px;bottom:16px;align-items:stretch}
   .toast{max-width:none}
   .tabs{gap:18px;overflow-x:auto;scrollbar-width:none}

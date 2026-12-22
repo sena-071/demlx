@@ -59,7 +59,7 @@
              background-color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
 .signout .ic{font-size:12.5px;color:var(--ink-3);transition:color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
 .signout:hover{color:var(--red-ink);border-color:var(--red-line);background:var(--red-wash);transform:translateY(-1px)}
-.signout:hover .ic{color:var(--red);transform:translateX(2px)}
+.signout:hover .ic{color:var(--ink);transform:translateX(2px)}
 .signout:active{transform:translateY(0)}
 @media (max-width:520px){.signout span{display:none}.signout{width:33px;padding:0;justify-content:center}}
 
@@ -102,7 +102,7 @@
 a.specrow:hover{background:var(--hover);padding-left:14px}
 .specrow .n{font:500 12px/1 var(--mono);color:var(--ink-3);width:26px}
 .specrow .go{color:var(--ink-3);transition:transform var(--t) var(--ease),color var(--t-fast) var(--ease)}
-a.specrow:hover .go{color:var(--red);transform:translateX(3px)}
+a.specrow:hover .go{color:var(--ink);transform:translateX(3px)}
 
 /* ============================================================
    select: a listbox styled like the product, not like the OS
@@ -334,13 +334,13 @@ dialog.modal[open]::backdrop{animation:fade-in .3s var(--ease) both}
   text-align:left;cursor:pointer;color:var(--ink)}
 .acc-q{flex:1;font:600 16.5px/1.45 var(--display-font);letter-spacing:-.015em;
   transition:color var(--t-fast) var(--ease)}
-.acc-btn:hover .acc-q{color:var(--red-ink)}
+.acc-btn:hover .acc-q{color:var(--ink)}
 .acc-item.open .acc-q{color:var(--ink)}
 /* the glyph alone: the 30px box only keeps the rows aligned */
 .acc-sign{display:grid;place-items:center;flex:none;width:30px;height:30px;color:var(--ink-3);
   transition:transform var(--t) var(--ease),color var(--t) var(--ease)}
 .acc-sign .ic{font-size:13px}
-.acc-btn:hover .acc-sign{color:var(--red-ink)}
+.acc-btn:hover .acc-sign{color:var(--ink)}
 .acc-item.open .acc-sign{transform:rotate(180deg);color:var(--red-ink)}
 .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t) var(--ease)}
 .acc-item.open .acc-panel{grid-template-rows:1fr}

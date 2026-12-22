@@ -25,7 +25,7 @@
   letter-spacing:-.045em;color:var(--ink);max-width:none;
 }
 .display-hero .red{color:var(--red);white-space:nowrap}
-:root:not([data-theme="light"]) .display-hero .red{text-shadow:0 0 42px rgba(255,0,0,.28)}
+:root:not([data-theme="light"]) .display-hero .red{text-shadow:0 0 32px rgba(255,0,0,.14)}
 @media (max-width:520px){.display-hero{letter-spacing:-.032em}.display-hero .red{white-space:normal}}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero-cta .btn-lg{min-width:300px;max-width:100%}
@@ -84,7 +84,7 @@
 .pillar-glyph{display:block;color:var(--ink-3);margin-bottom:18px;line-height:1;
   transition:color var(--t-fast) var(--ease)}
 .pillar-glyph .ic{font-size:26px}
-.pillar:hover .pillar-glyph{color:var(--red)}
+.pillar:hover .pillar-glyph{color:var(--ink)}
 .pillar h3{margin-bottom:10px}
 .pillar p{color:var(--ink-2);font-size:14.8px;line-height:1.62}
 
@@ -159,11 +159,11 @@
   transition:color var(--t-fast) var(--ease)}
 .contact-glyph .ic{font-size:22px}
 .cstrip:hover .contact-glyph,.join-card:hover .contact-glyph,
-.contact-glyph:hover{color:var(--red)}
+.contact-glyph:hover{color:var(--ink)}
 .contact-value{display:block;margin-top:7px;font:500 15px/1.4 var(--sans);color:var(--ink)}
 .contact-value.soft{color:var(--ink-2);font-weight:400}
-a.contact-value.soft:hover{color:var(--red-ink)}
-a.contact-value:hover{color:var(--red-ink)}
+a.contact-value.soft:hover{color:var(--ink)}
+a.contact-value:hover{color:var(--ink)}
 .social-row{display:flex;flex-wrap:wrap;gap:10px}
 .social-row .ibtn{width:46px;height:46px;border-radius:var(--r-sm)}
 .social-row .ibtn .ic{font-size:17px}
@@ -244,7 +244,7 @@ a.contact-value:hover{color:var(--red-ink)}
 .offer-card:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .offer-card .ic{font-size:20px;color:var(--ink-3);margin-top:3px;
   transition:color var(--t-fast) var(--ease)}
-.offer-card:hover .ic{color:var(--red)}
+.offer-card:hover .ic{color:var(--ink)}
 .offer-card h4{font-size:15.5px}
 .offer-card p{margin-top:6px;color:var(--ink-2);font-size:14.2px}
 @media (max-width:720px){.offer{grid-template-columns:1fr}}
@@ -314,7 +314,7 @@ a.contact-value:hover{color:var(--red-ink)}
 .prereq-body span{font:400 14px/1.62 var(--sans);color:var(--ink-2);max-width:78ch}
 .prereq-go{display:grid;place-items:center;color:var(--ink-3);flex:none;
   transition:color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
-.prereq:hover .prereq-go{color:var(--red);transform:translateX(3px)}
+.prereq:hover .prereq-go{color:var(--ink);transform:translateX(3px)}
 
 @media (max-width:720px){
   .prereq{grid-template-columns:auto minmax(0,1fr)}
@@ -361,7 +361,8 @@ a.step-card:hover .step-edge{background:var(--red-700)}
 .step-glyph{display:grid;place-items:center;color:var(--ink-3);line-height:1;padding-top:1px;
   transition:color var(--t-fast) var(--ease)}
 .step-glyph .ic{font-size:22px}
-.step-done .step-glyph,.step-current .step-glyph,a.step-card:hover .step-glyph{color:var(--red)}
+a.step-card:hover .step-glyph{color:var(--ink)}
+.step-done .step-glyph,.step-current .step-glyph{color:var(--red)}
 .step-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .step-title b{font:600 16.5px/1.3 var(--sans);color:var(--ink)}
 .step-desc{margin-top:7px;font:400 14px/1.6 var(--sans);color:var(--ink-2);max-width:62ch;
@@ -371,7 +372,7 @@ a.step-card:hover .step-edge{background:var(--red-700)}
 .step-go{display:flex;align-items:center;gap:10px;padding-top:3px;color:var(--ink-3);white-space:nowrap}
 .step-verb{font:500 12.5px/1 var(--mono)}
 .step-go .ic{transition:transform var(--t) var(--ease)}
-a.step-card:hover .step-go{color:var(--red)}
+a.step-card:hover .step-go{color:var(--ink)}
 a.step-card:hover .step-go .ic{transform:translateX(3px)}
 
 /* the assessment closes the track, so it is a footer rule rather than
@@ -445,9 +446,9 @@ a.step-card:hover .step-go .ic{transform:translateX(3px)}
 .cc-go{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--ink-3);
   transition:color var(--t-fast) var(--ease)}
 .cc-go .ic{transition:transform var(--t) var(--ease)}
-a.course-card:hover .cc-go{color:var(--red)}
+a.course-card:hover .cc-go{color:var(--ink)}
 a.course-card:hover .cc-go .ic{transform:translateX(3px)}
-a.course-card:hover .cc-glyph{color:var(--red)}
+a.course-card:hover .cc-glyph{color:var(--ink)}
 .course-card.is-done .cc-index,.course-card.is-current .cc-index{color:var(--red-ink)}
 
 @media (max-width:1020px){
@@ -463,7 +464,7 @@ a.course-card:hover .cc-glyph{color:var(--red)}
    ============================================================ */
 .crumbs{display:flex;align-items:center;gap:9px;padding:22px 0 0;font:500 12px/1 var(--mono);color:var(--ink-3);flex-wrap:wrap}
 .crumbs a{color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
-.crumbs a:hover{color:var(--red-ink)}
+.crumbs a:hover{color:var(--ink)}
 .crumbs .ic{font-size:9px;color:var(--line-strong)}
 .crumbs [aria-current]{color:var(--ink-2)}
 
@@ -618,7 +619,7 @@ a.item.current .item-go{color:var(--red-ink)}
 .fork-glyph{display:grid;place-items:center;flex:none;line-height:1;color:var(--ink-3);
   transition:color var(--t-fast) var(--ease)}
 .fork-glyph .ic{font-size:24px}
-.fork-path:hover .fork-glyph{color:var(--red)}
+.fork-path:hover .fork-glyph{color:var(--ink)}
 .fork-body{align-self:start}
 .fork-body{display:grid;gap:6px;min-width:0}
 .fork-body b{font:700 clamp(17px,1.7vw,20px)/1.2 var(--display-font);letter-spacing:-.02em;color:var(--ink)}
@@ -709,7 +710,7 @@ a.item.current .item-go{color:var(--red-ink)}
   padding-right:8px}
 .toc-back{display:flex;align-items:center;gap:8px;margin-bottom:16px;
   font:500 12px/1.4 var(--mono);color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
-.toc-back:hover{color:var(--red-ink)}
+.toc-back:hover{color:var(--ink)}
 .toc-back .ic{font-size:10px}
 
 /* where the learner stands in the course, above the contents */
@@ -1212,7 +1213,7 @@ details.reveal-box[open] .rb{animation:slide-in .3s var(--ease) both}
 .qz-go{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
   font:500 12.5px/1 var(--mono);color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
 .qz-go .ic{transition:transform var(--t) var(--ease)}
-.qz-card:hover .qz-go{color:var(--red)}
+.qz-card:hover .qz-go{color:var(--ink)}
 .qz-card:hover .qz-go .ic{transform:translateX(3px)}
 
 @media (max-width:980px){.qz-grid{grid-template-columns:1fr}}
@@ -1477,7 +1478,7 @@ body.auth-page{background:var(--bg-sunken)}
   transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
 .btn-back:hover{color:var(--ink);border-color:var(--line-strong);background:var(--surface-2)}
 .btn-back .ic{font-size:13px;transition:transform var(--t) var(--ease)}
-.btn-back:hover .ic{transform:translateX(-3px);color:var(--red)}
+.btn-back:hover .ic{transform:translateX(-3px);color:var(--ink)}
 .auth-card{position:relative;width:min(380px,100%);padding:clamp(20px,2.6vw,26px);
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-2)}
 .auth-brand{display:flex;justify-content:center;margin-bottom:14px}
@@ -1598,7 +1599,7 @@ a.link-row:hover .ttl{color:var(--ink)}
   border:1px solid var(--line);border-radius:999px;background:var(--surface-2);
   transition:border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease),
     color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
-.ai-sug:hover{border-color:var(--red-line);background:var(--red-wash);color:var(--ink);
+.ai-sug:hover{border-color:var(--line-strong);background:var(--surface-2);color:var(--ink);
   transform:translateY(-1px)}
 .ai-sug:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .ai-sug .ic{font-size:14px;color:var(--red);flex:none}
@@ -1780,11 +1781,11 @@ svg.about-mark{display:block;font-size:34px;color:var(--red);margin-bottom:20px}
   background:var(--ink-3);opacity:.6}
 
 /* only the live card behaves like something you can press */
-.social.is-live:hover{border-color:var(--red-line);transform:translateY(-3px)}
-.social.is-live:hover .social-glyph{color:var(--red);border-color:var(--red-line);
-  background:var(--red-wash)}
-.social.is-live:hover .social-go{color:var(--red)}
-.social.is-live:hover .social-go .ic{color:var(--red);transform:translate(2px,-2px)}
+.social.is-live:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.social.is-live:hover .social-glyph{color:var(--ink);border-color:var(--line-strong);
+  background:var(--surface-2)}
+.social.is-live:hover .social-go{color:var(--ink)}
+.social.is-live:hover .social-go .ic{color:var(--ink);transform:translate(2px,-2px)}
 .social.is-live:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 @media (max-width:860px){
@@ -1828,7 +1829,7 @@ svg.about-mark{display:block;font-size:34px;color:var(--red);margin-bottom:20px}
 .lesson-srcs a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;
   text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);
   transition:color var(--t-fast) var(--ease)}
-.lesson-srcs a:hover{color:var(--red)}
+.lesson-srcs a:hover{color:var(--ink)}
 .lesson-srcs a .ic{font-size:11px;color:var(--ink-3)}
 .src-org{color:var(--ink-3)}
 .src-loc{width:100%;color:var(--ink-2);font-size:12.8px}

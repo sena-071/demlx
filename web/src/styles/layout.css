@@ -39,12 +39,12 @@
   border:1px solid var(--line);background:var(--surface);color:var(--ink-3);
   transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),transform var(--t) var(--ease),background-color var(--t-fast) var(--ease)}
 .ibtn .ic{font-size:16px}
-.ibtn:hover{color:var(--red);border-color:var(--red-line);background:var(--surface-2);transform:translateY(-2px)}
+.ibtn:hover{color:var(--ink);border-color:var(--line-strong);background:var(--surface-2);transform:translateY(-2px)}
 .foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .foot-cols :is(h3,h4){margin-bottom:14px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .foot-cols a{display:block;padding:6px 0;font-size:14.5px;color:var(--ink-2);
   transition:color var(--t-fast) var(--ease),transform var(--t) var(--ease)}
-.foot-cols a:hover{color:var(--red-ink);transform:translateX(3px)}
+.foot-cols a:hover{color:var(--ink);transform:translateX(3px)}
 .foot-cols .foot-icons{margin-top:0}
 .footer-min{padding:26px var(--gutter)}
 .footer-min .foot-bottom{margin-top:0;padding-top:0;border-top:0}
@@ -86,7 +86,7 @@
 /* scoped past .icon-btn, which is loaded after this file */
 .sidebar .sb-toggle{flex:none;width:30px;height:30px;border-color:transparent;background:none}
 .sidebar .sb-toggle .ic{font-size:12px}
-.sidebar .sb-toggle:hover{border-color:transparent;background:var(--hover);color:var(--red)}
+.sidebar .sb-toggle:hover{border-color:transparent;background:var(--hover);color:var(--ink)}
 .sb-nav{position:relative;flex:1;margin:0 -12px;padding:0 12px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .sb-nav::-webkit-scrollbar{display:none}
 .nav-sec+.nav-sec{margin-top:13px}
@@ -117,7 +117,7 @@
 .topbar .menu-btn{display:none}
 /* shown only while the sidebar is hidden */
 .topbar .show-sb{border-color:transparent;background:none}
-.topbar .show-sb:hover{border-color:transparent;background:var(--hover);color:var(--red)}
+.topbar .show-sb:hover{border-color:transparent;background:var(--hover);color:var(--ink)}
 .topbar .topbrand{flex:none;margin-right:4px}
 .topbar .topbrand .mark{height:26px}
 .topbar .topbrand .wordmark{font-size:17px}
@@ -178,7 +178,7 @@
   transition:color var(--t-fast) var(--ease)}
 .notif-link:hover:not(:disabled){color:var(--ink)}
 .notif-all{color:var(--red)}
-.notif-all:hover{color:var(--red-ink)}
+.notif-all:hover{color:var(--ink)}
 .notif-link:disabled{opacity:.42;cursor:default}
 
 /* ---------- the opt-in at the head of the list ---------- */
@@ -232,7 +232,7 @@
 .nrow-act{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--ink-3);
   transition:color var(--t-fast) var(--ease)}
 .nrow-act .ic{font-size:12px;transition:transform var(--t) var(--ease)}
-.nrow:hover .nrow-act{color:var(--red)}
+.nrow:hover .nrow-act{color:var(--ink)}
 .nrow:hover .nrow-act .ic{transform:translateX(3px)}
 
 .nrow-x{position:absolute;top:9px;right:8px;display:grid;place-items:center;
@@ -247,7 +247,7 @@
 /* the bar's own controls: no box, red on hover */
 .topbar .bell-btn,.topbar .theme-btn,.homebar .theme-btn{border-color:transparent;background:none}
 .topbar .bell-btn:hover,.topbar .theme-btn:hover,.homebar .theme-btn:hover,
-.topbar .bell-btn:focus-visible,.topbar .theme-btn:focus-visible,.homebar .theme-btn:focus-visible,
+.topbar .bell-btn:focus-visible,.topbar .theme-btn:focus-visible,.homebar .theme-btn:focus-visible{border-color:transparent;background:none;color:var(--ink)}
 .topbar .bell-btn[aria-expanded="true"]{border-color:transparent;background:none;color:var(--red)}
 
 /* secondary links */
@@ -256,7 +256,8 @@
   border-radius:var(--r-sm);font:500 14px/1 var(--sans);color:var(--ink-2);
   transition:color var(--t-fast) var(--ease)}
 .topnav .ic{font-size:14px;color:var(--ink-3);transition:color var(--t-fast) var(--ease)}
-.topnav a:hover .ic,.topnav a[aria-current="page"] .ic{color:var(--red)}
+.topnav a:hover .ic{color:var(--ink)}
+.topnav a[aria-current="page"] .ic{color:var(--red)}
 /* no plate here either - the glyph turning red carries the hover */
 .topnav a:hover{color:var(--ink)}
 .topnav a:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
@@ -289,16 +290,16 @@ body.public{display:flex;flex-direction:column;min-height:100vh}
 /* the red underline is the whole indicator - no plate behind the label */
 .homelinks a:hover{color:var(--ink)}
 .homelinks a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1.5px;border-radius:2px;
-  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
+  background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
 .homelinks a:hover::after,.homelinks a.on::after{transform:scaleX(1)}
 .homeacts{display:flex;align-items:center;gap:10px}
 /* Inverted rather than red: the hero already owns the red call to action,
    so a second solid-red block would split the eye. Both colours are brand
    tokens, so it flips with the theme - white on dark, near-black on light. */
-/* A pill: the label, then a small inverted disc carrying the arrow, which
-   slides forward on hover while a soft sheen crosses the face. */
-.homebar .signin{position:relative;display:inline-flex;align-items:center;gap:10px;isolation:isolate;overflow:hidden;
-  height:40px;padding:0 5px 0 18px;border-radius:var(--r-pill);border:1px solid transparent;
+/* A pill with its label; on hover it lifts a little while a soft sheen
+   crosses the face. */
+.homebar .signin{position:relative;display:inline-flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;
+  height:40px;padding:0 20px;border-radius:var(--r-pill);border:1px solid transparent;
   font:600 14.5px/1 var(--sans);letter-spacing:-.005em;white-space:nowrap;
   color:var(--bg);background:var(--ink);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -10px rgba(0,0,0,.6);
@@ -307,17 +308,11 @@ body.public{display:flex;flex-direction:column;min-height:100vh}
 .homebar .signin::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(105deg,transparent 30%,color-mix(in srgb,var(--bg) 9%,transparent) 50%,transparent 70%);
   transform:translateX(-120%);transition:transform .7s var(--ease)}
-.signin-go{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;
-  color:var(--ink);background:var(--bg);transition:transform var(--t) var(--ease)}
-.signin-go .ic{font-size:13px;transition:transform var(--t) var(--ease)}
 .homebar .signin:hover{transform:translateY(-1px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 28px -14px rgba(0,0,0,.7)}
 .homebar .signin:hover::before{transform:translateX(120%)}
-.homebar .signin:hover .signin-go .ic{transform:translateX(2px)}
 .homebar .signin:active{transform:translateY(1px) scale(.988)}
 .homebar .signin:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-[dir="rtl"] .signin-go .ic{transform:scaleX(-1)}
-[dir="rtl"] .homebar .signin:hover .signin-go .ic{transform:scaleX(-1) translateX(2px)}
 @media (prefers-reduced-motion:reduce){.homebar .signin::before{display:none}}
 
 .homebar .homebar-toggle{display:none}

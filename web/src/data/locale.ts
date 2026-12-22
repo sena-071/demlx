@@ -30,7 +30,7 @@ export interface HomeCopy {
   eyebrows: { pillars: string; flow: string; about: string };
   sponsors: { spec: string; head: string; cta: string };
   faq: { spec: string; head: string; lead: string; askHead: string; askBody: string; askCta: string };
-  footer: { desc: string; learn: string; materials: string; explore: string };
+  footer: { desc: string; learn: string; explore: string };
   auth: {
     head: string; lead: string; email: string; password: string; forgot: string;
     keep: string; submit: string; or: string; google: string; newHere: string; create: string;
@@ -47,7 +47,7 @@ export interface HomeCopy {
   };
   a11y: { skip: string };
   links: {
-    courses: string; quizzes: string; assessments: string; resources: string;
+    courses: string; quizzes: string; assessments: string; challenges: string; resources: string;
     writeups: string; path: string; rights: string; tagline: string;
   };
 }
@@ -109,7 +109,7 @@ const en: HomeCopy = {
   },
   footer: {
     desc: 'We build AI enthusiasts. Curious beginners in, confident builders out. No experience needed.',
-    learn: 'Learn', materials: 'Materials', explore: 'Explore',
+    learn: 'Learn', explore: 'Explore',
   },
 
   auth: {
@@ -134,7 +134,7 @@ const en: HomeCopy = {
   },
   a11y: { skip: 'Skip to content' },
   links: {
-    courses: 'Courses', quizzes: 'Quizzes', assessments: 'Assessments', resources: 'Resources',
+    courses: 'Courses', quizzes: 'Quizzes', assessments: 'Assessments', challenges: 'Challenges', resources: 'Resources',
     writeups: 'Write-ups', path: 'Path',
     rights: '\u00A9 2026 DEMLX All Rights Reserved', tagline: 'Your way into the world of AI',
   },
@@ -202,7 +202,7 @@ const fr: HomeCopy = {
   },
   footer: {
     desc: 'Nous formons des passionnés d’IA. Des débutants curieux à l’entrée, des bâtisseurs sûrs d’eux à la sortie. Aucune expérience requise.',
-    learn: 'Apprendre', materials: 'Ressources', explore: 'Explorer',
+    learn: 'Apprendre', explore: 'Explorer',
   },
 
   auth: {
@@ -227,7 +227,7 @@ const fr: HomeCopy = {
   },
   a11y: { skip: 'Aller au contenu' },
   links: {
-    courses: 'Cours', quizzes: 'Quiz', assessments: '\u00C9valuations', resources: 'Ressources',
+    courses: 'Cours', quizzes: 'Quiz', assessments: '\u00C9valuations', challenges: 'D\u00E9fis', resources: 'Ressources',
     writeups: 'Articles', path: 'Parcours',
     rights: '\u00A9 2026 DEMLX \u2014 Tous droits r\u00E9serv\u00E9s',
     tagline: 'Votre chemin vers le monde de l\u2019IA',
@@ -296,7 +296,7 @@ const ar: HomeCopy = {
   },
   footer: {
     desc: 'نصنع شغوفين بالذكاء الاصطناعي. يدخلون مبتدئين فضوليين، ويخرجون بناةً واثقين. لا تُشترط خبرة سابقة.',
-    learn: 'تعلَّم', materials: 'المصادر', explore: 'استكشف',
+    learn: 'تعلَّم', explore: 'استكشف',
   },
   auth: {
     head: 'أهلًا بعودتك', lead: 'سجّل الدخول للمتابعة.',
@@ -320,7 +320,7 @@ const ar: HomeCopy = {
   },
   a11y: { skip: 'تخطَّ إلى المحتوى' },
   links: {
-    courses: 'المقرَّرات', quizzes: 'الاختبارات', assessments: 'التقييمات', resources: 'المصادر',
+    courses: 'المقرَّرات', quizzes: 'الاختبارات', assessments: 'التقييمات', challenges: 'التحديات', resources: 'المصادر',
     writeups: 'المقالات', path: 'المسار',
     rights: '\u00A9 2026 DEMLX جميع الحقوق محفوظة',
     tagline: 'طريقك إلى عالم الذكاء الاصطناعي',

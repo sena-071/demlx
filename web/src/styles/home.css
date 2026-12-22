@@ -30,11 +30,11 @@
 :is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph)::after{transform:translate(-3px,3px)}
 .offer-tile,.cstrip .contact-glyph{--g:38px}
 
-/* social links: bare icons, no tile; pointed at, they turn red and glow */
+/* social links: bare icons, no tile; pointed at, they turn white (the page ink) */
 .foot-icons .ibtn,.social-row .ibtn{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink-3)}
 .foot-icons .ibtn .ic,.social-row .ibtn .ic{font-size:19px;transition:filter var(--t) var(--ease)}
-.foot-icons .ibtn:hover,.social-row .ibtn:hover{color:var(--red);border:0;background:radial-gradient(closest-side,rgba(255,0,0,.16),transparent);transform:translateY(-2px)}
-.foot-icons .ibtn:hover .ic,.social-row .ibtn:hover .ic{filter:drop-shadow(0 0 8px rgba(255,0,0,.55))}
+.foot-icons .ibtn:hover,.social-row .ibtn:hover{color:var(--ink);border:0;background:none;transform:translateY(-2px)}
+.foot-icons .ibtn:hover .ic,.social-row .ibtn:hover .ic{filter:none}
 .foot-icons,.social-row{gap:4px}
 
 /* ---------- pillars ---------- */
@@ -162,8 +162,8 @@
 .home-footer .foot-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-footer .foot-cols :is(h3,h4){margin-bottom:16px;font:700 13px/1 var(--sans);letter-spacing:.14em;color:var(--ink)}
 .home-footer .foot-cols a{position:relative;width:fit-content;padding:7px 0;font-size:14.5px;color:var(--ink-2)}
-/* a red underline draws in under the link pointed at */
-.home-footer .foot-cols a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--red);
+/* an underline in the page ink draws in under the link pointed at */
+.home-footer .foot-cols a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--ink);
   transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
 :root[dir="rtl"] .home-footer .foot-cols a::after{transform-origin:right}
 .home-footer .foot-cols a:hover{color:var(--ink);transform:none}
@@ -184,13 +184,14 @@
 }
 
 /* ============================================================
-   Less red. Red is kept for what it means - the headline's key words,
-   the primary buttons, the route and lesson-step lines, and a hover or
-   focus - and taken out of the decoration: icons, labels, glows and
-   washes are neutral, with red as a small accent at most.
+   Less red. Red is kept for what it means - the logo, the headline's key
+   words, the primary buttons, the route and lesson-step lines, focus and
+   errors - and taken out of the decoration and the hovers: icons, labels,
+   glows and washes are neutral, and anything pointed at turns white (the
+   page ink), never red.
    ============================================================ */
-/* icons: in ink, no glow behind them; only the little node stays red, and
-   the icon itself turns red when its card is pointed at */
+/* icons: in ink, no glow behind them, the little node grey; the icon turns
+   white (the page ink) when its card is pointed at */
 .glyph,.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.cstrip .contact-glyph{color:var(--ink-2)}
 :is(.glyph,.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.cstrip .contact-glyph)::before{
   background:radial-gradient(closest-side,rgba(255,255,255,.06),transparent)}
@@ -198,11 +199,10 @@
   background:radial-gradient(closest-side,rgba(0,0,0,.04),transparent)}
 :is(.glyph,.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.cstrip .contact-glyph) .ic{filter:none;
   transition:transform var(--t) var(--ease),color var(--t-fast) var(--ease)}
-:is(.glyph,.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.cstrip .contact-glyph)::after{box-shadow:none;width:5px;height:5px}
-:is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph) .ic{color:var(--red)}
-/* the sponsor's rocket is the one icon that stays red, it is the card's subject */
-.sponsor-glyph.glyph{color:var(--red)}
-.sponsor-glyph.glyph::before{background:radial-gradient(closest-side,rgba(255,0,0,.12),transparent)}
+:is(.glyph,.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.cstrip .contact-glyph)::after{box-shadow:none;width:5px;height:5px;background:var(--ink-3)}
+:is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph) .ic{color:var(--ink)}
+/* the sponsor's rocket: neutral like the other icons */
+.sponsor-glyph.glyph{color:var(--ink-2)}
 
 /* section labels: grey text, grey hairlines */
 .home .section-head .spec,.home .sponsor-one .spec{color:var(--ink-3)}
@@ -215,11 +215,12 @@
 
 /* card washes: gone from about and the FAQ ask, fainter on hover */
 .about-text::before,.faq-ask::before{display:none}
-.pillar::before{background:radial-gradient(420px 220px at 0% 0%,rgba(255,0,0,.05),transparent 70%)}
+.pillar::before{background:radial-gradient(420px 220px at 0% 0%,rgba(255,255,255,.035),transparent 70%)}
+:root[data-theme="light"] .pillar::before{background:radial-gradient(420px 220px at 0% 0%,rgba(0,0,0,.03),transparent 70%)}
 .acc-item.open .acc-sign,.acc-btn:hover .acc-sign{background:var(--surface-2)}
 
-/* footer: a thin dim rule, no haze */
+/* footer: a thin neutral rule, no haze */
 .home-footer,:root[data-theme="light"] .home-footer{background:none}
-.foot-glow{opacity:.45;box-shadow:none}
+.foot-glow{background:linear-gradient(90deg,transparent,var(--line-strong) 50%,transparent);box-shadow:none}
 .foot-icons .ibtn:hover,.social-row .ibtn:hover{background:none}
 .foot-icons .ibtn:hover .ic,.social-row .ibtn:hover .ic{filter:none}

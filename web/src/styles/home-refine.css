@@ -8,10 +8,6 @@
 
 /* ---------- header ----------
    Layout only: no rule here changes how a control looks or moves. */
-/* in Arabic the sign-in pill's arrow sits on the left, so its padding
-   mirrors with it: room for the words on the right, the circle close to
-   the left edge, as the English one is */
-@media (min-width:721px){:root[dir="rtl"] .homebar .signin{padding:0 18px 0 5px}}
 /* below 380px the bar cannot hold the logo, theme, sign-in and menu
    buttons together and pushed the menu button off the screen; the theme
    button moves into the menu panel, beside the language */
@@ -150,23 +146,22 @@
 .contact-list>div{display:grid;grid-template-columns:minmax(118px,auto) minmax(0,1fr);gap:6px 20px;align-items:baseline;
   padding:16px 0;border-top:1px solid var(--line)}
 .contact-list>div:last-child{border-bottom:1px solid var(--line)}
-.contact-list dt{display:flex;align-items:center;gap:10px;font:500 12.5px/1.4 var(--mono);color:var(--ink-3)}
-.contact-list dt .ic{flex:none;font-size:14px;color:var(--red)}
+.contact-list dt{font:500 12.5px/1.4 var(--mono);color:var(--ink-3)}
 .contact-list dd{margin:0;min-width:0;color:var(--ink);font-size:15.5px;line-height:1.5}
 .contact-list dd a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px;
   transition:text-decoration-color var(--t-fast) var(--ease)}
-.contact-list dd a:hover{text-decoration-color:var(--red)}
-.contact-soon{color:var(--ink-3)}
-.contact-tag{display:inline-block;margin-inline-start:6px;padding:3px 8px;border:1px solid var(--line-2);border-radius:var(--r-pill);
-  font:500 11px/1 var(--mono);color:var(--ink-3);vertical-align:middle}
+.contact-list dd a:hover{text-decoration-color:var(--ink)}
+/* the social marks: muted at rest; pointed at or focused they turn the
+   page ink (pure white on dark, near-black on light) and lift a little.
+   44px targets. A mark with no confirmed address yet answers the pointer
+   the same way, without the pointer cursor; its label says it is not
+   available. */
 .contact-socials{display:flex;flex-wrap:wrap;gap:4px;margin:-6px 0 0 -8px;padding:0;list-style:none}
 :root[dir="rtl"] .contact-socials{margin:-6px -8px 0 0}
-.contact-socials .ibtn{width:44px;height:44px;background:transparent;border-color:transparent}
+.contact-socials .ibtn{width:44px;height:44px;background:transparent;border-color:transparent;color:var(--ink-3)}
 .contact-socials .ibtn .ic{font-size:18px}
-/* not yet a link: no hover, no pointer, just the mark */
-.contact-socials .ibtn.is-pending{opacity:.5;cursor:default}
-.contact-socials .ibtn.is-pending:hover{color:var(--ink-3);border-color:transparent;background:transparent;transform:none}
-.contact-note{margin-top:4px;color:var(--ink-3);font-size:13px;line-height:1.5}
+.contact-socials .ibtn:hover,.contact-socials .ibtn:focus-visible{color:var(--ink);background:transparent;border-color:transparent;transform:translateY(-2px)}
+.contact-socials .ibtn.is-pending{cursor:default}
 
 .contact-form{min-width:0}
 .contact-fields{display:grid;gap:clamp(18px,2.2vw,24px);min-width:0;margin:0;padding:0;border:0}
@@ -181,31 +176,29 @@
 /* #contact: outweighs the original form's focus ring in home.css */
 #contact .contact-form .input:focus,#contact .contact-form .textarea:focus,
 #contact .contact-form .input[aria-invalid="true"],#contact .contact-form .textarea[aria-invalid="true"]{border-bottom-color:var(--red);box-shadow:0 1px 0 0 var(--red)}
-.contact-form .input:disabled,.contact-form .textarea:disabled{background:transparent;opacity:.6}
 :root[dir="rtl"] .contact-form input[type="email"]{text-align:right}
 .contact-count{display:block;margin-top:7px;text-align:end;font:500 11.5px/1 var(--mono);color:var(--ink-3)}
-.contact-off{display:flex;gap:10px;align-items:flex-start;margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid var(--line);
-  color:var(--ink-2);font-size:14.5px;line-height:1.6}
-.contact-off .ic,.contact-problem .ic{flex:none;margin-top:4px;color:var(--red)}
-.contact-off b{color:var(--ink);font-weight:600}
-.contact-off a{color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
-.contact-off a:hover{text-decoration-color:var(--red)}
+.contact-problem .ic{flex:none;margin-top:4px;color:var(--red)}
 .contact-form .alert{margin-bottom:20px;background:transparent}
-/* Google's widget is 304 x 78; the space is held so nothing jumps */
-.captcha{margin-top:clamp(22px,2.6vw,28px);outline:none}
-.captcha-slot{min-height:78px}
-.captcha-off{display:flex;align-items:center;max-width:304px;min-height:78px;padding:0 16px;border:1px dashed var(--line-2);
-  border-radius:var(--r-sm);font:500 12.5px/1.4 var(--mono);color:var(--ink-3)}
-.captcha-ask p{max-width:52ch;color:var(--ink-2);font-size:14px;line-height:1.6}
-.captcha-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
-.captcha-msg{margin-top:8px;color:var(--ink-3);font-size:13.5px;line-height:1.5}
-.captcha-msg.is-bad{color:var(--red-ink)}
+/* Cloudflare Turnstile, just above the button. Its normal widget is
+   300 x 65, the compact one 150 x 140: the space is held before it draws,
+   so nothing below it moves */
+.ts{margin-top:clamp(22px,2.6vw,28px);outline:none}
+.ts-slot{min-height:65px}
+.ts-slot.is-compact{min-height:140px}
+.ts-slot iframe{display:block;max-width:100%}
+.ts-msg{margin-top:8px;color:var(--ink-3);font-size:13.5px;line-height:1.5}
+.ts-msg.is-bad{color:var(--red-ink)}
+.ts-off p{max-width:52ch;color:var(--ink-2);font-size:14px;line-height:1.6}
+.ts-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
 .contact-textbtn{padding:6px 0;background:none;border:0;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;
   text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
-.contact-textbtn:hover{text-decoration-color:var(--red)}
+.contact-textbtn:hover{text-decoration-color:var(--ink)}
 .contact-textbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
 .contact-problem{display:flex;gap:10px;margin-top:18px;color:var(--red-ink);font-size:14px;line-height:1.55}
-.contact-send{margin-top:clamp(22px,2.6vw,28px)}
+.contact-send{margin-top:16px}
+/* why the button cannot send yet, in one short line under it */
+.contact-send-note{max-width:52ch;margin-top:10px;color:var(--ink-3);font-size:13.5px;line-height:1.5}
 .contact-sent{display:grid;justify-items:start;gap:12px;padding:8px 0}
 .contact-sent-glyph{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red-wash);color:var(--red);font-size:20px}
 .contact-sent h3{font-size:22px}
@@ -213,9 +206,8 @@
 :root[dir="rtl"] .contact-aside h2{letter-spacing:0;line-height:1.35}
 /* the mono face has no Arabic letters; its fallback spaces them apart, so
    Arabic labels and the message box use the text face instead */
-:root[dir="rtl"] .contact-list dt,:root[dir="rtl"] .captcha-off,
-:root[dir="rtl"] .contact-tag,:root[dir="rtl"] .cookie-on,:root[dir="rtl"] .legal-pending span{font-family:var(--sans);letter-spacing:0}
-:root[dir="rtl"] .contact-lead,:root[dir="rtl"] .contact-off,:root[dir="rtl"] .captcha-ask p{line-height:1.8}
+:root[dir="rtl"] .contact-list dt,:root[dir="rtl"] .cookie-on,:root[dir="rtl"] .legal-pending span{font-family:var(--sans);letter-spacing:0}
+:root[dir="rtl"] .contact-lead,:root[dir="rtl"] .ts-off p,:root[dir="rtl"] .contact-send-note,:root[dir="rtl"] .ts-msg{line-height:1.8}
 @media (max-width:860px){
   .contact-grid{grid-template-columns:minmax(0,1fr);gap:clamp(36px,9vw,48px)}
 }
@@ -224,28 +216,33 @@
 }
 
 /* ---------- footer ----------
-   Cookie settings and the two policies sit with the copyright, in the
-   footer's own small type. */
-.foot-legal{display:flex;flex-wrap:wrap;gap:6px 20px}
-.foot-legal a,.foot-legal button{padding:4px 0;background:none;border:0;color:var(--ink-3);font:inherit;cursor:pointer;
-  text-decoration:none;transition:color var(--t-fast) var(--ease)}
-.foot-legal a:hover,.foot-legal button:hover{color:var(--ink)}
-.foot-legal a:focus-visible,.foot-legal button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+   Cookie Settings, under Legal & Privacy, is a button (it opens a panel
+   and goes nowhere) dressed exactly as the links above it: same type,
+   same grey, white with an underline drawing in when pointed at. */
+.home-footer .foot-cols .foot-link{position:relative;display:block;width:fit-content;margin:0;padding:7px 0;
+  background:none;border:0;border-radius:0;font:inherit;font-size:14.5px;line-height:inherit;color:var(--ink-2);
+  text-align:start;cursor:pointer;transition:color var(--t-fast) var(--ease)}
+.home-footer .foot-cols .foot-link::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:var(--ink);
+  transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
+:root[dir="rtl"] .home-footer .foot-cols .foot-link::after{transform-origin:right}
+.home-footer .foot-cols .foot-link:hover{color:var(--ink)}
+.home-footer .foot-cols .foot-link:hover::after{transform:scaleX(1)}
 
 /* The signature: DEMLX set large as the page's last line, in the brand's
-   own letterforms (GiantWordmark.tsx). All five letters are one neutral
-   tone, the X filled like the rest: one mark, toned into the background
-   and fading towards the bottom edge as one. Centred, a little narrower
-   than the footer, with margins either side. Decorative and hidden from
-   assistive technology; one line, left to right, in every language. */
-.foot-signature{direction:ltr;width:min(86%,1560px);margin:clamp(36px,5vw,72px) auto 0;
+   own letterforms (GiantWordmark.tsx). The letters take the page ink and
+   the X its red, a little lighter than the logo's; the whole mark is toned
+   into the background and fades towards the bottom edge as one, so the X
+   stays a faint red accent. Centred, well inside the footer's width.
+   Decorative and hidden from assistive technology; one line, left to
+   right, in every language. */
+.foot-signature{direction:ltr;width:min(71%,1290px);margin:clamp(36px,5vw,72px) auto 0;
   padding-bottom:clamp(4px,1vw,14px);color:var(--ink);opacity:.11;pointer-events:none;user-select:none;
   -webkit-mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.12) 100%);
           mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.12) 100%)}
 :root[data-theme="light"] .foot-signature{opacity:.1}
 .foot-signature-mark{display:block;width:100%;height:auto;overflow:visible}
 .foot-signature-mark .gw-letters{fill:currentColor}
-.foot-signature-mark .gw-x{fill:currentColor;stroke:currentColor}
+.foot-signature-mark .gw-x{fill:var(--red);stroke:var(--red)}
 
 /* ---------- Cookie settings (components/layout/CookieSettings.tsx) ---------- */
 .cookie-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(20px,3vw,28px);

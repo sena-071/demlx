@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { LinkButton } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -12,10 +12,11 @@ import { StatStrip } from '@/features/home/StatStrip';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useCopy } from '@/hooks/useLocale';
 
-/* The headline, word by word, so it can rise one word at a time (a CSS
-   animation that starts on first paint; hero-stage.css). The words keep
-   the ordinary spaces between them, so wrapping and screen readers are
-   unaffected; each carries its place in the line as --w. */
+/* The headline, word by word, so it can appear one word at a time
+   (hero-stage.css). The words keep the ordinary spaces between them, so
+   wrapping, Arabic shaping and screen readers are unaffected; each carries
+   its place in the line as --w. The gap between words (--ws) is set from
+   their number: about 1.4s for the whole line, 100-130ms per word. */
 function headline(a: string, b: string, and: string, c: string) {
   let n = 0;
   const words = (text: string) => text.split(/\s+/).filter(Boolean).map((word, i, all) => (
@@ -24,13 +25,22 @@ function headline(a: string, b: string, and: string, c: string) {
       {i < all.length - 1 ? ' ' : null}
     </span>
   ));
-  return (
+  const nodes = (
     <>
       {words(a)} <span className="red">{words(b)}</span> {words(and)}{' '}
       <span className="red">{words(c)}</span>
     </>
   );
+  const gap = Math.round(Math.min(130, Math.max(100, (1400 - 350) / Math.max(1, n - 1))));
+  return { nodes, gap };
 }
+
+/* The title's entrance plays once per page load, and only when that load
+   opens on the home page (a first visit or a reload): returning to the
+   page within the app, or arriving from another page, shows it at once. */
+const homePath = (p: string) => p.replace(/\/+$/, '');
+let entrance = typeof window !== 'undefined'
+  && homePath(window.location.pathname) === homePath(import.meta.env.BASE_URL);
 
 /** The public landing page: the headline, the route, how a lesson works,
     what DEMLX is, sponsors, the questions people ask and contact. */
@@ -38,6 +48,9 @@ export default function Home() {
   usePageTitle('Home');
   const t = useCopy();
   const { hash } = useLocation();
+  const title = headline(t.hero.a, t.hero.b, t.hero.and, t.hero.c);
+  const [enter] = useState(entrance);
+  useEffect(() => { entrance = false; }, []);
   // arriving from another page on a link such as /#contact: go straight to
   // that section once it is in the page (a jump, not the smooth scroll the
   // page uses within itself, which would run through the whole page first)
@@ -50,13 +63,13 @@ export default function Home() {
 
   return (
     <div className="home">
-      <section className="hero hero-public">
+      <section className={`hero hero-public${enter ? ' hero-enter' : ''}`}>
         <div className="hero-inner">
           {/* not a Reveal: the headline, lead and button are on screen and
-              usable from the first paint; only the title's words rise */}
+              usable from the first paint; only the title's words appear */}
           <div className="hero-copy">
-            <h1 className="display-hero">
-              {headline(t.hero.a, t.hero.b, t.hero.and, t.hero.c)}
+            <h1 className="display-hero" style={{ ['--ws' as string]: `${title.gap}ms` }}>
+              {title.nodes}
             </h1>
             <p className="lead">{t.hero.lead}</p>
             <div className="hero-cta">

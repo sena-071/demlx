@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTheme } from '@/app/ThemeProvider';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -7,27 +7,30 @@ import { PHONE, useSiteCopy } from '@/data/siteCopy';
 import { CONTACT_SOCIALS } from '@/data/socials';
 import { useCopy, useLocale } from '@/hooks/useLocale';
 import { isEmail } from '@/lib/format';
-import { openCookieSettings, consent as consentStore, useConsent } from '@/services/consent';
-import { CONTACT_ENABLED, CONTACT_LIMITS, RECAPTCHA_SITE_KEY, sendContact } from '@/services/contact';
+import { consent as consentStore, openCookieSettings, useConsent } from '@/services/consent';
+import { CONTACT_LIMITS, CONTACT_SENDING, sendContact } from '@/services/contact';
 import type { ContactResult } from '@/services/contact';
-import { loadRecaptcha } from '@/services/recaptcha';
+import { isSetupError, loadTurnstile, TURNSTILE_SITE_KEY, turnstileLanguage } from '@/services/turnstile';
 
 /* ============================================================
    DEMLX — contact: the ways to reach us beside a three-field form, both
    set straight on the page (styles/home-refine.css), no card behind them.
 
-   The form sends only through the real server (services/contact.ts) and
-   only after Google reCAPTCHA has been ticked; it reports exactly what the
-   server answered. Until the build switches it on, it is visible but
-   cannot send, and says so. Nothing typed is ever stored.
+   The fields can always be filled in. Sending needs three things: valid
+   fields, Cloudflare Turnstile's check (its own widget, just above the
+   button), and a server to send to (services/contact.ts). Until all three
+   are there the button is marked unavailable and a line beside it says
+   what is missing; it is truly disabled only while a message is on its
+   way. The form reports exactly what the server answered, keeps what was
+   typed when anything fails, and stores nothing.
    ============================================================ */
 
-/* the address is not in the code: it comes from the build, and is linked
-   only once its mailbox is confirmed to receive mail */
-const EMAIL = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim();
-const EMAIL_LIVE = EMAIL !== '' && import.meta.env.VITE_CONTACT_EMAIL_LIVE === 'on';
+/* the published address; a mailto link, which says nothing about whether
+   the mailbox behind it is live yet */
+const EMAIL = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim() || 'contact@demlx.dev';
 
 type Field = 'name' | 'email' | 'message';
+const FIELDS: Field[] = ['name', 'email', 'message'];
 const VALID: Record<Field, (v: string) => boolean> = {
   name: v => { const n = v.trim().length; return n >= CONTACT_LIMITS.name[0] && n <= CONTACT_LIMITS.name[1]; },
   email: v => v.trim().length <= CONTACT_LIMITS.email[1] && isEmail(v.trim()),
@@ -49,32 +52,33 @@ export function ContactSection() {
 
           <dl className="contact-list">
             <div>
-              <dt><Icon name="mail" />{c.emailLabel}</dt>
-              <dd>
-                {EMAIL_LIVE ? <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a>
-                  : EMAIL ? <><bdi dir="ltr">{EMAIL}</bdi> <span className="contact-tag">{c.emailPending}</span></>
-                    : <span className="contact-soon">{c.emailSoon}</span>}
-              </dd>
+              <dt>{c.emailLabel}</dt>
+              <dd><a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a></dd>
             </div>
             <div>
-              <dt><Icon name="phone" />{c.phoneLabel}</dt>
+              <dt>{c.phoneLabel}</dt>
               <dd><a href={`tel:${PHONE.tel}`} dir="ltr">{PHONE.display}</a></dd>
             </div>
             <div>
-              <dt><Icon name="pin" />{c.locationLabel}</dt>
+              <dt>{c.locationLabel}</dt>
               <dd>{c.location}</dd>
             </div>
             <div>
-              <dt><Icon name="nodes" />{c.followLabel}</dt>
+              <dt>{c.followLabel}</dt>
               <dd>
                 <ul className="contact-socials">
                   {CONTACT_SOCIALS.map(s => (
                     <li key={s.name}>
                       {s.url ? (
-                        <a className="ibtn" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`DEMLX on ${s.name}`}>
+                        <a
+                          className="ibtn" href={s.url} target="_blank" rel="noopener noreferrer"
+                          aria-label={c.socialOpens.replace('{name}', s.name)}
+                        >
                           <Icon name={s.icon} />
                         </a>
                       ) : (
+                        /* no confirmed address yet: the mark responds to the
+                           pointer like the others, and says it is not a link */
                         <span className="ibtn is-pending" role="img" aria-label={`${s.name}: ${c.linkSoon}`} title={`${s.name}: ${c.linkSoon}`}>
                           <Icon name={s.icon} />
                         </span>
@@ -82,7 +86,6 @@ export function ContactSection() {
                     </li>
                   ))}
                 </ul>
-                {CONTACT_SOCIALS.some(s => !s.url) ? <p className="contact-note">{c.followPending}</p> : null}
               </dd>
             </div>
           </dl>
@@ -95,12 +98,17 @@ export function ContactSection() {
 }
 
 type Phase = 'idle' | 'sending' | 'sent';
+/* where Cloudflare's check stands: waiting for the form to come near,
+   loading the script, drawn, passed, expired (it renews itself), failing
+   and retrying, the script blocked, a key or address Cloudflare will not
+   serve, or a browser it cannot run in */
+type Check = 'waiting' | 'loading' | 'shown' | 'passed' | 'expired' | 'retrying' | 'failed' | 'setup' | 'unsupported';
 
 function ContactForm() {
   const c = useSiteCopy().contact;
   const lang = useLocale();
   const { theme } = useTheme();
-  const allowed = useConsent().recaptcha;
+  const checkOn = useConsent().turnstile;
 
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<Field, boolean>>>({});
@@ -109,15 +117,16 @@ function ContactForm() {
   const [result, setResult] = useState<Exclude<ContactResult, { ok: true }> | null>(null);
   const [until, setUntil] = useState(0);
   const [now, setNow] = useState(() => Date.now());
-  const [captcha, setCaptcha] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle');
+  const [check, setCheck] = useState<Check>('waiting');
   const [token, setToken] = useState('');
   const [flag, setFlag] = useState<'missing' | 'expired' | 'failed' | null>(null);
   const [near, setNear] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [compact, setCompact] = useState(false);
 
   const form = useRef<HTMLFormElement>(null);
   const slot = useRef<HTMLDivElement>(null);
-  const widget = useRef<number | null>(null);
+  const widget = useRef<string | null>(null);
   const busy = useRef(false);
   // after a confirmed send the form is replaced: move focus to the
   // confirmation, and back to the first field when writing another
@@ -132,10 +141,9 @@ function ContactForm() {
   const fieldId = (f: Field) => `c-${f}`;
   const messages: Record<Field, string> = { name: c.errName, email: c.errEmail, message: c.errMessage };
 
-  /* load Google's script only when it can be used: switched on, allowed,
-     and the form about to be seen */
+  /* Cloudflare's script loads only once the form is about to be seen */
   useEffect(() => {
-    if (!CONTACT_ENABLED || near) return;
+    if (near) return;
     const el = form.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setNear(true); }, { rootMargin: '600px 0px' });
@@ -143,33 +151,80 @@ function ContactForm() {
     return () => io.disconnect();
   }, [near]);
 
-  // drawn while the form is open; sending does not redraw it, a sent form drops it
   const open = phase !== 'sent';
+
+  /* the normal widget is 300px wide: a narrower column gets Cloudflare's
+     compact one (150 x 140). Measured before paint, and again on resize,
+     so its space is held from the start and nothing jumps. */
+  useLayoutEffect(() => {
+    if (!checkOn || !open) return;
+    let frame = 0;
+    const measure = () => {
+      const w = slot.current?.clientWidth ?? 300;
+      setCompact(w > 0 && w < 300);
+    };
+    measure();
+    const onResize = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
+    window.addEventListener('resize', onResize);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('resize', onResize); };
+  }, [checkOn, open]);
+
+  /* the widget: drawn while the form is open, in the site's theme and
+     language, drawn again when either changes or after "Try again" */
   useEffect(() => {
-    if (!CONTACT_ENABLED || !allowed || !near || !open) return;
+    if (!checkOn || !near || !open) return;
     let live = true;
-    setCaptcha('loading');
+    setCheck('loading');
     setToken('');
-    loadRecaptcha(lang).then(g => {
+    loadTurnstile().then(ts => {
       const host = slot.current;
       if (!live || !host) return;
       host.replaceChildren();
       const target = document.createElement('div');
       host.appendChild(target);
-      widget.current = g.render(target, {
-        sitekey: RECAPTCHA_SITE_KEY,
-        // the normal widget is 304px wide; narrower phones get Google's compact one
-        size: host.clientWidth < 304 ? 'compact' : 'normal',
+      const id = ts.render(target, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'contact',
         theme: theme === 'light' ? 'light' : 'dark',
-        callback: (v: string) => { setToken(v); setFlag(null); },
-        'expired-callback': () => { setToken(''); setFlag('expired'); },
-        'error-callback': () => { setToken(''); setCaptcha('failed'); },
+        language: turnstileLanguage(lang),
+        size: compact ? 'compact' : 'normal',
+        appearance: 'always',
+        'refresh-expired': 'auto',
+        'response-field': false,
+        callback: (value: string) => {
+          if (!live) return;
+          setToken(value);
+          setCheck('passed');
+          setFlag(f => (f === 'missing' ? null : f));
+        },
+        // an unused token lasts 300s; Turnstile then fetches a new one itself
+        'expired-callback': () => { if (live) { setToken(''); setCheck('expired'); } },
+        'timeout-callback': () => { if (live) { setToken(''); setCheck('expired'); } },
+        'unsupported-callback': () => { if (live) { setToken(''); setCheck('unsupported'); } },
+        'error-callback': (code: string) => {
+          if (!live) return true;
+          setToken('');
+          if (isSetupError(String(code))) {
+            setCheck('setup');
+            return true; // handled: a retry cannot fix a key or a hostname
+          }
+          setCheck('retrying');
+          return false; // Turnstile retries by itself
+        },
       });
-      setCaptcha('ready');
-    }).catch(() => { if (live) setCaptcha('failed'); });
-    return () => { live = false; widget.current = null; slot.current?.replaceChildren(); };
-    // the widget is drawn again for a new theme or language, or after a retry
-  }, [allowed, near, theme, lang, attempt, open]);
+      widget.current = id ?? null;
+      setCheck(cur => (cur === 'loading' ? 'shown' : cur));
+    }).catch(() => { if (live) setCheck('failed'); });
+    return () => {
+      live = false;
+      const id = widget.current;
+      widget.current = null;
+      if (id && window.turnstile) {
+        try { window.turnstile.remove(id); } catch { /* already gone */ }
+      }
+      slot.current?.replaceChildren();
+    };
+  }, [checkOn, near, open, theme, lang, compact, attempt]);
 
   /* the cooldown after "too many messages" counts down to zero */
   useEffect(() => {
@@ -179,11 +234,14 @@ function ContactForm() {
   }, [until, now]);
   const wait = Math.max(0, Math.ceil((until - now) / 1000));
 
-  const resetCaptcha = () => {
+  /* a token is good for one check: after any failed send, a fresh one */
+  const resetCheck = () => {
     setToken('');
-    if (widget.current !== null) {
-      try { window.grecaptcha?.reset(widget.current); } catch { /* widget already gone */ }
+    const id = widget.current;
+    if (id && window.turnstile) {
+      try { window.turnstile.reset(id); setCheck('shown'); return; } catch { /* draw it again below */ }
     }
+    setAttempt(a => a + 1);
   };
 
   const set = (f: Field, v: string) => {
@@ -195,13 +253,17 @@ function ContactForm() {
     setErrors(e => ({ ...e, [f]: !VALID[f](values[f]) }));
   };
 
+  const sending = phase === 'sending';
+  const valid = FIELDS.every(f => VALID[f](values[f]));
+  const ready = CONTACT_SENDING && valid && token !== '' && wait === 0 && !sending;
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!CONTACT_ENABLED || busy.current || wait > 0) return;
+    if (busy.current || wait > 0) return;
     const next: Partial<Record<Field, boolean>> = {};
-    (Object.keys(VALID) as Field[]).forEach(f => { next[f] = !VALID[f](values[f]); });
+    FIELDS.forEach(f => { next[f] = !VALID[f](values[f]); });
     setErrors(next);
-    const firstBad = (Object.keys(VALID) as Field[]).find(f => next[f]);
+    const firstBad = FIELDS.find(f => next[f]);
     if (firstBad) {
       setAlert(true);
       document.getElementById(fieldId(firstBad))?.focus();
@@ -210,10 +272,13 @@ function ContactForm() {
     setAlert(false);
     if (!token) {
       setFlag('missing');
-      slot.current?.closest<HTMLElement>('.captcha')?.focus();
+      slot.current?.closest<HTMLElement>('.ts')?.focus();
       return;
     }
+    // nowhere to send to yet: the line beside the button already says so
+    if (!CONTACT_SENDING) return;
     busy.current = true;
+    setFlag(null);
     setPhase('sending');
     setResult(null);
     const r = await sendContact(values, token);
@@ -224,11 +289,10 @@ function ContactForm() {
       setPhase('sent');
       return;
     }
-    // a token is good for one check only: every failure needs a new tick
     setPhase('idle');
-    resetCaptcha();
-    if (r.kind === 'captcha') setFlag('failed');
-    else if (r.kind === 'captcha-expired') setFlag('expired');
+    resetCheck();
+    if (r.kind === 'check') setFlag('failed');
+    else if (r.kind === 'check-expired') setFlag('expired');
     else setResult(r);
     if (r.kind === 'rate') { const t0 = Date.now(); setNow(t0); setUntil(t0 + r.retryAfter * 1000); }
   };
@@ -247,26 +311,25 @@ function ContactForm() {
   const problem = result ? ({
     invalid: c.errInvalid, 'too-large': c.errTooLarge, offline: c.errOffline,
     unavailable: c.errUnavailable, server: c.errServer, rate: c.errRate.replace('{s}', String(wait)),
-    captcha: c.captchaFailed, 'captcha-expired': c.captchaExpired,
+    check: c.checkFailed, 'check-expired': c.checkServerExpired,
   } as const)[result.kind] : '';
-  const captchaNote = flag === 'missing' ? c.captchaMissing : flag === 'expired' ? c.captchaExpired : flag === 'failed' ? c.captchaFailed : '';
-  const sending = phase === 'sending';
+  const flagNote = flag === 'missing' ? c.checkMissing : flag === 'expired' ? c.checkServerExpired : flag === 'failed' ? c.checkFailed : '';
+  const checkNote = ({
+    waiting: '', shown: '', passed: '',
+    loading: c.checkLoading, expired: c.checkExpired, retrying: c.checkRetrying,
+    failed: c.checkLoadFailed, setup: c.checkSetup, unsupported: c.checkUnsupported,
+  } as const)[check];
+  const checkBad = check === 'retrying' || check === 'failed' || check === 'setup' || check === 'unsupported';
+  const sendNote = !CONTACT_SENDING ? c.sendOff : !ready && !sending && wait === 0 ? c.sendNeeds : '';
 
   return (
     <form className="contact-form" ref={form} noValidate onSubmit={submit} aria-label={c.formLabel} aria-busy={sending || undefined}>
-      {!CONTACT_ENABLED ? (
-        <p className="contact-off" role="note">
-          <Icon name="alert" />
-          <span><b>{c.offTitle}</b> {c.offBody} <a href={`tel:${PHONE.tel}`} dir="ltr">{PHONE.display}</a></span>
-        </p>
-      ) : null}
-
       <div className="alert" role="alert" hidden={!alert}>
         <Icon name="alert" />
         <div><b>{c.alertTitle}</b> <span>{c.alertBody}</span></div>
       </div>
 
-      <fieldset className="contact-fields" disabled={!CONTACT_ENABLED || sending}>
+      <div className="contact-fields">
         <div className="field">
           <label className="label" htmlFor={fieldId('name')}>{c.name}</label>
           <input
@@ -304,33 +367,33 @@ function ContactForm() {
           </span>
           {errors.message ? <span className="err" id="c-message-err"><Icon name="alert" /><span>{messages.message}</span></span> : null}
         </div>
-      </fieldset>
+      </div>
 
-      {/* Google's own checkbox, never an imitation of it */}
-      <div className="captcha" tabIndex={-1} aria-label={c.captchaLabel} role="group">
-        {!CONTACT_ENABLED ? (
-          <p className="captcha-off">{c.captchaLabel} · Google reCAPTCHA</p>
-        ) : !allowed ? (
-          <div className="captcha-ask">
-            <p>{c.captchaConsent}</p>
-            <div className="captcha-acts">
-              <Button variant="ghost" size="sm" onClick={() => consentStore.set({ recaptcha: true })}>{c.captchaAllow}</Button>
-              <button type="button" className="contact-textbtn" onClick={openCookieSettings}>{c.captchaSettings}</button>
+      {/* Cloudflare's own widget, never an imitation of it */}
+      <div className="ts" tabIndex={-1} aria-label={c.checkLabel} role="group">
+        {!checkOn ? (
+          <div className="ts-off">
+            <p>{c.checkOff}</p>
+            <div className="ts-acts">
+              <Button variant="ghost" size="sm" onClick={() => consentStore.set({ turnstile: true })}>{c.checkTurnOn}</Button>
+              <button type="button" className="contact-textbtn" onClick={openCookieSettings}>{c.checkSettings}</button>
             </div>
           </div>
         ) : (
           <>
-            <div className="captcha-slot" ref={slot} />
-            {captcha === 'loading' ? <p className="captcha-msg">{c.captchaLoading}</p> : null}
-            {captcha === 'failed' ? (
-              <p className="captcha-msg is-bad">
-                {c.captchaLoadFailed}{' '}
-                <button type="button" className="contact-textbtn" onClick={() => setAttempt(a => a + 1)}>{c.captchaRetry}</button>
-              </p>
-            ) : null}
+            <div className={`ts-slot${compact ? ' is-compact' : ''}`} ref={slot} />
+            <p className={`ts-msg${checkBad ? ' is-bad' : ''}`} role="status" hidden={!checkNote}>
+              {checkNote}
+              {check === 'retrying' || check === 'failed' ? (
+                <>
+                  {' '}
+                  <button type="button" className="contact-textbtn" onClick={() => setAttempt(a => a + 1)}>{c.checkRetry}</button>
+                </>
+              ) : null}
+            </p>
           </>
         )}
-        {captchaNote ? <p className="err" role="alert"><Icon name="alert" /><span>{captchaNote}</span></p> : null}
+        {flagNote ? <p className="err" role="alert"><Icon name="alert" /><span>{flagNote}</span></p> : null}
       </div>
 
       {problem ? (
@@ -344,9 +407,14 @@ function ContactForm() {
       ) : null}
 
       <div className="contact-send">
-        <Button type="submit" id="c-submit" loading={sending} disabled={!CONTACT_ENABLED || sending || wait > 0}>
+        <Button
+          type="submit" id="c-submit" loading={sending} disabled={sending}
+          aria-disabled={!ready && !sending ? true : undefined}
+          aria-describedby={sendNote ? 'c-send-note' : undefined}
+        >
           {sending ? c.sending : c.send} <Icon name="send" />
         </Button>
+        {sendNote ? <p className="contact-send-note" id="c-send-note">{sendNote}</p> : null}
       </div>
     </form>
   );
