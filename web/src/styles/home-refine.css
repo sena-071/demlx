@@ -184,9 +184,10 @@
    300 x 65, the compact one 150 x 140: the space is held before it draws,
    so nothing below it moves */
 .ts{margin-top:clamp(22px,2.6vw,28px);outline:none}
-.ts-slot{min-height:65px}
+/* line-height 0: the widget's frame sits on no text line, so no baseline
+   gap under it and the slot is exactly the widget's height */
+.ts-slot{min-height:65px;line-height:0}
 .ts-slot.is-compact{min-height:140px}
-.ts-slot iframe{display:block;max-width:100%}
 .ts-msg{margin-top:8px;color:var(--ink-3);font-size:13.5px;line-height:1.5}
 .ts-msg.is-bad{color:var(--red-ink)}
 .ts-off p{max-width:52ch;color:var(--ink-2);font-size:14px;line-height:1.6}

@@ -49,8 +49,16 @@ export default function Home() {
   const t = useCopy();
   const { hash } = useLocation();
   const title = headline(t.hero.a, t.hero.b, t.hero.and, t.hero.c);
-  const [enter] = useState(entrance);
-  useEffect(() => { entrance = false; }, []);
+  // the class marks the entrance while it plays and is dropped once every
+  // word is in (each word's last frame is its natural state, so nothing
+  // moves): whatever happens later, the page never shows it again
+  const [enter, setEnter] = useState(entrance);
+  useEffect(() => {
+    entrance = false;
+    if (!enter) return;
+    const done = window.setTimeout(() => setEnter(false), 2000);
+    return () => window.clearTimeout(done);
+  }, [enter]);
   // arriving from another page on a link such as /#contact: go straight to
   // that section once it is in the page (a jump, not the smooth scroll the
   // page uses within itself, which would run through the whole page first)
