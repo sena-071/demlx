@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from './useMediaQuery';
 
 /** Count a number up once, when it first scrolls into view. */
-export function useCountUp(target: number, duration = 900) {
-  const ref = useRef<HTMLDivElement>(null);
+export function useCountUp<T extends HTMLElement = HTMLDivElement>(target: number, duration = 900) {
+  const ref = useRef<T>(null);
   const [value, setValue] = useState(0);
   const reduced = useReducedMotion();
 

@@ -8,5 +8,7 @@
 @import './responsive.css';
 @import './pages.css';
 @import './home.css';
-@import './landing.css';
+@import './hero-stage.css';
+@import './intro.css';
+@import './home-refine.css';
 @import './welcome.css';

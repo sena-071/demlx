@@ -13,12 +13,14 @@ const X_SCALE = CAP_HEIGHT / (120 + X_STROKE);
 const X_LEFT = 2821;
 const X_RIGHT = X_LEFT + (100 + X_STROKE) * X_SCALE;
 
-/** The DEMLX wordmark as the closing line of the page. Decorative: the
-    header and the footer have already named the site. */
-export function GiantWordmark() {
+/** The DEMLX wordmark as the closing line of the home page, set large and
+    quiet: home.css tones it into the footer's background and fades it out
+    towards the bottom edge. Decorative: the header and the footer have
+    already named the site, so it is hidden from assistive technology. */
+export function GiantWordmark({ className = 'giant-wordmark' }: { className?: string }) {
   return (
     <svg
-      className="giant-wordmark"
+      className={className}
       viewBox={`72 ${CAP_TOP} ${Math.ceil(X_RIGHT) - 72} ${CAP_HEIGHT}`}
       fill="none"
       aria-hidden="true"

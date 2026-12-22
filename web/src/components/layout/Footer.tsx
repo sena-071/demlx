@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
-import { Icon } from '@/components/ui/Icon';
 import { GiantWordmark } from '@/components/ui/GiantWordmark';
+import { Icon } from '@/components/ui/Icon';
 import { SOCIALS } from '@/data/socials';
-import { useLanding } from '@/hooks/useLanding';
+import { useCopy } from '@/hooks/useLocale';
 
 /**
  * Every internal page: two lines, nothing else.
@@ -27,66 +27,67 @@ export function MinimalFooter() {
   );
 }
 
+/* only accounts that exist are linked; no address is shown until a
+   mailbox exists behind it */
+const LIVE_SOCIALS = SOCIALS.filter(s => s.url);
+
 /**
- * Home only. The working footer first: who this is, where to go, how to
- * reach us. Then the wordmark, edge to edge, as the last thing on the page.
+ * Home only: the full footer. A lit rule along its top, the mission line
+ * and the columns, the page's own sections under Explore, the copyright,
+ * and last the name, set across the whole width and faded into the page.
  */
 export function HomeFooter() {
-  const { footer: t, nav } = useLanding();
-  const instagram = SOCIALS.find(social => social.name === 'Instagram')?.url;
-
+  const t = useCopy();
   return (
-    <footer className="lp-footer">
-      <div className="lp-wrap lp-foot-grid">
-        <div className="lp-foot-brand">
+    <footer className="footer home-footer">
+      <span className="foot-glow" aria-hidden="true" />
+      <div className="wrap foot-grid">
+        <div className="foot-brand">
           <Brand to="/" />
-          <p>{t.desc}</p>
-          {instagram ? (
+          <p className="foot-desc">{t.footer.desc}</p>
+          {LIVE_SOCIALS.length ? (
             <ul className="foot-icons">
-              <li>
-                <a className="ibtn" href={instagram} target="_blank" rel="noopener noreferrer" aria-label={t.follow}>
-                  <Icon name="instagram" />
-                </a>
-              </li>
+              {LIVE_SOCIALS.map(s => (
+                <li key={s.name}>
+                  <a className="ibtn" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`DEMLX on ${s.name}`}>
+                    <Icon name={s.icon} />
+                  </a>
+                </li>
+              ))}
             </ul>
           ) : null}
         </div>
 
-        <nav className="lp-foot-cols" aria-label={t.label}>
+        <nav className="foot-cols" aria-label="Footer">
           <div>
-            <h2>{t.page}</h2>
-            <ul>
-              <li><a href="#curriculum">{nav.curriculum}</a></li>
-              <li><a href="#try">{nav.try}</a></li>
-              <li><a href="#projects">{nav.projects}</a></li>
-              <li><a href="#about">{t.about}</a></li>
-              <li><a href="#faq">{nav.faq}</a></li>
-              <li><a href="#contact">{t.contact}</a></li>
-            </ul>
+            <h4>{t.footer.learn}</h4>
+            <Link to="/courses">{t.links.courses}</Link>
+            <Link to="/quizzes">{t.links.quizzes}</Link>
+            <Link to="/assessments">{t.links.assessments}</Link>
           </div>
           <div>
-            <h2>{t.inside}</h2>
-            <ul>
-              <li><Link to="/path">{t.path}</Link></li>
-              <li><Link to="/courses">{t.courses}</Link></li>
-              <li><Link to="/quizzes">{t.quizzes}</Link></li>
-              <li><Link to="/resources">{t.resources}</Link></li>
-              <li><Link to="/write-ups">{t.writeups}</Link></li>
-            </ul>
-            <p>{t.insideNote}</p>
+            <h4>{t.footer.materials}</h4>
+            <Link to="/resources">{t.links.resources}</Link>
+            <Link to="/write-ups">{t.links.writeups}</Link>
           </div>
           <div>
-            <h2>{t.account}</h2>
-            <ul>
-              <li><Link to="/register">{t.create}</Link></li>
-              <li><Link to="/login">{nav.signIn}</Link></li>
-            </ul>
+            <h4>{t.footer.explore}</h4>
+            <Link to="/path">{t.links.path}</Link>
+            <a href="#sponsors">{t.nav.sponsors}</a>
+            <a href="#faq">{t.nav.faq}</a>
+            <a href="#contact">{t.nav.contact}</a>
           </div>
         </nav>
       </div>
 
-      <p className="lp-wrap lp-rights">{t.rights}</p>
-      <GiantWordmark />
+      <div className="wrap foot-bottom">
+        <span>{t.links.rights}</span>
+        <span className="foot-tag">{t.links.tagline}</span>
+      </div>
+
+      <div className="foot-signature" translate="no">
+        <GiantWordmark className="foot-signature-mark" />
+      </div>
     </footer>
   );
 }

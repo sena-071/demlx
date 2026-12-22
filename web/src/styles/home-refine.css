@@ -1,0 +1,122 @@
+/* ============================================================
+   DEMLX — refinements to the home page, section by section
+   The original home (home.css, hero-stage.css, pages.css) is kept as it
+   was; this file only adjusts it, and only inside .home and the home
+   footer. It sets no rule on any button or button-like control: the
+   buttons keep their own classes, motion and states from components.css.
+   ============================================================ */
+
+/* ---------- header ----------
+   Layout only: no rule here changes how a control looks or moves. */
+/* in Arabic the sign-in pill's arrow sits on the left, so its padding
+   mirrors with it: room for the words on the right, the circle close to
+   the left edge, as the English one is */
+@media (min-width:721px){:root[dir="rtl"] .homebar .signin{padding:0 18px 0 5px}}
+/* below 380px the bar cannot hold the logo, theme, sign-in and menu
+   buttons together and pushed the menu button off the screen; the theme
+   button moves into the menu panel, beside the language */
+.menu-prefs{display:contents}
+.homebar .theme-in-menu{display:none}
+@media (max-width:860px){
+  .menu-prefs{display:flex;align-items:center;gap:10px;margin-top:8px;padding-inline:14px}
+  .menu-prefs .lang-in-menu{margin-top:0}
+}
+@media (max-width:380px){
+  .homebar,.homeacts{gap:8px}
+  .homeacts .theme-btn{display:none}
+  .homebar .theme-in-menu{display:inline-grid}
+}
+
+/* ---------- hero ---------- */
+/* Arabic has no glyphs in the display face; the system Arabic face it
+   falls back to needs normal tracking, so its letters stay joined, and
+   more leading, so the marks above and below a line (the shadda in
+   التعلّم) never touch the line next to it */
+:root[dir="rtl"] .hero-public .display-hero{letter-spacing:0;line-height:1.22}
+:root[dir="rtl"] .home .section-head h2,:root[dir="rtl"] .home .sponsor-one h2{letter-spacing:0;line-height:1.35}
+/* the headline wraps into lines of similar length in every language, so
+   no line is left holding a single word */
+.hero-public .display-hero{text-wrap:balance}
+/* desktop: a little less air above the headline and under the button,
+   so more of the phone is in the first screen and the button stays close
+   to the headline */
+@media (min-width:761px){
+  .hero-public .hero-inner{padding-top:clamp(32px,3.6vw,52px)}
+  .hero-public .hstage{margin-top:clamp(28px,3.4vw,44px)}
+}
+@media (max-width:760px){
+  :root[dir="rtl"] .hero-public .display-hero{line-height:1.26}
+  /* on a phone each red phrase stays whole on its own line, so the title
+     reads in four centred lines: white, red, white, red. French phrases
+     are too long for one line at this size and wrap as usual. */
+  .hero-public .display-hero .red{white-space:nowrap}
+  :root[lang="fr"] .hero-public .display-hero .red{white-space:normal}
+  /* sized by the room there is: the longest phrase, "Machine Learning",
+     is about 8.6 times the font size wide, so a ninth of the column keeps
+     it on one line with a margin to spare, from 320px up */
+  .hero-public .display-hero{font-size:clamp(28px,calc((100vw - var(--gutter) * 2) / 9),52px)}
+}
+/* reduced motion: the headline, the lead and the button are simply there,
+   with no staggered arrival to wait through */
+@media (prefers-reduced-motion:reduce){
+  .hero-public .hw,.hero-public .hero-copy>:not(h1){opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
+
+/* ---------- stats ----------
+   The count-up runs inside a box already as wide as the final number, so
+   nothing shifts while it counts; the final number is also in the page as
+   text for screen readers (StatStrip.tsx). */
+.home .stat .v-run{display:inline-grid}
+.home .stat .v-run>span{grid-area:1/1}
+.home .stat .v-final{visibility:hidden}
+
+/* ---------- roadmap ----------
+   Each stage tucks up beside the one before it, on the other side of the
+   rail, instead of waiting a full row below it: the five stages read as
+   one descent, without a blank half-row between each pair. The overlap is
+   kept under half a card's height, so two cards on the same side never
+   meet, whatever the language. */
+@media (min-width:861px){
+  .home .route-steps{gap:0}
+  .home .route-step+.route-step{margin-top:calc(clamp(36px,4.4vw,64px) * -1)}
+  .home .route-step{align-items:start}
+  .home .route-node{top:clamp(30px,3vw,40px)}
+  .home .route-step.in .route-node{transform:translate(-50%,-50%) scale(1.12)}
+}
+/* the stage number: still a watermark, a little easier to find */
+.home .route-card .ghost{opacity:.09}
+:root[data-theme="light"] .home .route-card .ghost{opacity:.08}
+
+/* ---------- contact ----------
+   One panel where the form stood, naming the open channel, then the strip
+   of ways to reach us, the two the same width so they read as one block. */
+.contact-channel{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(18px,2.4vw,28px);max-width:880px;margin-inline:auto;padding:clamp(22px,2.8vw,32px) clamp(22px,3vw,36px);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.contact-channel h3{font-size:20px}
+.contact-channel p{margin-top:8px;color:var(--ink-2);font-size:15px;line-height:1.6;max-width:52ch}
+.contact-strip.contact-strip-2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px;margin-inline:auto}
+@media (max-width:720px){
+  .contact-channel{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .contact-strip.contact-strip-2{grid-template-columns:minmax(0,1fr)}
+  .contact-strip-2 .cstrip{border-inline-end:0}
+  .contact-strip-2 .cstrip+.cstrip{border-top:1px solid var(--line)}
+}
+:root[dir="rtl"] .contact-channel p,:root[dir="rtl"] .contact-channel h3{line-height:1.8}
+
+/* ---------- footer: the signature ----------
+   The last thing on the page: DEMLX set across the footer's width in the
+   brand's own letterforms (GiantWordmark.tsx), toned down until it reads
+   as part of the background, and fading towards the bottom edge. The
+   letters take the page's ink and the X its own red; the whole mark is
+   then lowered together, so the X is a faint red among faint letters,
+   never a bright mark on its own. Decorative and hidden from assistive
+   technology; one line, left to right, in every language. */
+.foot-signature{direction:ltr;width:min(100%,1800px);margin:clamp(36px,5vw,72px) auto 0;
+  padding-bottom:clamp(4px,1vw,14px);color:var(--ink);opacity:.11;pointer-events:none;user-select:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.12) 100%);
+          mask-image:linear-gradient(180deg,#000 8%,rgba(0,0,0,.42) 62%,rgba(0,0,0,.12) 100%)}
+:root[data-theme="light"] .foot-signature{opacity:.1}
+.foot-signature-mark{display:block;width:100%;height:auto;overflow:visible}
+.foot-signature-mark .gw-letters{fill:currentColor}
+.foot-signature-mark .gw-x{stroke:var(--red)}

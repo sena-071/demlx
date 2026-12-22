@@ -1,26 +1,30 @@
-import { useContent } from '@/hooks/useContent';
+import { counts } from 'virtual:demlx-counts';
 import { useCopy } from '@/hooks/useLocale';
 import { useCountUp } from '@/hooks/useCountUp';
-import { libraryCounts } from '@/services/content';
 
+/* the final number is in the page from the first paint: screen readers and
+   anyone who never scrolls the strip into view read it as it is, and the
+   count-up only runs on the visible copy, inside a box already sized to it */
 function Stat({ value, label }: { value: number; label: string }) {
-  const { ref, value: shown } = useCountUp(value);
+  const { ref, value: shown } = useCountUp<HTMLSpanElement>(value);
   return (
     <div className="stat">
-      <div className="v" ref={ref}>{shown}</div>
+      <div className="v">
+        <span className="sr">{value}</span>
+        <span className="v-run" aria-hidden="true">
+          <span className="v-final">{value}</span>
+          <span className="v-now" ref={ref}>{shown}</span>
+        </span>
+      </div>
       <div className="k">{label}</div>
     </div>
   );
 }
 
-/** Live counts from the course library, so the numbers are never stale. */
+/** The size of the course library, counted from the course files when the
+    site is built, so the numbers are never stale and never start at zero. */
 export function StatStrip() {
   const t = useCopy();
-  const { library } = useContent();
-  const counts = library
-    ? libraryCounts(library)
-    : { courses: 0, lessons: 0, exercises: 0, questions: 0 };
-
   return (
     <div className="stat-strip" id="stats">
       <Stat value={counts.courses} label={t.stats[0]} />

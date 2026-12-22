@@ -3,7 +3,7 @@
    Content only, one list per language. The section that renders it
    lives in features/home/FaqSection.tsx.
 
-   The answers live here rather than in data/landing.ts because they
+   The answers live here rather than in data/locale.ts because they
    are long-form prose, not interface labels.
 
    An answer states what is true today. Pricing and the community are
