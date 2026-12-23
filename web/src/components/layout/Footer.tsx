@@ -54,8 +54,8 @@ export function HomeFooter() {
         <div className="foot-brand">
           <Brand to="/" />
           <p className="foot-desc">{t.footer.desc}</p>
-          {/* the social accounts are listed once, in the contact section */}
-          <p className="foot-built">{t.footer.built}</p>
+          {/* the social accounts are listed once, in the contact section; the
+              room under the description is left empty on purpose */}
         </div>
 
         <nav className="foot-cols" aria-label="Footer">

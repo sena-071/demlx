@@ -281,7 +281,7 @@
 
 /* ============================================================
    Homepage refinement (lesson steps, about, sponsors, pricing, the phone
-   hero's background, the footer's Mauritania line)
+   hero's background)
    ============================================================ */
 
 /* ---------- the hero's aurora (HeroBackdrop.tsx, HeroAurora.tsx) ----------
@@ -392,6 +392,3 @@
 .home .pricing .section-head{max-width:620px;margin-inline:auto}
 .home .pricing .section-head h2{font-size:clamp(26px,2.8vw,38px);line-height:1.12;max-width:none}
 .home .pricing .lead{max-width:52ch;margin-inline:auto}
-
-/* ---------- footer: where DEMLX is made, under the mission line ---------- */
-.home-footer .foot-built{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink-3)}

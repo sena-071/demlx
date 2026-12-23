@@ -31,8 +31,7 @@ export interface HomeCopy {
   /** provisional: no prices or plans until the owner decides them */
   pricing: { spec: string; head: string; body: string; points: { t: string; p: string }[] };
   faq: { spec: string; head: string; lead: string };
-  /** built: the short line under the description */
-  footer: { desc: string; built: string; learn: string; explore: string };
+  footer: { desc: string; learn: string; explore: string };
   auth: {
     head: string; lead: string; email: string; password: string; forgot: string;
     keep: string; submit: string; or: string; google: string; newHere: string; create: string;
@@ -108,7 +107,6 @@ const en: HomeCopy = {
   },
   footer: {
     desc: 'We build AI enthusiasts. Curious beginners in, confident builders out. No experience needed.',
-    built: 'Built in Mauritania. Designed for everyone.',
     learn: 'Learn', explore: 'Explore',
   },
 
@@ -199,7 +197,6 @@ const fr: HomeCopy = {
   },
   footer: {
     desc: 'Nous formons des passionnés d’IA. Des débutants curieux à l’entrée, des bâtisseurs sûrs d’eux à la sortie. Aucune expérience requise.',
-    built: 'Créé en Mauritanie. Pensé pour tout le monde.',
     learn: 'Apprendre', explore: 'Explorer',
   },
 
@@ -291,7 +288,6 @@ const ar: HomeCopy = {
   },
   footer: {
     desc: 'نصنع شغوفين بالذكاء الاصطناعي. يدخلون مبتدئين فضوليين، ويخرجون بناةً واثقين. لا تُشترط خبرة سابقة.',
-    built: 'بُني في موريتانيا. صُمِّم للجميع.',
     learn: 'تعلَّم', explore: 'استكشف',
   },
   auth: {
