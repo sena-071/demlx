@@ -19,8 +19,8 @@ import { useCopy } from '@/hooks/useLocale';
 
    On a phone (and a phone held sideways) none of this is mounted or even
    downloaded: HeroStage.tsx loads this file only on larger screens, and
-   the phone gets its own composition, HeroMini, drawn for the narrow
-   screen rather than this rig shrunk until its ends fall off the edges.
+   the phone gets the aurora behind its copy as its visual (HeroBackdrop.tsx)
+   rather than this rig shrunk until its ends fall off the edges.
 
    Motion: the phone enters a beat after the headline starts to rise, then
    a slow float, data flowing, synapses pulsing, a tilt that flattens as

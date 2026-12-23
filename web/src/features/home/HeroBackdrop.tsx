@@ -1,50 +1,44 @@
-import { lazy, Suspense, useLayoutEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { COMPACT_HERO } from '@/features/home/HeroStage';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 /* ============================================================
-   DEMLX — the hero's background on phones (styles/home-refine.css)
-   A soft red glow (plain CSS, painted at once and the whole fallback) and,
-   over it, HeroWaves: fine red curves drifting slowly behind the headline.
-   The drawing is its own file, fetched only on the screens that show it;
-   larger screens keep the desktop composition and never download it.
-   The layer reaches from the top of the hero to a little below the
-   button, measured from the copy, so it ends in the same place in every
-   language; it carries no content and takes no pointer events, except for
-   its pause control.
+   DEMLX — the hero's background (styles/home-refine.css)
+   HeroAurora: beams of red light flowing behind the copy, strong on a
+   phone (where it is the hero's visual) and faint on a larger screen
+   (behind the 3D scene, which stays as it is). On a phone a soft CSS glow
+   is the picture until the drawing arrives, and the whole of it without
+   one; a larger screen shows nothing until then.
+   The drawing is its own file. A phone fetches it at once; a larger
+   screen waits until the browser is idle, so the 3D scene comes first.
+   The layer fills the hero; it carries no content and takes no pointer
+   events.
    ============================================================ */
 
-const HeroWaves = lazy(() => import('@/features/home/HeroWaves'));
+const HeroAurora = lazy(() => import('@/features/home/HeroAurora'));
 
 export function HeroBackdrop() {
   const compact = useMediaQuery(COMPACT_HERO);
-  const ref = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(compact);
 
-  useLayoutEffect(() => {
-    const layer = ref.current;
-    const hero = layer?.parentElement;
-    const copy = hero?.querySelector<HTMLElement>('.hero-copy');
-    const cta = hero?.querySelector<HTMLElement>('.hero-cta');
-    if (!layer || !hero || !copy || !cta) return;
-    const measure = () => {
-      const top = hero.getBoundingClientRect().top;
-      const c = cta.getBoundingClientRect();
-      const end = copy.getBoundingClientRect().bottom - top;
-      layer.style.setProperty('--hb-h', `${Math.round(end + 150)}px`);
-      // the pause control sits level with the button, at the far edge
-      layer.style.setProperty('--hb-btn', `${Math.round(c.top - top + c.height / 2)}px`);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(copy);
-    return () => ro.disconnect();
-  }, [compact]);
+  // a larger screen fetches the drawing once the page has settled
+  useEffect(() => {
+    if (ready) return;
+    if (compact) { setReady(true); return; }
+    // Safari has no requestIdleCallback: a short wait instead
+    const idle = (window as Partial<Pick<Window, 'requestIdleCallback'>>).requestIdleCallback;
+    if (idle) {
+      const id = idle(() => setReady(true), { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = globalThis.setTimeout(() => setReady(true), 800);
+    return () => globalThis.clearTimeout(id);
+  }, [compact, ready]);
 
-  if (!compact) return null;
   return (
-    <div className="hero-backdrop" ref={ref}>
-      <span className="hero-backdrop-glow" aria-hidden="true" />
-      <Suspense fallback={null}><HeroWaves /></Suspense>
+    <div className={`hero-backdrop${compact ? ' is-phone' : ''}`}>
+      {compact ? <span className="hero-backdrop-glow" aria-hidden="true" /> : null}
+      {ready ? <Suspense fallback={null}><HeroAurora compact={compact} /></Suspense> : null}
     </div>
   );
 }

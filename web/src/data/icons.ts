@@ -12,7 +12,7 @@ import {
   Database, Download, ExternalLink, Eye, EyeOff, FileCode2, FileText, Flag,
   Flame, FolderOpen, HandHeart, House, IdCard, Info, Lock, LogOut,
   Mail, MapPin, Megaphone, Menu, MoveLeft, Phone,
-  MoveRight, Network, Pause, Play, RotateCw, Search, Send, Settings, Share2,
+  MoveRight, Network, Play, RotateCw, Search, Send, Settings, Share2,
   Zap, Star, Sun, Moon, Target, Terminal, Trash2, Trophy, Upload, Users, Workflow, X, Calendar, Swords, UserRound, Sparkles, Lightbulb, Bug, WandSparkles, SendHorizontal, Eraser,
 Blocks, CircleHelp, Crown, PencilRuler, Route, ScrollText, Sprout, Wrench,
 KeyRound,
@@ -66,7 +66,6 @@ export const ICONS = {
   copy: Copy,
   search: Search,
   play: Play,
-  pause: Pause,
   spark: Zap,
   /* the rank ladder: six emblems, one per rank, each its own shape so a
      locked rank is still recognisable rather than another padlock */

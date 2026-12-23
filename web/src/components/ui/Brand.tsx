@@ -10,7 +10,8 @@ export const X_PATH = 'M0 0h30l20 34.3L70 0h30L65 60l35 60H70l-20-34.3L30 120H0l
 export const X_STROKE = 10;
 /* the wordmark beside the logo draws the same outline a little finer (7
    units rather than 10): same shape, same red, lighter arms; the footer's
-   large wordmark keeps X_STROKE */
+   large wordmark draws its own, filled, as heavy as its letters
+   (GiantWordmark.tsx) */
 const WORDMARK_X_STROKE = 7;
 
 export function WordmarkX({ className = 'wx' }: { className?: string }) {

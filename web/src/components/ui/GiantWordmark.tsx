@@ -1,4 +1,3 @@
-import { X_PATH, X_STROKE } from '@/components/ui/Brand';
 
 /* D, E, M and L exactly as the header sets them (Plus Jakarta Sans 700 at
    its -.01em tracking), as outlines: 1000 units to the em, baseline at 908.
@@ -8,7 +7,14 @@ const DEML = 'M72 908V163H315Q433 163 520 210Q608 258 656 342Q704 425 704 535Q70
 
 const CAP_TOP = 163;
 const CAP_HEIGHT = 745;
-/* the brand X, scaled so its outer edges meet the cap line and the baseline */
+/* The brand X as the logo draws it (Brand.tsx: X_PATH), built the same way
+   (flat ends on the cap line and the baseline, the arms crossing at the
+   middle) but with lighter arms: 24 units across where the logo's are 30,
+   so an arm is as heavy as the stems of D, E, M and L beside it (about 135
+   units across, as theirs are) rather than half as heavy again. */
+const X_PATH = 'M0 0h24l26 41.05L76 0h24L62 60l38 60H76l-26 -41.05L24 120H0l38-60z';
+const X_STROKE = 2;
+/* scaled so its outer edges meet the cap line and the baseline */
 const X_SCALE = CAP_HEIGHT / (120 + X_STROKE);
 const X_LEFT = 2821;
 const X_RIGHT = X_LEFT + (100 + X_STROKE) * X_SCALE;

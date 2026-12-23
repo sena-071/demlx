@@ -19,10 +19,8 @@ interface Stage { tag: string; t: string; p: string }
 export interface HomeCopy {
   nav: { route: string; sponsors: string; faq: string; contact: string; signIn: string; menu: string };
   hero: { lead: string; cta: string; a: string; b: string; and: string; c: string };
-  /** the phone under the headline, described for screen readers */
-  /** label: the desktop phone scene; mini: the phone-sized scene */
-  /** pause / play: the control for the phone hero's moving background */
-  stage: { label: string; mini: string; pause: string; play: string };
+  /** the desktop phone scene under the headline, described for screen readers */
+  stage: { label: string };
   pillars: { head: string; lead: string; items: Pair[] };
   route: { spec: string; head: string; lead: string };
   flow: { head: string; steps: Pair[] };
@@ -31,7 +29,7 @@ export interface HomeCopy {
   eyebrows: { pillars: string; flow: string; about: string };
   sponsors: { spec: string; head: string; cta: string };
   /** provisional: no prices or plans until the owner decides them */
-  pricing: { spec: string; head: string; body: string };
+  pricing: { spec: string; head: string; body: string; points: { t: string; p: string }[] };
   faq: { spec: string; head: string; lead: string };
   /** built: the short line under the description */
   footer: { desc: string; built: string; learn: string; explore: string };
@@ -65,8 +63,6 @@ const en: HomeCopy = {
   },
   stage: {
     label: 'The DEMLX app on a phone, open on the lesson What Is a Data Pipeline?, with its exercise being solved, between a data pipeline and a brain.',
-    mini: 'A real DEMLX exercise from the lesson “What Is a Data Pipeline?”: data flows in from a table, a file and an API, the solution is typed and passes, and the result feeds a small neural network.',
-    pause: 'Pause the background animation', play: 'Play the background animation',
   },
   pillars: {
     head: 'Built for people who are starting from nothing.',
@@ -99,7 +95,13 @@ const en: HomeCopy = {
   },
   eyebrows: { pillars: 'what you learn', flow: 'how it works', about: 'who we are' },
   sponsors: { spec: 'sponsors', head: 'Support the next generation of tech talent', cta: 'Become a sponsor' },
-  pricing: { spec: 'pricing', head: 'Clear pricing. No surprises.', body: 'Details about learning access, pricing and payment options will be clearly communicated before any purchase.' },
+  pricing: { spec: 'pricing', head: 'Clear pricing. No surprises.', body: 'Details about learning access, pricing and payment options will be clearly communicated before any purchase.',
+    points: [
+      { t: 'The full price, up front', p: 'What you pay and what it includes, shown before any payment.' },
+      { t: 'No hidden fees', p: 'Nothing added at checkout, and no charge you did not choose.' },
+      { t: 'Nothing to pay today', p: 'Prices have not been announced, and nothing on this site asks you to pay.' },
+    ],
+  },
   faq: {
     spec: 'faq', head: 'What you’re probably wondering',
     lead: 'Short answers about how DEMLX works, what it costs and what you need in front of you before the first lesson.',
@@ -152,8 +154,6 @@ const fr: HomeCopy = {
   },
   stage: {
     label: 'L\u2019application DEMLX sur un t\u00e9l\u00e9phone, ouverte sur la le\u00e7on \u00ab What Is a Data Pipeline? \u00bb dont l\u2019exercice est r\u00e9solu, entre un pipeline de donn\u00e9es et un cerveau.',
-    mini: 'Un vrai exercice DEMLX, tiré de la leçon « What Is a Data Pipeline? » : des données arrivent d’une table, d’un fichier et d’une API, la solution est saisie et validée, et le résultat alimente un petit réseau de neurones.',
-    pause: 'Mettre en pause l’animation de fond', play: 'Relancer l’animation de fond',
   },
   pillars: {
     head: 'Conçu pour celles et ceux qui partent de zéro.',
@@ -186,7 +186,13 @@ const fr: HomeCopy = {
   },
   eyebrows: { pillars: 'ce que vous apprenez', flow: 'comment ça marche', about: 'qui sommes-nous' },
   sponsors: { spec: 'partenaires', head: 'Soutenez la prochaine génération de talents tech', cta: 'Devenir partenaire' },
-  pricing: { spec: 'tarifs', head: 'Des tarifs clairs. Sans surprise.', body: 'L’accès aux cours, les tarifs et les moyens de paiement seront présentés clairement avant tout achat.' },
+  pricing: { spec: 'tarifs', head: 'Des tarifs clairs. Sans surprise.', body: 'L’accès aux cours, les tarifs et les moyens de paiement seront présentés clairement avant tout achat.',
+    points: [
+      { t: 'Le prix complet, d’emblée', p: 'Ce que vous payez et ce qui est inclus, affiché avant tout paiement.' },
+      { t: 'Aucun frais caché', p: 'Rien n’est ajouté au moment de payer, et aucun prélèvement que vous n’avez pas choisi.' },
+      { t: 'Rien à payer aujourd’hui', p: 'Aucun tarif n’a été annoncé, et rien sur ce site ne vous demande de payer.' },
+    ],
+  },
   faq: {
     spec: 'faq', head: 'Ce que vous vous demandez sans doute',
     lead: 'Des réponses courtes sur le fonctionnement de DEMLX, son coût, et ce qu’il vous faut devant vous avant la première leçon.',
@@ -240,8 +246,6 @@ const ar: HomeCopy = {
   },
   stage: {
     label: 'تطبيق DEMLX على هاتف، مفتوح على درس What Is a Data Pipeline? وتمرينه يُحَلّ، بين خط بيانات ودماغ.',
-    mini: 'تمرين حقيقي من DEMLX من درس «\u2066What Is a Data Pipeline?\u2069»: تتدفّق البيانات من جدول وملف وواجهة برمجية، ويُكتب الحل وينجح، ثم تغذّي النتيجة شبكة عصبية صغيرة.',
-    pause: 'إيقاف حركة الخلفية مؤقتًا', play: 'تشغيل حركة الخلفية',
   },
   pillars: {
     head: 'مبنيّ لمن يبدأ من الصفر.',
@@ -274,7 +278,13 @@ const ar: HomeCopy = {
   },
   eyebrows: { pillars: 'ماذا ستتعلّم', flow: 'كيف يعمل', about: 'من نحن' },
   sponsors: { spec: 'الرعاة', head: 'ادعم الجيل القادم من المواهب التقنية', cta: 'كن راعيًا' },
-  pricing: { spec: 'الأسعار', head: 'أسعار واضحة. بلا مفاجآت.', body: 'ستُوضَّح تفاصيل الوصول إلى التعلّم والأسعار وطرق الدفع بجلاء قبل أي عملية شراء.' },
+  pricing: { spec: 'الأسعار', head: 'أسعار واضحة. بلا مفاجآت.', body: 'ستُوضَّح تفاصيل الوصول إلى التعلّم والأسعار وطرق الدفع بجلاء قبل أي عملية شراء.',
+    points: [
+      { t: 'السعر كاملًا منذ البداية', p: 'ما ستدفعه وما يشمله، معروضًا قبل أي دفع.' },
+      { t: 'لا رسوم خفية', p: 'لا شيء يُضاف عند الدفع، ولا أي اقتطاع لم تختره.' },
+      { t: 'لا شيء للدفع اليوم', p: 'لم تُعلَن أي أسعار، ولا شيء في هذا الموقع يطلب منك الدفع.' },
+    ],
+  },
   faq: {
     spec: 'الأسئلة الشائعة', head: 'ما قد يدور في ذهنك',
     lead: 'إجابات موجزة عن طريقة عمل DEMLX، وتكلفته، وما تحتاجه أمامك قبل الدرس الأول.',

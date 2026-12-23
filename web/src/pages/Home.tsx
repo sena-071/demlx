@@ -16,10 +16,13 @@ import { useCopy } from '@/hooks/useLocale';
 /* The headline, word by word, so it can appear one word at a time
    (hero-stage.css). The words keep the ordinary spaces between them, so
    wrapping, Arabic shaping and screen readers are unaffected; each carries
-   its place in the line as --w. The gap between words (--ws) is set from
-   their number: about 1.4s for the whole line, 100-130ms per word. `ends`
-   is when the last red word has finished its glow (hero-stage.css). */
-const GLOW_DELAY = 120;
+   its place in the line as --w. Each word takes RISE_MS to come into focus;
+   the gap between words (--ws) is set from their number, so the words set
+   off within about a second in every language (80-115ms apart). A red word
+   starts its glow GLOW_DELAY after it starts to rise, as it comes into
+   focus; `ends` is when the last one has settled. */
+const RISE_MS = 950;
+const GLOW_DELAY = 300;
 const GLOW_MS = 1900;
 function headline(a: string, b: string, and: string, c: string) {
   let n = 0;
@@ -35,8 +38,8 @@ function headline(a: string, b: string, and: string, c: string) {
       <span className="red">{words(c)}</span>
     </>
   );
-  const gap = Math.round(Math.min(130, Math.max(100, (1400 - 350) / Math.max(1, n - 1))));
-  return { nodes, gap, ends: (n - 1) * gap + GLOW_DELAY + GLOW_MS };
+  const gap = Math.round(Math.min(115, Math.max(80, 1000 / Math.max(1, n - 1))));
+  return { nodes, gap, ends: (n - 1) * gap + Math.max(RISE_MS, GLOW_DELAY + GLOW_MS) };
 }
 
 /* The title's entrance plays once per page load, and only when that load
@@ -78,13 +81,19 @@ export default function Home() {
   return (
     <div className="home">
       <section className={`hero hero-public${enter ? ' hero-enter' : ''}`}>
-        {/* phones only: the drawn background behind the headline */}
+        {/* the aurora behind the copy: strong on phones, faint behind the 3D scene elsewhere */}
         <HeroBackdrop />
         <div className="hero-inner">
           {/* not a Reveal: the headline, lead and button are on screen and
               usable from the first paint; only the title's words appear */}
           <div className="hero-copy">
-            <h1 className="display-hero" style={{ ['--ws' as string]: `${title.gap}ms`, ['--glow' as string]: `${GLOW_MS}ms` }}>
+            <h1
+              className="display-hero"
+              style={{
+                ['--ws' as string]: `${title.gap}ms`, ['--rise' as string]: `${RISE_MS}ms`,
+                ['--glow' as string]: `${GLOW_MS}ms`, ['--glow-at' as string]: `${GLOW_DELAY}ms`,
+              }}
+            >
               {title.nodes}
             </h1>
             <p className="lead">{t.hero.lead}</p>
@@ -166,13 +175,22 @@ export default function Home() {
       </section>
 
       {/* Pricing: a promise only. No prices, plans or checkout until the owner
-          decides them (data/locale.ts, pricing) */}
+          decides them; the three points are a proposal awaiting the owner's
+          approval (data/locale.ts, pricing) */}
       <section className="section-tight pricing" id="pricing" aria-labelledby="pricing-head">
         <div className="wrap">
           <Reveal className="section-head pricing-head">
             <p className="spec">{t.pricing.spec}</p>
             <h2 id="pricing-head">{t.pricing.head}</h2>
             <p className="lead">{t.pricing.body}</p>
+          </Reveal>
+          <Reveal as="ul" className="pricing-points mt-l">
+            {t.pricing.points.map(point => (
+              <li key={point.t}>
+                <b>{point.t}</b>
+                <span>{point.p}</span>
+              </li>
+            ))}
           </Reveal>
         </div>
       </section>

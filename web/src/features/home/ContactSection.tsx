@@ -44,12 +44,16 @@ export function ContactSection() {
 
   return (
     <section className="section contact-sec" id="contact">
-      <div className="wrap contact-grid">
-        <Reveal className="contact-aside">
+      <div className="wrap">
+        {/* the title block heads the section, centred, as every other section's does */}
+        <Reveal className="section-head contact-head">
           <p className="spec">{t.contact.spec}</p>
           <h2>{t.contact.head}</h2>
-          <p className="contact-lead">{t.contact.lead}</p>
+          <p className="lead">{t.contact.lead}</p>
+        </Reveal>
 
+        <div className="contact-grid mt-l">
+        <Reveal className="contact-aside">
           <dl className="contact-list">
             <div>
               <dt>{c.emailLabel}</dt>
@@ -92,6 +96,7 @@ export function ContactSection() {
         </Reveal>
 
         <ContactForm />
+        </div>
       </div>
     </section>
   );
