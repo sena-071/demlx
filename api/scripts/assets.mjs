@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const site = path.join(root, "site");
-const dist = path.resolve(root, "../web/dist");
+const dist = path.resolve(root, process.argv[2] ?? "../web/dist");
 await readFile(path.join(dist, "index.html"));
 await rm(site, { force: true, recursive: true });
 await mkdir(site);

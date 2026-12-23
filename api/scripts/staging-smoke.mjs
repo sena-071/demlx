@@ -105,6 +105,20 @@ await hit("/", { gate: false, key: null, status: 403 });
 await hit("/data/quizzes.json", { gate: false, key: null, status: 403 });
 await api("/profile", { gate: false, key: null, status: 403 });
 await api("/profile", { key: null, status: 401 });
+const sample = {
+    name: "Staging QA",
+    email: "no-mail@example.invalid",
+    message: "Staging invalid challenge check",
+};
+const contact = (body, status, opts = {}) =>
+    api("/contact", { key: null, body, status, ...opts });
+await contact(sample, 403, { gate: false });
+await contact(sample, 403, { from: "https://other.invalid" });
+await contact(sample, 400);
+await contact({ ...sample, captcha: "legacy" }, 400);
+const denied = await contact({ ...sample, turnstileToken: randomUUID() }, 400);
+assert.ok(["turnstile_failed", "turnstile_expired"].includes(denied.error.code));
+log("contact origin, staging access, strict schema and live Turnstile rejection");
 await api("/auth/request", {
     body: {},
     from: "https://invalid.example",

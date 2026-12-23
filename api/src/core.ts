@@ -123,7 +123,10 @@ export async function quota(c: Ctx, key: string, max: number, period: number) {
         (slot + 1) * period,
         max,
     ).run();
-    requireThat(r.meta.changes, 429, "rate_limited");
+    if (!r.meta.changes) {
+        c.header("Retry-After", String(Math.max(1, (slot + 1) * period - seconds())));
+        throw new Problem(429, "rate_limited");
+    }
 }
 export const ip = (c: Ctx) => c.req.header("CF-Connecting-IP") ?? "local";
 export const sessionView = (u: User) => ({

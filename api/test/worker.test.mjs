@@ -12,6 +12,31 @@ let mf,
     fail = false,
     alice,
     bob;
+const siteKeySecret = randomUUID();
+const attemptedMail = [];
+let verification,
+    siteRequest,
+    mailFailure = false;
+const okVerdict = () => ({
+    success: true,
+    hostname: "demlx.test",
+    action: "contact",
+    challenge_ts: new Date().toISOString(),
+    "error-codes": [],
+});
+function contactRequest(ip, fields = {}, status = 400, headers = {}) {
+    return req("/contact", {
+        body: {
+            name: "Sample Learner",
+            email: "learner@example.org",
+            message: "Please share more details about this course.",
+            turnstileToken: randomUUID(),
+            ...fields,
+        },
+        headers: { "CF-Connecting-IP": "192.0.2." + ip, ...headers },
+        status,
+    });
+}
 const json = (f) =>
     JSON.parse(readFileSync("../web/public/data/" + f + ".json", "utf8"));
 const quiz = json("quizzes"),
@@ -24,7 +49,10 @@ before(async () => {
  export default {
   fetch(request,env,ctx) {
    const staged=request.headers.has("X-Test-Staging")
-   return worker.fetch(request,{...env,...(staged?{STAGE:"staging",STAGING_TOKEN:"x".repeat(48)}:{}),EDGE:{limit:async()=>({success:true})},
+   return worker.fetch(request,{...env,
+    ...(request.headers.has("X-Test-No-Secret")?{TURNSTILE_SECRET_KEY:undefined}:{}),
+    ...(request.headers.has("X-Test-No-Inbox")?{CONTACT_TO:undefined}:{}),
+    ...(staged?{STAGE:"staging",STAGING_TOKEN:"x".repeat(48)}:{}),EDGE:{limit:async()=>({success:true})},
     EMAIL:{send:m=>env.OUTBOX.fetch("https://test.invalid",{method:"POST",body:JSON.stringify(m)})}},ctx)
   },scheduled:worker.scheduled
  }`,
@@ -49,15 +77,31 @@ before(async () => {
                 AUTH_SECRET: randomUUID(),
                 GROQ_API_KEY: "test-key",
                 MAIL_FROM: "test@example.org",
+                TURNSTILE_SECRET_KEY: siteKeySecret,
+                CONTACT_TO: "inbox@example.org",
                 GROQ_MODEL: "openai/gpt-oss-20b",
             },
             serviceBindings: {
                 OUTBOX: async (r) => {
+                    if (mailFailure)
+                        throw new Error("simulated delivery failure");
                     mail = await r.json();
+                    if (mail.to === "inbox@example.org") {
+                        attemptedMail.push(mail);
+                        throw new Error("Contact test stops before delivery");
+                    }
                     return new Response("ok");
                 },
             },
             outboundService: async (r) => {
+                if (new URL(r.url).hostname === "challenges.cloudflare.com") {
+                    siteRequest = {
+                        url: r.url,
+                        method: r.method,
+                        body: await r.json(),
+                    };
+                    return verification();
+                }
                 provider = {
                     url: r.url,
                     body: await r.json(),
@@ -493,4 +537,184 @@ test("staging protects the API and assets independently of account sessions", as
         headers: { ...headers, Authorization: "Bearer " + "y".repeat(48) },
         status: 403,
     });
+});
+
+test("contact requires same origin and a bounded Turnstile token before verification", async () => {
+    siteRequest = undefined;
+    await contactRequest(11, {}, 403, { origin: "https://other.test" });
+    await contactRequest(11, {}, 415, { "content-type": "text/plain" });
+    for (const fields of [
+        { turnstileToken: undefined },
+        { turnstileToken: "" },
+        { turnstileToken: " \t" },
+        { turnstileToken: "a".repeat(2049) },
+        { turnstileToken: undefined, captcha: "legacy" },
+        { name: "X\r\nTo: other@example.org" },
+        { email: "x@example.org\r\nCC: y@example.org" },
+        { message: "too short" },
+        { message: "a".repeat(2001) },
+        { to: "attacker@example.org" },
+    ]) {
+        const { data } = await contactRequest(11, fields);
+        assert.equal(data.error.code, "invalid_input");
+    }
+    const missing = await contactRequest(11, {}, 503, {
+        "X-Test-No-Secret": "1",
+    });
+    assert.equal(missing.data.error.code, "contact_unavailable");
+    assert.equal(siteRequest, undefined);
+    assert.equal(attemptedMail.length, 0);
+});
+
+test("contact rejects invalid, expired, mismatched or failed Siteverify responses without delivery", async () => {
+    for (const [overrides, code] of [
+        [
+            { success: false, "error-codes": ["invalid-input-response"] },
+            "turnstile_failed",
+        ],
+        [
+            { success: false, "error-codes": ["timeout-or-duplicate"] },
+            "turnstile_expired",
+        ],
+        [
+            { success: false, "error-codes": ["invalid-input-secret"] },
+            "contact_unavailable",
+        ],
+        [
+            { success: true, "error-codes": ["invalid-input-response"] },
+            "turnstile_failed",
+        ],
+        [{ hostname: "demlx.test.attacker.test" }, "turnstile_failed"],
+        [{ action: "other" }, "turnstile_failed"],
+        [{ action: undefined }, "turnstile_failed"],
+        [{ challenge_ts: undefined }, "turnstile_failed"],
+        [
+            { challenge_ts: new Date(Date.now() - 301000).toISOString() },
+            "turnstile_expired",
+        ],
+        [
+            { challenge_ts: new Date(Date.now() + 60000).toISOString() },
+            "turnstile_failed",
+        ],
+        [{ success: "true" }, "contact_unavailable"],
+    ]) {
+        verification = () => Response.json({ ...okVerdict(), ...overrides });
+        const { data } = await contactRequest(
+            12,
+            {},
+            code === "contact_unavailable" ? 503 : 400,
+        );
+        assert.equal(data.error.code, code);
+        assert.deepEqual(Object.keys(data.error).sort(), ["code", "requestId"]);
+    }
+    for (const bad of [
+        () => new Response("private provider detail", { status: 502 }),
+        () => new Response("not JSON"),
+        () => new Response("x".repeat(9000)),
+        () => {
+            throw new Error("simulated timeout");
+        },
+    ]) {
+        verification = bad;
+        const { data } = await contactRequest(13, {}, 503);
+        assert.equal(data.error.code, "contact_unavailable");
+    }
+    assert.equal(attemptedMail.length, 0);
+});
+
+test("one email attempt per token and normalized message when delivery fails", async () => {
+    verification = () => Response.json(okVerdict());
+    const token = randomUUID();
+    const { data } = await contactRequest(14, { turnstileToken: token }, 503);
+    assert.equal(data.error.code, "contact_unavailable");
+    assert.deepEqual(siteRequest, {
+        url: "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        method: "POST",
+        body: {
+            secret: siteKeySecret,
+            response: token,
+            remoteip: "192.0.2.14",
+        },
+    });
+    assert.equal(attemptedMail.length, 1);
+    assert.equal(mail.from, "test@example.org");
+    assert.equal(mail.to, "inbox@example.org");
+    assert.equal(mail.replyTo, "learner@example.org");
+    assert.match(mail.text, /Sample Learner/);
+    assert.ok(!JSON.stringify(mail).includes(token));
+    const replay = await contactRequest(15, {
+        turnstileToken: token,
+        message: "A different message using the same token.",
+    });
+    assert.equal(replay.data.error.code, "turnstile_expired");
+    const duplicate = await contactRequest(
+        15,
+        {
+            name: "Other name",
+            email: "LEARNER@example.org",
+            message: " Please SHARE  more details about this course. ",
+        },
+        429,
+    );
+    assert.equal(duplicate.headers.get("retry-after"), "600");
+    assert.equal(attemptedMail.length, 1);
+    const concurrent = async (sameToken) => {
+        const shared = randomUUID();
+        const results = await Promise.all(
+            [0, 1].map((i) =>
+                mf.dispatchFetch(origin + "/api/v1/contact", {
+                    method: "POST",
+                    headers: {
+                        origin,
+                        "content-type": "application/json",
+                        "CF-Connecting-IP": "192.0.2.16",
+                    },
+                    body: JSON.stringify({
+                        name: "Test user",
+                        email: "race@example.org",
+                        message: sameToken
+                            ? "Different contact message " + i
+                            : "Exactly the same contact message",
+                        turnstileToken: sameToken ? shared : randomUUID(),
+                    }),
+                }),
+            ),
+        );
+        assert.deepEqual(results.map((r) => r.status).sort(), [
+            sameToken ? 400 : 429,
+            503,
+        ]);
+    };
+    await concurrent(true);
+    await concurrent(false);
+    assert.equal(attemptedMail.length, 3);
+    const buckets = await db.prepare("SELECT bucket FROM quotas").all();
+    for (const { bucket } of buckets.results)
+        assert.match(bucket, /^[0-9a-f]{64}$/);
+});
+
+test("contact fails closed on missing inbox or email errors and throttles abuse", async () => {
+    verification = () => Response.json(okVerdict());
+    const sent = attemptedMail.length;
+    await contactRequest(17, {}, 503, { "X-Test-No-Inbox": "1" });
+    mailFailure = true;
+    try {
+        await contactRequest(17, { message: "A delivery failure test." }, 503);
+    } finally {
+        mailFailure = false;
+    }
+    await contactRequest(17, { message: "A delivery failure test." }, 429);
+    assert.equal(attemptedMail.length, sent);
+    verification = () =>
+        Response.json({
+            success: false,
+            "error-codes": ["invalid-input-response"],
+        });
+    for (let i = 0; i < 12; i++) await contactRequest(18);
+    const last = siteRequest;
+    const { headers, data } = await contactRequest(18, {}, 429);
+    assert.equal(data.error.code, "rate_limited");
+    assert.ok(Number(headers.get("retry-after")) > 0);
+    assert.equal(siteRequest, last);
+    assert.equal(attemptedMail.length, sent);
 });

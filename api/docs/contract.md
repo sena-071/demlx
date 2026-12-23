@@ -24,9 +24,28 @@ async function request<T>(path: string, method = 'GET', body?: unknown) {
 
 Every API error has `{error:{code,requestId}}`. Reject unknown fields. Show a sign-in prompt on 401. Handle 400 for validation, 403 for denied access or a locked assessment, 404 for missing objects, 409 for conflicts, 410 for expired attempts, 413/415 for body restrictions and 429 for throttling. On 5xx show a retry option and the request ID. Avoid blindly retrying writes.
 
+## Contact form and Turnstile
+
+Claude's `web/src/services/contact.ts` at frontend commit `12f3ac8cc871b5d2d70dc33613719183c8aa7fd6` already targets this route. The protected staging Worker serves this build and the API together. Do not embed the tester bearer token in JavaScript or forward it to the Turnstile frame.
+
+Use `POST /api/v1/contact` with exactly these JSON fields.
+
+| Field | Requirement |
+|---|---|
+| `name` | 2-80 characters, no control characters or angle brackets |
+| `email` | Valid reply address up to 254 characters |
+| `message` | 10-2,000 characters of plain text |
+| `turnstileToken` | Fresh token from the Managed widget, up to 2,048 characters, action `contact` |
+
+Use `VITE_TURNSTILE_SITE_KEY=0x4AAAAAAG9KjETrOv48YmgZ` and `VITE_CONTACT_FORM=on` for the protected staging build. The site key is public. Keep the secret, recipient and sender in Worker secrets. The worker compares the verified hostname with the exact request hostname. Google tokens and extra fields are rejected. Reset the widget after each submission, including network errors. Never automatically replay a message.
+
+A 202 response `{"status":"accepted"}` means Cloudflare returned a message ID. Confirm inbox receipt separately. For 400, handle `invalid_input`, `turnstile_failed` and `turnstile_expired` (including reuse). Show a wait time from `Retry-After` on 429. Keep the draft and show the request ID for 503 `contact_unavailable`. A fresh token cannot resend a duplicate for 10 minutes. Do not render the submitted text as HTML.
+
+A static Pages build alone cannot serve this POST. For a public launch, serve the frontend and API from a common origin or configure same-origin server routing first. Check that an empty JSON POST receives a JSON 400 and a real, verified message reaches the intended mailbox. Keep public sending disabled until that check passes. Do not enable wildcard CORS or send the staging access token to browsers.
+
 ## Session and identity
 
-Only health, sign-in requests, verification and single-certificate verification are public. All other routes require a verified user. The existing `web/src/services/session.ts` is a demo store. Treat its contents as untrusted.
+Health, contact submissions, sign-in requests, verification and single-certificate verification do not require a learner session. All other routes require a verified user. The existing `web/src/services/session.ts` is a demo store. Treat its contents as untrusted.
 
 | Method and path | Input | Response |
 |---|---|---|

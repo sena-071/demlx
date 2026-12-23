@@ -19,7 +19,29 @@ Use Node 24 and the locked dependencies. Run `npm run setup` then `npm run build
 
 The staging Worker uses the [demlx-staging health probe](https://demlx-staging.demlx-api.workers.dev/api/v1/health). Only this GET endpoint is public. Everything else, including the asset binding, requires a tester bearer token in addition to any learner session. A browser without it receives 403. Keep the token in a trusted development proxy or test harness. Never put it in Vite variables, a query string or a client bundle. The production environment has no workers.dev route.
 
-The staging D1 database is pinned by UUID in wrangler.jsonc. Check the target with `npx wrangler whoami` and `npx wrangler d1 migrations list DB --env staging --remote`. From api/, run `npm run check` before a release. Check a D1 backup bookmark, then use `npx wrangler d1 migrations apply DB --remote --env staging` for new migrations and `npx wrangler deploy --env staging` to deploy. The required staging secrets are AUTH_SECRET, STAGING_TOKEN and GROQ_API_KEY. Manage them through [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Do not reuse production secrets.
+The staging D1 database is pinned by UUID in wrangler.jsonc. Check the target with `npx wrangler whoami` and `npx wrangler d1 migrations list DB --env staging --remote`. From api/, run `npm run check` before a release. Check a D1 backup bookmark, then use `npx wrangler d1 migrations apply DB --remote --env staging` for new migrations and `npx wrangler deploy --env staging` to deploy. The required staging secrets are AUTH_SECRET, STAGING_TOKEN, GROQ_API_KEY and TURNSTILE_SECRET_KEY. Contact delivery also needs verified MAIL_FROM and CONTACT_TO settings. Manage them through [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Do not reuse production secrets.
+
+### Protected contact staging
+
+The backend worktree owns the staging deployment. On Windows run the following from `api/`. The staging build runs **after** the ordinary checks because `npm run check` regenerates the baseline assets.
+
+```powershell
+git fetch origin frontend
+npm.cmd run check
+.\scripts\build-staging.ps1
+npm.cmd test
+npx.cmd wrangler deploy --env staging
+.\scripts\test-staging.ps1
+```
+
+Stop if any step fails. The build reads an exact frontend commit using Git archive inside the ignored `.wrangler` directory, checks for content drift and bundles the public widget ID. It never switches branches. Only the health check is public. Use a trusted staging proxy or isolated tester browser to add authorization exclusively to the exact staging origin. No separate CORS permissions are needed. An unauthenticated browser receives 403. The independent Pages preview is static and has no contact handler.
+
+The Managed widget **DEMLX contact - staging** is authorized for `demlx-staging.demlx-api.workers.dev` and `demlx-frontend-preview.pages.dev` (including its subdomains). In staging the Worker accepts only matching hostnames and action `contact`. Keep production on separate credentials. To rotate, use the [Turnstile dashboard](https://developers.cloudflare.com/turnstile/get-started/widget-management/) and `npx.cmd wrangler secret put TURNSTILE_SECRET_KEY --env staging` at a hidden prompt. Do not log tokens or submit them in URLs. [Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) must confirm a fresh challenge before a send.
+
+1. Onboard a domain under Cloudflare Email Sending and confirm its authentication records. Confirm ownership of the DEMLX destination inbox through Cloudflare's verification email. On the free plan, sending is limited to verified destinations. Do not treat a frontend placeholder or a DNS record as proof of mailbox ownership.
+2. Run `npx.cmd wrangler secret put MAIL_FROM --env staging` with the approved sender, then `npx.cmd wrangler secret put CONTACT_TO --env staging` with the verified destination. MAIL_FROM is shared with sign-in codes. The submitter is the reply address only. Missing settings and missing provider receipts return 503.
+3. Open `/#contact` on the protected staging origin. In a real browser complete the check, submit a unique non-sensitive reference once and verify the same reference in the destination inbox. Record the request ID and timestamp only. Automated smoke tests deliberately submit invalid input and cannot confirm inbox delivery. Recheck OTP delivery separately.
+4. If a request times out, check the mailbox before retrying. Contact attempts are limited to 12 per minute per IP. After verification the ceilings are 5 per IP per 10 minutes, 3 per reply address per 15 minutes and 100 per hour overall. D1 atomically reserves a token for 6 minutes and the normalized sender/message pair for 10 minutes, including uncertain sends. Only keyed digests go into the existing quota table. The scheduled sweep removes expired entries. No message body or token is persisted there.
 
 ### Complete staging integrations
 

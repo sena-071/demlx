@@ -60,7 +60,9 @@
     "required": [
       "AUTH_SECRET",
       "GROQ_API_KEY",
-      "MAIL_FROM"
+      "MAIL_FROM",
+      "CONTACT_TO",
+      "TURNSTILE_SECRET_KEY"
     ]
   },
   "env": {
@@ -97,7 +99,8 @@
         "required": [
           "AUTH_SECRET",
           "GROQ_API_KEY",
-          "STAGING_TOKEN"
+          "STAGING_TOKEN",
+          "TURNSTILE_SECRET_KEY"
         ]
       },
       "r2_buckets": [
@@ -147,7 +150,9 @@
         "required": [
           "AUTH_SECRET",
           "GROQ_API_KEY",
-          "MAIL_FROM"
+          "MAIL_FROM",
+          "CONTACT_TO",
+          "TURNSTILE_SECRET_KEY"
         ]
       },
       "r2_buckets": [

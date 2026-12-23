@@ -11,6 +11,7 @@ import {
     iso,
 } from "./core";
 import "./auth";
+import "./contact";
 import "./account";
 import { cleanup } from "./avatars";
 import "./library";
@@ -102,6 +103,8 @@ app.onError((err, c) => {
     const status = issue?.status ?? 500,
         code = issue?.code ?? "internal_error";
     const requestId = c.get("requestId");
+    if (status === 429 && !c.res.headers.has("Retry-After"))
+        c.header("Retry-After", "60");
     if (status >= 500)
         console.error(JSON.stringify({ requestId, status, code }));
     return c.json({ error: { code, requestId } }, status);
