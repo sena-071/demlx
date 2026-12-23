@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { ContactSection } from '@/features/home/ContactSection';
 import { FaqSection } from '@/features/home/FaqSection';
+import { HeroBackdrop } from '@/features/home/HeroBackdrop';
 import { HeroStage } from '@/features/home/HeroStage';
 import { RouteRail } from '@/features/home/RouteRail';
 import { LessonFlow } from '@/features/home/LessonFlow';
@@ -16,7 +17,10 @@ import { useCopy } from '@/hooks/useLocale';
    (hero-stage.css). The words keep the ordinary spaces between them, so
    wrapping, Arabic shaping and screen readers are unaffected; each carries
    its place in the line as --w. The gap between words (--ws) is set from
-   their number: about 1.4s for the whole line, 100-130ms per word. */
+   their number: about 1.4s for the whole line, 100-130ms per word. `ends`
+   is when the last red word has finished its glow (hero-stage.css). */
+const GLOW_DELAY = 120;
+const GLOW_MS = 1900;
 function headline(a: string, b: string, and: string, c: string) {
   let n = 0;
   const words = (text: string) => text.split(/\s+/).filter(Boolean).map((word, i, all) => (
@@ -32,7 +36,7 @@ function headline(a: string, b: string, and: string, c: string) {
     </>
   );
   const gap = Math.round(Math.min(130, Math.max(100, (1400 - 350) / Math.max(1, n - 1))));
-  return { nodes, gap };
+  return { nodes, gap, ends: (n - 1) * gap + GLOW_DELAY + GLOW_MS };
 }
 
 /* The title's entrance plays once per page load, and only when that load
@@ -43,22 +47,24 @@ let entrance = typeof window !== 'undefined'
   && homePath(window.location.pathname) === homePath(import.meta.env.BASE_URL);
 
 /** The public landing page: the headline, the route, how a lesson works,
-    what DEMLX is, sponsors, the questions people ask and contact. */
+    what DEMLX is, sponsors, pricing, the questions people ask and contact. */
 export default function Home() {
   usePageTitle('Home');
   const t = useCopy();
   const { hash } = useLocation();
   const title = headline(t.hero.a, t.hero.b, t.hero.and, t.hero.c);
   // the class marks the entrance while it plays and is dropped once every
-  // word is in (each word's last frame is its natural state, so nothing
-  // moves): whatever happens later, the page never shows it again
+  // word is in and the red words' glow has settled (each animation's last
+  // frame is the words' natural state, so nothing moves): whatever happens
+  // later, the page never shows it again
   const [enter, setEnter] = useState(entrance);
+  const ends = title.ends;
   useEffect(() => {
     entrance = false;
     if (!enter) return;
-    const done = window.setTimeout(() => setEnter(false), 2000);
+    const done = window.setTimeout(() => setEnter(false), ends + 150);
     return () => window.clearTimeout(done);
-  }, [enter]);
+  }, [enter, ends]);
   // arriving from another page on a link such as /#contact: go straight to
   // that section once it is in the page (a jump, not the smooth scroll the
   // page uses within itself, which would run through the whole page first)
@@ -72,11 +78,13 @@ export default function Home() {
   return (
     <div className="home">
       <section className={`hero hero-public${enter ? ' hero-enter' : ''}`}>
+        {/* phones only: the drawn background behind the headline */}
+        <HeroBackdrop />
         <div className="hero-inner">
           {/* not a Reveal: the headline, lead and button are on screen and
               usable from the first paint; only the title's words appear */}
           <div className="hero-copy">
-            <h1 className="display-hero" style={{ ['--ws' as string]: `${title.gap}ms` }}>
+            <h1 className="display-hero" style={{ ['--ws' as string]: `${title.gap}ms`, ['--glow' as string]: `${GLOW_MS}ms` }}>
               {title.nodes}
             </h1>
             <p className="lead">{t.hero.lead}</p>
@@ -120,9 +128,9 @@ export default function Home() {
 
       <LessonFlow />
 
-      {/* About: a statement and four facts. Everything here is something the
-          tracks, lesson-shape and pillars sections do NOT already say - no
-          restating the path, the format or the subjects. */}
+      {/* About: one statement, set on the page itself, and four facts.
+          Everything here is something the tracks, lesson-shape and pillars
+          sections do NOT already say. */}
       <section className="section" id="about">
         <div className="wrap">
           <Reveal className="section-head">
@@ -131,6 +139,7 @@ export default function Home() {
           </Reveal>
 
           <Reveal className="about-split mt-l">
+            <p className="about-lede">{t.about.body}</p>
             <ul className="about-facts">
               {t.about.facts.map(fact => (
                 <li key={fact.t}>
@@ -139,26 +148,31 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-
-            <div className="about-text">
-              <span className="about-tile" aria-hidden="true"><Icon name="school" className="about-mark" /></span>
-              <p>{t.about.body}</p>
-            </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="section" id="sponsors">
+      <section className="section-tight" id="sponsors">
         <div className="wrap">
-          <Reveal as="article" className="sponsor-one">
-            {/* a rocket - launching the next generation - lit from behind; it
-                lifts a little now and then */}
-            <span className="sponsor-glyph glyph" aria-hidden="true"><Icon name="launch" /></span>
+          {/* on the page itself: no panel, no badge, the line and the action */}
+          <Reveal className="sponsor-one">
             <p className="spec">{t.sponsors.spec}</p>
             <h2 className="mt-m">{t.sponsors.head}</h2>
             <a className="btn btn-primary" href="#contact">
               {t.sponsors.cta} <Icon name="arrow" className="arr" />
             </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Pricing: a promise only. No prices, plans or checkout until the owner
+          decides them (data/locale.ts, pricing) */}
+      <section className="section-tight pricing" id="pricing" aria-labelledby="pricing-head">
+        <div className="wrap">
+          <Reveal className="section-head pricing-head">
+            <p className="spec">{t.pricing.spec}</p>
+            <h2 id="pricing-head">{t.pricing.head}</h2>
+            <p className="lead">{t.pricing.body}</p>
           </Reveal>
         </div>
       </section>

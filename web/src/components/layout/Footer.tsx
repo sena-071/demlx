@@ -2,9 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
 import { GiantWordmark } from '@/components/ui/GiantWordmark';
-import { Icon } from '@/components/ui/Icon';
 import { useSiteCopy } from '@/data/siteCopy';
-import { SOCIALS } from '@/data/socials';
 import { useCopy } from '@/hooks/useLocale';
 import { onOpenCookieSettings, openCookieSettings } from '@/services/consent';
 
@@ -32,13 +30,10 @@ export function MinimalFooter() {
   );
 }
 
-/* only accounts that exist are linked; no address is shown until a
-   mailbox exists behind it */
-const LIVE_SOCIALS = SOCIALS.filter(s => s.url);
-
 /**
  * The public pages' full footer (the home, Privacy, Terms). A thin rule
- * along its top, the mission line and three columns (Learn; Explore, the
+ * along its top, the mission line with where DEMLX is made, three columns
+ * (Learn; Explore, the
  * home's sections; Legal & Privacy, with Cookie Settings), the copyright,
  * and last the name, set large and faded into the page.
  */
@@ -59,17 +54,8 @@ export function HomeFooter() {
         <div className="foot-brand">
           <Brand to="/" />
           <p className="foot-desc">{t.footer.desc}</p>
-          {LIVE_SOCIALS.length ? (
-            <ul className="foot-icons">
-              {LIVE_SOCIALS.map(s => (
-                <li key={s.name}>
-                  <a className="ibtn" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`DEMLX on ${s.name}`}>
-                    <Icon name={s.icon} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          {/* the social accounts are listed once, in the contact section */}
+          <p className="foot-built">{t.footer.built}</p>
         </div>
 
         <nav className="foot-cols" aria-label="Footer">
@@ -79,8 +65,6 @@ export function HomeFooter() {
             <Link to="/quizzes">{t.links.quizzes}</Link>
             <Link to="/assessments">{t.links.assessments}</Link>
             <Link to="/challenges">{t.links.challenges}</Link>
-            <Link to="/resources">{t.links.resources}</Link>
-            <Link to="/write-ups">{t.links.writeups}</Link>
           </div>
           <div>
             <h3>{t.footer.explore}</h3>

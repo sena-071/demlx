@@ -99,23 +99,23 @@
 .home .stat .v-final{visibility:hidden}
 
 /* ---------- roadmap ----------
-   Desktop: each stage starts a little above the end of the one before it,
+   Desktop: each stage starts a little below the end of the one before it,
    on the other side of the rail, so the five read as one descent with air
-   between them rather than a blank half-row each. Phones: one column
-   down a rail, a steady gap between cards, each card rising into place as
+   between them. Phones: one column down a rail, a generous gap between
+   cards, each card rising into place as
    it reaches the reader (RouteRail.tsx; once; at once under reduced
    motion). Native scrolling throughout. */
 @media (min-width:861px){
   .home .route-steps{gap:0}
-  .home .route-step+.route-step{margin-top:calc(clamp(14px,1.8vw,26px) * -1)}
+  .home .route-step+.route-step{margin-top:clamp(6px,1vw,16px)}
   .home .route-step{align-items:start}
   .home .route-node{top:clamp(30px,3vw,40px)}
   .home .route-step.in .route-node{transform:translate(-50%,-50%) scale(1.12)}
 }
 @media (max-width:860px){
   .home .route{margin-top:clamp(32px,8vw,44px)}
-  .home .route-steps{gap:clamp(26px,7vw,36px)}
-  .home .route-card{transform:translateY(22px)}
+  .home .route-steps{gap:clamp(40px,11vw,52px)}
+  .home .route-card{transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .4s var(--ease)}
   /* Arabic: the rail and the nodes move to the right edge, the text with them */
   :root[dir="rtl"] .home .route{padding-left:0;padding-right:34px}
   :root[dir="rtl"] .home .route-line{left:auto;right:8px}
@@ -230,10 +230,9 @@
 .home-footer .foot-cols .foot-link:hover::after{transform:scaleX(1)}
 
 /* The signature: DEMLX set large as the page's last line, in the brand's
-   own letterforms (GiantWordmark.tsx). The letters take the page ink and
-   the X its red, a little lighter than the logo's; the whole mark is toned
-   into the background and fades towards the bottom edge as one, so the X
-   stays a faint red accent. Centred, well inside the footer's width.
+   own letterforms (GiantWordmark.tsx), the X included, all in the page ink;
+   the whole mark is toned into the background and fades towards the bottom
+   edge as one. Centred, well inside the footer's width.
    Decorative and hidden from assistive technology; one line, left to
    right, in every language. */
 .foot-signature{direction:ltr;width:min(71%,1290px);margin:clamp(36px,5vw,72px) auto 0;
@@ -243,7 +242,7 @@
 :root[data-theme="light"] .foot-signature{opacity:.1}
 .foot-signature-mark{display:block;width:100%;height:auto;overflow:visible}
 .foot-signature-mark .gw-letters{fill:currentColor}
-.foot-signature-mark .gw-x{fill:var(--red);stroke:var(--red)}
+.foot-signature-mark .gw-x{fill:currentColor;stroke:currentColor}
 
 /* ---------- Cookie settings (components/layout/CookieSettings.tsx) ---------- */
 .cookie-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(20px,3vw,28px);
@@ -279,3 +278,90 @@
 :root[dir="rtl"] .legal-part p,:root[dir="rtl"] .legal-draft{line-height:1.85}
 .contact-sent h3:focus{outline:none}
 .contact-sent h3:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+
+/* ============================================================
+   Homepage refinement (lesson steps, about, sponsors, pricing, the phone
+   hero's background, the footer's Mauritania line)
+   ============================================================ */
+
+/* ---------- the phone hero's background (HeroBackdrop.tsx, HeroWaves.tsx) ----------
+   From the top of the hero to a little below the button (--hb-h, measured).
+   Glow and curves fade in at the top and out at the bottom, so the layer
+   has no edge against the page. It sits under the copy (.hero-inner is
+   z-index 3) and takes no pointer events except its pause control, level
+   with the button at the far edge. */
+.hero-backdrop{position:absolute;inset:0 0 auto;height:var(--hb-h,560px);pointer-events:none}
+.hero-backdrop-glow,.hero-waves{position:absolute;inset:0;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 72%,transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 72%,transparent 100%)}
+.hero-backdrop-glow{background:
+  radial-gradient(75% 30% at 50% 72%,rgba(255,0,0,.15),transparent 72%),
+  radial-gradient(60% 20% at 50% 18%,rgba(255,0,0,.05),transparent 70%)}
+:root[data-theme="light"] .hero-backdrop-glow{background:radial-gradient(75% 30% at 50% 72%,rgba(255,0,0,.065),transparent 72%)}
+.hero-waves{display:block;opacity:0;transition:opacity 1.2s var(--ease)}
+.hero-waves.is-shown{opacity:1}
+.hero-motion{position:absolute;z-index:4;top:var(--hb-btn,50%);inset-inline-end:max(6px,calc(var(--gutter) - 12px));
+  display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;
+  border:0;border-radius:50%;background:transparent;color:var(--ink-3);cursor:pointer;pointer-events:auto;
+  touch-action:manipulation;transition:color var(--t) var(--ease)}
+.hero-motion .ic{font-size:15px}
+.hero-motion:hover,.hero-motion:focus-visible{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.hero-waves{transition:none}}
+
+/* ---------- how it works (LessonFlow.tsx) ----------
+   Four stages and the line that joins them: number, marker, name, one
+   sentence. Larger screens: a row, the line running from each marker to
+   the next. Phones and tablets: one column down the same line. Each stage
+   settles in as it is reached; its marker turns red. */
+.home .flow-section .section-head h2{max-width:none;text-wrap:balance}
+.home .flow{--gap:clamp(28px,3.4vw,56px);position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--gap);margin:clamp(44px,5vw,68px) 0 0;padding:0;list-style:none}
+.home .flow-step{position:relative;opacity:0;transform:translateY(14px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 110ms)}
+.home .flow-step.lit{opacity:1;transform:none}
+.home .flow-n,.home .flow-step.lit .flow-n{display:block;height:12px;font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.home .flow-node{display:block;width:11px;height:11px;margin:14px 0 22px;border-radius:50%;
+  border:1.5px solid var(--line-strong);background:var(--bg);
+  transition:border-color .5s var(--ease),background-color .5s var(--ease);transition-delay:calc(var(--i,0) * 110ms + 220ms)}
+.home .flow-step.lit .flow-node{border-color:var(--red);background:var(--red)}
+.home .flow-step:not(:last-child)::after{content:"";position:absolute;top:31px;inset-inline-start:21px;
+  width:calc(100% + var(--gap) - 31px);height:1px;background:var(--line-strong)}
+.home .flow-step h3{font:600 clamp(20px,1.7vw,24px)/1.15 var(--display-font);letter-spacing:-.02em;color:var(--ink)}
+.home .flow-step p{margin-top:10px;max-width:30ch;font-size:15px;line-height:1.65;color:var(--ink-2)}
+:root[dir="rtl"] .home .flow-step h3{letter-spacing:0}
+@media (max-width:860px){
+  .home .flow{--gap:clamp(30px,8vw,40px);grid-template-columns:minmax(0,1fr);padding-inline-start:30px;margin-top:clamp(32px,8vw,44px)}
+  .home .flow-step{transition-delay:0s}
+  .home .flow-node{position:absolute;top:.5px;inset-inline-start:-30px;margin:0;transition-delay:.15s}
+  .home .flow-n{margin-bottom:10px}
+  .home .flow-step:not(:last-child)::after{top:20px;inset-inline-start:-25px;width:1px;height:calc(100% + var(--gap) - 28px)}
+  .home .flow-step p{max-width:46ch}
+}
+@media (prefers-reduced-motion:reduce){
+  .home .flow-step{opacity:1;transform:none;transition:none}
+  .home .flow-node{transition:none}
+}
+
+/* ---------- about (Home.tsx) ----------
+   The statement on the page itself, the largest text in the section, and
+   the four facts beside it (below it on phones). */
+.home .about-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.home .about-lede{margin:0;font:500 clamp(22px,2.1vw,30px)/1.42 var(--display-font);letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+:root[dir="rtl"] .home .about-lede{letter-spacing:0;line-height:1.75}
+@media (max-width:860px){
+  .home .about-split{grid-template-columns:minmax(0,1fr);gap:clamp(24px,6vw,32px)}
+  .home .about-lede{font-size:clamp(19px,5.2vw,22px);line-height:1.5}
+}
+
+/* ---------- sponsors: on the page, no panel ---------- */
+.home .sponsor-one{max-width:760px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.home .sponsor-one::before{display:none}
+.home .sponsor-one:hover{border-color:transparent;box-shadow:none}
+
+/* ---------- pricing: a short promise, compact ---------- */
+.home .pricing .section-head{max-width:620px;margin-inline:auto}
+.home .pricing .section-head h2{font-size:clamp(26px,2.8vw,38px);line-height:1.12;max-width:none}
+.home .pricing .lead{max-width:52ch;margin-inline:auto}
+
+/* ---------- footer: where DEMLX is made, under the mission line ---------- */
+.home-footer .foot-built{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink-3)}

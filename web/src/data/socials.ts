@@ -37,14 +37,17 @@ export const SOCIALS: Social[] = [
   },
 ];
 
-/* The accounts the owner wants listed under "Follow us" on the home page.
-   None has a confirmed address yet, so each is shown as pending: no link,
-   no guessed handle, no platform home page standing in for an account.
-   Put the exact profile or invite URL in `url` when the owner confirms it. */
+/* The accounts the owner wants listed under "Follow us" on the home page,
+   in the owner's order. Instagram links to the account the site has always
+   linked (SOCIALS above); the others have no confirmed address yet, so each
+   is shown as pending: no link, no guessed handle, no platform home page
+   standing in for an account. Put the exact profile or invite URL in `url`
+   when the owner confirms it. */
 export const CONTACT_SOCIALS: Pick<Social, 'name' | 'icon' | 'url'>[] = [
   { name: 'Discord', icon: 'discord' },
   { name: 'TikTok', icon: 'tiktok' },
   { name: 'LinkedIn', icon: 'linkedin' },
   { name: 'Facebook', icon: 'facebook' },
   { name: 'YouTube', icon: 'youtube' },
+  { name: 'Instagram', icon: 'instagram', url: SOCIALS.find(s => s.name === 'Instagram')?.url },
 ];

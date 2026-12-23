@@ -110,7 +110,6 @@
 [dir="rtl"] .about-facts li{padding:15px 18px 15px 0}
 [dir="rtl"] .about-facts li::before{left:auto;right:0}
 [dir="rtl"] .about-facts li:hover{padding-right:23px;padding-left:0}
-[dir="rtl"] .flow-top::before,[dir="rtl"] .flow-top::after{transform-origin:right}
 [dir="rtl"] .homelinks a::after{transform-origin:right}
 [dir="rtl"] .btn .arr{transform:scaleX(-1)}
 [dir="rtl"] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}

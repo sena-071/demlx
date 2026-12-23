@@ -1,4 +1,4 @@
-import { X_PATH } from '@/components/ui/Brand';
+import { X_PATH, X_STROKE } from '@/components/ui/Brand';
 
 /* D, E, M and L exactly as the header sets them (Plus Jakarta Sans 700 at
    its -.01em tracking), as outlines: 1000 units to the em, baseline at 908.
@@ -8,18 +8,15 @@ const DEML = 'M72 908V163H315Q433 163 520 210Q608 258 656 342Q704 425 704 535Q70
 
 const CAP_TOP = 163;
 const CAP_HEIGHT = 745;
-/* the brand X, its outline drawn a little lighter than the logo's (4 units
-   of stroke rather than 10) and scaled so its outer edges still meet the
-   cap line and the baseline: the same shape, slightly thinner arms */
-const X_STROKE = 4;
+/* the brand X, scaled so its outer edges meet the cap line and the baseline */
 const X_SCALE = CAP_HEIGHT / (120 + X_STROKE);
 const X_LEFT = 2821;
 const X_RIGHT = X_LEFT + (100 + X_STROKE) * X_SCALE;
 
 /** The DEMLX wordmark as the closing line of the public pages, set large
     and quiet: home-refine.css tones it into the footer's background and
-    fades it out towards the bottom edge. The letters take the page ink,
-    the X the brand red, filled and outlined in it.
+    fades it out towards the bottom edge. All five letters are one solid
+    tone: the X here is filled like the others, not the logo's red outline.
     Decorative: the header and the footer have already named the site, so
     it is hidden from assistive technology. */
 export function GiantWordmark({ className = 'giant-wordmark' }: { className?: string }) {

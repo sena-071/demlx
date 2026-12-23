@@ -28,7 +28,7 @@
 :is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph) .ic{transform:translateY(-3px)}
 :is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph)::before{transform:scale(1.25)}
 :is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph)::after{transform:translate(-3px,3px)}
-.offer-tile,.cstrip .contact-glyph{--g:38px}
+.cstrip .contact-glyph{--g:38px}
 
 /* social links: bare icons, no tile; pointed at, they turn white (the page ink) */
 .foot-icons .ibtn,.social-row .ibtn{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink-3)}
@@ -69,26 +69,10 @@
   box-shadow:0 0 8px rgba(255,0,0,.6)}
 .stat .k{display:flex;align-items:center;gap:8px}
 
-/* ---------- lesson flow ---------- */
-.flow-top{display:flex;align-items:baseline;gap:10px;padding-bottom:14px}
-.flow-n{font:500 12px/1 var(--mono);color:var(--ink-3);transition:color .55s var(--ease)}
-.flow-step.lit .flow-n{color:var(--red-ink)}
-.flow-top h4{font-size:18px}
-.flow-step p{font-size:14.5px}
-.offer{gap:16px;margin-top:40px}
-.offer-card{align-items:center;gap:18px}
-.offer-card:hover{box-shadow:var(--shadow-2)}
-.offer-card p{font-size:14.5px}
+/* lesson flow: home-refine.css */
 
 /* ---------- about ---------- */
 .about-split{align-items:stretch}
-.about-text{position:relative;max-width:none;align-self:center;padding:clamp(26px,3vw,38px);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-.about-text::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(520px 260px at 100% 0%,var(--red-wash),transparent 70%)}
-.about-text>*{position:relative}
-.about-tile{margin-bottom:20px}
-.about-text p{font-size:clamp(15.5px,1.2vw,17px);line-height:1.75;color:var(--ink-2)}
 .about-facts b{font-size:15.5px}
 .about-facts span{font-size:14.2px;color:var(--ink-2)}
 .about-facts li{padding-block:17px}
@@ -100,13 +84,6 @@
 .acc-item.open{background:var(--surface)}
 .acc-item.open .acc-sign,.acc-btn:hover .acc-sign{background:var(--red-wash);border-radius:50%}
 .acc-sign{transition:transform var(--t) var(--ease),color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
-.faq-ask{position:relative;display:grid;justify-items:center;padding:clamp(28px,3.4vw,42px) clamp(20px,3vw,40px);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-.faq-ask::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(560px 240px at 50% 0%,var(--red-wash),transparent 72%)}
-.faq-ask>*{position:relative}
-.faq-ask-tile{margin-bottom:16px}
-.faq-ask h3{font-size:20px}
 
 /* ---------- contact ---------- */
 #contact .input,#contact .textarea{transition:border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
@@ -119,13 +96,10 @@
   .stat-strip{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-inline-end:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .offer{grid-template-columns:1fr}
 }
 
 @media (prefers-reduced-motion:reduce){
   .pillar:hover,:is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph) .ic{transform:none}
-  .sponsor-glyph .ic{animation:none}
-  .sponsor-one.reveal.in .sponsor-glyph{animation:none}
 }
 
 /* ============================================================
@@ -168,7 +142,6 @@
 :root[dir="rtl"] .home-footer .foot-cols a::after{transform-origin:right}
 .home-footer .foot-cols a:hover{color:var(--ink);transform:none}
 .home-footer .foot-cols a:hover::after{transform:scaleX(1)}
-.home-footer .foot-icons{margin-top:20px;margin-inline-start:-11px}
 
 .home-footer .foot-bottom{position:relative;z-index:1;margin-top:clamp(36px,4vw,52px);padding-top:20px;border-top:1px solid var(--line);
   font-size:13px;color:var(--ink-3)}
@@ -201,9 +174,6 @@
   transition:transform var(--t) var(--ease),color var(--t-fast) var(--ease)}
 :is(.glyph,.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.cstrip .contact-glyph)::after{box-shadow:none;width:5px;height:5px;background:var(--ink-3)}
 :is(.pillar,.offer-card,.cstrip,.about-text,.faq-ask):hover :is(.pillar-glyph,.offer-tile,.about-tile,.faq-ask-tile,.contact-glyph) .ic{color:var(--ink)}
-/* the sponsor's rocket: neutral like the other icons */
-.sponsor-glyph.glyph{color:var(--ink-2)}
-
 /* section labels: grey text, grey hairlines */
 .home .section-head .spec,.home .sponsor-one .spec{color:var(--ink-3)}
 .home .section-head .spec::before,.home .sponsor-one .spec::before{background:linear-gradient(90deg,transparent,var(--line-strong))}
@@ -213,8 +183,7 @@
 .stat-strip::before{display:none}
 .stat .k::before{background:var(--ink-3);box-shadow:none}
 
-/* card washes: gone from about and the FAQ ask, fainter on hover */
-.about-text::before,.faq-ask::before{display:none}
+/* card washes: fainter on hover */
 .pillar::before{background:radial-gradient(420px 220px at 0% 0%,rgba(255,255,255,.035),transparent 70%)}
 :root[data-theme="light"] .pillar::before{background:radial-gradient(420px 220px at 0% 0%,rgba(0,0,0,.03),transparent 70%)}
 .acc-item.open .acc-sign,.acc-btn:hover .acc-sign{background:var(--surface-2)}

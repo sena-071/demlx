@@ -21,16 +21,20 @@ export interface HomeCopy {
   hero: { lead: string; cta: string; a: string; b: string; and: string; c: string };
   /** the phone under the headline, described for screen readers */
   /** label: the desktop phone scene; mini: the phone-sized scene */
-  stage: { label: string; mini: string };
+  /** pause / play: the control for the phone hero's moving background */
+  stage: { label: string; mini: string; pause: string; play: string };
   pillars: { head: string; lead: string; items: Pair[] };
   route: { spec: string; head: string; lead: string };
-  flow: { head: string; steps: Pair[]; offer: Pair[] };
+  flow: { head: string; steps: Pair[] };
   about: { head: string; facts: Pair[]; body: string };
   /** the small labels above the section headings */
   eyebrows: { pillars: string; flow: string; about: string };
   sponsors: { spec: string; head: string; cta: string };
-  faq: { spec: string; head: string; lead: string; askHead: string; askBody: string; askCta: string };
-  footer: { desc: string; learn: string; explore: string };
+  /** provisional: no prices or plans until the owner decides them */
+  pricing: { spec: string; head: string; body: string };
+  faq: { spec: string; head: string; lead: string };
+  /** built: the short line under the description */
+  footer: { desc: string; built: string; learn: string; explore: string };
   auth: {
     head: string; lead: string; email: string; password: string; forgot: string;
     keep: string; submit: string; or: string; google: string; newHere: string; create: string;
@@ -62,6 +66,7 @@ const en: HomeCopy = {
   stage: {
     label: 'The DEMLX app on a phone, open on the lesson What Is a Data Pipeline?, with its exercise being solved, between a data pipeline and a brain.',
     mini: 'A real DEMLX exercise from the lesson “What Is a Data Pipeline?”: data flows in from a table, a file and an API, the solution is typed and passes, and the result feeds a small neural network.',
+    pause: 'Pause the background animation', play: 'Play the background animation',
   },
   pillars: {
     head: 'Built for people who are starting from nothing.',
@@ -74,18 +79,12 @@ const en: HomeCopy = {
   },
   route: { spec: 'the route', head: 'Five stages, one direction.', lead: 'Each stage builds on the one before it, so nothing arrives before you can use it.' },
   flow: {
-    head: 'Every lesson has the same shape, so you always know where you are.',
+    head: 'Every lesson. Four simple steps.',
     steps: [
       { t: 'Read', p: 'A short explanation in plain words, with the idea stated before the syntax.' },
       { t: 'See', p: 'Real code you can follow line by line, with its output right beside it.' },
       { t: 'Write', p: 'An exercise you solve yourself, checked against the expected result.' },
       { t: 'Check', p: 'A quiz to close the module, with an explanation behind every answer.' },
-    ],
-    offer: [
-      { t: 'A single path', p: 'Course order decided for you, with your position saved as you go.' },
-      { t: 'Exercises that check themselves', p: 'Starter code, a hint when you want one, and your answer checked the moment you submit it.' },
-      { t: 'Track assessments', p: 'Questions pulled from a whole track, so nothing is memorised in order.' },
-      { t: 'A community, in the making', p: 'Challenges and a monthly leaderboard are being built. Until they open, Instagram is where to find us.' },
     ],
   },
   about: {
@@ -96,19 +95,18 @@ const en: HomeCopy = {
       { t: 'Lessons in English', p: 'Every lesson is in English for now, the language of the tools and their docs.' },
       { t: 'No clocks, no deadlines', p: 'Take as long as a topic needs. Nothing here is timed.' },
     ],
-    body: 'DEMLX is your way into the world of AI: a school for data engineering and machine learning, built in Mauritania for people starting without a background in either. Every course is written from scratch and ordered the way the work actually happens, so you always know what comes next and why you are learning it.',
+    body: 'DEMLX is a learning platform built in Mauritania, guiding beginners from their first line of Python to data engineering and machine learning.',
   },
   eyebrows: { pillars: 'what you learn', flow: 'how it works', about: 'who we are' },
   sponsors: { spec: 'sponsors', head: 'Support the next generation of tech talent', cta: 'Become a sponsor' },
+  pricing: { spec: 'pricing', head: 'Clear pricing. No surprises.', body: 'Details about learning access, pricing and payment options will be clearly communicated before any purchase.' },
   faq: {
     spec: 'faq', head: 'What you’re probably wondering',
     lead: 'Short answers about how DEMLX works, what it costs and what you need in front of you before the first lesson.',
-    askHead: 'Have a different question? Still confused? Feel free to ask.',
-    askBody: 'Ask us directly: the ways to reach us are just below.',
-    askCta: 'Ask us',
   },
   footer: {
     desc: 'We build AI enthusiasts. Curious beginners in, confident builders out. No experience needed.',
+    built: 'Built in Mauritania. Designed for everyone.',
     learn: 'Learn', explore: 'Explore',
   },
 
@@ -155,6 +153,7 @@ const fr: HomeCopy = {
   stage: {
     label: 'L\u2019application DEMLX sur un t\u00e9l\u00e9phone, ouverte sur la le\u00e7on \u00ab What Is a Data Pipeline? \u00bb dont l\u2019exercice est r\u00e9solu, entre un pipeline de donn\u00e9es et un cerveau.',
     mini: 'Un vrai exercice DEMLX, tiré de la leçon « What Is a Data Pipeline? » : des données arrivent d’une table, d’un fichier et d’une API, la solution est saisie et validée, et le résultat alimente un petit réseau de neurones.',
+    pause: 'Mettre en pause l’animation de fond', play: 'Relancer l’animation de fond',
   },
   pillars: {
     head: 'Conçu pour celles et ceux qui partent de zéro.',
@@ -167,18 +166,12 @@ const fr: HomeCopy = {
   },
   route: { spec: 'le parcours', head: 'Cinq étapes, une seule direction.', lead: 'Chaque étape s’appuie sur la précédente : rien n’arrive avant que vous puissiez vous en servir.' },
   flow: {
-    head: 'Chaque leçon a la même forme, pour que vous sachiez toujours où vous en êtes.',
+    head: 'Chaque leçon. Quatre étapes simples.',
     steps: [
       { t: 'Lire', p: 'Une explication courte, en mots simples, où l’idée vient avant la syntaxe.' },
       { t: 'Voir', p: 'Du vrai code à suivre ligne par ligne, avec son résultat juste à côté.' },
       { t: 'Écrire', p: 'Un exercice que vous résolvez vous-même, vérifié face au résultat attendu.' },
       { t: 'Vérifier', p: 'Un quiz pour clore le module, avec une explication derrière chaque réponse.' },
-    ],
-    offer: [
-      { t: 'Un seul parcours', p: 'L’ordre des cours est décidé pour vous, et votre position est enregistrée au fil de l’eau.' },
-      { t: 'Des exercices qui se corrigent', p: 'Un code de départ, un indice si vous en voulez un, et votre réponse vérifiée dès que vous l’envoyez.' },
-      { t: 'Évaluations de parcours', p: 'Des questions tirées de tout un parcours : rien ne s’apprend par cœur dans l’ordre.' },
-      { t: 'Une communauté, en préparation', p: 'Les défis et un classement mensuel sont en cours de construction. En attendant, retrouvez-nous sur Instagram.' },
     ],
   },
   about: {
@@ -189,19 +182,18 @@ const fr: HomeCopy = {
       { t: 'Cours en anglais', p: 'Pour l’instant, toutes les leçons sont en anglais, la langue des outils et de leur documentation.' },
       { t: 'Ni horloge, ni échéance', p: 'Prenez le temps qu’un sujet demande. Rien ici n’est chronométré.' },
     ],
-    body: 'DEMLX est votre chemin vers le monde de l’IA : une école d’ingénierie des données et de machine learning, née en Mauritanie pour celles et ceux qui démarrent sans bagage dans l’un ni dans l’autre. Chaque cours est écrit de zéro et ordonné comme le travail se fait réellement : vous savez toujours ce qui vient ensuite, et pourquoi vous l’apprenez.',
+    body: 'DEMLX est une plateforme d’apprentissage créée en Mauritanie, qui accompagne les débutants de leur première ligne de Python jusqu’à l’ingénierie des données et au machine learning.',
   },
   eyebrows: { pillars: 'ce que vous apprenez', flow: 'comment ça marche', about: 'qui sommes-nous' },
   sponsors: { spec: 'partenaires', head: 'Soutenez la prochaine génération de talents tech', cta: 'Devenir partenaire' },
+  pricing: { spec: 'tarifs', head: 'Des tarifs clairs. Sans surprise.', body: 'L’accès aux cours, les tarifs et les moyens de paiement seront présentés clairement avant tout achat.' },
   faq: {
     spec: 'faq', head: 'Ce que vous vous demandez sans doute',
     lead: 'Des réponses courtes sur le fonctionnement de DEMLX, son coût, et ce qu’il vous faut devant vous avant la première leçon.',
-    askHead: 'Une autre question ? Encore un doute ? Écrivez-nous.',
-    askBody: 'Posez-la-nous directement : nos coordonnées sont juste en dessous.',
-    askCta: 'Posez votre question',
   },
   footer: {
     desc: 'Nous formons des passionnés d’IA. Des débutants curieux à l’entrée, des bâtisseurs sûrs d’eux à la sortie. Aucune expérience requise.',
+    built: 'Créé en Mauritanie. Pensé pour tout le monde.',
     learn: 'Apprendre', explore: 'Explorer',
   },
 
@@ -249,6 +241,7 @@ const ar: HomeCopy = {
   stage: {
     label: 'تطبيق DEMLX على هاتف، مفتوح على درس What Is a Data Pipeline? وتمرينه يُحَلّ، بين خط بيانات ودماغ.',
     mini: 'تمرين حقيقي من DEMLX من درس «\u2066What Is a Data Pipeline?\u2069»: تتدفّق البيانات من جدول وملف وواجهة برمجية، ويُكتب الحل وينجح، ثم تغذّي النتيجة شبكة عصبية صغيرة.',
+    pause: 'إيقاف حركة الخلفية مؤقتًا', play: 'تشغيل حركة الخلفية',
   },
   pillars: {
     head: 'مبنيّ لمن يبدأ من الصفر.',
@@ -261,18 +254,12 @@ const ar: HomeCopy = {
   },
   route: { spec: 'المسار', head: 'خمس مراحل في اتجاه واحد.', lead: 'كل مرحلة تبني على سابقتها، فلا يأتيك شيء قبل أن تكون مستعدًّا له.' },
   flow: {
-    head: 'كل درس بالبنية نفسها، لتعرف دائمًا أين أنت.',
+    head: 'كل درس. أربع خطوات بسيطة.',
     steps: [
       { t: 'اقرأ', p: 'شرح موجز بلغة بسيطة، تأتي فيه الفكرة قبل الكود.' },
       { t: 'شاهد', p: 'كود حقيقي تتابعه سطرًا بسطر، ونتيجته بجانبه.' },
       { t: 'اكتب', p: 'تمرين تحلّه بنفسك، ويُقارَن بالنتيجة المتوقَّعة.' },
       { t: 'تحقّق', p: 'اختبار يختم الوحدة، مع شرح لكل إجابة.' },
-    ],
-    offer: [
-      { t: 'مسار واحد', p: 'ترتيب الدروس جاهز، وتقدّمك محفوظ تلقائيًّا.' },
-      { t: 'تمارين تصحّح نفسها', p: 'كود بداية، وتلميح عند الحاجة، وتحقّق من إجابتك لحظة إرسالها.' },
-      { t: 'تقييمات شاملة', p: 'أسئلة من المسار كاملًا، فلا ينفع الحفظ بالترتيب.' },
-      { t: 'مجتمع قيد الإعداد', p: 'التحديات ولوحة صدارة شهرية قيد البناء. وحتى تُفتح، تجدنا على Instagram.' },
     ],
   },
   about: {
@@ -283,19 +270,18 @@ const ar: HomeCopy = {
       { t: 'الدروس بالإنجليزية', p: 'كل الدروس بالإنجليزية حاليًا، لغة الأدوات وتوثيقها.' },
       { t: 'بلا توقيت ولا مواعيد', p: 'خذ وقتك مع كل موضوع. لا شيء هنا محدود بزمن.' },
     ],
-    body: 'DEMLX طريقك إلى عالم الذكاء الاصطناعي: مدرسة لهندسة البيانات والتعلّم الآلي، أُسِّست في موريتانيا لمن يبدأ بلا خلفية سابقة في أيٍّ منهما. كل مقرَّر مكتوب من الصفر ومرتَّب بالترتيب الذي يجري به العمل فعلًا، فتعرف دائمًا ما التالي ولماذا تتعلّمه.',
+    body: 'DEMLX منصّة تعليمية بُنيت في موريتانيا، ترافق المبتدئين من أول سطر يكتبونه بلغة Python حتى هندسة البيانات والتعلّم الآلي.',
   },
   eyebrows: { pillars: 'ماذا ستتعلّم', flow: 'كيف يعمل', about: 'من نحن' },
   sponsors: { spec: 'الرعاة', head: 'ادعم الجيل القادم من المواهب التقنية', cta: 'كن راعيًا' },
+  pricing: { spec: 'الأسعار', head: 'أسعار واضحة. بلا مفاجآت.', body: 'ستُوضَّح تفاصيل الوصول إلى التعلّم والأسعار وطرق الدفع بجلاء قبل أي عملية شراء.' },
   faq: {
     spec: 'الأسئلة الشائعة', head: 'ما قد يدور في ذهنك',
     lead: 'إجابات موجزة عن طريقة عمل DEMLX، وتكلفته، وما تحتاجه أمامك قبل الدرس الأول.',
-    askHead: 'لديك سؤال آخر؟ لا تتردّد في طرحه.',
-    askBody: 'اسألنا مباشرة: طرق التواصل معنا تجدها أدناه.',
-    askCta: 'اسألنا',
   },
   footer: {
     desc: 'نصنع شغوفين بالذكاء الاصطناعي. يدخلون مبتدئين فضوليين، ويخرجون بناةً واثقين. لا تُشترط خبرة سابقة.',
+    built: 'بُني في موريتانيا. صُمِّم للجميع.',
     learn: 'تعلَّم', explore: 'استكشف',
   },
   auth: {

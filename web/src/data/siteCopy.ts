@@ -10,8 +10,8 @@ import type { Locale } from '@/services/locale';
 export interface SiteCopy {
   contact: {
     emailLabel: string; phoneLabel: string; locationLabel: string; location: string; followLabel: string; linkSoon: string;
-    socialOpens: string; formLabel: string; name: string; namePh: string; email: string; emailPh: string;
-    message: string; messagePh: string; send: string; sending: string; errName: string; errEmail: string;
+    socialOpens: string; formLabel: string; name: string; email: string;
+    message: string; send: string; sending: string; errName: string; errEmail: string;
     errMessage: string; alertTitle: string; alertBody: string; checkLabel: string; checkLoading: string; checkLoadFailed: string;
     checkRetrying: string; checkRetry: string; checkSetup: string; checkUnsupported: string; checkOff: string; checkTurnOn: string;
     checkSettings: string; checkMissing: string; checkExpired: string; checkServerExpired: string; checkFailed: string; sendOff: string;
@@ -37,11 +37,8 @@ const en: SiteCopy = {
     socialOpens: 'DEMLX on {name} (opens in a new tab)',
     formLabel: 'Send us a message',
     name: 'Your name',
-    namePh: 'First and last name…',
     email: 'Your email',
-    emailPh: 'name@example.com',
     message: 'Your message',
-    messagePh: 'A question, an idea, a sponsorship request…',
     send: 'Send message',
     sending: 'Sending…',
     errName: 'Enter your name, 2 to 80 characters.',
@@ -107,11 +104,8 @@ const fr: SiteCopy = {
     socialOpens: 'DEMLX sur {name} (s’ouvre dans un nouvel onglet)',
     formLabel: 'Envoyez-nous un message',
     name: 'Votre nom',
-    namePh: 'Prénom et nom…',
     email: 'Votre e-mail',
-    emailPh: 'nom@exemple.com',
     message: 'Votre message',
-    messagePh: 'Une question, une idée, une demande de partenariat…',
     send: 'Envoyer le message',
     sending: 'Envoi…',
     errName: 'Indiquez votre nom, de 2 à 80 caractères.',
@@ -177,11 +171,8 @@ const ar: SiteCopy = {
     socialOpens: 'DEMLX على {name} (يُفتح في علامة تبويب جديدة)',
     formLabel: 'أرسل لنا رسالة',
     name: 'اسمك',
-    namePh: 'الاسم واللقب…',
     email: 'بريدك الإلكتروني',
-    emailPh: 'name@example.com',
     message: 'رسالتك',
-    messagePh: 'سؤال، فكرة، طلب رعاية…',
     send: 'أرسل الرسالة',
     sending: 'جارٍ الإرسال…',
     errName: 'أدخل اسمك، من 2 إلى 80 حرفًا.',

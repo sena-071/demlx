@@ -1,10 +1,10 @@
 import { Accordion } from '@/components/ui/Accordion';
-import { Icon } from '@/components/ui/Icon';
 import { Reveal } from '@/components/ui/Reveal';
 import { useCopy, useLocale } from '@/hooks/useLocale';
 import { FAQ } from '@/data/faq';
 
-/** The questions that come up before anyone signs up, in one centred column. */
+/** The questions that come up before anyone signs up, in one centred column.
+    Anything else goes through the contact section just below. */
 export function FaqSection() {
   const t = useCopy();
   const locale = useLocale();
@@ -19,13 +19,6 @@ export function FaqSection() {
 
         <Reveal className="faq-body mt-l">
           <Accordion items={FAQ[locale]} defaultOpen={-1} />
-        </Reveal>
-
-        <Reveal className="faq-ask mt-xl">
-          <span className="faq-ask-tile" aria-hidden="true"><Icon name="idea" /></span>
-          <h3>{t.faq.askHead}</h3>
-          <p>{t.faq.askBody}</p>
-          <a className="btn btn-primary" href="#contact">{t.faq.askCta}</a>
         </Reveal>
 
         <hr className="faq-rule" />

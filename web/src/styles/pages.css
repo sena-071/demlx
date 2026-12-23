@@ -25,7 +25,7 @@
   letter-spacing:-.045em;color:var(--ink);max-width:none;
 }
 .display-hero .red{color:var(--red);white-space:nowrap}
-:root:not([data-theme="light"]) .display-hero .red{text-shadow:0 0 32px rgba(255,0,0,.14)}
+:root:not([data-theme="light"]) .display-hero .red{text-shadow:0 0 42px rgba(255,0,0,.28)}
 @media (max-width:520px){.display-hero{letter-spacing:-.032em}.display-hero .red{white-space:normal}}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero-cta .btn-lg{min-width:300px;max-width:100%}
@@ -101,14 +101,6 @@
   background:radial-gradient(680px 300px at 50% 0%,rgba(255,0,0,.06),transparent 72%)}
 .sponsor-one:hover{border-color:var(--line-2);box-shadow:var(--shadow-2)}
 .sponsor-one>*{position:relative;z-index:1}
-/* the icon: lit from behind (see .glyph in home.css), it arrives once and
-   gives a small lift every few seconds - nothing else moves */
-.sponsor-glyph{margin:0 auto 22px}
-.sponsor-glyph.glyph{--g:72px}
-.sponsor-glyph .ic{font-size:40px;animation:sg-beat 4.5s ease-in-out 1.2s infinite}
-@keyframes sg-beat{0%,30%,100%{transform:none}12%{transform:translate(2px,-4px)}22%{transform:translate(0,-1px)}}
-.sponsor-one.reveal.in .sponsor-glyph{animation:sg-pop .8s var(--ease) both}
-@keyframes sg-pop{from{transform:scale(.7);opacity:0}}
 .sponsor-one h2{max-width:26ch;margin:0 auto}
 .sponsor-one p{margin:16px auto 0;color:var(--ink-2);max-width:50ch}
 .sponsor-one h2+.btn{margin-top:32px}
@@ -117,13 +109,6 @@
 /* faq: one centred column */
 .faq-head h2{text-wrap:balance}
 .faq-body{max-width:780px;margin-inline:auto}
-.faq-ask{max-width:780px;margin-inline:auto;text-align:center;padding-top:10px}
-.faq-ask h3{font-size:18px}
-.faq-ask p{margin-top:9px;color:var(--ink-2);font-size:14.6px;line-height:1.7}
-.faq-ask .btn{margin-top:22px;min-width:190px}
-.faq-ask .btn:hover{transform:translateY(-3px);
-  box-shadow:0 1px 0 rgba(255,255,255,.26) inset,0 26px 44px -18px var(--red-glow)}
-.faq-ask .btn:active{transform:translateY(-1px) scale(.99)}
 /* the hairline that closes the section off from contact */
 #faq{padding-bottom:0}
 .faq-rule{border:0;border-top:1px solid var(--line);margin:clamp(44px,5vw,64px) 0 0}
@@ -236,19 +221,6 @@ a.contact-value:hover{color:var(--ink)}
   .route-end{opacity:1}
 }
 
-/* what the platform holds */
-.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
-.offer-card{display:flex;gap:16px;align-items:flex-start;padding:clamp(20px,2.2vw,26px);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
-  transition:border-color var(--t) var(--ease),transform var(--t) var(--ease)}
-.offer-card:hover{border-color:var(--line-2);transform:translateY(-2px)}
-.offer-card .ic{font-size:20px;color:var(--ink-3);margin-top:3px;
-  transition:color var(--t-fast) var(--ease)}
-.offer-card:hover .ic{color:var(--ink)}
-.offer-card h4{font-size:15.5px}
-.offer-card p{margin-top:6px;color:var(--ink-2);font-size:14.2px}
-@media (max-width:720px){.offer{grid-template-columns:1fr}}
-
 /* about: closing statement */
 .statement{position:relative;max-width:860px;margin:0 auto;text-align:center;padding:clamp(28px,4vw,52px) 0}
 .statement h2{font-size:clamp(26px,3.2vw,42px);line-height:1.12;max-width:22ch;margin:0 auto}
@@ -264,21 +236,7 @@ a.contact-value:hover{color:var(--ink)}
 .final-cta .lead{margin:16px auto 0}
 .final-cta .btn{position:relative;z-index:1}
 
-/* flow: how a lesson works.
-   A chain - each step's title sits on a red rule with a chevron pointing at
-   the next one. One component at every width: the columns collapse and the
-   chevrons turn to point down, so there is no separate mobile layout. */
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
-.flow-top{position:relative;padding-bottom:12px}
-.flow-top::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-  border-radius:1px;background:var(--line)}
-/* the rule draws itself in, step by step, as the section arrives */
-.flow-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-  border-radius:1px;background:var(--red);
-  transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
-.flow-step.lit .flow-top::after{transform:scaleX(1)}
-.flow-top h4{font:600 17px/1 var(--display-font);letter-spacing:-.015em;color:var(--ink)}
-.flow-step p{margin-top:13px;font-size:14px;line-height:1.65;color:var(--ink-2)}
+/* flow: how a lesson works - home-refine.css */
 
 /* lesson preview frame on home */
 .preview-frame{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;box-shadow:var(--shadow-2)}
@@ -1546,7 +1504,6 @@ a.link-row:hover .ttl{color:var(--ink)}
   .contact-strip{grid-template-columns:1fr}
   .cstrip{border-inline-end:0;border-bottom:1px solid var(--line)}
   .cstrip:last-child{border-bottom:0}
-  .flow{grid-template-columns:1fr;gap:18px}
   .stat-strip{grid-template-columns:1fr 1fr}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -1672,9 +1629,6 @@ a.link-row:hover .ttl{color:var(--ink)}
    lesson shape or the pillars - those sections already carry that. */
 .about-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:clamp(28px,5vw,64px);align-items:center;max-width:1060px;margin-inline:auto}
-.about-text{max-width:54ch}
-svg.about-mark{display:block;font-size:34px;color:var(--red);margin-bottom:20px}
-.about-text p{margin:0;font:400 15.4px/1.78 var(--sans);color:var(--ink-2)}
 
 .about-facts{display:grid}
 .about-facts li{position:relative;display:grid;gap:5px;padding:15px 0 15px 18px;
@@ -1695,8 +1649,6 @@ svg.about-mark{display:block;font-size:34px;color:var(--red);margin-bottom:20px}
 
 @media (max-width:860px){
   .about-split{grid-template-columns:1fr;gap:24px;align-items:start}
-  /* the paragraph reads first when the columns stack */
-  .about-text{order:-1}
 }
 
 

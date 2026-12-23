@@ -334,7 +334,7 @@ function ContactForm() {
           <label className="label" htmlFor={fieldId('name')}>{c.name}</label>
           <input
             className="input" id={fieldId('name')} name="name" type="text" autoComplete="name"
-            placeholder={c.namePh} required minLength={CONTACT_LIMITS.name[0]} maxLength={CONTACT_LIMITS.name[1]}
+            required minLength={CONTACT_LIMITS.name[0]} maxLength={CONTACT_LIMITS.name[1]}
             value={values.name} aria-invalid={errors.name || undefined}
             aria-describedby={errors.name ? 'c-name-err' : undefined}
             onChange={e => set('name', e.target.value)} onBlur={() => leave('name')}
@@ -346,7 +346,7 @@ function ContactForm() {
           <input
             className="input" id={fieldId('email')} name="email" type="email" inputMode="email" autoComplete="email"
             spellCheck={false} autoCapitalize="off" dir="ltr"
-            placeholder={c.emailPh} required maxLength={CONTACT_LIMITS.email[1]}
+            required maxLength={CONTACT_LIMITS.email[1]}
             value={values.email} aria-invalid={errors.email || undefined}
             aria-describedby={errors.email ? 'c-email-err' : undefined}
             onChange={e => set('email', e.target.value)} onBlur={() => leave('email')}
@@ -357,7 +357,7 @@ function ContactForm() {
           <label className="label" htmlFor={fieldId('message')}>{c.message}</label>
           <textarea
             className="textarea" id={fieldId('message')} name="message" rows={5}
-            placeholder={c.messagePh} required minLength={CONTACT_LIMITS.message[0]} maxLength={CONTACT_LIMITS.message[1]}
+            required minLength={CONTACT_LIMITS.message[0]} maxLength={CONTACT_LIMITS.message[1]}
             value={values.message} aria-invalid={errors.message || undefined}
             aria-describedby={`c-message-count${errors.message ? ' c-message-err' : ''}`}
             onChange={e => set('message', e.target.value)} onBlur={() => leave('message')}
