@@ -12,6 +12,7 @@ import Home from '@/pages/Home';
    reads the home page never downloads the product. */
 const About = lazy(() => import('@/pages/About'));
 const Legal = lazy(() => import('@/pages/Legal'));
+const Verify = lazy(() => import('@/pages/Verify'));
 const Mentor = lazy(() => import('@/pages/Mentor'));
 const Assessments = lazy(() => import('@/pages/Assessments'));
 const Challenges = lazy(() => import('@/pages/Challenges'));
@@ -57,6 +58,8 @@ export function AppRoutes() {
           {/* drafts, marked as such on the page (data/legal.ts) */}
           <Route path="/privacy" element={<Legal doc="privacy" />} />
           <Route path="/terms" element={<Legal doc="terms" />} />
+          {/* where a certificate's QR code leads; public, no sign-in */}
+          <Route path="/verify/:id" element={<Verify />} />
         </Route>
 
         {/* sign in and register */}

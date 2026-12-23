@@ -9,6 +9,7 @@ import { HeroBackdrop } from '@/features/home/HeroBackdrop';
 import { HeroStage } from '@/features/home/HeroStage';
 import { RouteRail } from '@/features/home/RouteRail';
 import { LessonFlow } from '@/features/home/LessonFlow';
+import { PricingSection } from '@/features/home/PricingSection';
 import { StatStrip } from '@/features/home/StatStrip';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useCopy } from '@/hooks/useLocale';
@@ -174,26 +175,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing: a promise only. No prices, plans or checkout until the owner
-          decides them; the three points are a proposal awaiting the owner's
-          approval (data/locale.ts, pricing) */}
-      <section className="section-tight pricing" id="pricing" aria-labelledby="pricing-head">
-        <div className="wrap">
-          <Reveal className="section-head pricing-head">
-            <p className="spec">{t.pricing.spec}</p>
-            <h2 id="pricing-head">{t.pricing.head}</h2>
-            <p className="lead">{t.pricing.body}</p>
-          </Reveal>
-          <Reveal as="ul" className="pricing-points mt-l">
-            {t.pricing.points.map(point => (
-              <li key={point.t}>
-                <b>{point.t}</b>
-                <span>{point.p}</span>
-              </li>
-            ))}
-          </Reveal>
-        </div>
-      </section>
+      {/* Pricing: the three plans; every button leads to Contact for now */}
+      <PricingSection />
 
       <FaqSection />
 

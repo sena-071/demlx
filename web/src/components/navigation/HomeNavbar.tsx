@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Brand } from '@/components/ui/Brand';
 import { Icon } from '@/components/ui/Icon';
 import { LocaleSwitch } from './LocaleSwitch';
 import { ThemeToggle } from './ThemeToggle';
 import { useCopy } from '@/hooks/useLocale';
 
-const SECTION_IDS = ['route', 'sponsors', 'faq', 'contact'] as const;
+const SECTION_IDS = ['route', 'sponsors', 'pricing', 'faq', 'contact'] as const;
 
 /**
  * The public bar. Links jump to sections of the home page and mark
@@ -68,9 +68,16 @@ export function HomeNavbar() {
       <div className="homeacts">
         <LocaleSwitch />
         <ThemeToggle />
-        <Link className="signin" id="home-cta" to="/login">
+        {/* Sign in leads to the plans (pricing brief); returning learners
+            go on to the sign-in page from the line under them */}
+        <a
+          className="signin"
+          id="home-cta"
+          href="#pricing"
+          onClick={e => { e.preventDefault(); jump('pricing'); }}
+        >
           {t.nav.signIn}
-        </Link>
+        </a>
         <button
           className="icon-btn homebar-toggle"
           id="homebar-toggle"

@@ -9,6 +9,7 @@ import { useCopy, useLocale } from '@/hooks/useLocale';
 import { isEmail } from '@/lib/format';
 import { consent as consentStore, openCookieSettings, useConsent } from '@/services/consent';
 import { CONTACT_LIMITS, CONTACT_SENDING, sendContact } from '@/services/contact';
+import { contactDraft } from '@/services/contactDraft';
 import type { ContactResult } from '@/services/contact';
 import { isSetupError, loadTurnstile, TURNSTILE_SITE_KEY, turnstileLanguage } from '@/services/turnstile';
 
@@ -48,7 +49,8 @@ export function ContactSection() {
         {/* the title block heads the section, centred, as every other section's does */}
         <Reveal className="section-head contact-head">
           <p className="spec">{t.contact.spec}</p>
-          <h2>{t.contact.head}</h2>
+          {/* focusable from script only: a plan's button moves focus here */}
+          <h2 id="contact-head" tabIndex={-1}>{t.contact.head}</h2>
           <p className="lead">{t.contact.lead}</p>
         </Reveal>
 
@@ -116,6 +118,16 @@ function ContactForm() {
   const checkOn = useConsent().turnstile;
 
   const [values, setValues] = useState(EMPTY);
+  /* a plan's button offers a first line for the message (services/
+     contactDraft.ts): taken only while the message is empty, never sent */
+  const seen = useRef(contactDraft.get()?.seq ?? 0);
+  useEffect(() => contactDraft.subscribe(() => {
+    const ask = contactDraft.get();
+    if (!ask || ask.seq <= seen.current) return;
+    seen.current = ask.seq;
+    // an empty message carries no error (leave() clears it), so none to reset
+    setValues(cur => (cur.message.trim() ? cur : { ...cur, message: ask.text }));
+  }), []);
   const [errors, setErrors] = useState<Partial<Record<Field, boolean>>>({});
   const [alert, setAlert] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');

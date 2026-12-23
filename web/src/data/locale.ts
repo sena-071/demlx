@@ -17,7 +17,7 @@ interface Pair { t: string; p: string }
 interface Stage { tag: string; t: string; p: string }
 
 export interface HomeCopy {
-  nav: { route: string; sponsors: string; faq: string; contact: string; signIn: string; menu: string };
+  nav: { route: string; sponsors: string; pricing: string; faq: string; contact: string; signIn: string; menu: string };
   hero: { lead: string; cta: string; a: string; b: string; and: string; c: string };
   /** the desktop phone scene under the headline, described for screen readers */
   stage: { label: string };
@@ -28,8 +28,6 @@ export interface HomeCopy {
   /** the small labels above the section headings */
   eyebrows: { pillars: string; flow: string; about: string };
   sponsors: { spec: string; head: string; cta: string };
-  /** provisional: no prices or plans until the owner decides them */
-  pricing: { spec: string; head: string; body: string; points: { t: string; p: string }[] };
   faq: { spec: string; head: string; lead: string };
   footer: { desc: string; learn: string; explore: string };
   auth: {
@@ -54,7 +52,7 @@ export interface HomeCopy {
 }
 
 const en: HomeCopy = {
-  nav: { route: 'Route', sponsors: 'Sponsors', faq: 'FAQ', contact: 'Contact', signIn: 'Sign in', menu: 'Menu' },
+  nav: { route: 'Route', sponsors: 'Sponsors', pricing: 'Pricing', faq: 'FAQ', contact: 'Contact', signIn: 'Sign in', menu: 'Menu' },
   hero: {
     a: 'From Zero to', b: 'Data Engineering', and: 'and', c: 'Machine Learning',
     lead: 'One ordered path through Python, SQL, pipelines and machine learning. Plain language, the right order, and something to build at every step.',
@@ -94,13 +92,6 @@ const en: HomeCopy = {
   },
   eyebrows: { pillars: 'what you learn', flow: 'how it works', about: 'who we are' },
   sponsors: { spec: 'sponsors', head: 'Support the next generation of tech talent', cta: 'Become a sponsor' },
-  pricing: { spec: 'pricing', head: 'Clear pricing. No surprises.', body: 'Details about learning access, pricing and payment options will be clearly communicated before any purchase.',
-    points: [
-      { t: 'The full price, up front', p: 'What you pay and what it includes, shown before any payment.' },
-      { t: 'No hidden fees', p: 'Nothing added at checkout, and no charge you did not choose.' },
-      { t: 'Nothing to pay today', p: 'Prices have not been announced, and nothing on this site asks you to pay.' },
-    ],
-  },
   faq: {
     spec: 'faq', head: 'What you’re probably wondering',
     lead: 'Short answers about how DEMLX works, what it costs and what you need in front of you before the first lesson.',
@@ -144,7 +135,7 @@ const en: HomeCopy = {
 };
 
 const fr: HomeCopy = {
-  nav: { route: 'Parcours', sponsors: 'Partenaires', faq: 'FAQ', contact: 'Contact', signIn: 'Se connecter', menu: 'Menu' },
+  nav: { route: 'Parcours', sponsors: 'Partenaires', pricing: 'Tarifs', faq: 'FAQ', contact: 'Contact', signIn: 'Se connecter', menu: 'Menu' },
   hero: {
     a: 'De zéro à', b: 'l’ingénierie des données', and: 'et au', c: 'machine learning',
     lead: 'Un parcours ordonné à travers Python, SQL, les pipelines et le machine learning. Un langage clair, le bon ordre, et quelque chose à construire à chaque étape.',
@@ -184,13 +175,6 @@ const fr: HomeCopy = {
   },
   eyebrows: { pillars: 'ce que vous apprenez', flow: 'comment ça marche', about: 'qui sommes-nous' },
   sponsors: { spec: 'partenaires', head: 'Soutenez la prochaine génération de talents tech', cta: 'Devenir partenaire' },
-  pricing: { spec: 'tarifs', head: 'Des tarifs clairs. Sans surprise.', body: 'L’accès aux cours, les tarifs et les moyens de paiement seront présentés clairement avant tout achat.',
-    points: [
-      { t: 'Le prix complet, d’emblée', p: 'Ce que vous payez et ce qui est inclus, affiché avant tout paiement.' },
-      { t: 'Aucun frais caché', p: 'Rien n’est ajouté au moment de payer, et aucun prélèvement que vous n’avez pas choisi.' },
-      { t: 'Rien à payer aujourd’hui', p: 'Aucun tarif n’a été annoncé, et rien sur ce site ne vous demande de payer.' },
-    ],
-  },
   faq: {
     spec: 'faq', head: 'Ce que vous vous demandez sans doute',
     lead: 'Des réponses courtes sur le fonctionnement de DEMLX, son coût, et ce qu’il vous faut devant vous avant la première leçon.',
@@ -235,7 +219,7 @@ const fr: HomeCopy = {
 };
 
 const ar: HomeCopy = {
-  nav: { route: 'المسار', sponsors: 'الرعاة', faq: 'الأسئلة الشائعة', contact: 'تواصل معنا', signIn: 'تسجيل الدخول', menu: 'القائمة' },
+  nav: { route: 'المسار', sponsors: 'الرعاة', pricing: 'الأسعار', faq: 'الأسئلة الشائعة', contact: 'تواصل معنا', signIn: 'تسجيل الدخول', menu: 'القائمة' },
   hero: {
     a: 'من الصفر إلى', b: 'هندسة البيانات', and: 'و', c: 'التعلّم الآلي',
     lead: 'مسار واحد مرتَّب يمرّ بـ Python وSQL وخطوط البيانات والتعلّم الآلي. شرح بلغة بسيطة، وترتيب منطقي، وعمل تطبيقي في كل خطوة.',
@@ -275,13 +259,6 @@ const ar: HomeCopy = {
   },
   eyebrows: { pillars: 'ماذا ستتعلّم', flow: 'كيف يعمل', about: 'من نحن' },
   sponsors: { spec: 'الرعاة', head: 'ادعم الجيل القادم من المواهب التقنية', cta: 'كن راعيًا' },
-  pricing: { spec: 'الأسعار', head: 'أسعار واضحة. بلا مفاجآت.', body: 'ستُوضَّح تفاصيل الوصول إلى التعلّم والأسعار وطرق الدفع بجلاء قبل أي عملية شراء.',
-    points: [
-      { t: 'السعر كاملًا منذ البداية', p: 'ما ستدفعه وما يشمله، معروضًا قبل أي دفع.' },
-      { t: 'لا رسوم خفية', p: 'لا شيء يُضاف عند الدفع، ولا أي اقتطاع لم تختره.' },
-      { t: 'لا شيء للدفع اليوم', p: 'لم تُعلَن أي أسعار، ولا شيء في هذا الموقع يطلب منك الدفع.' },
-    ],
-  },
   faq: {
     spec: 'الأسئلة الشائعة', head: 'ما قد يدور في ذهنك',
     lead: 'إجابات موجزة عن طريقة عمل DEMLX، وتكلفته، وما تحتاجه أمامك قبل الدرس الأول.',

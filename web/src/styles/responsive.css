@@ -19,7 +19,7 @@
     align-items:stretch;gap:2px;padding:10px;border-bottom:1px solid var(--line);background:var(--surface);
     box-shadow:var(--shadow-2)}
   .homelinks.open{display:flex;animation:pop .18s var(--ease) both}
-  .homelinks a{padding:13px 14px;font-size:15.5px}
+  .homelinks a{display:flex;align-items:center;min-height:44px;padding:11px 14px;font-size:15.5px}
   .homelinks a::after{display:none}
   .homebar .homebar-toggle{display:inline-grid}
   .homebar{gap:12px;height:64px;position:relative;position:sticky}

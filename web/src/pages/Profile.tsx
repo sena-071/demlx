@@ -84,7 +84,8 @@ export default function Profile() {
             </div>
           </div>
 
-          <button className="signout" type="button" onClick={signOut}>
+          {/* on phones the words are hidden (components.css), so the button carries its name */}
+          <button className="signout" type="button" onClick={signOut} aria-label="Log out">
             <Icon name="logout" /><span>Log out</span>
           </button>
         </div>

@@ -43,7 +43,9 @@ const en: FaqItem[] = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Prices have not been announced, and nothing on this site asks you to pay.',
+    a: 'You can start free: the Free plan includes Python Foundations and Statistics for ML, every challenge '
+      + 'and certificates of participation. DEMLX Pro is $4 a month, or you can earn Pro by inviting friends '
+      + '(7 days per qualified referral). Sign-up and payment are not open yet.',
   },
   {
     q: 'Is there a community?',
@@ -83,7 +85,10 @@ const fr: FaqItem[] = [
   },
   {
     q: 'Combien cela coûte-t-il ?',
-    a: 'Aucun tarif n’a été annoncé, et rien sur ce site ne vous demande de payer.',
+    a: 'Vous pouvez commencer gratuitement\u00A0: la formule gratuite comprend Python Foundations et Statistics for ML, '
+      + 'tous les défis et les certificats de participation. DEMLX Pro coûte 4\u00A0$ par mois, ou vous pouvez '
+      + 'obtenir Pro en invitant des amis (7\u00A0jours par parrainage validé). L’inscription et le paiement '
+      + 'ne sont pas encore ouverts.',
   },
   {
     q: 'Y a-t-il une communauté ?',
@@ -121,7 +126,9 @@ const ar: FaqItem[] = [
   },
   {
     q: 'كم تبلغ التكلفة؟',
-    a: 'لم تُعلَن أي أسعار، ولا شيء في هذا الموقع يطلب منك الدفع.',
+    a: 'يمكنك البدء مجانًا: تشمل الخطة المجانية دورتي Python Foundations وStatistics for ML وجميع التحديات '
+      + 'وشهادات المشاركة. سعر DEMLX Pro هو ‏4$ شهريًا، ويمكنك أيضًا الحصول على Pro بدعوة أصدقائك '
+      + '(7 أيام لكل إحالة مؤهَّلة). التسجيل والدفع غير متاحين بعد.',
   },
   {
     q: 'هل هناك مجتمع؟',
