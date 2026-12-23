@@ -12,7 +12,7 @@ import { useReducedMotion } from '@/hooks/useMediaQuery';
    Two settings, chosen by the screen:
    - phones: the aurora is the hero's visual, vivid, the curtains reaching
      down behind the title;
-   - larger screens: faint and slow, leaning across the upper corners
+   - larger screens: softer and slower, leaning across the upper corners
      behind the copy and the 3D scene, never competing with the scene.
    On both, the light is held back behind the title, so its red words
    stay clear.
@@ -60,12 +60,13 @@ const PHONE: Profile = {
   ],
 };
 
-/* Larger screens: three faint curtains leaning across the upper corners. */
+/* Larger screens: three softer curtains leaning across the upper corners, about
+   half the phones' strength: clearly there, never as bright as the title. */
 const DESKTOP: Profile = {
-  fps: 24, scale: 0.5, maxDpr: 1, gain: 0.3, lean: 0.55, tempo: 0.6, hold: 0.7,
+  fps: 24, scale: 0.5, maxDpr: 1, gain: 0.6, lean: 0.55, tempo: 0.6, hold: 0.72,
   curtains: [
-    { x: 0.06, drift: 0.04, sway: 0.05, waves: 0.6, speed: 0.4, width: 0.05, focus: 0.5, length: 0.5, strength: 1, phase: 0.6 },
-    { x: 0.62, drift: 0.05, sway: 0.06, waves: 0.5, speed: 0.35, width: 0.06, focus: 0.45, length: 0.55, strength: 0.9, phase: 2.8 },
+    { x: 0.06, drift: 0.04, sway: 0.05, waves: 0.6, speed: 0.4, width: 0.05, focus: 0.5, length: 0.6, strength: 1, phase: 0.6 },
+    { x: 0.62, drift: 0.05, sway: 0.06, waves: 0.5, speed: 0.35, width: 0.06, focus: 0.45, length: 0.62, strength: 0.9, phase: 2.8 },
     { x: 0.86, drift: 0.04, sway: 0.04, waves: 0.7, speed: 0.45, width: 0.02, focus: 0.7, length: 0.42, strength: 0.7, phase: 4.6 },
   ],
 };

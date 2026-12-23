@@ -130,6 +130,10 @@
 /* the stage number: still a watermark, a little easier to find */
 .home .route-card .ghost{opacity:.09}
 :root[data-theme="light"] .home .route-card .ghost{opacity:.08}
+/* pointed at, it lights up in the letter colour (white on dark, black on light),
+   as home.css intends; restated here, past the light theme's resting rule
+   above, which otherwise wins on light pages and keeps it a pale ghost */
+.home .route-step.in .route-card:hover .ghost{opacity:.9;color:var(--ink)}
 
 
 /* ---------- contact ----------
@@ -288,7 +292,7 @@
    top and falling away behind the title (the drawing fades them itself;
    the mask only softens the very bottom). A soft CSS glow is the picture
    until the drawing arrives, and the whole of it without WebGL.
-   Larger screens: faint, behind the scene; it fades out sooner. */
+   Larger screens: softer, behind the scene; it fades out sooner. */
 .hero-backdrop{position:absolute;inset:0;pointer-events:none}
 .hero-backdrop-glow,.hero-aurora{position:absolute;inset:0;width:100%;height:100%;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%);
