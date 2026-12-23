@@ -284,17 +284,18 @@
    The whole hero, under the copy and the 3D scene (.hero-inner is z-index
    3); it takes no pointer events. The light fades in under the bar at the top and
    out towards the bottom, so the layer has no edge against the page.
-   Phones: the aurora is the visual, strong at the top and fading slowly
-   into the page over the lower half, where the copy is. A soft CSS glow is
-   the picture until the drawing arrives (and the whole of it without one).
+   Phones: the aurora is the visual, curtains of light hanging from the
+   top and falling away behind the title (the drawing fades them itself;
+   the mask only softens the very bottom). A soft CSS glow is the picture
+   until the drawing arrives, and the whole of it without WebGL.
    Larger screens: faint, behind the scene; it fades out sooner. */
 .hero-backdrop{position:absolute;inset:0;pointer-events:none}
 .hero-backdrop-glow,.hero-aurora{position:absolute;inset:0;width:100%;height:100%;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%);
           mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 62%,transparent 100%)}
 .hero-backdrop.is-phone :is(.hero-backdrop-glow,.hero-aurora){
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 52%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.24) 88%,transparent 100%);
-          mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 52%,rgba(0,0,0,.62) 72%,rgba(0,0,0,.24) 88%,transparent 100%)}
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0,#000 70%,transparent 100%)}
 .hero-backdrop-glow{transition:opacity 1.2s var(--ease);background:
   radial-gradient(40% 24% at 24% 12%,rgba(255,0,0,.18),transparent 70%),
   radial-gradient(34% 30% at 94% 26%,rgba(255,0,0,.15),transparent 70%),
@@ -306,13 +307,12 @@
 .hero-backdrop:has(.hero-aurora.is-shown) .hero-backdrop-glow{opacity:0}
 .hero-aurora{display:block;opacity:0;transition:opacity 1.6s var(--ease)}
 .hero-aurora.is-shown{opacity:1}
-/* phones: the hero is the first screen, the copy in its lower part and the
-   light above it (capped, so a tall phone gets no more than a short one
-   needs); the copy keeps at least a little room above it if it runs long.
+/* phones: a band of room above the title where the curtains of light are
+   brightest (about 95px on a 390px phone), the title under it with the
+   curtains fading out behind it, and the hero as tall as its copy.
    Not a phone held sideways (541px and up), which has its own layout above. */
 @media (max-width:760px) and (min-height:541px){
-  .hero-public .hero-inner{display:flex;flex-direction:column;justify-content:flex-end;
-    min-height:min(calc(100svh - 64px),780px);padding-top:clamp(110px,26svh,220px);padding-bottom:clamp(40px,8svh,72px)}
+  .hero-public .hero-inner{padding-top:clamp(84px,24vw,108px);padding-bottom:clamp(48px,13vw,64px)}
 }
 @media (prefers-reduced-motion:reduce){.hero-aurora{transition:none}}
 
