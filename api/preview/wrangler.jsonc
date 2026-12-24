@@ -1,0 +1,15 @@
+{
+  "name": "demlx-frontend-preview",
+  "pages_build_output_dir": "../.wrangler/pages",
+  "compatibility_date": "2026-12-20",
+  "env": {
+    "preview": {
+      "services": [
+        {
+          "binding": "CONTACT",
+          "service": "demlx-staging"
+        }
+      ]
+    }
+  }
+}

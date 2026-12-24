@@ -1,6 +1,8 @@
 # DEMLX API v1 · frontend handoff
 
-On staging only, all routes except GET /health require a tester bearer token. See [staging access](operations.md#cloudflare-staging). Use a trusted server-side proxy for staging tests. Keep the tester token out of browser code. The email login flow requires a configured sender and verified destination.
+[Registration, learning, shared Mentor limits, certificates and administration](access.md) · [TypeScript types](contracts.ts)
+
+On workers.dev, only GET /health and GET /certificates/:uuid are public. All other staging Worker routes require a tester bearer token. See [staging access](operations.md#cloudflare-staging). Use a trusted server-side proxy for staging tests. Keep the tester token out of browser code. The email login flow requires a configured sender and verified destination.
 
 The browser and Worker share an origin. Use `/api/v1` as the base. All paths below are relative to it. In development, serve the compiled UI from Wrangler or proxy `/api` from the Vite origin while preserving Host and Origin. Each mutation needs the browser's matching Origin and JSON, including `{}` for empty requests. Normal request limit is 32 KiB. Send cookies with same-origin requests. Keep session identifiers out of JS. A 204 has no body.
 
@@ -26,7 +28,7 @@ Every API error has `{error:{code,requestId}}`. Reject unknown fields. Show a si
 
 ## Contact form and Turnstile
 
-Claude's `web/src/services/contact.ts` at frontend commit `12f3ac8cc871b5d2d70dc33613719183c8aa7fd6` already targets this route. The protected staging Worker serves this build and the API together. Do not embed the tester bearer token in JavaScript or forward it to the Turnstile frame.
+Claude's `web/src/services/contact.ts` at frontend commit `dbb7cb460eca3676ebd3a0b5dc46426bbb4f1293` already targets this route. The protected staging Worker serves this build and the API together. Do not embed the tester bearer token in JavaScript or forward it to the Turnstile frame.
 
 Use `POST /api/v1/contact` with exactly these JSON fields.
 
@@ -41,7 +43,7 @@ Use `VITE_TURNSTILE_SITE_KEY=0x4AAAAAAG9KjETrOv48YmgZ` and `VITE_CONTACT_FORM=on
 
 A 202 response `{"status":"accepted"}` means Cloudflare returned a message ID. Confirm inbox receipt separately. For 400, handle `invalid_input`, `turnstile_failed` and `turnstile_expired` (including reuse). Show a wait time from `Retry-After` on 429. Keep the draft and show the request ID for 503 `contact_unavailable`. A fresh token cannot resend a duplicate for 10 minutes. Do not render the submitted text as HTML.
 
-A static Pages build alone cannot serve this POST. For a public launch, serve the frontend and API from a common origin or configure same-origin server routing first. Check that an empty JSON POST receives a JSON 400 and a real, verified message reaches the intended mailbox. Keep public sending disabled until that check passes. Do not enable wildcard CORS or send the staging access token to browsers.
+The [public preview](https://frontend.demlx-frontend-preview.pages.dev/#contact) routes this POST over a private service binding. The other allowed path is GET of a single public certificate UUID. Private API paths are rejected. Keep the Pages adapter in the deployment. Empty objects receive 400, other origins receive 403 and a correct challenge without an available mailbox returns 503. Never show a success screen without 202. Public contact delivery still needs a verified domain and destination.
 
 ## Session and identity
 
@@ -51,10 +53,10 @@ Health, contact submissions, sign-in requests, verification and single-certifica
 |---|---|---|
 | GET /health | | 200 `{status:"ok"}` after a database probe |
 | POST /auth/request | `{email}` | 202 `{challengeId,expiresIn:600}` for sign-in or registration |
-| POST /auth/verify | `{challengeId,code}` for sign-in. Include `name` and `acceptTerms:true` to register | Session and secure cookie |
+| POST /auth/verify | `{challengeId,code}` for sign-in. Registration requires `name`, `acceptTerms:true`, a fresh `turnstileToken` for action `register` | Session and secure cookie |
 | GET /auth/session | | Session or 401 |
 | POST /auth/logout | `{}` or `{all:true}` to revoke all sessions | 204 |
-| GET /account/export | | Account data, progress, preferences, notices, recent submissions, activity days, reveals and certificates. Download photo separately |
+| GET /account/export | | Account data, progress, preferences, notices, recent attempts, persistent quiz history, challenge results, private project drafts, activity days, reveals and certificates. Download photo separately |
 | DELETE /account | `{confirm:"DELETE"}` within five minutes of verification | 204, otherwise reverify |
 
 Use an eight-digit string for the email code, preserving leading zeros. Five wrong guesses invalidate it. The response shape is `{email,name,role,verified:true,at}`, with milliseconds since epoch for `at`. Session lifetime is seven days. On `registration_required_or_disabled`, the code is consumed. Offer registration with a fresh code or support. Existing accounts keep their original names. This contract uses email verification in place of the demo password fields. Do not send passwords. Clear all cached private state and Mentor history when switching users.
@@ -87,8 +89,8 @@ For quizzes use `/quizzes/:quizId`. For finals use `/assessments/:track` with `d
 
 1. POST to the base path plus `/start` with `{}`. Expect 201 with quiz metadata, `attemptId`, ISO `expires`, and ordered `questions`. Keep this order for rendering and submission. Display the deadline.
 2. POST to the same base plus `/submit` with `{attemptId,answers:[0,2,1,...]}`. Use one zero-based choice index per question. The response includes `score,total,pct,passed,xpDelta,best,review`. Each review entry has `correct` and optional `explanation,distractors`. Release feedback after submission. On a closed or changed attempt, refetch progress before starting another.
-3. The pass mark is 60%. First submission grants 30 XP regardless of score. Retakes can improve the best score without repeat XP. The participation certificate recognizes all curriculum lessons and quiz submissions on a track. It does not certify mastery. Once earned, it remains issued even if a lesson is reopened.
-4. GET `/certificates` for `[{id,name,track,issued}]`. Use the recorded name and date on the canvas. GET `/certificates/:id` can verify a shared random UUID without login and adds `type:"participation"`. Disclose this when sharing a link. Account deletion removes verification.
+3. The pass mark is 60%. First submission grants 30 XP regardless of score. Retakes can improve the best score without repeat XP. Quiz submission history survives attempt expiry.
+4. See [participation rules and responses](access.md#participation). Both introductory courses need only their required quiz submissions. A course award does not attest to a track. Only the owner can download the PDF. Account deletion removes verification.
 
 ## Settings and community
 
@@ -99,6 +101,8 @@ For quizzes use `/quizzes/:quizId`. For finals use `/assessments/:track` with `d
 
 ## Mentor
 
-POST `/mentor` with `{text,intent?,lessonId?,history?}`. Use the six existing IDs explain, simplify, debug, hint, practice and progress. Send up to 3,000 characters and at most six previous `{role:"you"|"assistant",text}` entries of up to 1,500 characters each. The response is one `{role:"assistant",text,at}` message, with milliseconds for `at`. Replace the pending bubble in services/mentor.ts. Render plain text, keep retry available on 502/503, and ignore late responses after clearing the thread.
+Check [GET /mentor/limits](access.md#mentor) for the rolling limits and retry state. All students use the same budget rules.
+
+POST `/mentor` with `{text,intent?,lessonId?,history?}`. Use the six existing IDs explain, simplify, debug, hint, practice and progress. Send up to 3,000 characters and at most six previous `{role:"you"|"assistant",text}` entries of up to 1,500 characters each. The response is one `{role:"assistant",text,at,limits}` message, with milliseconds for `at`. Replace the pending bubble in services/mentor.ts. Render plain text, keep retry available on 502/503, and ignore late responses after clearing the thread.
 
 Before sending, tell learners that Groq processes their questions and selected context. Exclude secrets and personal data. The Worker adds limited lesson prose when requested and the XP count only for progress requests. There is no server chat archive. A provider timeout or invalid response returns a generic failure.

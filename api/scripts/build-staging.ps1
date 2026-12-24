@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
-$commit = '12f3ac8cc871b5d2d70dc33613719183c8aa7fd6'
+$commit = 'dbb7cb460eca3676ebd3a0b5dc46426bbb4f1293'
 $siteKey = '0x4AAAAAAG9KjETrOv48YmgZ' # public site key, staging only
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..')
 try {
@@ -18,6 +18,15 @@ try {
     Expand-Archive -LiteralPath $archive -DestinationPath $work -Force
     $web = Join-Path $work 'web'
     if (Get-ChildItem -LiteralPath $web -Force -Filter '.env*') { throw 'Unexpected frontend environment' }
+    # Filter the defunct email link only from this disposable archive.
+    $contact = Join-Path $web 'src\features\home\ContactSection.tsx'
+    $source = [IO.File]::ReadAllText($contact)
+    if ($source.Contains('contact@demlx.dev')) {
+        $source = $source -replace '(?m)^const EMAIL = .*contact@demlx\.dev.*$', ''
+        $source = $source -replace '(?s)<div>\s*<dt>\{c.emailLabel\}</dt>\s*<dd><a href=\{[^<]+</a></dd>\s*</div>', ''
+        if ($source -cmatch '\bEMAIL\b') {throw 'Review contact markup before upload'}
+        [IO.File]::WriteAllText($contact,$source,[Text.UTF8Encoding]::new($false))
+    }
     Push-Location -LiteralPath $web
     try {
         $existing = @(Get-ChildItem Env: | Where-Object { $_.Name -like 'VITE_*' })

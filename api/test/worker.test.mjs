@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { readFileSync, readdirSync } from "node:fs";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHmac } from "node:crypto";
+const authKey = randomUUID();
+let limitedProvider = false,
+    delayProvider;
+import { mkdirSync, writeFileSync } from "node:fs";
 const origin = "https://demlx.test";
 let mf,
     db,
@@ -58,6 +62,7 @@ before(async () => {
  }`,
             resolveDir: process.cwd(),
         },
+        loader: { ".woff": "binary" },
         format: "esm",
         platform: "browser",
         target: "es2023",
@@ -74,7 +79,7 @@ before(async () => {
             d1Databases: ["DB"],
             bindings: {
                 STAGE: "local",
-                AUTH_SECRET: randomUUID(),
+                AUTH_SECRET: authKey,
                 GROQ_API_KEY: "test-key",
                 MAIL_FROM: "test@example.org",
                 TURNSTILE_SECRET_KEY: siteKeySecret,
@@ -107,17 +112,35 @@ before(async () => {
                     body: await r.json(),
                     auth: r.headers.get("authorization"),
                 };
+                if (delayProvider) await delayProvider();
+                if (limitedProvider)
+                    return new Response("throttled", {
+                        status: 429,
+                        headers: { "Retry-After": "30" },
+                    });
                 return fail
                     ? new Response("private-error", { status: 500 })
-                    : Response.json({
-                          choices: [
-                              {
-                                  message: {
-                                      content: "Try a smaller example.",
-                                  },
+                    : Response.json(
+                          {
+                              usage: {
+                                  prompt_tokens: 125,
+                                  completion_tokens: 76,
                               },
-                          ],
-                      });
+                              choices: [
+                                  {
+                                      message: {
+                                          content: "Try a smaller example.",
+                                      },
+                                  },
+                              ],
+                          },
+                          {
+                              headers: {
+                                  "x-ratelimit-limit-requests": "100",
+                                  "x-ratelimit-limit-tokens": "8000",
+                              },
+                          },
+                      );
             },
         }),
     );
@@ -183,7 +206,13 @@ async function challenge(email) {
 }
 async function signIn(email, name) {
     const code = await challenge(email);
-    const body = { ...code, ...(name ? { name, acceptTerms: true } : {}) };
+    verification = () => Response.json({ ...okVerdict(), action: "register" });
+    const body = {
+        ...code,
+        ...(name
+            ? { name, acceptTerms: true, turnstileToken: randomUUID() }
+            : {}),
+    };
     const { headers, data } = await req("/auth/verify", { body });
     const set = headers.get("set-cookie");
     for (const flag of [
@@ -195,7 +224,7 @@ async function signIn(email, name) {
     ])
         assert.ok(set.includes(flag), set);
     assert.equal(data.role, "student");
-    await post("/auth/verify", null, body, 401);
+    await post("/auth/verify", null, code, 401);
     return set.split(";")[0];
 }
 
@@ -382,7 +411,8 @@ test("opt-in leaderboard, notices and private Mentor boundaries", async () => {
     assert.ok(!JSON.stringify(provider.body).includes("alice@example.org"));
     fail = true;
     assert.equal(
-        (await post("/mentor", alice, { text: "help" }, 502)).error.code,
+        (await post("/mentor", alice, { text: "help with Python" }, 502)).error
+            .code,
         "mentor_unavailable",
     );
 });
@@ -495,10 +525,13 @@ test("track eligibility, one participation certificate, deletion and revocation"
         answers: a.questions.map(() => 0),
     });
     const certs = await read("/certificates", alice);
-    assert.equal(certs.length, 1);
+    assert.ok(certs.some((x) => x.track === "machine-learning" && !x.course));
     const path = "/certificates/" + certs[0].id;
     assert.equal((await read(path)).track, track);
-    assert.equal((await read("/account/export", alice)).certificates.length, 1);
+    assert.equal(
+        (await read("/account/export", alice)).certificates.length,
+        certs.length,
+    );
     await req("/account", {
         cookie: alice,
         method: "DELETE",
@@ -717,4 +750,516 @@ test("contact fails closed on missing inbox or email errors and throttles abuse"
     assert.ok(Number(headers.get("retry-after")) > 0);
     assert.equal(siteRequest, last);
     assert.equal(attemptedMail.length, sent);
+});
+
+// Isolated OTP proofs exercise the normal verification handler. No network mail.
+const stmt = (q, ...args) => db.prepare(q).bind(...args);
+const set = (q, ...args) => stmt(q, ...args).run();
+let rootAccount, student, peer, learner;
+async function otpProof(email) {
+    const challengeId = randomUUID(),
+        code = "00193450";
+    const proof = createHmac("sha256", authKey)
+        .update(challengeId + ":" + code)
+        .digest("hex");
+    await set(
+        "INSERT INTO challenges(id,email,proof,expires) VALUES (?,?,?,unixepoch()+600)",
+        challengeId,
+        email,
+        proof,
+    );
+    return { challengeId, code };
+}
+async function register(
+    email,
+    extra = {},
+    status = 200,
+    address = "192.0.2.99",
+) {
+    verification = () => Response.json({ ...okVerdict(), action: "register" });
+    const body = {
+        ...(await otpProof(email)),
+        name: "Test Learner",
+        acceptTerms: true,
+        turnstileToken: randomUUID(),
+        ...extra,
+    };
+    const r = await req("/auth/verify", {
+        body,
+        status,
+        headers: { "CF-Connecting-IP": address },
+    });
+    if (status !== 200) return r.data.error.code;
+    const id = await stmt("SELECT id FROM users WHERE email=?", email).first(
+        "id",
+    );
+    return { id, cookie: r.headers.get("set-cookie").split(";")[0], body };
+}
+const attempt = (path, cookie, body) =>
+    mf.dispatchFetch(origin + "/api/v1" + path, {
+        method: "POST",
+        headers: {
+            origin,
+            "content-type": "application/json",
+            cookie,
+            "cf-connecting-ip": "192.0.2.41",
+        },
+        body: JSON.stringify(body),
+    });
+test("verified entry has one student role and retired features are unreachable", async () => {
+    rootAccount = await register("operator@example.org");
+    await set("UPDATE users SET role='admin' WHERE id=?", rootAccount.id);
+    student = await register("one@example.org");
+    peer = await register("two@example.org", { name: "آمنة" });
+    learner = await register("other@example.org");
+    for (const key of ["planIntent", "referralCode", "role"])
+        assert.equal(
+            await register("invalid@example.org", { [key]: "PRO" }, 400),
+            "invalid_input",
+        );
+    assert.equal(
+        await register("test@mailinator.com", {}, 400),
+        "unsupported_email",
+    );
+    assert.equal(
+        await register("bad@example.org", { turnstileToken: undefined }, 400),
+        "turnstile_required",
+    );
+    assert.equal(
+        await register(
+            "test@example.org",
+            { turnstileToken: student.body.turnstileToken },
+            400,
+        ),
+        "turnstile_expired",
+    );
+    await post("/auth/verify", null, student.body, 400);
+    const login = await req("/auth/verify", {
+        body: await otpProof("one@example.org"),
+    });
+    assert.equal(login.data.role, "student");
+    assert.equal(login.data.name, "Test Learner");
+    for (const url of [
+        "/pricing",
+        "/me/entitlements",
+        "/me/subscription",
+        "/me/referrals",
+        "/admin/referrals",
+    ])
+        await read(url, rootAccount.cookie, 404);
+    await post(
+        "/admin/users/" + student.id + "/subscription",
+        rootAccount.cookie,
+        {},
+        404,
+    );
+    await post("/admin/referrals/id/review", rootAccount.cookie, {}, 404);
+    await req("/admin/plans/PRO", {
+        cookie: rootAccount.cookie,
+        method: "PATCH",
+        body: { available: true },
+        status: 404,
+    });
+    for (const url of [
+        "/admin/overview",
+        "/admin/audit",
+        "/admin/settings",
+        "/admin/certificates",
+    ])
+        await read(url, student.cookie, 403);
+    await req("/admin/settings", {
+        cookie: student.cookie,
+        method: "PATCH",
+        body: { user_day: 15 },
+        status: 403,
+    });
+    await req("/admin/settings", {
+        cookie: rootAccount.cookie,
+        method: "PATCH",
+        body: { reward_days: 8 },
+        status: 400,
+    });
+    const access = await read("/courses/access", student.cookie);
+    assert.equal(Object.keys(access).length, 9);
+    assert.ok(Object.values(access).every((x) => x === true));
+    assert.deepEqual(access, await read("/courses/access", peer.cookie));
+    await read("/courses/access", null, 401);
+    const projects = await read("/projects", student.cookie);
+    assert.ok(projects.length > 0);
+    await req("/projects/" + projects[0].id, {
+        cookie: student.cookie,
+        method: "PUT",
+        body: { submission: "Private notes" },
+        status: 204,
+    });
+    assert.equal((await read("/projects", peer.cookie))[0].work, null);
+    assert.equal(
+        (await read("/projects", student.cookie))[0].work.submission,
+        "Private notes",
+    );
+    assert.equal((await read("/analytics", student.cookie)).courses.length, 9);
+});
+test("all nine courses, quizzes and both assessments follow only educational progress", async () => {
+    const { cookie } = await register("full@example.org");
+    const assessments = await read("/assessments", cookie);
+    assert.equal(assessments.length, 2);
+    for (const { track } of assessments) {
+        assert.equal(
+            (await post("/assessments/" + track + "/start", cookie, {}, 403))
+                .error.code,
+            "locked",
+        );
+    }
+    for (const id of Object.keys(json("courses"))) {
+        await post("/progress", cookie, { action: "enroll", courseId: id });
+        await passCourseQuizzes({ cookie }, id);
+        const eligible = (await read("/certificates/eligibility", cookie)).find(
+            (x) => x.course === id,
+        );
+        assert.equal(
+            eligible.eligible,
+            ["python-foundations", "statistics-for-ml"].includes(id),
+        );
+        for (const item of json("curricula")[id].flatMap((x) => x.lessons)) {
+            if (item.type === "quiz") continue;
+            await post("/progress", cookie, {
+                action: "complete",
+                lessonId: item.id,
+            });
+        }
+    }
+    for (const { unlocked, track } of await read("/assessments", cookie)) {
+        assert.equal(unlocked, true);
+        const path = "/assessments/" + track;
+        const a = await post(path + "/start", cookie, {}, 201);
+        assert.equal(a.questions.length, 12);
+        await post(path + "/submit", cookie, {
+            attemptId: a.attemptId,
+            answers: a.questions.map(() => 0),
+        });
+    }
+    assert.equal(
+        (await read("/progress/history", cookie)).length,
+        Object.keys(quiz).length + 2,
+    );
+    const cards = await read("/certificates", cookie);
+    assert.equal(cards.length, 11);
+    assert.ok(
+        cards.every(
+            (x) => x.template === "PARTICIPATION" && x.templateVersion === 1,
+        ),
+    );
+    const admin = await read("/admin/overview", rootAccount.cookie);
+    assert.equal(admin.completions.length, 9);
+    assert.equal(admin.quizzes.length, 31);
+    assert.ok(admin.activity.length);
+    assert.ok(
+        (await read("/admin/certificates", rootAccount.cookie)).length >= 11,
+    );
+    assert.ok(!JSON.stringify(admin).includes("email"));
+});
+async function passCourseQuizzes(u, id) {
+    for (const q of Object.values(quiz).filter((q) => q.course_id === id)) {
+        const url = "/quizzes/" + q.id;
+        const t = await post(url + "/start", u.cookie, {}, 201);
+        await post(url + "/submit", u.cookie, {
+            attemptId: t.attemptId,
+            answers: t.questions.map(() => 0),
+        });
+    }
+}
+test("Course participation after required quizzes, one design, download + verification privacy", async () => {
+    const key = "course:python-foundations";
+    await post("/certificates", student.cookie, { scope: key }, 403);
+    for (const id of ["python-foundations", "statistics-for-ml"])
+        await passCourseQuizzes(student, id);
+    const cards = await read("/certificates", student.cookie);
+    assert.equal(cards.length, 2);
+    assert.ok(
+        cards.every(
+            (x) =>
+                x.course &&
+                x.template === "PARTICIPATION" &&
+                x.title === "Certificate of Participation",
+        ),
+    );
+    const repeat = await post("/certificates", student.cookie, { scope: key });
+    assert.equal(
+        cards.find((x) => x.course === "python-foundations").id,
+        repeat.id,
+    );
+    const check = await read("/certificates/" + repeat.id);
+    assert.deepEqual(Object.keys(check).sort(), [
+        "accredited",
+        "course",
+        "id",
+        "issued",
+        "name",
+        "subject",
+        "title",
+        "track",
+        "type",
+    ]);
+    assert.equal(check.accredited, false);
+    assert.equal(
+        (await read("/certificates/eligibility", student.cookie)).filter(
+            (x) => x.eligible,
+        ).length,
+        2,
+    );
+    const pdf = "/certificates/" + repeat.id + "/pdf";
+    await read(pdf, learner.cookie, 404);
+    const file = await mf.dispatchFetch(origin + "/api/v1" + pdf, {
+        headers: { cookie: student.cookie },
+    });
+    assert.equal(file.status, 200);
+    assert.equal(file.headers.get("content-type"), "application/pdf");
+    assert.equal(
+        Buffer.from(await file.arrayBuffer())
+            .subarray(0, 5)
+            .toString(),
+        "%PDF-",
+    );
+    for (const u of [peer, learner]) {
+        await passCourseQuizzes(u, "statistics-for-ml");
+        assert.equal(
+            (await read("/certificates", u.cookie))[0].template,
+            "PARTICIPATION",
+        );
+    }
+});
+test("students receive the same challenge and earn XP once", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    const { id } = await post(
+        "/admin/challenges",
+        rootAccount.cookie,
+        {
+            title: "Common challenge",
+            prompt: "How many records?",
+            dataset: "https://example.org/data.csv",
+            answer: "42",
+            opens: now - 12,
+            closes: now + 3600,
+        },
+        201,
+    );
+    const url = "/challenges/" + id;
+    for (const u of [student, learner, peer]) {
+        const [item] = await read("/challenges", u.cookie);
+        assert.equal(item.id, id);
+        assert.ok(!("answer" in item));
+        assert.equal(
+            (await post(url + "/submit", u.cookie, { answer: "42" })).xpDelta,
+            150,
+        );
+        assert.equal(
+            (await post(url + "/submit", u.cookie, { answer: "42" })).xpDelta,
+            0,
+        );
+        await req("/preferences", {
+            cookie: u.cookie,
+            method: "PATCH",
+            body: { showOnBoard: true },
+        });
+    }
+    const board = await read(url + "/leaderboard", student.cookie);
+    assert.equal(board.length, 3);
+    assert.ok(board.every((x) => x.xp === 150));
+});
+
+const changePolicy = (body) =>
+    req("/admin/settings", {
+        cookie: rootAccount.cookie,
+        method: "PATCH",
+        body,
+    });
+const advance = (seconds) => set("UPDATE mentor_usage SET ts=ts-?", seconds);
+test("same rolling Mentor allowance across students, devices, and more than three successes", async () => {
+    fail = false;
+    await advance(120);
+    const ask = { text: "Explain a SQL join", lessonId: "sql-l1" };
+    const status = () => read("/mentor/limits", student.cookie);
+    const initial = await status();
+    assert.deepEqual(initial, await read("/mentor/limits", peer.cookie));
+    assert.equal(initial.limit, 10);
+    assert.equal(initial.resetsAt, null);
+    assert.equal(initial.window, "rolling_day");
+    await post("/mentor", student.cookie, { text: "Book a cruise" }, 400);
+    for (let n = 0; n < 4; n++) {
+        await post("/mentor", student.cookie, ask);
+        if (n === 1) {
+            const denied = await req("/mentor", {
+                cookie: student.cookie,
+                body: ask,
+                status: 429,
+            });
+            assert.equal(denied.data.error.code, "rate_limited");
+            assert.ok(Number(denied.headers.get("retry-after")) <= 60);
+            await advance(61);
+        }
+    }
+    assert.equal((await status()).remaining, 6);
+    assert.equal((await read("/mentor/limits", peer.cookie)).remaining, 10);
+    await advance(61);
+    await changePolicy({ user_day: 5 });
+    const race = await Promise.all(
+        [1, 2, 3].map(() => attempt("/mentor", student.cookie, ask)),
+    );
+    assert.deepEqual(race.map((r) => r.status).sort(), [200, 429, 429]);
+    for (const r of race) await r.text();
+    const other = await req("/auth/verify", {
+        body: await otpProof("one@example.org"),
+    });
+    const same = await read(
+        "/mentor/limits",
+        other.headers.get("set-cookie").split(";")[0],
+    );
+    assert.equal(same.reason, "fair_day");
+    assert.ok(Date.parse(same.resetsAt) > Date.now());
+    assert.ok(same.retryAfter > 0 && same.retryAfter <= 86400);
+    await advance(86401);
+    assert.equal((await status()).remaining, 5);
+    await changePolicy({ user_day: 10 });
+});
+test("provider errors and throttling block retries and shared budgets enforce reservations", async () => {
+    const path = "/mentor",
+        payload = { text: "Explain SQL" };
+    fail = true;
+    await post(path, student.cookie, payload, 502);
+    fail = false;
+    limitedProvider = true;
+    const limited = await req(path, {
+        cookie: student.cookie,
+        body: payload,
+        status: 429,
+    });
+    assert.equal(limited.headers.get("retry-after"), "30");
+    limitedProvider = false;
+    assert.equal(
+        (await read("/mentor/limits", peer.cookie)).reason,
+        "provider",
+    );
+    await post(path, peer.cookie, payload, 429);
+    await db.prepare("UPDATE provider_limits SET blocked=0").run();
+    await advance(120);
+    await post(path, peer.cookie, payload);
+    await changePolicy({ rpd: 3 });
+    assert.equal(
+        (await read("/mentor/limits", learner.cookie)).reason,
+        "shared_day",
+    );
+    await post(path, learner.cookie, payload, 429);
+    await changePolicy({ rpd: 100, output_tpm: 1000 });
+    await post(path, learner.cookie, payload);
+    assert.equal(
+        (await read("/mentor/limits", peer.cookie)).reason,
+        "shared_minute",
+    );
+    await changePolicy({ output_tpm: 2400 });
+    await db
+        .prepare(
+            "UPDATE provider_limits SET tokens_left=0,tokens_reset=unixepoch()+25",
+        )
+        .run();
+    assert.equal(
+        (await read("/mentor/limits", learner.cookie)).reason,
+        "provider_minute",
+    );
+    await db.prepare("UPDATE provider_limits SET tokens_reset=0").run();
+    const dashboard = await read("/admin/overview", rootAccount.cookie);
+    assert.ok(dashboard.usage.some((x) => x.measured > 0));
+    assert.equal(dashboard.capacity[0].reported_rpd, 100);
+    assert.ok(
+        (await read("/admin/audit", rootAccount.cookie)).some(
+            (x) => x.action === "SETTINGS",
+        ),
+    );
+});
+test("global in-flight reservations and per-account rate limits apply across students", async () => {
+    await db.prepare("UPDATE mentor_usage SET ts=ts-120").run();
+    const settings = (body) =>
+        req("/admin/settings", {
+            cookie: rootAccount.cookie,
+            method: "PATCH",
+            body,
+        });
+    await settings({ concurrent: 1, user_minute: 1 });
+    const started = Promise.withResolvers(),
+        release = Promise.withResolvers();
+    delayProvider = async () => {
+        started.resolve();
+        await release.promise;
+    };
+    const sending = post("/mentor", peer.cookie, {
+        text: "Python loop examples",
+    });
+    try {
+        await Promise.race([
+            started.promise,
+            sending.then(() => {
+                throw Error("Provider never reached");
+            }),
+        ]);
+        assert.equal(
+            (await read("/mentor/limits", peer.cookie)).reason,
+            "in_flight",
+        );
+        await post("/mentor", peer.cookie, { text: "Python syntax" }, 429);
+        assert.equal(
+            (await read("/mentor/limits", learner.cookie)).reason,
+            "busy",
+        );
+        const denied = await post(
+            "/mentor",
+            learner.cookie,
+            { text: "Explain SQL" },
+            429,
+        );
+        assert.equal(denied.error.code, "rate_limited");
+    } finally {
+        release.resolve();
+        delayProvider = null;
+    }
+    await sending;
+    assert.equal(
+        (await read("/mentor/limits", peer.cookie)).reason,
+        "fair_minute",
+    );
+    await settings({ concurrent: 2, user_minute: 2 });
+});
+test("locked settings, expired sessions, common design and multilingual PDF generation", async () => {
+    await req("/admin/settings", {
+        cookie: rootAccount.cookie,
+        method: "PATCH",
+        body: { rpm: 10000 },
+        status: 400,
+    });
+    const samples = [
+        [student, "latin"],
+        [peer, "arabic"],
+    ];
+    for (const [u, file] of samples) {
+        const [card] = await read("/certificates", u.cookie);
+        assert.equal(card.template, "PARTICIPATION");
+        const result = await mf.dispatchFetch(
+            origin + "/api/v1/certificates/" + card.id + "/pdf",
+            { headers: { cookie: u.cookie } },
+        );
+        assert.equal(result.status, 200);
+        const bytes = new Uint8Array(await result.arrayBuffer());
+        if (process.env.DEMLX_PDF_TEST === "1") {
+            mkdirSync(".wrangler/qa", { recursive: true });
+            writeFileSync(".wrangler/qa/" + file + ".pdf", bytes);
+            writeFileSync(
+                ".wrangler/qa/" + file + ".txt",
+                card.verificationUrl,
+            );
+        }
+    }
+    const absent = await mf.dispatchFetch(
+        origin + "/api/v1/certificates/eligibility",
+    );
+    assert.equal(absent.status, 401);
+    await set("UPDATE sessions SET expires=0 WHERE uid=?", student.id);
+    await read("/courses/access", student.cookie, 401);
 });

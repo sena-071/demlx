@@ -54,3 +54,19 @@ test("all author solutions satisfy their declared checks", () => {
         }
     assert.ok(keys.size);
 });
+
+test("static catalog retains every lesson block and quiz prompt", () => {
+    for (const [name, key] of [
+        ["lessons", "blocks"],
+        ["quizzes", "questions"],
+    ]) {
+        const source = JSON.parse(
+            readFileSync("../web/public/data/" + name + ".json", "utf8"),
+        );
+        const preview = JSON.parse(
+            readFileSync("site/data/" + name + ".json", "utf8"),
+        );
+        for (const [id, row] of Object.entries(source))
+            assert.equal(preview[id][key].length, row[key].length);
+    }
+});

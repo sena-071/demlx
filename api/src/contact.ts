@@ -11,7 +11,7 @@ import {
     requireThat,
     sql,
 } from "./core";
-import { verifyContact } from "./turnstile";
+import { verifyTurnstile } from "./turnstile";
 
 const contact = z.strictObject({
     name: nameField,
@@ -47,7 +47,7 @@ async function claim(c: Ctx, value: string, ttl: number) {
 open.post("/contact", async (c) => {
     const { name, email, message, turnstileToken } = await input(c, contact);
     await quota(c, "contact-attempt:" + ip(c), 12, 60);
-    await verifyContact(c, turnstileToken);
+    await verifyTurnstile(c, turnstileToken, "contact");
     requireThat(
         await claim(c, "turnstile:" + turnstileToken, 360),
         400,

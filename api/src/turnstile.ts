@@ -9,9 +9,17 @@ const verdict = z.object({
     "error-codes": z.array(z.string()).default([]),
 });
 
-export async function verifyContact(c: Ctx, token: string) {
+export async function verifyTurnstile(
+    c: Ctx,
+    token: string,
+    action: "contact" | "register",
+) {
+    const unavailable =
+        action === "contact"
+            ? "contact_unavailable"
+            : "verification_unavailable";
     const secret = c.env.TURNSTILE_SECRET_KEY;
-    requireThat(secret, 503, "contact_unavailable");
+    requireThat(secret, 503, unavailable);
     let result: z.output<typeof verdict>;
     try {
         const response = await fetch(
@@ -35,7 +43,7 @@ export async function verifyContact(c: Ctx, token: string) {
         result = verdict.parse(JSON.parse(await bounded(response.body, 8192)));
     } catch {
         // Never include upstream responses, tokens or secrets in errors or logs.
-        throw new Problem(503, "contact_unavailable");
+        throw new Problem(503, unavailable);
     }
 
     const errors = result["error-codes"];
@@ -50,11 +58,11 @@ export async function verifyContact(c: Ctx, token: string) {
             )
         )
             throw new Problem(400, "turnstile_failed");
-        throw new Problem(503, "contact_unavailable");
+        throw new Problem(503, unavailable);
     }
     requireThat(
         result.hostname === new URL(c.req.url).hostname &&
-            result.action === "contact" &&
+            result.action === action &&
             result.challenge_ts,
         400,
         "turnstile_failed",

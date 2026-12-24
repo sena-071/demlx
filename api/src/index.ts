@@ -1,23 +1,16 @@
 import { Hono } from "hono";
-import {
-    api,
-    type App,
-    open,
-    newId,
-    Problem,
-    requireThat,
-    ip,
-    sql,
-    iso,
-} from "./core";
+import { api, type App, open, newId, Problem, requireThat, ip } from "./core";
 import "./auth";
 import "./contact";
 import "./account";
 import { cleanup } from "./avatars";
 import "./library";
+import "./certificates";
 import "./learning";
 import "./quizzes";
 import "./mentor";
+import "./admin";
+import "./community";
 
 const app = new Hono<App>();
 app.use("*", async (c, next) => {
@@ -35,11 +28,22 @@ app.use("*", async (c, next) => {
         "rate_limited",
     );
     const url = new URL(c.req.url);
-    // Staging is reachable on workers.dev. Only the database health probe
-    // is public. This gate is independent of learner sessions and roles.
+    // Service binding preserves the original Pages URL. Direct requests to
+    // workers.dev still need the tester bearer, even with a forged Origin.
+    const previewContact =
+        url.pathname === "/api/v1/contact" &&
+        c.req.method === "POST" &&
+        /^https:\/\/(?:frontend|[0-9a-f]{8})\.demlx-frontend-preview\.pages\.dev$/.test(
+            url.origin,
+        );
     if (
         c.env.STAGE === "staging" &&
-        !(url.pathname === "/api/v1/health" && c.req.method === "GET")
+        !previewContact &&
+        !(
+            c.req.method === "GET" &&
+            (url.pathname === "/api/v1/health" ||
+                /^\/api\/v1\/certificates\/[a-f0-9-]{36}$/.test(url.pathname))
+        )
     ) {
         const token = c.env.STAGING_TOKEN;
         const provided = c.req.header("Authorization") ?? "";
@@ -119,15 +123,6 @@ app.get("/api/v1/health", async (c) => {
     await c.env.DB.prepare("SELECT id FROM users LIMIT 1").first();
     return c.json({ status: "ok" });
 });
-app.get("/api/v1/certificates/:id", async (c) => {
-    const cert = await sql(
-        c.env.DB,
-        "SELECT id,name,track,issued FROM certificates WHERE id=?",
-        c.req.param("id"),
-    ).first<{ id: string; name: string; track: string; issued: number }>();
-    requireThat(cert, 404, "not_found");
-    return c.json({ ...cert, issued: iso(cert.issued), type: "participation" });
-});
 app.route("/", open);
 app.route("/", api);
 export default {
@@ -147,6 +142,11 @@ export default {
                 ),
             ),
         );
+        await db
+            .prepare(
+                "UPDATE mentor_usage SET state='FAILED',finished=unixepoch() WHERE state='RESERVED' AND ts<=unixepoch()-60",
+            )
+            .run();
         await cleanup(env);
     },
 } satisfies ExportedHandler<Env>;

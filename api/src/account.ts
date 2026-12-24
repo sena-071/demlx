@@ -1,3 +1,4 @@
+import { audit } from "./access";
 import { avatarUrl } from "./avatars";
 import { z } from "zod";
 import {
@@ -153,14 +154,6 @@ api.get("/leaderboard", async (c) => {
         })),
     );
 });
-api.get("/certificates", async (c) => {
-    const list = await sql(
-        c.env.DB,
-        "SELECT id,name,track,issued FROM certificates WHERE uid=? ORDER BY issued DESC",
-        c.get("user").id,
-    ).all<{ id: string; name: string; track: string; issued: number }>();
-    return c.json(list.results.map((r) => ({ ...r, issued: iso(r.issued) })));
-});
 api.get("/notifications", async (c) => {
     const u = c.get("user"),
         p = prefs(u);
@@ -212,6 +205,9 @@ api.get("/account/export", async (c) => {
         "certificates",
         "activity",
         "reveals",
+        "quiz_history",
+        "project_work",
+        "challenge_results",
         "attempts",
     ];
     const records = await db.batch(
@@ -254,6 +250,7 @@ api.post("/admin/users/:id/status", async (c) => {
             id,
             id,
         ),
+        audit(c, "USER_STATUS", id, { disabled }),
     ]);
     requireThat(r!.meta.changes, 404, "not_found");
     return c.body(null, 204);

@@ -1,3 +1,5 @@
+import { disposable } from "./access";
+import { verifyTurnstile } from "./turnstile";
 import { purgePrevious } from "./avatars";
 import { setCookie } from "hono/cookie";
 import { z } from "zod";
@@ -66,16 +68,40 @@ open.post("/auth/request", async (c) => {
     return c.json({ challengeId: id, expiresIn: 600 }, 202);
 });
 open.post("/auth/verify", async (c) => {
-    const { challengeId, code, name, acceptTerms } = await input(
-        c,
-        z.strictObject({
-            challengeId: z.uuid(),
-            code: z.string().regex(/^\d{8}$/),
-            name: nameField.optional(),
-            acceptTerms: z.literal(true).optional(),
-        }),
-    );
+    const { challengeId, code, name, acceptTerms, turnstileToken } =
+        await input(
+            c,
+            z.strictObject({
+                challengeId: z.uuid(),
+                code: z.string().regex(/^\d{8}$/),
+                name: nameField.optional(),
+                acceptTerms: z.literal(true).optional(),
+                turnstileToken: z
+                    .string()
+                    .min(1)
+                    .max(2048)
+                    .regex(/^[!-~]+$/)
+                    .optional(),
+            }),
+        );
     await quota(c, "verify:" + ip(c), 30, 600);
+    const registering = !!(name && acceptTerms);
+    if (registering) {
+        requireThat(turnstileToken, 400, "turnstile_required");
+        await quota(c, "signup:" + ip(c), 20, 3600);
+        await verifyTurnstile(c, turnstileToken, "register");
+        const mark = await sql(
+            c.env.DB,
+            "INSERT OR IGNORE INTO quotas(bucket,n,expires) VALUES(?,1,unixepoch()+360)",
+            await mac(c.env, "turnstile:" + turnstileToken),
+        ).run();
+        requireThat(mark.meta.changes, 400, "turnstile_expired");
+    } else
+        requireThat(
+            !turnstileToken && !name && !acceptTerms,
+            400,
+            "invalid_input",
+        );
     const db = c.env.DB,
         proof = await mac(c.env, challengeId + ":" + code);
     // Both failed guesses and successful consumption are serialized by D1.
@@ -100,6 +126,7 @@ open.post("/auth/verify", async (c) => {
         digest = await hash(raw);
     const ops: D1PreparedStatement[] = [];
     if (name && acceptTerms) {
+        requireThat(!disposable(email), 400, "unsupported_email");
         ops.push(
             sql(
                 db,

@@ -124,7 +124,10 @@ export async function quota(c: Ctx, key: string, max: number, period: number) {
         max,
     ).run();
     if (!r.meta.changes) {
-        c.header("Retry-After", String(Math.max(1, (slot + 1) * period - seconds())));
+        c.header(
+            "Retry-After",
+            String(Math.max(1, (slot + 1) * period - seconds())),
+        );
         throw new Problem(429, "rate_limited");
     }
 }

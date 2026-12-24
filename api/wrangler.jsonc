@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "main": "src/index.ts",
+  "rules": [{ "type": "Data", "globs": ["**/*.woff"], "fallthrough": true }],
   "compatibility_date": "2026-12-20",
   "compatibility_flags": [
     "nodejs_compat"
