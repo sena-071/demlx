@@ -373,4 +373,12 @@
 .home .sponsor-one{max-width:760px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .home .sponsor-one::before{display:none}
 .home .sponsor-one:hover{border-color:transparent;box-shadow:none}
+/* its icon: the shared glyph (home.css), centred over the label; pointed
+   at, it rises and turns white (the page ink) like the other icons */
+.home .sponsor-glyph{--g:58px;margin:0 auto 16px}
+.home .sponsor-one:hover .sponsor-glyph .ic{color:var(--ink);transform:translateY(-3px)}
+.home .sponsor-one:hover .sponsor-glyph::before{transform:scale(1.25)}
+.home .sponsor-one:hover .sponsor-glyph::after{transform:translate(-3px,3px)}
+@media (max-width:600px){.home .sponsor-glyph{--g:50px;margin-bottom:14px}}
+@media (prefers-reduced-motion:reduce){.home .sponsor-one:hover .sponsor-glyph .ic{transform:none}}
 

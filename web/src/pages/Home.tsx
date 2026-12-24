@@ -168,8 +168,11 @@ export default function Home() {
 
       <section className="section-tight" id="sponsors">
         <div className="wrap">
-          {/* on the page itself: no panel, no badge, the line and the action */}
+          {/* on the page itself: no panel, no badge; the icon, the line and
+              the action. The icon is the site's own glyph (home.css), as on
+              the learning themes: grey, white when the block is pointed at */}
           <Reveal className="sponsor-one">
+            <span className="sponsor-glyph glyph" aria-hidden="true"><Icon name="sponsor" /></span>
             <p className="spec">{t.sponsors.spec}</p>
             <h2 className="mt-m">{t.sponsors.head}</h2>
             <a className="btn btn-primary" href="#contact">
