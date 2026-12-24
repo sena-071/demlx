@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Button, LinkButton } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { CAPABILITIES, CAPABILITY_BY_ID } from '@/data/mentor';
 import type { Capability, CapabilityId } from '@/data/mentor';
@@ -8,10 +8,9 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { useMentor } from '@/hooks/useMentor';
 import { mentor } from '@/services/mentor';
 import type { MentorMessage } from '@/services/mentor';
-import { fill, usePlansCopy } from '@/data/plans';
+import { fill, useMentorLimitsCopy } from '@/data/mentorLimits';
 import { useLocale } from '@/hooks/useLocale';
-import { allowance as allowanceStore, useAllowance } from '@/services/plan';
-import type { MentorAllowance } from '@/services/plan';
+import { limits as limitsStore, useMentorLimits } from '@/services/mentorLimits';
 
 /** How long until asking opens again, in the reader's language. */
 function relative(until: number, now: number, lang: string): string {
@@ -21,46 +20,49 @@ function relative(until: number, now: number, lang: string): string {
 }
 
 /**
- * What the plan allows, as the API reported it (services/plan.ts): the
- * count of questions left on Free, the fair-use line on Pro, and the
- * notices when the questions are used up or the shared capacity is
- * resting. Nothing here is counted in the browser; with no report, it
- * shows nothing.
+ * Mentor's usage limits, as the API reported them (services/
+ * mentorLimits.ts): the questions left, when the API counts them, and the
+ * notices when a limit is reached or Mentor is off. The limits are the
+ * same for every learner. Nothing here is counted in the browser; with no
+ * report, it shows nothing.
  */
-function useAllowanceView() {
-  const state = useAllowance();
+function useLimitsView() {
+  const state = useMentorLimits();
   const lang = useLocale();
-  const copy = usePlansCopy().mentor;
+  const copy = useMentorLimitsCopy();
   const { search } = useLocation();
   const [now, setNow] = useState(() => Date.now());
 
-  useEffect(() => { void allowanceStore.load(search); }, [search]);
+  useEffect(() => { void limitsStore.load(search); }, [search]);
   /* measure "ask again in…" from when the report arrived, not from the first render */
   useEffect(() => { setNow(Date.now()); }, [state]);
 
-  const a: MentorAllowance | null = state.status === 'known' ? state.allowance : null;
-  const sample = state.status === 'known' && state.sample;
-  const pausedAt = a?.pausedUntil ? Date.parse(a.pausedUntil) : 0;
+  const l = state.status === 'known' ? state.limits : null;
+  const sample = state.status !== 'unknown' && state.sample;
+  const off = state.status === 'off';
+  const pausedAt = l?.pausedUntil ? Date.parse(l.pausedUntil) : 0;
+  const resetAt = l?.resetsAt ? Date.parse(l.resetsAt) : 0;
   const paused = pausedAt > now;
+  /* the learner's own count is spent until it starts again (or until the
+     API says otherwise, when it gives no time) */
+  const used = l?.remaining === 0 && (!resetAt || resetAt > now);
+  const opensAt = paused ? pausedAt : used ? resetAt : 0;
 
-  /* while paused, keep the "ask again in…" line current and reopen on time */
+  /* while closed, keep the "ask again…" line current and reopen on time */
   useEffect(() => {
-    if (!paused) return;
+    if (!opensAt) return;
     const tick = window.setInterval(() => setNow(Date.now()), 30000);
-    const open = window.setTimeout(() => setNow(Date.now()), Math.min(pausedAt - Date.now() + 250, 2147483647));
+    const open = window.setTimeout(() => setNow(Date.now()), Math.min(opensAt - Date.now() + 250, 2147483647));
     return () => { window.clearInterval(tick); window.clearTimeout(open); };
-  }, [paused, pausedAt]);
+  }, [opensAt]);
 
-  const free = a?.plan === 'free' && a.included !== null && a.remaining !== null;
-  const used = free && a.remaining === 0;
   return {
-    a, sample, copy, used, paused,
-    fresh: free && a.remaining === a.included,
-    left: free ? fill(copy.left, { n: a.remaining ?? 0, total: a.included ?? 0 }) : a ? copy.fairUse : null,
-    when: paused ? fill(copy.busyWhen, { when: relative(pausedAt, now, lang) }) : null,
-    until: a?.plan === 'referral' && a.proUntil
-      ? fill(copy.until, { date: new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long' }).format(new Date(a.proUntil)) })
+    copy, sample, off, used, paused,
+    locked: off || used || paused,
+    left: l && l.remaining !== null && l.limit !== null && !used && (!resetAt || resetAt > now)
+      ? fill(copy.left, { n: l.remaining, total: l.limit })
       : null,
+    when: opensAt ? fill(copy.when, { when: relative(opensAt, now, lang) }) : copy.later,
   };
 }
 
@@ -98,8 +100,8 @@ function Message({ message }: { message: MentorMessage }) {
 export default function Mentor() {
   usePageTitle('Mentor');
   const thread = useMentor();
-  const plan = useAllowanceView();
-  const locked = plan.used || plan.paused;
+  const limits = useLimitsView();
+  const locked = limits.locked;
 
   const [draft, setDraft] = useState('');
   const [intent, setIntent] = useState<CapabilityId | undefined>();
@@ -154,9 +156,7 @@ export default function Mentor() {
             <div className="ai-welcome">
               <span className="ai-welcome-glyph" aria-hidden="true"><Icon name="mentor" /></span>
               <h2>What are you stuck on?</h2>
-              {plan.fresh && plan.a ? (
-                <p className="ai-plan-welcome">{fill(plan.copy.welcome, { total: plan.a.included ?? 0 })}</p>
-              ) : null}
+              <p className="ai-note">{limits.copy.note}</p>
               <div className="ai-sugs">
                 {CAPABILITIES.map(c => (
                   <button
@@ -179,28 +179,23 @@ export default function Mentor() {
         </div>
 
         <div className="ai-composer">
-          {plan.used && plan.a ? (
+          {limits.off ? (
             <div className="ai-limit" role="status">
-              <p>{fill(plan.copy.used, { total: plan.a.included ?? 0 })}</p>
-              <LinkButton to="/#pricing" size="sm">{plan.copy.seePlans}</LinkButton>
+              <p>{limits.copy.off}</p>
+            </div>
+          ) : limits.used || limits.paused ? (
+            <div className="ai-limit" role="status">
+              <p>{limits.used ? limits.copy.used : limits.copy.busy}</p>
+              <p className="ai-limit-when">{limits.when}</p>
             </div>
           ) : null}
-          {plan.paused ? (
-            <div className="ai-limit" role="status">
-              <p>{plan.copy.busy}</p>
-              <p className="ai-limit-when">{plan.when ?? plan.copy.busyLater}</p>
-              {plan.until ? <p className="ai-limit-when">{plan.until}</p> : null}
-            </div>
-          ) : null}
-          {plan.left && !plan.used ? (
-            <p className="ai-allowance" aria-live="polite">
-              {plan.left}
-              {plan.sample ? <span className="ai-tag is-note">{plan.copy.sample}</span> : null}
+          {limits.left || limits.sample ? (
+            <p className="ai-count" aria-live="polite">
+              {limits.left}
+              {limits.sample ? <span className="ai-tag is-note">{limits.copy.sample}</span> : null}
             </p>
           ) : null}
-          {plan.used && plan.sample ? <p className="ai-allowance"><span className="ai-tag is-note">{plan.copy.sample}</span></p> : null}
 
-          {plan.used ? null : <>
           {intent ? (
             <span className="ai-intent">
               <Icon name={CAPABILITY_BY_ID[intent].icon} />
@@ -230,7 +225,6 @@ export default function Mentor() {
               <Icon name="sendMessage" /><span className="sr">Send</span>
             </Button>
           </div>
-          </>}
         </div>
       </section>
     </div>

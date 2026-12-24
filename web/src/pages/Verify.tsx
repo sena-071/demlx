@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Icon } from '@/components/ui/Icon';
-import { usePlansCopy } from '@/data/plans';
+import { useVerifyCopy } from '@/data/verify';
 import { useLocale } from '@/hooks/useLocale';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
@@ -11,8 +11,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
    - found: the certificate's name, subject, date and ID, with what a
      certificate of participation does and does not mean;
    - not found (404, or an ID the API rejects): nothing is claimed;
-   - no API on this site, or no usable answer: it says it cannot check.
-   /verify/sample is the sample sheet's code: it says it is a sample. */
+   - no API on this site, or no usable answer: it says it cannot check. */
 
 interface Found { id: string; name: string; track: string; issued: string | number }
 
@@ -20,8 +19,7 @@ type State =
   | { kind: 'checking' }
   | { kind: 'found'; cert: Found }
   | { kind: 'missing' }
-  | { kind: 'unavailable' }
-  | { kind: 'sample' };
+  | { kind: 'unavailable' };
 
 function isFound(body: unknown): body is Found & { type: string } {
   if (!body || typeof body !== 'object') return false;
@@ -32,15 +30,12 @@ function isFound(body: unknown): body is Found & { type: string } {
 
 export default function Verify() {
   const { id = '' } = useParams();
-  const v = usePlansCopy().verify;
+  const v = useVerifyCopy();
   const lang = useLocale();
   usePageTitle(v.title);
-  const isSample = id === 'sample';
-  const [checked, setState] = useState<State>({ kind: 'checking' });
-  const state: State = isSample ? { kind: 'sample' } : checked;
+  const [state, setState] = useState<State>({ kind: 'checking' });
 
   useEffect(() => {
-    if (isSample) return;
     let live = true;
     setState({ kind: 'checking' });
     (async () => {
@@ -63,7 +58,7 @@ export default function Verify() {
       if (live) setState(next);
     })();
     return () => { live = false; };
-  }, [id, isSample]);
+  }, [id]);
 
   const date = (issued: string | number) => {
     const d = new Date(issued);
@@ -97,7 +92,6 @@ export default function Verify() {
 
         {state.kind === 'missing' ? <p className="verify-note">{v.missing}</p> : null}
         {state.kind === 'unavailable' ? <p className="verify-note">{v.unavailable}</p> : null}
-        {state.kind === 'sample' ? <p className="verify-note">{v.sample}</p> : null}
       </div>
 
       <p className="verify-home"><Link to="/">{v.home}</Link></p>

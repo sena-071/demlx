@@ -6,8 +6,9 @@
    The answers live here rather than in data/locale.ts because they
    are long-form prose, not interface labels.
 
-   An answer states what is true today. Pricing and the community are
-   not decided or not open, so both say exactly that.
+   An answer states what is true today: learning is currently free (never
+   "free forever"), and the community is not open yet, so both say exactly
+   that.
    ============================================================ */
 
 import type { FaqItem } from '@/types';
@@ -43,9 +44,9 @@ const en: FaqItem[] = [
   },
   {
     q: 'How much does it cost?',
-    a: 'You can start free: the Free plan includes Python Foundations and Statistics for ML, every challenge '
-      + 'and certificates of participation. DEMLX Pro is $4 a month, or you can earn Pro by inviting friends '
-      + '(7 days per qualified referral). Sign-up and payment are not open yet.',
+    a: 'Nothing at the moment. All courses, exercises, quizzes and challenges are currently free, and every '
+      + 'learner has the same access, including Mentor and certificates of participation. Mentor has usage '
+      + 'limits, the same for everyone.',
   },
   {
     q: 'Is there a community?',
@@ -85,10 +86,9 @@ const fr: FaqItem[] = [
   },
   {
     q: 'Combien cela coûte-t-il ?',
-    a: 'Vous pouvez commencer gratuitement\u00A0: la formule gratuite comprend Python Foundations et Statistics for ML, '
-      + 'tous les défis et les certificats de participation. DEMLX Pro coûte 4\u00A0$ par mois, ou vous pouvez '
-      + 'obtenir Pro en invitant des amis (7\u00A0jours par parrainage validé). L’inscription et le paiement '
-      + 'ne sont pas encore ouverts.',
+    a: 'Rien pour le moment. Tous les cours, exercices, quiz et défis sont actuellement gratuits, et chaque '
+      + 'apprenant a le même accès, Mentor et certificats de participation compris. Le Mentor a des limites '
+      + 'd’utilisation, les mêmes pour tous.',
   },
   {
     q: 'Y a-t-il une communauté ?',
@@ -126,9 +126,8 @@ const ar: FaqItem[] = [
   },
   {
     q: 'كم تبلغ التكلفة؟',
-    a: 'يمكنك البدء مجانًا: تشمل الخطة المجانية دورتي Python Foundations وStatistics for ML وجميع التحديات '
-      + 'وشهادات المشاركة. سعر DEMLX Pro هو ‏4$ شهريًا، ويمكنك أيضًا الحصول على Pro بدعوة أصدقائك '
-      + '(7 أيام لكل إحالة مؤهَّلة). التسجيل والدفع غير متاحين بعد.',
+    a: 'لا شيء حاليًا. جميع الدورات والتمارين والاختبارات والتحديات مجانية في الوقت الحالي، ويحظى كل متعلّم '
+      + 'بالوصول نفسه، بما في ذلك المرشد وشهادات المشاركة. للمرشد حدود استخدام واحدة للجميع.',
   },
   {
     q: 'هل هناك مجتمع؟',

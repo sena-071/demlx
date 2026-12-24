@@ -10,7 +10,7 @@ import { useProgress } from '@/hooks/useProgress';
 import { fullDate } from '@/lib/format';
 import {
   drawCertificate, downloadCertificate, downloadCertificatePdf, fontsReady,
-  type CertificateDesign, type CertificateFields,
+  type CertificateFields,
 } from '@/lib/certificate';
 import { flattenCurriculum } from '@/services/content';
 import { trackProgress } from '@/services/progress';
@@ -36,62 +36,23 @@ function trackSummary(library: ContentLibrary, trackName: string): string {
 }
 
 /** The certificate itself, drawn on a canvas so the export matches it. */
-function CertificateSheet({ fields, design, label }: { fields: CertificateFields; design: CertificateDesign; label: string }) {
+function CertificateSheet({ fields, label }: { fields: CertificateFields; label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     let live = true;
     const paint = () => {
-      if (live && ref.current) drawCertificate(ref.current, fields, 2, design);
+      if (live && ref.current) drawCertificate(ref.current, fields, 2);
     };
     paint();
     fontsReady().then(paint).catch(() => undefined);
     return () => { live = false; };
-  }, [fields, design]);
+  }, [fields]);
 
   return (
     <div className="cert-sheet">
       <canvas className="cert-canvas" ref={ref} role="img" aria-label={label} />
     </div>
-  );
-}
-
-/* The two designs, side by side, as samples: what a Free learner's
-   certificate looks like and what Pro and Referral Pro learners get. Same
-   title, same words, same verification; the sheets are marked as samples
-   and their code opens /verify/sample, which says so. */
-function CertificateDesigns({ library }: { library: ContentLibrary }) {
-  const summary = useMemo(() => trackSummary(library, TRACKS[0].name), [library]);
-  const sample: CertificateFields = useMemo(() => ({
-    name: 'Your name',
-    subject: `${TRACKS[0].name} track`,
-    summary,
-    date: fullDate(new Date().toISOString()),
-    id: 'sample',
-    verifyUrl: new URL(`${import.meta.env.BASE_URL}verify/sample`, window.location.origin).href,
-    sample: true,
-  }), [summary]);
-
-  return (
-    <section className="cert-designs" aria-labelledby="cert-designs-head">
-      <div className="cert-designs-head">
-        <h2 id="cert-designs-head">Two designs, one certificate</h2>
-        <p className="small muted">
-          Every DEMLX certificate is a Certificate of Participation, with the same wording and the same
-          verification. Pro and Referral Pro learners get the premium design; the difference is only in the look.
-        </p>
-      </div>
-      <div className="cert-designs-row">
-        <figure>
-          <CertificateSheet fields={sample} design="standard" label="Sample of the standard certificate design" />
-          <figcaption><b>Standard</b><span>Free plan</span></figcaption>
-        </figure>
-        <figure>
-          <CertificateSheet fields={sample} design="premium" label="Sample of the premium certificate design" />
-          <figcaption><b>Premium</b><span>DEMLX Pro and Referral Pro</span></figcaption>
-        </figure>
-      </div>
-    </section>
   );
 }
 
@@ -113,12 +74,10 @@ function TrackCertificate({ library, trackName, learner, onName }: {
      changes: the name as it is typed, or the track's contents. */
   const issued = useMemo(() => fullDate(new Date().toISOString()), []);
   const summary = useMemo(() => trackSummary(library, trackName), [library, trackName]);
-  /* The ID, the verification link and the design come from the API's
-     record of the certificate (GET /certificates, and the proposed
-     `design` field in web/docs/plans-handoff.md). This build has no such
-     record, so the sheet shows no ID and no code - it says they are added
-     when DEMLX issues it - and keeps the standard design. */
-  const design: CertificateDesign = 'standard';
+  /* The ID and the verification link come from the API's record of the
+     certificate (GET /certificates). This build has no such record, so the
+     sheet shows no ID and no code: it says they are added when DEMLX
+     issues it. Every eligible learner gets the same design. */
   const fields: CertificateFields = useMemo(() => ({
     name: learner.trim() || 'Your name',
     subject: `${trackName} track`,
@@ -147,7 +106,6 @@ function TrackCertificate({ library, trackName, learner, onName }: {
           <div className="cert-stage">
             <CertificateSheet
               fields={fields}
-              design={design}
               label={`Certificate of participation for the ${trackName} track, issued to ${fields.name}`}
             />
           </div>
@@ -171,7 +129,7 @@ function TrackCertificate({ library, trackName, learner, onName }: {
                 size="sm"
                 variant="quiet"
                 onClick={() => {
-                  downloadCertificate(fields, `${file}.png`, design);
+                  downloadCertificate(fields, `${file}.png`);
                   toast('Certificate downloaded');
                 }}
               >
@@ -180,7 +138,7 @@ function TrackCertificate({ library, trackName, learner, onName }: {
               <Button
                 size="sm"
                 onClick={() => {
-                  downloadCertificatePdf(fields, `${file}.pdf`, design)
+                  downloadCertificatePdf(fields, `${file}.pdf`)
                     .then(() => toast('Certificate downloaded'))
                     .catch(() => toast('The PDF could not be made. Try the PNG or Print instead.'));
                 }}
@@ -202,8 +160,8 @@ function TrackCertificate({ library, trackName, learner, onName }: {
 }
 
 /**
- * Participation certificates, one per track. The design is on show from
- * the first day so nobody has to wonder what they are working towards.
+ * Participation certificates, one per track, in the same design for every
+ * learner. A track's certificate appears once the track is complete.
  */
 export function CertificatesPanel({ library }: { library: ContentLibrary }) {
   const profile = useProgress();
@@ -213,7 +171,9 @@ export function CertificatesPanel({ library }: { library: ContentLibrary }) {
 
   return (
     <>
-    <CertificateDesigns library={library} />
+    {/* heard, not seen: the tab already names the panel, and each track's
+        card below is an h3 under this */}
+    <h2 className="sr-only">Certificates of participation</h2>
     <div className="cert-list">
       {TRACKS.map(track => (
         <TrackCertificate

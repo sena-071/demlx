@@ -62,11 +62,13 @@
   :root[dir="rtl"] .hero-public .display-hero{line-height:1.22}
   .hero-public .lead{margin:12px 0 0;max-width:46ch;font-size:14.5px;line-height:1.5}
   .hero-public .hero-cta{margin-top:16px;justify-content:flex-start}
+  .hero-public .hero-free{margin:10px 0 0;max-width:52ch;font-size:13px}
 }
 @media (max-height:340px) and (orientation:landscape){
   .hero-public .hero-copy{margin-top:0}
   .hero-public .lead{margin-top:8px;font-size:13.5px}
   .hero-public .hero-cta{margin-top:12px}
+  .hero-public .hero-free{margin-top:8px;font-size:12.5px}
 }
 /* reduced motion: the headline is simply there, in its final state */
 @media (prefers-reduced-motion:reduce){
@@ -280,7 +282,7 @@
 .contact-sent h3:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
 
 /* ============================================================
-   Homepage refinement (lesson steps, about, sponsors, pricing, the phone
+   Homepage refinement (lesson steps, about, sponsors, the phone
    hero's background)
    ============================================================ */
 
@@ -372,73 +374,3 @@
 .home .sponsor-one::before{display:none}
 .home .sponsor-one:hover{border-color:transparent;box-shadow:none}
 
-/* ---------- pricing: three plans (PricingSection.tsx) ----------
-   One sheet, three columns, on a wide screen: the plans share a single
-   hairline panel instead of three loose boxes. DEMLX Pro is the one column
-   lifted off the sheet - a lighter surface standing a little above and
-   below it, with a soft shadow and a 2px cap in the brand red; its button
-   is the only other red. No glow, no gradient, no badge. The rows line up
-   across the columns (subgrid), so the buttons and the lists start level
-   whatever the copy's length. On phones and tablets: one card under
-   another, Pro lifted the same way. */
-.home .pricing{padding-top:clamp(72px,8vw,120px)}
-.home .pricing .section-head{max-width:620px;margin-inline:auto}
-.home .pricing .section-head h2{font-size:clamp(26px,2.8vw,38px);line-height:1.12;max-width:none}
-.home .pricing .lead{max-width:52ch;margin-inline:auto}
-
-.home .plans{--plan-sheet:var(--surface);--plan-raise:var(--surface-3);
-  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
-  max-width:1080px;margin-inline:auto;padding:0;list-style:none;
-  background:var(--plan-sheet);border:1px solid var(--line);border-radius:var(--r-lg)}
-:root[data-theme="light"] .home .plans{--plan-sheet:var(--surface-2);--plan-raise:var(--surface)}
-.home .plan{position:relative;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start;
-  padding:clamp(26px,2.6vw,38px) clamp(22px,2.4vw,34px)}
-/* the lifted column: drawn behind its own content, over the sheet's edge */
-.home .plan-pro::before{content:"";position:absolute;inset:-16px -1px;z-index:-1;
-  background:var(--plan-raise);border:1px solid var(--line);border-top:2px solid var(--red);
-  border-radius:var(--r-lg);box-shadow:var(--shadow-2)}
-
-.home .plan-name{margin:0;font:700 18px/1.3 var(--display-font);letter-spacing:-.012em;color:var(--ink)}
-.home .plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:18px 0 0}
-.home .plan-figure{font:800 clamp(42px,4.2vw,56px)/1 var(--display-font);letter-spacing:-.04em;color:var(--ink);
-  white-space:nowrap;font-variant-numeric:tabular-nums}
-.home .plan-per{font:500 12.5px/1.4 var(--mono);color:var(--ink-3)}
-.home .plan-intro{margin-top:16px}
-.home .plan-desc{margin:0;font:400 15px/1.55 var(--sans);color:var(--ink-2);text-wrap:pretty}
-.home .plan-note{margin:6px 0 0;font:500 13.5px/1.5 var(--sans);color:var(--ink-3)}
-.home .plan-cta{width:100%;margin-top:24px;align-self:start}
-.home .plan-list{display:grid;gap:12px;align-content:start;margin:28px 0 0;padding:24px 0 0;
-  border-top:1px solid var(--line);list-style:none}
-.home .plan-list li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:11px;font:400 14.5px/1.5 var(--sans);color:var(--ink-2)}
-.home .plan-list .ic{margin-top:.22em;font-size:14px;color:var(--ink-3)}
-.home .plan-pro .plan-list li{color:var(--ink)}
-.home .plan-pro .plan-list .ic{color:var(--ink)}
-/* the lifted surface is lighter in the dark theme: the small grey text steps up to keep 4.5:1 */
-.home .plan-pro .plan-per,.home .plan-pro .plan-fine{color:var(--ink-2)}
-.home .plan-fine{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
-:root[dir="rtl"] .home .plan-list li,:root[dir="rtl"] .home .plan-desc{line-height:1.75}
-:root[dir="rtl"] .home .plan-per{font-family:var(--sans);font-size:13.5px}
-
-.home .plans-foot{display:grid;justify-items:center;gap:6px;margin-top:clamp(40px,4vw,52px);text-align:center}
-.home .plans-soon{margin:0;max-width:62ch;font:400 13.5px/1.6 var(--sans);color:var(--ink-3)}
-.home .plans-member{margin:0;font:400 14px/1.5 var(--sans);color:var(--ink-2)}
-.home .plans-member a{display:inline-block;padding:6px 2px;color:var(--ink);font-weight:600;
-  text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;
-  transition:text-decoration-color var(--t-fast) var(--ease)}
-.home .plans-member a:hover{text-decoration-color:currentColor}
-
-/* phones and tablets: one card under another; Pro keeps its lift and cap */
-@media (max-width:900px){
-  .home .pricing{padding-top:clamp(56px,16vw,72px)}
-  .home .plans{grid-template-columns:minmax(0,1fr);max-width:480px;gap:14px;background:none;border:0;border-radius:0}
-  .home .plan{grid-row:auto;grid-template-rows:none;padding:26px 22px 28px;
-    background:var(--plan-sheet);border:1px solid var(--line);border-radius:var(--r-lg)}
-  .home .plan-pro{background:var(--plan-raise);border-top:2px solid var(--red);box-shadow:var(--shadow-2)}
-  .home .plan-pro::before{content:none}
-  .home .plans-foot{margin-top:26px}
-}
-
-/* a plan's button moves focus to the contact heading: a ring for the
-   keyboard, none after a pointer */
-.home .contact-head h2:focus{outline:none}
-.home .contact-head h2:focus-visible{outline:2px solid var(--red);outline-offset:6px;border-radius:4px}

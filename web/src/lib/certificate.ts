@@ -1,27 +1,19 @@
 /* ============================================================
-   DEMLX — the certificate of participation, in two designs
+   DEMLX — the certificate of participation
    One drawing routine serves the preview, the PNG, the PDF and the print,
    so what a learner sees is exactly what comes out. Drawn on a canvas
    rather than composed in HTML: the exported file is pixel-identical to
    the preview. The sheet is A4 landscape in proportion (1400 × 990).
 
    Every DEMLX certificate is a Certificate of Participation, never an
-   accredited qualification or a professional certification, and both
-   designs carry the same title, the same words, the same disclaimer and
-   the same verification (the certificate's ID and a QR code to its public
-   verification page). Only the look differs:
-   - standard (Free): the clean sheet - a double hairline frame with red
-     corner ticks, the brand X ghosted behind the text;
-   - premium (Pro and Referral Pro): a frame banded with a lattice of dots
-     (a data grid), two faint neural networks at the sides with one
-     activated path in red, and contour lines that settle into the seal,
-     the way a model settles into its minimum.
-   Which design a certificate gets is the API's to say (see
-   web/docs/plans-handoff.md); nothing here decides it.
+   accredited qualification or a professional certification, and every
+   eligible learner gets the same sheet: a frame banded with a lattice of
+   dots (a data grid), two faint neural networks at the sides with one
+   activated path in red, and contour lines that settle into the seal, the
+   way a model settles into its minimum. It carries the certificate's ID
+   and a QR code to its public verification page (pages/Verify.tsx).
    ============================================================ */
 import { encode } from 'uqr';
-
-export type CertificateDesign = 'standard' | 'premium';
 
 export interface CertificateFields {
   /** the name that appears on the certificate */
@@ -36,8 +28,6 @@ export interface CertificateFields {
   id: string | null;
   /** where its QR code points: the public verification page for `id` */
   verifyUrl: string | null;
-  /** a sheet that only shows the design: marked as a sample across it */
-  sample?: boolean;
 }
 
 /** The artboard, in CSS pixels. Landscape, A4 in proportion. */
@@ -120,16 +110,25 @@ function circle(ctx: Ctx, x: number, y: number, r: number) {
   ctx.arc(x, y, r, 0, Math.PI * 2);
 }
 
-/* ---------- what both designs say ---------- */
+/* ---------- what it says ---------- */
 
-interface Voice {
-  /** the colour of the line naming what it was earned on */
-  subject: string;
-  /** draws the rule under the name, `width` wide, at `y` */
-  rule: (ctx: Ctx, width: number, y: number) => void;
+/** The rule under the name: a red line between two hollow nodes. */
+function nameRule(ctx: Ctx, width: number, y: number) {
+  const w = Math.min(560, width - 40);
+  ctx.strokeStyle = RED;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo((CERT_W - w) / 2 + 4, y);
+  ctx.lineTo((CERT_W + w) / 2 - 4, y);
+  ctx.stroke();
+  [(CERT_W - w) / 2, (CERT_W + w) / 2].forEach(x => {
+    circle(ctx, x, y, 3.4);
+    ctx.fillStyle = PAPER; ctx.fill();
+    ctx.stroke();
+  });
 }
 
-function body(ctx: Ctx, f: CertificateFields, voice: Voice) {
+function body(ctx: Ctx, f: CertificateFields) {
   ctx.textAlign = 'center';
   ctx.fillStyle = FAINT;
   ctx.font = `400 20px ${SANS}`;
@@ -138,13 +137,13 @@ function body(ctx: Ctx, f: CertificateFields, voice: Voice) {
   ctx.fillStyle = INK;
   const nameW = fit(ctx, f.name, 800, 74, DISPLAY, CERT_W - 300, 32);
   centred(ctx, f.name, 398);
-  voice.rule(ctx, Math.min(CERT_W - 300, Math.max(360, nameW + 120)), 430);
+  nameRule(ctx, Math.min(CERT_W - 300, Math.max(360, nameW + 120)), 430);
 
   ctx.fillStyle = FAINT;
   ctx.font = `400 20px ${SANS}`;
   centred(ctx, 'has taken part in and completed the', 486);
 
-  ctx.fillStyle = voice.subject;
+  ctx.fillStyle = INK;
   fit(ctx, f.subject, 700, 42, DISPLAY, CERT_W - 360, 26);
   centred(ctx, f.subject, 544);
 
@@ -176,8 +175,22 @@ function qr(ctx: Ctx, url: string, x: number, y: number, size: number) {
   }
 }
 
-/** The issued date, the ID and the QR code: the same on both designs. */
-function footer(ctx: Ctx, f: CertificateFields, qrFrame?: (x: number, y: number, size: number) => void) {
+/** Fine red ticks at the corners of the code (or of its empty place). */
+function qrFrame(ctx: Ctx, x: number, y: number, size: number) {
+  ctx.strokeStyle = RED;
+  ctx.lineWidth = 1.2;
+  const g = 10;
+  const l = 12;
+  ([[x - g, y - g, 1, 1], [x + size + g, y - g, -1, 1], [x - g, y + size + g, 1, -1], [x + size + g, y + size + g, -1, -1]] as const)
+    .forEach(([cx, cy, dx, dy]) => {
+      ctx.beginPath();
+      ctx.moveTo(cx + l * dx, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + l * dy);
+      ctx.stroke();
+    });
+}
+
+/** The issued date, the ID and the QR code. */
+function footer(ctx: Ctx, f: CertificateFields) {
   const left = 150;
   ctx.textAlign = 'left';
   ctx.fillStyle = FAINT;
@@ -215,108 +228,14 @@ function footer(ctx: Ctx, f: CertificateFields, qrFrame?: (x: number, y: number,
     ctx.fillText('Verification code', x + size / 2, y + size / 2 - 4);
     ctx.fillText('added when issued', x + size / 2, y + size / 2 + 14);
   }
-  qrFrame?.(x, y, size);
+  qrFrame(ctx, x, y, size);
   ctx.textAlign = 'center';
   ctx.fillStyle = FAINT;
   ctx.font = `500 11px ${MONO}`;
   tracked(ctx, 'SCAN TO VERIFY', x + size / 2, y + size + 26, '2px');
 }
 
-/** A sheet that only shows the design says so, across it and in the corner. */
-function sampleMark(ctx: Ctx) {
-  ctx.save();
-  ctx.translate(CERT_W / 2, CERT_H / 2);
-  ctx.rotate(-0.33);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(255,0,0,.08)';
-  ctx.font = `800 200px ${DISPLAY}`;
-  tracked(ctx, 'SAMPLE', 0, 0, '24px');
-  ctx.restore();
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = RED;
-  ctx.font = `500 12px ${MONO}`;
-  tracked(ctx, 'SAMPLE · NOT ISSUED', CERT_W - 96, 104, '2px');
-  ctx.textAlign = 'center';
-}
-
-/* ---------- standard: the clean sheet ---------- */
-
-function standard(ctx: Ctx, f: CertificateFields) {
-  /* paper, with the faintest warmth at the top */
-  ctx.fillStyle = PAPER;
-  ctx.fillRect(0, 0, CERT_W, CERT_H);
-  const wash = ctx.createLinearGradient(0, 0, 0, 360);
-  wash.addColorStop(0, 'rgba(255,0,0,.045)');
-  wash.addColorStop(1, 'rgba(255,0,0,0)');
-  ctx.fillStyle = wash;
-  ctx.fillRect(0, 0, CERT_W, 360);
-
-  /* the brand X, ghosted, holding the middle of the sheet */
-  brandX(ctx, CERT_W / 2, CERT_H / 2 + 6, 470, 'rgba(255,0,0,.028)', 26);
-
-  /* a red edge, then a double frame with red corner ticks */
-  ctx.fillStyle = RED;
-  ctx.fillRect(0, 0, 13, CERT_H);
-  ctx.strokeStyle = LINE;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(44.5, 40.5, CERT_W - 89, CERT_H - 81);
-  ctx.strokeRect(56.5, 52.5, CERT_W - 113, CERT_H - 105);
-  const corners: [number, number, number, number][] = [
-    [44.5, 40.5, 1, 1], [CERT_W - 44.5, 40.5, -1, 1],
-    [44.5, CERT_H - 40.5, 1, -1], [CERT_W - 44.5, CERT_H - 40.5, -1, -1],
-  ];
-  ctx.strokeStyle = RED;
-  ctx.lineWidth = 2;
-  corners.forEach(([x, y, dx, dy]) => {
-    ctx.beginPath();
-    ctx.moveTo(x + 26 * dx, y);
-    ctx.lineTo(x, y);
-    ctx.lineTo(x, y + 26 * dy);
-    ctx.stroke();
-  });
-
-  /* masthead */
-  wordmark(ctx, 152, 30);
-  ctx.fillStyle = MUTED;
-  ctx.font = `500 15px ${MONO}`;
-  tracked(ctx, 'CERTIFICATE OF PARTICIPATION', CERT_W / 2, 212, '7px');
-  ctx.strokeStyle = RED;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(CERT_W / 2 - 46, 238);
-  ctx.lineTo(CERT_W / 2 + 46, 238);
-  ctx.stroke();
-
-  body(ctx, f, {
-    subject: RED,
-    rule: (c, width, y) => {
-      c.strokeStyle = LINE;
-      c.lineWidth = 1;
-      c.beginPath();
-      c.moveTo((CERT_W - width) / 2, y);
-      c.lineTo((CERT_W + width) / 2, y);
-      c.stroke();
-    },
-  });
-
-  /* the seal */
-  const sy = 806;
-  ctx.strokeStyle = RED;
-  ctx.lineWidth = 2;
-  circle(ctx, CERT_W / 2, sy, 56);
-  ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,0,0,.35)';
-  ctx.lineWidth = 1;
-  circle(ctx, CERT_W / 2, sy, 47);
-  ctx.stroke();
-  brandX(ctx, CERT_W / 2, sy, 46, RED, 5);
-
-  footer(ctx, f);
-}
-
-/* ---------- premium: data and models, drawn finely ---------- */
+/* ---------- the sheet: data and models, drawn finely ---------- */
 
 /** A small network: `layers` node counts across `xs`, spread over [top, bottom];
     `path` picks one node per layer to draw as the activated route. */
@@ -351,7 +270,7 @@ function network(ctx: Ctx, xs: number[], layers: number[], top: number, bottom: 
   }));
 }
 
-function premium(ctx: Ctx, f: CertificateFields) {
+function sheet(ctx: Ctx, f: CertificateFields) {
   ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, CERT_W, CERT_H);
 
@@ -428,23 +347,7 @@ function premium(ctx: Ctx, f: CertificateFields) {
   ctx.font = `600 17px ${DISPLAY}`;
   tracked(ctx, 'CERTIFICATE OF PARTICIPATION', CERT_W / 2, 232, '9px');
 
-  body(ctx, f, {
-    subject: INK,
-    rule: (c, width, y) => {
-      const w = Math.min(560, width - 40);
-      c.strokeStyle = RED;
-      c.lineWidth = 1.2;
-      c.beginPath();
-      c.moveTo((CERT_W - w) / 2 + 4, y);
-      c.lineTo((CERT_W + w) / 2 - 4, y);
-      c.stroke();
-      [(CERT_W - w) / 2, (CERT_W + w) / 2].forEach(x => {
-        circle(c, x, y, 3.4);
-        c.fillStyle = PAPER; c.fill();
-        c.stroke();
-      });
-    },
-  });
+  body(ctx, f);
 
   /* the seal: a ring of fine ticks around the brand X, on the minimum */
   circle(ctx, sx, sy, 60);
@@ -468,31 +371,14 @@ function premium(ctx: Ctx, f: CertificateFields) {
   ctx.stroke();
   brandX(ctx, sx, sy, 42, RED, 4.5);
 
-  footer(ctx, f, (x, y, size) => {
-    /* fine red ticks at the code's corners */
-    ctx.strokeStyle = RED;
-    ctx.lineWidth = 1.2;
-    const g = 10;
-    const l = 12;
-    ([[x - g, y - g, 1, 1], [x + size + g, y - g, -1, 1], [x - g, y + size + g, 1, -1], [x + size + g, y + size + g, -1, -1]] as const)
-      .forEach(([cx, cy, dx, dy]) => {
-        ctx.beginPath();
-        ctx.moveTo(cx + l * dx, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + l * dy);
-        ctx.stroke();
-      });
-  });
+  footer(ctx, f);
 }
 
 /**
- * Paints the certificate at `scale` in `design`. It is always light: it is
- * made to be printed, and a black page is not.
+ * Paints the certificate at `scale`. It is always light: it is made to be
+ * printed, and a black page is not.
  */
-export function drawCertificate(
-  canvas: HTMLCanvasElement,
-  fields: CertificateFields,
-  scale = 1,
-  design: CertificateDesign = 'standard',
-): void {
+export function drawCertificate(canvas: HTMLCanvasElement, fields: CertificateFields, scale = 1): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   canvas.width = Math.round(CERT_W * scale);
@@ -500,9 +386,7 @@ export function drawCertificate(
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  if (design === 'premium') premium(ctx, fields);
-  else standard(ctx, fields);
-  if (fields.sample) sampleMark(ctx);
+  sheet(ctx, fields);
 }
 
 /** Waits for the display fonts, so the canvas never draws in a fallback. */
@@ -524,19 +408,17 @@ function save(url: string, filename: string) {
 }
 
 /** Saves the certificate as a PNG at print resolution (2800 × 1980). */
-export function downloadCertificate(fields: CertificateFields, filename: string, design: CertificateDesign = 'standard'): void {
+export function downloadCertificate(fields: CertificateFields, filename: string): void {
   const canvas = document.createElement('canvas');
-  drawCertificate(canvas, fields, 2, design);
+  drawCertificate(canvas, fields, 2);
   save(canvas.toDataURL('image/png'), filename);
 }
 
 /** Saves the certificate as a one-page A4 landscape PDF (lib/pdf.ts). */
-export async function downloadCertificatePdf(
-  fields: CertificateFields, filename: string, design: CertificateDesign = 'standard',
-): Promise<void> {
+export async function downloadCertificatePdf(fields: CertificateFields, filename: string): Promise<void> {
   const { pdfFromJpeg } = await import('@/lib/pdf');
   const canvas = document.createElement('canvas');
-  drawCertificate(canvas, fields, 2, design);
+  drawCertificate(canvas, fields, 2);
   const jpeg = await new Promise<Blob | null>(done => canvas.toBlob(done, 'image/jpeg', 0.92));
   if (!jpeg) throw new Error('The certificate could not be encoded.');
   const pdf = pdfFromJpeg(new Uint8Array(await jpeg.arrayBuffer()), canvas.width, canvas.height,

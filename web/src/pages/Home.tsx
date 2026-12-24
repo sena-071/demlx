@@ -9,10 +9,10 @@ import { HeroBackdrop } from '@/features/home/HeroBackdrop';
 import { HeroStage } from '@/features/home/HeroStage';
 import { RouteRail } from '@/features/home/RouteRail';
 import { LessonFlow } from '@/features/home/LessonFlow';
-import { PricingSection } from '@/features/home/PricingSection';
 import { StatStrip } from '@/features/home/StatStrip';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useCopy } from '@/hooks/useLocale';
+import { useSession } from '@/hooks/useSession';
 
 /* The headline, word by word, so it can appear one word at a time
    (hero-stage.css). The words keep the ordinary spaces between them, so
@@ -51,10 +51,11 @@ let entrance = typeof window !== 'undefined'
   && homePath(window.location.pathname) === homePath(import.meta.env.BASE_URL);
 
 /** The public landing page: the headline, the route, how a lesson works,
-    what DEMLX is, sponsors, pricing, the questions people ask and contact. */
+    what DEMLX is, sponsors, the questions people ask and contact. */
 export default function Home() {
   usePageTitle('Home');
   const t = useCopy();
+  const session = useSession();
   const { hash } = useLocation();
   const title = headline(t.hero.a, t.hero.b, t.hero.and, t.hero.c);
   // the class marks the entrance while it plays and is dropped once every
@@ -99,10 +100,13 @@ export default function Home() {
             </h1>
             <p className="lead">{t.hero.lead}</p>
             <div className="hero-cta">
-              <LinkButton to="/login" size="lg">
+              {/* a new visitor starts by creating an account; a signed-in
+                  learner goes straight back to their path */}
+              <LinkButton to={session ? '/path' : '/register'} size="lg">
                 {t.hero.cta} <Icon name="arrow" className="arr" />
               </LinkButton>
             </div>
+            <p className="hero-free">{t.hero.free}</p>
           </div>
           <HeroStage />
         </div>
@@ -174,9 +178,6 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-
-      {/* Pricing: the three plans; every button leads to Contact for now */}
-      <PricingSection />
 
       <FaqSection />
 

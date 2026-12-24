@@ -17,8 +17,9 @@ interface Pair { t: string; p: string }
 interface Stage { tag: string; t: string; p: string }
 
 export interface HomeCopy {
-  nav: { route: string; sponsors: string; pricing: string; faq: string; contact: string; signIn: string; menu: string };
-  hero: { lead: string; cta: string; a: string; b: string; and: string; c: string };
+  nav: { route: string; sponsors: string; faq: string; contact: string; signIn: string; menu: string };
+  /** `free`: the one line about cost, under the button (currently free, never "forever") */
+  hero: { lead: string; cta: string; free: string; a: string; b: string; and: string; c: string };
   /** the desktop phone scene under the headline, described for screen readers */
   stage: { label: string };
   pillars: { head: string; lead: string; items: Pair[] };
@@ -52,11 +53,12 @@ export interface HomeCopy {
 }
 
 const en: HomeCopy = {
-  nav: { route: 'Route', sponsors: 'Sponsors', pricing: 'Pricing', faq: 'FAQ', contact: 'Contact', signIn: 'Sign in', menu: 'Menu' },
+  nav: { route: 'Route', sponsors: 'Sponsors', faq: 'FAQ', contact: 'Contact', signIn: 'Sign in', menu: 'Menu' },
   hero: {
     a: 'From Zero to', b: 'Data Engineering', and: 'and', c: 'Machine Learning',
     lead: 'One ordered path through Python, SQL, pipelines and machine learning. Plain language, the right order, and something to build at every step.',
     cta: 'Start learning',
+    free: 'Learn without barriers. All courses, exercises, quizzes and challenges are currently free.',
   },
   stage: {
     label: 'The DEMLX app on a phone, open on the lesson What Is a Data Pipeline?, with its exercise being solved, between a data pipeline and a brain.',
@@ -135,11 +137,12 @@ const en: HomeCopy = {
 };
 
 const fr: HomeCopy = {
-  nav: { route: 'Parcours', sponsors: 'Partenaires', pricing: 'Tarifs', faq: 'FAQ', contact: 'Contact', signIn: 'Se connecter', menu: 'Menu' },
+  nav: { route: 'Parcours', sponsors: 'Partenaires', faq: 'FAQ', contact: 'Contact', signIn: 'Se connecter', menu: 'Menu' },
   hero: {
     a: 'De zéro à', b: 'l’ingénierie des données', and: 'et au', c: 'machine learning',
     lead: 'Un parcours ordonné à travers Python, SQL, les pipelines et le machine learning. Un langage clair, le bon ordre, et quelque chose à construire à chaque étape.',
     cta: 'Commencer',
+    free: 'Apprenez sans barrières. Tous les cours, exercices, quiz et défis sont actuellement gratuits.',
   },
   stage: {
     label: 'L\u2019application DEMLX sur un t\u00e9l\u00e9phone, ouverte sur la le\u00e7on \u00ab What Is a Data Pipeline? \u00bb dont l\u2019exercice est r\u00e9solu, entre un pipeline de donn\u00e9es et un cerveau.',
@@ -219,11 +222,12 @@ const fr: HomeCopy = {
 };
 
 const ar: HomeCopy = {
-  nav: { route: 'المسار', sponsors: 'الرعاة', pricing: 'الأسعار', faq: 'الأسئلة الشائعة', contact: 'تواصل معنا', signIn: 'تسجيل الدخول', menu: 'القائمة' },
+  nav: { route: 'المسار', sponsors: 'الرعاة', faq: 'الأسئلة الشائعة', contact: 'تواصل معنا', signIn: 'تسجيل الدخول', menu: 'القائمة' },
   hero: {
     a: 'من الصفر إلى', b: 'هندسة البيانات', and: 'و', c: 'التعلّم الآلي',
     lead: 'مسار واحد مرتَّب يمرّ بـ Python وSQL وخطوط البيانات والتعلّم الآلي. شرح بلغة بسيطة، وترتيب منطقي، وعمل تطبيقي في كل خطوة.',
     cta: 'ابدأ الآن',
+    free: 'تعلّم بلا حواجز. جميع الدورات والتمارين والاختبارات والتحديات مجانية حاليًا.',
   },
   stage: {
     label: 'تطبيق DEMLX على هاتف، مفتوح على درس What Is a Data Pipeline? وتمرينه يُحَلّ، بين خط بيانات ودماغ.',
