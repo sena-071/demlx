@@ -5,7 +5,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { PageLoading } from '@/components/ui/Skeleton';
-import { useSession } from '@/hooks/useSession';
+import { useSessionState } from '@/hooks/useSession';
 import Home from '@/pages/Home';
 
 /* Everything except the landing page is code split: a visitor who only
@@ -33,17 +33,23 @@ const Register = lazy(() => import('@/pages/Register'));
 const Resources = lazy(() => import('@/pages/Resources'));
 const WriteUps = lazy(() => import('@/pages/WriteUps'));
 const SignIn = lazy(() => import('@/pages/SignIn'));
+const SessionUnknown = lazy(() => import('@/components/auth/SessionUnknown'));
+const SignInHelp = lazy(() => import('@/pages/SignInHelp'));
+const VerifyEmail = lazy(() => import('@/pages/VerifyEmail'));
 
 /**
- * PHASE NOTE: the gate reads the simulated session. When real auth lands,
- * this is the one component that has to learn about it.
+ * The product's gate. With the API (services/session.ts) it waits for the
+ * server's answer rather than guessing from the browser; whatever it lets
+ * through, the server still checks every request on its own.
  */
 function RequireSession({ children }: { children: ReactElement }) {
-  const session = useSession();
+  const state = useSessionState();
   const location = useLocation();
-  if (!session) {
-    const next = encodeURIComponent(location.pathname + location.search);
-    return <Navigate to={`/login?next=${next}`} replace />;
+  if (state.status === 'loading') return <PageLoading />;
+  if (state.status === 'unknown') return <SessionUnknown />;
+  if (state.status === 'out') {
+    const next = encodeURIComponent(location.pathname + location.search + location.hash);
+    return <Navigate to={`/login?next=${next}${state.reason === 'expired' ? '&expired=1' : ''}`} replace />;
   }
   return children;
 }
@@ -62,10 +68,16 @@ export function AppRoutes() {
           <Route path="/verify/:id" element={<Verify />} />
         </Route>
 
-        {/* sign in and register */}
+        {/* sign in, register, the code check and sign-in help. There are no
+            passwords (services/auth.ts), so the usual recovery links lead to
+            the help page */}
+        <Route path="/forgot-password" element={<Navigate to="/sign-in-help" replace />} />
+        <Route path="/reset-password" element={<Navigate to="/sign-in-help" replace />} />
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<SignIn />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/sign-in-help" element={<SignInHelp />} />
         </Route>
 
         {/* the product */}

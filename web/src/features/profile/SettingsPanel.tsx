@@ -81,11 +81,20 @@ export function SettingsPanel() {
     toast('Export downloaded');
   };
 
-  const deleteAccount = () => {
-    progress.reset();
-    preferences.clear();
-    session.signOut();
+  /* "Account deleted" only once the server has deleted it. The server
+     asks for a sign-in within the last five minutes first (403
+     reauthenticate): then the learner signs in again and comes back here. */
+  const deleteAccount = async () => {
+    const r = await session.deleteAccount();
     setConfirmDelete(false);
+    if (!r.ok) {
+      if (r.problem.kind === 'reauth') {
+        navigate(`/login?reauth=1&next=${encodeURIComponent('/profile#settings')}`);
+        return;
+      }
+      toast('The account was not deleted: DEMLX could not be reached. Try again.', 'info');
+      return;
+    }
     toast('Account deleted');
     window.setTimeout(() => navigate('/'), 600);
   };

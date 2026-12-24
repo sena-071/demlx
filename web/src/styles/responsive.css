@@ -96,11 +96,10 @@
 [dir="rtl"] .track-mark,[dir="rtl"] .flow-step h4{letter-spacing:normal}
 /* The wordmark is a name, not a sentence: it keeps its own direction. */
 [dir="rtl"] .brand,[dir="rtl"] .wordmark{direction:ltr}
-/* Only the public site is translated, so the product and the auth screens
-   stay left to right even while the chosen language is Arabic. */
-[dir="rtl"] .sidebar,[dir="rtl"] .main,[dir="rtl"] .auth{direction:ltr}
-/* ...except the sign-in form, which is translated and sets its own */
-[dir="rtl"] .auth-card [dir="rtl"]{direction:rtl}
+/* Only the public site and the sign-in pages are translated, so the
+   product stays left to right even while the chosen language is Arabic.
+   The sign-in pages (auth.css) mirror as a whole. */
+[dir="rtl"] .sidebar,[dir="rtl"] .main{direction:ltr}
 /* Arabic reads better a touch larger, and its glyphs need more leading. */
 [dir="rtl"] body{font-feature-settings:normal}
 [dir="rtl"] .lead,[dir="rtl"] .about-text p,[dir="rtl"] .pillar p,

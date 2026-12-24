@@ -32,16 +32,19 @@ export function Brand({ to = '/', className }: BrandProps) {
   const inner = (
     <>
       <BrandMark className="mark" />
-      <span className="wordmark">
+      {/* the drawn wordmark is hidden from screen readers and the name is
+          one word beside it: "DEMLX", not "DEML" and a separate "X", and
+          no aria-label, so the name is the text on screen */}
+      <span className="wordmark" aria-hidden="true">
         DEML
         <WordmarkX />
-        <span className="sr">X</span>
       </span>
+      <span className="sr">DEMLX</span>
     </>
   );
 
   return (
-    <Link className={`brand${className ? ` ${className}` : ''}`} to={to} aria-label="DEMLX">
+    <Link className={`brand${className ? ` ${className}` : ''}`} to={to}>
       {inner}
     </Link>
   );

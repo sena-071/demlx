@@ -45,8 +45,10 @@ export default function Profile() {
 
   const tier = tierOf(profile);
 
-  const signOut = () => {
-    session.signOut();
+  /* signed out only once the server has ended the session */
+  const signOut = async () => {
+    const r = await session.signOut();
+    if (!r.ok) { toast('Still signed in: DEMLX could not be reached. Try again.', 'info'); return; }
     toast('Signed out');
     window.setTimeout(() => navigate('/'), 450);
   };

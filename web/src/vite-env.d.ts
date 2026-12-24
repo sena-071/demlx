@@ -10,6 +10,13 @@ interface ImportMetaEnv {
   readonly VITE_TURNSTILE_SITE_KEY?: string;
   /** the contact address shown on the home page; contact@demlx.dev if unset */
   readonly VITE_CONTACT_EMAIL?: string;
+  /** "on" once /api/v1/auth/* answers on this origin (services/auth.ts):
+      real sign-in by emailed code; off, the static preview sends nothing */
+  readonly VITE_AUTH_API?: string;
+  /** "on" once the proposed GET /api/v1/auth/google/start exists */
+  readonly VITE_GOOGLE_AUTH?: string;
+  /** "on" once GET /api/v1/mentor/limits exists (services/mentorLimits.ts) */
+  readonly VITE_MENTOR_API?: string;
 }
 
 interface ImportMeta {

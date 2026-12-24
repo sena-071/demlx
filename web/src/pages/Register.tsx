@@ -1,166 +1,209 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { AuthAlert } from '@/components/auth/AuthAlert';
+import { GoogleButton } from '@/components/auth/GoogleButton';
 import { Button } from '@/components/ui/Button';
-import { Field, FieldError, FormAlert, PasswordField } from '@/components/ui/Field';
+import { FieldNote } from '@/components/auth/FieldNote';
 import { Icon } from '@/components/ui/Icon';
-import { useToast } from '@/app/ToastProvider';
+import { describeProblem, googleNotice, useAuthCopy } from '@/data/auth';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { isEmail, isStrongPassword } from '@/lib/format';
-import { progress } from '@/services/progress';
-import { session } from '@/services/session';
-import { welcome } from '@/services/welcome';
+import { useLocale } from '@/hooks/useLocale';
+import { useSessionState } from '@/hooks/useSession';
+import { GOOGLE_AUTH, challenge, googleStartUrl, isEmailAddress, isLearnerName, safeNext, sendCode } from '@/services/auth';
+import type { AuthProblem } from '@/services/auth';
 
-const PASSWORD_RULE =
-  'Password must be 8-32 characters with uppercase, lowercase, number, and special character';
+type FieldKey = 'name' | 'email' | 'terms';
 
 /**
- * PHASE NOTE: registration is simulated. The form validates properly and
- * records a local profile so the product can be explored; no account is
- * created anywhere until the backend exists.
+ * Create an account: a name, an address and the terms, nothing more (no
+ * password, no phone, no payment; DEMLX is free for now). The server
+ * emails a code to prove the address, and the account is created when
+ * the code is checked on /verify-email, with the name and the acceptance
+ * sent alongside it as the contract asks.
  */
 export default function Register() {
-  usePageTitle('Create account');
+  const t = useAuthCopy();
+  const lang = useLocale();
+  usePageTitle(t.register.title);
   const navigate = useNavigate();
-  const toast = useToast();
+  const [params] = useSearchParams();
+  const state = useSessionState();
+  const next = safeNext(params.get('next'));
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirm, setConfirm] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
+  const pending = challenge.get();
+  const [name, setName] = useState(() => (pending?.mode === 'register' ? pending.name ?? '' : ''));
+  const [email, setEmail] = useState(() => params.get('email') ?? pending?.email ?? '');
   const [terms, setTerms] = useState(false);
-  const [errors, setErrors] = useState<Record<string, boolean>>({});
-  const [alert, setAlert] = useState(false);
+  const [left, setLeft] = useState<Partial<Record<FieldKey, boolean>>>({});
+  const [tried, setTried] = useState(false);
+  const [refused, setRefused] = useState(false);
+  const [problem, setProblem] = useState<AuthProblem | null>(null);
   const [busy, setBusy] = useState(false);
-
-  const clear = (key: string) => setErrors(x => (x[key] ? { ...x, [key]: false } : x));
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const next = {
-      name: name.trim().length < 2,
-      email: !isEmail(email),
-      password: !isStrongPassword(password),
-      confirm: confirm !== password,
-      terms: !terms,
-    };
-    setErrors(next);
-    if (Object.values(next).some(Boolean)) { setAlert(true); return; }
-
-    setAlert(false);
-    setBusy(true);
-    window.setTimeout(() => {
-      const who = name.trim();
-      progress.saveProfile({ name: who, handle: who.toLowerCase().replace(/[^a-z0-9]+/g, '') });
-      welcome.arm();
-      session.signIn({ email: email.trim(), name: who });
-      toast('Account created in this preview');
-      navigate('/path', { replace: true });
-    }, 700);
+  const [googleBusy, setGoogleBusy] = useState(false);
+  /* the terms line names what the acceptance is for */
+  const [termsFor, setTermsFor] = useState<'form' | 'google'>('form');
+  const inFlight = useRef(false);
+  const refs = {
+    name: useRef<HTMLInputElement>(null),
+    email: useRef<HTMLInputElement>(null),
+    terms: useRef<HTMLInputElement>(null),
   };
+  const alertRef = useRef<HTMLDivElement>(null);
+
+  /* the code page is next: fetch it while the address is being typed, so
+     the button does not stall on a download after the server has answered */
+  useEffect(() => { void import('@/pages/VerifyEmail'); }, []);
+
+  if (state.status === 'in' && !inFlight.current) return <Navigate to={next} replace />;
+
+  const bad: Record<FieldKey, boolean> = {
+    name: !isLearnerName(name),
+    email: !isEmailAddress(email),
+    terms: !terms,
+  };
+  const show = (key: FieldKey, filled: boolean) => bad[key] && (tried || (Boolean(left[key]) && filled));
+  const showName = show('name', name.trim() !== '');
+  const showEmail = refused || show('email', email.trim() !== '');
+  const showTerms = tried && bad.terms;
+  const google = googleNotice(params.get('google'), t);
+  const [termsBefore, termsLink, termsMid, privacyLink, termsAfter] = t.register.terms;
+
+  const firstBad = (): FieldKey | null => (['name', 'email', 'terms'] as FieldKey[]).find(k => bad[k]) ?? null;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (inFlight.current) return;
+    setTried(true);
+    setTermsFor('form');
+    const wrong = firstBad();
+    if (wrong) { refs[wrong].current?.focus(); return; }
+    inFlight.current = true;
+    setBusy(true);
+    setProblem(null);
+    const address = email.trim();
+    const r = await sendCode(address);
+    inFlight.current = false;
+    setBusy(false);
+    if (!r.ok) {
+      if (r.problem.kind === 'invalid') { setRefused(true); refs.email.current?.focus(); return; }
+      setProblem(r.problem);
+      window.requestAnimationFrame(() => alertRef.current?.focus());
+      return;
+    }
+    const now = Date.now();
+    challenge.set({
+      id: r.data.challengeId, email: address, mode: 'register', name: name.trim(), sentAt: now,
+      expiresAt: now + r.data.expiresIn * 1000, tries: 0, next, preview: r.preview,
+    });
+    navigate('/verify-email');
+  };
+
+  const continueWithGoogle = () => {
+    if (!terms) { setTried(true); setTermsFor('google'); refs.terms.current?.focus(); return; }
+    setGoogleBusy(true);
+    window.location.assign(googleStartUrl('register', next));
+  };
+
+  const said = problem ? describeProblem(problem, t, lang) : null;
 
   return (
     <>
-      <h1>Create Account</h1>
-      <p className="lead auth-lead">Begin your journey.</p>
+      <h1 className="auth-head">{t.register.head}</h1>
+      <p className="auth-lead">{t.register.lead}</p>
 
-      <form className="mt-l" noValidate onSubmit={submit}>
-        <FormAlert show={alert} title="Almost.">Check the highlighted fields.</FormAlert>
+      <form className="auth-fields" noValidate onSubmit={submit} aria-busy={busy || undefined}>
+        {google ? <AuthAlert tone={google.tone}>{google.text}</AuthAlert> : null}
+        {said ? <AuthAlert ref={alertRef} detail={said.detail}>{said.text}</AuthAlert> : null}
 
-        <Field
-          label="Username"
-          icon="profile"
-          id="name"
-          type="text"
-          autoComplete="username"
-          required
-          minLength={2}
-          value={name}
-          showError={errors.name}
-          error="At least two characters."
-          onChange={e => { setName(e.target.value); clear('name'); }}
-          onBlur={() => { if (name.trim()) setErrors(x => ({ ...x, name: name.trim().length < 2 })); }}
-        />
-
-        <Field
-          label="Email"
-          icon="mail"
-          id="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          required
-          value={email}
-          showError={errors.email}
-          error="Enter a valid email address."
-          onChange={e => { setEmail(e.target.value); clear('email'); }}
-          onBlur={() => { if (email.trim()) setErrors(x => ({ ...x, email: !isEmail(email) })); }}
-        />
-
-        <PasswordField
-          label="Password"
-          id="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          maxLength={32}
-          value={password}
-          shown={showPassword}
-          onToggle={() => setShowPassword(v => !v)}
-          onChange={value => { setPassword(value); clear('password'); }}
-          showError={errors.password}
-          error="Password does not meet the rule below."
-        />
-
-        <label className="field">
-          <span className="label"><Icon name="key" />Confirm password</span>
-          <span className="pw-wrap">
-            <input
-              className="input"
-              id="password2"
-              type={showConfirm ? 'text' : 'password'}
-              autoComplete="new-password"
-              required
-              value={confirm}
-              aria-invalid={errors.confirm ? true : undefined}
-              onChange={e => { setConfirm(e.target.value); clear('confirm'); }}
-            />
-            <button
-              className="pw-eye"
-              type="button"
-              aria-pressed={showConfirm}
-              aria-label={showConfirm ? 'Hide password' : 'Show password'}
-              aria-controls="password2"
-              onClick={() => setShowConfirm(v => !v)}
-            >
-              <Icon name="eye" className="on" />
-              <Icon name="eyeOff" className="off" />
-            </button>
-          </span>
-          <span className="hint">{PASSWORD_RULE}</span>
-          <FieldError show={Boolean(errors.confirm)}>Both passwords must match.</FieldError>
-        </label>
-
-        <label className="check mt-m">
+        <label className="field" htmlFor="name">
+          <span className="label"><Icon name="profile" />{t.register.name}</span>
           <input
-            type="checkbox"
-            checked={terms}
-            onChange={e => { setTerms(e.target.checked); clear('terms'); }}
+            ref={refs.name}
+            className="input"
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            autoCapitalize="words"
+            required
+            maxLength={80}
+            value={name}
+            aria-invalid={showName || undefined}
+            aria-describedby="name-note"
+            onChange={e => setName(e.target.value)}
+            onBlur={() => setLeft(x => ({ ...x, name: true }))}
           />
-          <span>I agree to the terms and the privacy notice.</span>
+          <FieldNote id="name-note" hint={t.register.nameHint} error={t.register.badName} showError={showName} />
         </label>
-        <FieldError show={Boolean(errors.terms)}>Please accept the terms to continue.</FieldError>
 
-        <Button className="mt-l auth-submit" type="submit" block loading={busy}>
-          <span>Create account</span>
+        <label className="field" htmlFor="email">
+          <span className="label"><Icon name="mail" />{t.email}</span>
+          <input
+            ref={refs.email}
+            className="input"
+            id="email"
+            name="email"
+            type="email"
+            dir="ltr"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="off"
+            spellCheck={false}
+            required
+            maxLength={254}
+            value={email}
+            aria-invalid={showEmail || undefined}
+            aria-describedby="email-note"
+            onChange={e => { setEmail(e.target.value); setRefused(false); }}
+            onBlur={() => setLeft(x => ({ ...x, email: true }))}
+          />
+          <FieldNote id="email-note" hint={t.register.hint} error={t.badEmail} showError={showEmail} />
+        </label>
+
+        <div className="auth-terms">
+          <label className="check" htmlFor="terms">
+            <input
+              ref={refs.terms}
+              id="terms"
+              name="terms"
+              type="checkbox"
+              checked={terms}
+              aria-invalid={showTerms || undefined}
+              aria-describedby={showTerms ? 'terms-note' : undefined}
+              onChange={e => setTerms(e.target.checked)}
+            />
+            <span>
+              {termsBefore}
+              <a href="/terms" target="_blank" rel="noopener">{termsLink}<span className="sr-only"> {t.register.newTab}</span></a>
+              {termsMid}
+              <a href="/privacy" target="_blank" rel="noopener">{privacyLink}<span className="sr-only"> {t.register.newTab}</span></a>
+              {termsAfter}
+            </span>
+          </label>
+          <FieldNote id="terms-note" error={termsFor === 'google' ? t.register.googleTerms : t.register.badTerms} showError={showTerms} />
+        </div>
+
+        <Button className="auth-submit" type="submit" block loading={busy} aria-disabled={busy || undefined}>
+          <span>{t.register.submit}</span>
           <span className="auth-submit-go" aria-hidden="true"><Icon name="arrow" /></span>
         </Button>
 
-        <p className="small muted mt-l" style={{ textAlign: 'center' }}>
-          Already have an account? <Link className="btn btn-link" to="/login">Sign in</Link>
-        </p>
+        <div className="auth-sep">{t.or}</div>
+
+        <GoogleButton
+          label={t.google.cta}
+          busyLabel={t.google.busy}
+          available={GOOGLE_AUTH}
+          busy={googleBusy}
+          describedBy={GOOGLE_AUTH ? undefined : 'google-note'}
+          onClick={continueWithGoogle}
+        />
+        {GOOGLE_AUTH ? null : <p className="auth-note" id="google-note">{t.google.off}</p>}
       </form>
+
+      <div className="auth-foot">
+        <p>{t.register.have} <Link to={`/login${next !== '/path' ? `?next=${encodeURIComponent(next)}` : ''}`}>{t.register.signIn}</Link></p>
+      </div>
     </>
   );
 }

@@ -31,12 +31,6 @@ export interface HomeCopy {
   sponsors: { spec: string; head: string; cta: string };
   faq: { spec: string; head: string; lead: string };
   footer: { desc: string; learn: string; explore: string };
-  auth: {
-    head: string; lead: string; email: string; password: string; forgot: string;
-    keep: string; submit: string; or: string; google: string; newHere: string; create: string;
-    badTitle: string; badBody: string; badEmail: string; badPassword: string;
-    back: string;
-  };
   lost: { title: string; body: string; back: string; path: string };
   stages: Stage[];
   stats: string[];
@@ -103,15 +97,6 @@ const en: HomeCopy = {
     learn: 'Learn', explore: 'Explore',
   },
 
-  auth: {
-    head: 'Welcome back', lead: 'Sign in to continue.',
-    email: 'Email', password: 'Password', forgot: 'Forgot password?',
-    keep: 'Keep me signed in on this device', submit: 'Sign in', or: 'or',
-    google: 'Continue with Google', newHere: 'New here?', create: 'Create an account',
-    badTitle: 'That did not work.', badBody: 'Check the email and password and try again.',
-    badEmail: 'Enter a valid email address.', badPassword: 'Passwords are at least 8 characters.',
-    back: 'Back to home',
-  },
   stages: [
     { tag: 'foundations', t: 'Learn to write code', p: 'Python from the very first line. Variables, control flow, functions and the data structures the rest of the route is written in.' },
     { tag: 'data', t: 'Make raw data usable', p: 'Query it with SQL other people can rely on, then face the messy reality with pandas: missing values, duplicate rows, types nobody documented.' },
@@ -187,15 +172,6 @@ const fr: HomeCopy = {
     learn: 'Apprendre', explore: 'Explorer',
   },
 
-  auth: {
-    head: 'Bon retour', lead: 'Connectez-vous pour continuer.',
-    email: 'E-mail', password: 'Mot de passe', forgot: 'Mot de passe oublié ?',
-    keep: 'Rester connecté sur cet appareil', submit: 'Se connecter', or: 'ou',
-    google: 'Continuer avec Google', newHere: 'Nouveau ici ?', create: 'Créer un compte',
-    badTitle: 'Cela n’a pas fonctionné.', badBody: 'Vérifiez l’e-mail et le mot de passe, puis réessayez.',
-    badEmail: 'Saisissez une adresse e-mail valide.', badPassword: 'Le mot de passe fait au moins 8 caractères.',
-    back: 'Retour à l\u2019accueil',
-  },
   stages: [
     { tag: 'fondations', t: '\u00C9crire du code', p: 'Python d\u00E8s la premi\u00E8re ligne. Variables, structures de contr\u00F4le, fonctions et les structures de donn\u00E9es dans lesquelles tout le reste est \u00E9crit.' },
     { tag: 'donn\u00E9es', t: 'Rendre les donn\u00E9es exploitables', p: 'Les interroger en SQL de mani\u00E8re fiable, puis affronter le r\u00E9el avec pandas : valeurs manquantes, doublons, types que personne n\u2019a document\u00E9s.' },
@@ -270,15 +246,6 @@ const ar: HomeCopy = {
   footer: {
     desc: 'نصنع شغوفين بالذكاء الاصطناعي. يدخلون مبتدئين فضوليين، ويخرجون بناةً واثقين. لا تُشترط خبرة سابقة.',
     learn: 'تعلَّم', explore: 'استكشف',
-  },
-  auth: {
-    head: 'أهلًا بعودتك', lead: 'سجّل الدخول للمتابعة.',
-    email: 'البريد الإلكتروني', password: 'كلمة المرور', forgot: 'نسيت كلمة المرور؟',
-    keep: 'أبقِني مسجَّلًا على هذا الجهاز', submit: 'تسجيل الدخول', or: 'أو',
-    google: 'المتابعة عبر Google', newHere: 'جديد هنا؟', create: 'أنشئ حسابًا',
-    badTitle: 'تعذّر تسجيل الدخول.', badBody: 'تأكّد من البريد وكلمة المرور ثم أعد المحاولة.',
-    badEmail: 'أدخل بريدًا إلكترونيًّا صحيحًا.', badPassword: 'كلمة المرور 8 أحرف على الأقل.',
-    back: 'العودة إلى الرئيسية',
   },
   stages: [
     { tag: 'الأساسيات', t: 'تعلَّم كتابة الكود', p: 'Python من السطر الأول. المتغيّرات والتحكّم في المسار والدوال وبنى البيانات التي يقوم عليها بقيّة المسار.' },

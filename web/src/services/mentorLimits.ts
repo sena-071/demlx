@@ -98,6 +98,8 @@ export const limits = {
     }
     try {
       const r = await fetch(ENDPOINT, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      /* a refused session has ended: the gate sends the learner to sign in */
+      if (r.status === 401) { const { session } = await import('@/services/session'); session.expire(); }
       const parsed = r.ok ? parse(await r.json()) : null;
       store.set(parsed ? { status: 'known', limits: parsed, sample: false } : UNKNOWN);
     } catch {

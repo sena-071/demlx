@@ -1,130 +1,142 @@
-import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { AuthAlert } from '@/components/auth/AuthAlert';
+import { GoogleButton } from '@/components/auth/GoogleButton';
 import { Button } from '@/components/ui/Button';
-import { Field, FormAlert, PasswordField } from '@/components/ui/Field';
+import { FieldNote } from '@/components/auth/FieldNote';
 import { Icon } from '@/components/ui/Icon';
-import { useToast } from '@/app/ToastProvider';
+import { describeProblem, googleNotice, useAuthCopy } from '@/data/auth';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { useCopy, useLocale } from '@/hooks/useLocale';
-import { isRtl } from '@/services/locale';
-import { isEmail } from '@/lib/format';
-import { session } from '@/services/session';
-import { welcome } from '@/services/welcome';
-
-/** Where to land after signing in: back where they were headed, or Path. */
-function safeNext(raw: string | null): string {
-  if (!raw) return '/path';
-  if (!raw.startsWith('/') || raw.startsWith('//')) return '/path';
-  if (raw.startsWith('/login') || raw.startsWith('/register')) return '/path';
-  return raw;
-}
+import { useLocale } from '@/hooks/useLocale';
+import { useSessionState } from '@/hooks/useSession';
+import { GOOGLE_AUTH, challenge, googleStartUrl, isEmailAddress, safeNext, sendCode } from '@/services/auth';
+import type { AuthProblem } from '@/services/auth';
 
 /**
- * PHASE NOTE: sign-in is simulated. Nothing is verified and no credential
- * is stored; the form only records that someone signed in so the product
- * shell can appear. Real auth arrives with the backend.
+ * Sign in. DEMLX has no passwords (services/auth.ts): the learner gives
+ * an address, the server emails an eight-digit code, and /verify-email
+ * takes it from there. Errors appear only once a field has been left or
+ * the form sent, and the button is guarded while a request is out.
  */
 export default function SignIn() {
-  const t = useCopy().auth;
-  const dir = isRtl(useLocale()) ? 'rtl' : 'ltr';
-  usePageTitle('Sign in');
+  const t = useAuthCopy();
+  const lang = useLocale();
+  usePageTitle(t.signIn.title);
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const toast = useToast();
+  const state = useSessionState();
+  const next = safeNext(params.get('next'));
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [shown, setShown] = useState(false);
-  const [errors, setErrors] = useState<{ email?: boolean; password?: boolean }>({});
-  const [alert, setAlert] = useState(false);
+  const pending = challenge.get();
+  const [email, setEmail] = useState(() => params.get('email') ?? pending?.email ?? '');
+  const [left, setLeft] = useState(false);
+  const [tried, setTried] = useState(false);
+  const [refused, setRefused] = useState(false);
+  const [problem, setProblem] = useState<AuthProblem | null>(null);
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
+  const inFlight = useRef(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const alertRef = useRef<HTMLDivElement>(null);
 
-  const submit = (e: React.FormEvent) => {
+  /* the code page is next: fetch it while the address is being typed, so
+     the button does not stall on a download after the server has answered */
+  useEffect(() => { void import('@/pages/VerifyEmail'); }, []);
+
+  /* already signed in: straight on (unless the server asked for a fresh sign-in) */
+  if (state.status === 'in' && !inFlight.current && params.get('reauth') !== '1') return <Navigate to={next} replace />;
+
+  const bad = !isEmailAddress(email);
+  const showBad = refused || (bad && (tried || (left && email.trim() !== '')));
+  const google = googleNotice(params.get('google'), t);
+  const notice = params.get('reauth') === '1' ? t.signIn.reauth
+    : params.get('expired') === '1' ? t.signIn.expired
+    : params.get('out') === '1' ? t.signIn.signedOut : null;
+
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const next = { email: !isEmail(email), password: password.length < 8 };
-    setErrors(next);
-    if (next.email || next.password) { setAlert(true); return; }
-
-    setAlert(false);
+    if (inFlight.current) return;
+    setTried(true);
+    if (bad) { emailRef.current?.focus(); return; }
+    inFlight.current = true;
     setBusy(true);
-    window.setTimeout(() => {
-      welcome.arm();
-      session.signIn({ email: email.trim() });
-      toast('Signed in for this preview');
-      navigate(safeNext(params.get('next')), { replace: true });
-    }, 700);
+    setProblem(null);
+    const address = email.trim();
+    const r = await sendCode(address);
+    inFlight.current = false;
+    setBusy(false);
+    if (!r.ok) {
+      if (r.problem.kind === 'invalid') { setRefused(true); emailRef.current?.focus(); return; }
+      setProblem(r.problem);
+      window.requestAnimationFrame(() => alertRef.current?.focus());
+      return;
+    }
+    const now = Date.now();
+    challenge.set({
+      id: r.data.challengeId, email: address, mode: 'signin', sentAt: now,
+      expiresAt: now + r.data.expiresIn * 1000, tries: 0, next, preview: r.preview,
+    });
+    navigate('/verify-email');
   };
 
+  const said = problem ? describeProblem(problem, t, lang) : null;
+
   return (
-    <div dir={dir}>
-      <h1>{t.head}</h1>
-      <p className="lead auth-lead">{t.lead}</p>
+    <>
+      <h1 className="auth-head">{t.signIn.head}</h1>
+      <p className="auth-lead">{t.signIn.lead}</p>
 
-      <form className="mt-l" noValidate onSubmit={submit}>
-        <FormAlert show={alert} title={t.badTitle}>{t.badBody}</FormAlert>
+      <form className="auth-fields" noValidate onSubmit={submit} aria-busy={busy || undefined}>
+        {notice ? <AuthAlert tone="info">{notice}</AuthAlert> : null}
+        {google ? <AuthAlert tone={google.tone}>{google.text}</AuthAlert> : null}
+        {said ? <AuthAlert ref={alertRef} detail={said.detail}>{said.text}</AuthAlert> : null}
 
-        <Field
-          label={t.email}
-          icon="mail"
-          id="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          required
-          value={email}
-          showError={errors.email}
-          error={t.badEmail}
-          onChange={e => { setEmail(e.target.value); if (errors.email) setErrors(x => ({ ...x, email: false })); }}
-          onBlur={() => { if (email.trim()) setErrors(x => ({ ...x, email: !isEmail(email) })); }}
-        />
-
-        <PasswordField
-          label={t.password}
-          id="password"
-          autoComplete="current-password"
-          required
-          minLength={8}
-          value={password}
-          shown={shown}
-          onToggle={() => setShown(v => !v)}
-          onChange={value => { setPassword(value); if (errors.password) setErrors(x => ({ ...x, password: false })); }}
-          showError={errors.password}
-          error={t.badPassword}
-          trailing={
-            <button
-              className="btn btn-link"
-              style={{ fontSize: 13 }}
-              type="button"
-              onClick={() => toast('Password reset arrives with the backend phase', 'info')}
-            >
-              {t.forgot}
-            </button>
-          }
-        />
-
-        <label className="check mt-m">
-          <input type="checkbox" defaultChecked />
-          <span>{t.keep}</span>
+        <label className="field" htmlFor="email">
+          <span className="label"><Icon name="mail" />{t.email}</span>
+          <input
+            ref={emailRef}
+            className="input"
+            id="email"
+            name="email"
+            type="email"
+            dir="ltr"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="off"
+            spellCheck={false}
+            required
+            maxLength={254}
+            value={email}
+            aria-invalid={showBad || undefined}
+            aria-describedby="email-note"
+            onChange={e => { setEmail(e.target.value); setRefused(false); }}
+            onBlur={() => setLeft(true)}
+          />
+          <FieldNote id="email-note" hint={t.signIn.hint} error={t.badEmail} showError={showBad} />
         </label>
 
-        <Button className="mt-l auth-submit" type="submit" block loading={busy}>
-          <span>{t.submit}</span>
+        <Button className="auth-submit" type="submit" block loading={busy} aria-disabled={busy || undefined}>
+          <span>{t.signIn.submit}</span>
           <span className="auth-submit-go" aria-hidden="true"><Icon name="arrow" /></span>
         </Button>
 
         <div className="auth-sep">{t.or}</div>
-        <Button
-          variant="ghost"
-          block
-          onClick={() => toast('Google sign-in is wired up in the backend phase', 'info')}
-        >
-          <Icon name="google" /> {t.google}
-        </Button>
 
-        <p className="small muted mt-l" style={{ textAlign: 'center' }}>
-          {t.newHere} <Link className="btn btn-link" to="/register">{t.create}</Link>
-        </p>
+        <GoogleButton
+          label={t.google.cta}
+          busyLabel={t.google.busy}
+          available={GOOGLE_AUTH}
+          busy={googleBusy}
+          describedBy={GOOGLE_AUTH ? undefined : 'google-note'}
+          onClick={() => { setGoogleBusy(true); window.location.assign(googleStartUrl('signin', next)); }}
+        />
+        {GOOGLE_AUTH ? null : <p className="auth-note" id="google-note">{t.google.off}</p>}
       </form>
-    </div>
+
+      <div className="auth-foot">
+        <p>{t.signIn.newHere} <Link to={`/register${next !== '/path' ? `?next=${encodeURIComponent(next)}` : ''}`}>{t.signIn.create}</Link></p>
+        <p><Link to="/sign-in-help">{t.signIn.help}</Link></p>
+      </div>
+    </>
   );
 }

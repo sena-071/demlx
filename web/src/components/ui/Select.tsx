@@ -121,7 +121,9 @@ export function Select<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={`${label}: ${current?.label ?? ''}`}
+        /* the name carries the visible face too ("Language: English, EN"),
+           so a voice command for what is on screen still finds it */
+        aria-label={`${label}: ${current?.label ?? ''}${triggerLabel && triggerLabel !== current?.label ? `, ${triggerLabel}` : ''}`}
         onClick={() => setOpen(v => !v)}
         onKeyDown={event => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
