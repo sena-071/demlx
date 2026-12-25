@@ -4,6 +4,13 @@ import { build } from "esbuild";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { readFileSync, readdirSync } from "node:fs";
 import { randomUUID, createHmac } from "node:crypto";
+import {
+    mockGoogle,
+    clientID,
+    clientSecret,
+    calls,
+    issueCode,
+} from "./google-fixture.mjs";
 const authKey = randomUUID();
 let limitedProvider = false,
     delayProvider;
@@ -56,7 +63,7 @@ before(async () => {
    return worker.fetch(request,{...env,
     ...(request.headers.has("X-Test-No-Secret")?{TURNSTILE_SECRET_KEY:undefined}:{}),
     ...(request.headers.has("X-Test-No-Inbox")?{CONTACT_TO:undefined}:{}),
-    ...(staged?{STAGE:"staging",STAGING_TOKEN:"x".repeat(48)}:{}),EDGE:{limit:async()=>({success:true})},
+    ...(staged?{STAGE:"staging",AUTH_ORIGIN:"https://backend.demlx-frontend-preview.pages.dev",STAGING_TOKEN:"x".repeat(48)}:{}),EDGE:{limit:async()=>({success:true})},
     EMAIL:{send:m=>env.OUTBOX.fetch("https://test.invalid",{method:"POST",body:JSON.stringify(m)})}},ctx)
   },scheduled:worker.scheduled
  }`,
@@ -79,6 +86,9 @@ before(async () => {
             d1Databases: ["DB"],
             bindings: {
                 STAGE: "local",
+                AUTH_ORIGIN: origin,
+                GOOGLE_CLIENT_ID: clientID,
+                GOOGLE_CLIENT_SECRET: clientSecret,
                 AUTH_SECRET: authKey,
                 GROQ_API_KEY: "test-key",
                 MAIL_FROM: "test@example.org",
@@ -95,7 +105,8 @@ before(async () => {
                         attemptedMail.push(mail);
                         throw new Error("Contact test stops before delivery");
                     }
-                    return new Response("ok");
+                    // No provider receipt. The code must never become usable.
+                    return new Response(null, { status: 503 });
                 },
             },
             outboundService: async (r) => {
@@ -107,6 +118,8 @@ before(async () => {
                     };
                     return verification();
                 }
+                if (new URL(r.url).hostname.endsWith(".googleapis.com"))
+                    return mockGoogle(r);
                 provider = {
                     url: r.url,
                     body: await r.json(),
@@ -199,11 +212,7 @@ const post = (path, cookie, body = {}, status = 200) =>
     req(path, { body, cookie, status }).then((r) => r.data);
 const read = (path, cookie, status = 200) =>
     req(path, { cookie, status }).then((r) => r.data);
-async function challenge(email) {
-    const { challengeId } = await post("/auth/request", null, { email }, 202);
-    assert.equal(mail.to, email);
-    return { challengeId, code: mail.text.match(/\b\d{8}\b/)[0] };
-}
+const challenge = (email) => otpProof(email);
 async function signIn(email, name) {
     const code = await challenge(email);
     verification = () => Response.json({ ...okVerdict(), action: "register" });
@@ -418,8 +427,28 @@ test("opt-in leaderboard, notices and private Mentor boundaries", async () => {
 });
 test("rate limits, profile edits, private avatar and removal", async () => {
     const limited = "limited@example.org";
-    for (let i = 0; i < 3; i++) await challenge(limited);
-    await post("/auth/request", null, { email: limited }, 429);
+    verification = () =>
+        Response.json({ ...okVerdict(), action: "email_code" });
+    for (let i = 0; i < 3; i++)
+        await post(
+            "/auth/request",
+            null,
+            { email: limited, turnstileToken: randomUUID() },
+            503,
+        );
+    await post(
+        "/auth/request",
+        null,
+        { email: limited, turnstileToken: randomUUID() },
+        429,
+    );
+    assert.equal(
+        await db
+            .prepare("SELECT count(*) n FROM challenges WHERE email=?")
+            .bind(limited)
+            .first("n"),
+        0,
+    );
     await req("/profile", {
         method: "PATCH",
         cookie: alice,
@@ -1262,4 +1291,317 @@ test("locked settings, expired sessions, common design and multilingual PDF gene
     assert.equal(absent.status, 401);
     await set("UPDATE sessions SET expires=0 WHERE uid=?", student.id);
     await read("/courses/access", student.cookie, 401);
+});
+
+// Verify real Worker transport and JOSE validation against locally signed fixtures.
+async function startGoogle(intent = "login", cookie, status = 200) {
+    verification = () => Response.json({ ...okVerdict(), action: "register" });
+    const r = await req("/auth/google/start", {
+        cookie,
+        status,
+        body: {
+            intent,
+            ...(intent === "register"
+                ? { acceptTerms: true, turnstileToken: randomUUID() }
+                : {}),
+        },
+        headers: {
+            "cf-connecting-ip":
+                intent === "register" ? "192.0.2.66" : "192.0.2.67",
+        },
+    });
+    if (status !== 200) return r.data;
+    const url = new URL(r.data.authorizationUrl),
+        auth = url.searchParams;
+    assert.equal(url.origin, "https://accounts.google.com");
+    assert.equal(auth.get("scope"), "openid email profile");
+    assert.equal(auth.get("code_challenge_method"), "S256");
+    assert.equal(
+        auth.get("redirect_uri"),
+        origin + "/api/v1/auth/google/callback",
+    );
+    assert.ok(!url.href.includes(clientSecret));
+    const browser = r.headers.get("set-cookie");
+    for (const flag of [
+        "__Host-demlx-google",
+        "Secure",
+        "HttpOnly",
+        "SameSite=Lax",
+        "Max-Age=300",
+    ])
+        assert.ok(browser.includes(flag));
+    return { auth, cookie: browser.split(";")[0] };
+}
+async function completeGoogle(
+    flow,
+    claims = {},
+    badSignature = false,
+    override = {},
+) {
+    const state = flow.auth.get("state");
+    const code = issueCode(flow.auth, claims, badSignature);
+    const query = new URLSearchParams({ state, code, ...override });
+    const res = await mf.dispatchFetch(
+        origin + "/api/v1/auth/google/callback?" + query,
+        {
+            redirect: "manual",
+            headers: { cookie: flow.cookie, "cf-connecting-ip": "192.0.2.70" },
+        },
+    );
+    assert.equal(res.status, 303);
+    const location = res.headers.get("location");
+    assert.match(
+        location,
+        /^(?:\/path|\/login\?google=(?:conflict|unavailable|cancelled|failed))$/,
+    );
+    const cookies = res.headers.getSetCookie();
+    const session = cookies
+        .find((x) => x.startsWith("__Host-demlx="))
+        ?.split(";")[0];
+    assert.equal(await res.text(), "");
+    return {
+        status: location === "/path" ? "success" : location.split("=")[1],
+        session,
+    };
+}
+test("Google OIDC rejects forged, expired, mismatched and unverified ID tokens", async () => {
+    const before = calls.length;
+    const flow = await startGoogle();
+    assert.equal(
+        (await completeGoogle(flow, {}, false, { state: "x".repeat(43) }))
+            .status,
+        "failed",
+    );
+    assert.equal(
+        (await completeGoogle({ ...flow, cookie: "" })).status,
+        "failed",
+    );
+    await set("UPDATE oauth_flows SET expires=0");
+    assert.equal((await completeGoogle(flow)).status, "failed");
+    assert.equal(calls.length, before);
+    for (const [claims, bad] of [
+        [{}, true],
+        [{ exp: 1 }],
+        [{ iss: "https://invalid.example" }],
+        [{ aud: "foreign" }],
+        [{ azp: "other" }],
+        [{ nonce: "another" }],
+        [{ email_verified: false }],
+        [{ sub: "" }],
+    ]) {
+        const result = await completeGoogle(await startGoogle(), claims, bad);
+        assert.equal(result.status, "failed");
+        assert.ok(!result.session);
+    }
+    await post(
+        "/auth/google/start",
+        null,
+        { intent: "login", returnTo: "https://invalid.example" },
+        400,
+    );
+    await post(
+        "/auth/google/start",
+        null,
+        { intent: "register", acceptTerms: true },
+        400,
+    );
+});
+test("Google registration, returning subject, state replay, conflicting identity and Google-only recovery", async () => {
+    const third = await completeGoogle(await startGoogle("register"), {
+        email: "unowned@example.org",
+        sub: "third",
+    });
+    assert.ok(calls.length > 0, "OAuth token request must reach provider");
+    assert.equal(third.status, "conflict");
+    const flow = await startGoogle("register");
+    const a = await completeGoogle(flow);
+    assert.equal(a.status, "success");
+    assert.equal((await read("/auth/session", a.session)).role, "student");
+    assert.deepEqual(await read("/auth/providers", a.session), {
+        email: false,
+        google: true,
+    });
+    const count = calls.length;
+    assert.equal((await completeGoogle(flow)).status, "failed");
+    assert.equal(calls.length, count);
+    const b = await completeGoogle(await startGoogle());
+    assert.equal(b.status, "success");
+    assert.notEqual(a.session, b.session);
+    const again = await completeGoogle(await startGoogle("register"));
+    assert.equal(again.status, "success");
+    assert.equal(
+        await stmt(
+            "SELECT count(*) n FROM users WHERE email=?",
+            "learner@gmail.com",
+        ).first("n"),
+        1,
+    );
+    assert.equal(
+        (await completeGoogle(await startGoogle(), { sub: "changed" })).status,
+        "conflict",
+    );
+    assert.equal(
+        (
+            await completeGoogle(await startGoogle(), {
+                email: "changed@gmail.com",
+            })
+        ).status,
+        "conflict",
+    );
+    const proof = await otpProof("learner@gmail.com");
+    await set(
+        "UPDATE challenges SET purpose='recover' WHERE id=?",
+        proof.challengeId,
+    );
+    const nope = await post("/auth/verify", null, proof, 403);
+    assert.equal(nope.error.code, "google_sign_in_required");
+    await read("/auth/session", a.session);
+});
+test("linking requires a live recent mailbox session, same verified address and explicit consent", async () => {
+    const u = await register("link@gmail.com");
+    await post("/progress", u.cookie, { action: "complete", lessonId: "l1" });
+    const identity = { email: "link@gmail.com", sub: "linked-2" };
+    const collision = await completeGoogle(
+        await startGoogle("register"),
+        identity,
+    );
+    assert.equal(collision.status, "conflict");
+    assert.ok(!collision.session);
+    await startGoogle("link", null, 401);
+    const revoked = await startGoogle("link", u.cookie);
+    await post("/auth/logout", u.cookie, {}, 204);
+    assert.equal((await completeGoogle(revoked, identity)).status, "conflict");
+    const cookie = await signIn(identity.email);
+    const wrong = await completeGoogle(await startGoogle("link", cookie), {
+        email: "wrong@gmail.com",
+        sub: "wrong",
+    });
+    assert.equal(wrong.status, "conflict");
+    const linked = await completeGoogle(
+        await startGoogle("link", cookie),
+        identity,
+    );
+    assert.equal(linked.status, "success");
+    await read("/auth/session", cookie, 401);
+    assert.deepEqual(await read("/auth/providers", linked.session), {
+        google: true,
+        email: true,
+    });
+    assert.equal((await read("/progress", linked.session)).xp, 10);
+    await startGoogle("link", linked.session, 403);
+    const login = await completeGoogle(await startGoogle(), identity);
+    assert.equal(login.status, "success");
+    assert.equal((await read("/progress", login.session)).xp, 10);
+});
+test("passwordless recovery, expired and replayed codes, duplicate registration, audit and rotation", async () => {
+    const user = await register("recover@example.org");
+    const another = await register("recover@example.org", {
+        name: "Other Name",
+    });
+    assert.equal(another.id, user.id);
+    assert.equal((await read("/profile", another.cookie)).name, "Test Learner");
+    const expired = await otpProof("recover@example.org");
+    await set(
+        "UPDATE challenges SET expires=0 WHERE id=?",
+        expired.challengeId,
+    );
+    await post("/auth/verify", null, expired, 401);
+    const challenge = await otpProof("recover@example.org");
+    await set(
+        "UPDATE challenges SET purpose='recover' WHERE id=?",
+        challenge.challengeId,
+    );
+    const valid = await req("/auth/verify", { body: challenge });
+    await post("/auth/verify", null, challenge, 401);
+    await read("/auth/session", user.cookie, 401);
+    await read("/auth/session", another.cookie, 401);
+    const cookie = valid.headers.get("set-cookie").split(";")[0];
+    await set("UPDATE sessions SET created=created-301 WHERE uid=?", user.id);
+    const rotation = await req("/auth/rotate", {
+        cookie,
+        body: {},
+        status: 204,
+    });
+    const fresh = rotation.headers.get("set-cookie").split(";")[0];
+    assert.notEqual(cookie, fresh);
+    await read("/auth/session", cookie, 401);
+    await read("/auth/session", fresh);
+    await startGoogle("link", fresh, 403);
+    await req("/auth/session", {
+        cookie: fresh,
+        status: 403,
+        headers: { origin: "https://other.invalid" },
+    });
+    await read("/admin/auth", fresh, 403);
+    const stats = await read("/admin/auth", rootAccount.cookie);
+    assert.ok(stats.events24h.some((x) => x.event === "recovered"));
+    assert.ok(stats.events24h.some((x) => x.event === "invalid_state"));
+    assert.ok(stats.accounts.googleLinked >= 2);
+    assert.ok(!JSON.stringify(stats).includes("@"));
+    await post("/auth/logout", fresh, { all: true }, 204);
+    await read("/auth/session", fresh, 401);
+});
+
+test("email requests do not reveal registration, and recovery requires its own fresh Turnstile proof", async () => {
+    const headers = { "CF-Connecting-IP": "192.0.2.173" };
+    for (const email of ["bob@example.org", "not-registered@example.org"]) {
+        const failed = await req("/auth/request", {
+            headers,
+            body: { email },
+            status: 503,
+        });
+        assert.equal(failed.data.error.code, "email_unavailable");
+        assert.equal(
+            await stmt(
+                "SELECT count(*) n FROM challenges WHERE email=?",
+                email,
+            ).first("n"),
+            0,
+        );
+    }
+    const missing = await req("/auth/request", {
+        headers,
+        body: { email: "bob@example.org", purpose: "recover" },
+        status: 400,
+    });
+    assert.equal(missing.data.error.code, "turnstile_required");
+    verification = () =>
+        Response.json({ ...okVerdict(), action: "email_code" });
+    const body = {
+        email: "recovery@example.org",
+        purpose: "recover",
+        turnstileToken: randomUUID(),
+    };
+    await req("/auth/request", { headers, body, status: 503 });
+    const replay = await req("/auth/request", { headers, body, status: 400 });
+    assert.equal(replay.data.error.code, "turnstile_expired");
+});
+test("concurrent use of an email proof can open only one session", async () => {
+    const body = await otpProof("one@example.org");
+    const pair = await Promise.all([
+        attempt("/auth/verify", "", body),
+        attempt("/auth/verify", "", body),
+    ]);
+    assert.deepEqual(pair.map((x) => x.status).sort(), [200, 401]);
+    for (const r of pair) await r.text();
+});
+test("only one Google callback may redeem a state under concurrent requests", async () => {
+    const flow = await startGoogle("register");
+    const n = calls.length;
+    const attempts = await Promise.all([
+        completeGoogle(flow, { sub: "race", email: "race@gmail.com" }),
+        completeGoogle(flow, { sub: "race", email: "race@gmail.com" }),
+    ]);
+    assert.deepEqual(attempts.map((a) => a.status).sort(), [
+        "failed",
+        "success",
+    ]);
+    assert.equal(calls.length, n + 1);
+    assert.equal(
+        await stmt(
+            "SELECT count(*) n FROM google_identities WHERE subject=?",
+            "race",
+        ).first("n"),
+        1,
+    );
 });

@@ -4,7 +4,7 @@ Use `/api/v1` with the [session and error contract](contract.md) and [TypeScript
 
 ## Registration and access
 
-The dashboard opens after the server verifies the account. New registrations use an eight-digit email code, terms acceptance and Turnstile with action `register`. Existing accounts use just the challenge ID and code. The verification response sets the secure session cookie. Only health and public verification of a known certificate ID are open on workers.dev. Other staging routes require the tester proxy. Pages forwards contact and public certificate verification only.
+The dashboard opens after the server verifies the account. New registrations use an eight-digit email code, terms acceptance and Turnstile with action `register`. Existing email accounts use just the challenge ID and code. See the [Part 02 contract](authentication.md) for Google sign-in, linking and recovery. The verification response sets the secure session cookie. Only health and public verification of a known certificate ID are open on workers.dev. Other staging routes require the tester proxy. The public review alias forwards contact and public certificate verification. The [authentication staging alias](authentication.md) also exposes the same-origin student API.
 
 ```ts
 const challenge = await request<{challengeId:string,expiresIn:number}>('/auth/request','POST',{email})

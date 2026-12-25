@@ -2,6 +2,7 @@ import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { browserChecks } from "./staging-auth.mjs";
 const origin = "https://demlx-staging.demlx-api.workers.dev";
 const bearer = process.env.DEMLX_TEST_TOKEN;
 delete process.env.DEMLX_TEST_TOKEN;
@@ -282,7 +283,7 @@ try {
     assert.ok(!("email" in verification));
     // Only the public UUID crosses to Pages. No credentials or tester token.
     const view = await fetch(
-        "https://frontend.demlx-frontend-preview.pages.dev/api/v1" + link,
+        "https://backend.demlx-frontend-preview.pages.dev/api/v1" + link,
         { redirect: "error", signal: AbortSignal.timeout(15000) },
     );
     assert.equal(view.status, 200);
@@ -375,7 +376,7 @@ try {
         day_tokens,
     });
     log("Groq Mentor completion, account usage and public response shape");
-    await post("/auth/logout", { all: true }, 204);
+    await browserChecks(one, three);
     await api("/auth/session", { status: 401 });
     await api("/account", {
         method: "DELETE",

@@ -28,7 +28,7 @@ Every API error has `{error:{code,requestId}}`. Reject unknown fields. Show a si
 
 ## Contact form and Turnstile
 
-Claude's `web/src/services/contact.ts` at frontend commit `dbb7cb460eca3676ebd3a0b5dc46426bbb4f1293` already targets this route. The protected staging Worker serves this build and the API together. Do not embed the tester bearer token in JavaScript or forward it to the Turnstile frame.
+Claude's `web/src/services/contact.ts` at frontend commit `fb6a057bce84fda4d14d3d4258cda0ac09a1a1e7` already targets this route. The protected staging Worker serves this build and the API together. Do not embed the tester bearer token in JavaScript or forward it to the Turnstile frame.
 
 Use `POST /api/v1/contact` with exactly these JSON fields.
 
@@ -47,7 +47,9 @@ The [public preview](https://frontend.demlx-frontend-preview.pages.dev/#contact)
 
 ## Session and identity
 
-Health, contact submissions, sign-in requests, verification and single-certificate verification do not require a learner session. All other routes require a verified user. The existing `web/src/services/session.ts` is a demo store. Treat its contents as untrusted.
+Use the [Part 02 contract](authentication.md) for Google, passwordless recovery, the browser staging URL, linking and session rotation. See [operator setup](google-setup.md) for provider configuration.
+
+Health, provider availability, Google login and registration, Google callback, contact submissions, sign-in requests, verification and single-certificate verification do not require a learner session. All other routes require a verified user. Only the server session authorizes requests. The dedicated Part 02 build uses the session API. A separate static demo cannot grant access.
 
 | Method and path | Input | Response |
 |---|---|---|

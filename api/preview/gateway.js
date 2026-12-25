@@ -1,4 +1,5 @@
-// Expose only contact submission and public certificate verification.
+// A separate, stable preview hosts the student API and Google callback.
+// All other preview deployments expose only contact and public verification.
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
@@ -45,6 +46,39 @@ export default {
                 );
             } catch {
                 return error(503, "verification_unavailable");
+            }
+        }
+        if (
+            url.origin === "https://backend.demlx-frontend-preview.pages.dev" &&
+            url.pathname.startsWith("/api/v1/")
+        ) {
+            if (!env.CONTACT) return error(503, "api_unavailable");
+            const headers = new Headers();
+            for (const name of [
+                "Origin",
+                "Content-Type",
+                "Content-Encoding",
+                "Cookie",
+                "CF-Connecting-IP",
+            ]) {
+                const value = request.headers.get(name);
+                if (value) headers.set(name, value);
+            }
+            // Preserve Set-Cookie and relative Location headers without following
+            // redirects or forwarding tester credentials from clients.
+            try {
+                return await env.CONTACT.fetch(
+                    new Request(url.href, {
+                        method: request.method,
+                        headers,
+                        body: ["GET", "HEAD"].includes(request.method)
+                            ? undefined
+                            : request.body,
+                        redirect: "manual",
+                    }),
+                );
+            } catch {
+                return error(503, "api_unavailable");
             }
         }
         if (url.pathname !== "/api/v1/contact") return error(404, "not_found");

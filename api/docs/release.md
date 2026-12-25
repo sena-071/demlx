@@ -1,5 +1,7 @@
 # Universal learning on DEMLX staging
 
+Historical Part 01 report. For the current Part 02 build and preview alias, see [authentication](authentication.md).
+
 Staging runs the demlx-staging Worker. Use the [health check](https://demlx-staging.demlx-api.workers.dev/api/v1/health), [session contract](contract.md), [student and administrator contract](access.md) and [types](contracts.ts). Staging uses an extra private tester gate. Claude owns the student interface and its transition from demo storage. No production, DNS, billing or frontend branch changes are part of this release.
 
 ## Database

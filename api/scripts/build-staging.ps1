@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
-$commit = 'dbb7cb460eca3676ebd3a0b5dc46426bbb4f1293'
+$commit = 'fb6a057bce84fda4d14d3d4258cda0ac09a1a1e7'
 $siteKey = '0x4AAAAAAG9KjETrOv48YmgZ' # public site key, staging only
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '..')
 try {
@@ -33,12 +33,13 @@ try {
         foreach ($item in $existing) { Remove-Item -LiteralPath ('Env:' + $item.Name) }
         $env:VITE_TURNSTILE_SITE_KEY = $siteKey
         $env:VITE_CONTACT_FORM = 'on'
+        $env:VITE_AUTH_API = 'on'
         npm.cmd ci --ignore-scripts --prefer-offline --no-fund --no-audit
         if ($LASTEXITCODE -ne 0) { throw 'Frontend dependencies failed' }
         npm.cmd run build
         if ($LASTEXITCODE -ne 0) { throw 'Frontend compilation failed' }
     } finally {
-        Remove-Item Env:VITE_TURNSTILE_SITE_KEY,Env:VITE_CONTACT_FORM -ErrorAction SilentlyContinue
+        Remove-Item Env:VITE_TURNSTILE_SITE_KEY,Env:VITE_CONTACT_FORM,Env:VITE_AUTH_API -ErrorAction SilentlyContinue
         foreach ($item in $existing) { Set-Item -LiteralPath ('Env:' + $item.Name) -Value $item.Value }
         Pop-Location
     }

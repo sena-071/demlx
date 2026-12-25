@@ -3,6 +3,40 @@ export type Template = "PARTICIPATION" | "STANDARD" | "PREMIUM";
 export type CourseAccess = Record<string, true>;
 export type Track = "machine-learning" | "data-engineering";
 export type Scope = Track | `course:${string}`;
+export interface Session {
+    email: string;
+    name: string;
+    role: "student" | "admin";
+    verified: true;
+    at: number;
+}
+export interface EmailChallenge {
+    challengeId: string;
+    expiresIn: 600;
+}
+export type RequestCode = { email: string } & (
+    | { purpose?: "login"; turnstileToken?: string }
+    | { purpose: "recover"; turnstileToken: string }
+);
+export type GoogleStart =
+    | { intent: "login" | "link" }
+    | { intent: "register"; acceptTerms: true; turnstileToken: string };
+export type Providers = { email: boolean; google: boolean };
+export interface AuthMetrics {
+    accounts: {
+        total: number;
+        verificationRecorded: number;
+        emailEnabled: number;
+        googleLinked: number;
+    };
+    activeSessions: number;
+    events24h: Array<{
+        method: "email" | "google" | "session";
+        event: string;
+        n: number;
+    }>;
+}
+
 export type Verify = { challengeId: string; code: string } & (
     | {
           name?: never;

@@ -12,7 +12,7 @@ const verdict = z.object({
 export async function verifyTurnstile(
     c: Ctx,
     token: string,
-    action: "contact" | "register",
+    action: "contact" | "register" | "email_code",
 ) {
     const unavailable =
         action === "contact"

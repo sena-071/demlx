@@ -17,13 +17,15 @@ Use Node 24 and the locked dependencies. Run `npm run setup` then `npm run build
 
 ## Cloudflare staging
 
+For Part 02 read the [audit](auth-audit.md), [browser contract](authentication.md) and [Google and email activation guide](google-setup.md). The backend Pages preview forwards same-origin requests through its service binding. Direct Worker tests still use the separate tester token. Never forward that token to Pages.
+
 The staging Worker uses the [demlx-staging health probe](https://demlx-staging.demlx-api.workers.dev/api/v1/health). The health probe and certificate verification GETs are public. Other direct requests, including the asset binding, requires a tester bearer token in addition to any learner session. A browser without it receives 403. Keep the token in a trusted development proxy or test harness. Never put it in Vite variables, a query string or a client bundle. The production environment has no workers.dev route.
 
 The staging D1 database is pinned by UUID in wrangler.jsonc. Check the target with `npx wrangler whoami` and `npx wrangler d1 migrations list DB --env staging --remote`. From api/, run `npm run check` before a release. Review [migration precautions](release.md#database) and confirm a D1 backup bookmark, then use `npx wrangler d1 migrations apply DB --remote --env staging` for new migrations and `npx wrangler deploy --env staging` to deploy. The required staging secrets are AUTH_SECRET, STAGING_TOKEN, GROQ_API_KEY and TURNSTILE_SECRET_KEY. Contact delivery also needs verified MAIL_FROM and CONTACT_TO settings. Manage them through [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Do not reuse production secrets.
 
 ### Protected contact staging
 
-The backend worktree owns the staging deployment. On Windows run the following from `api/`. The staging build runs **after** the ordinary checks because `npm run check` regenerates the baseline assets.
+The backend worktree owns the staging deployment. On Windows run the following from `api/`. The dedicated authentication preview uses Pages branch label `backend` and build flag VITE_AUTH_API=on. Do not override the `frontend` alias for Part 02. The staging build runs **after** the ordinary checks because `npm run check` regenerates the baseline assets.
 
 ```powershell
 git fetch origin frontend
@@ -31,10 +33,15 @@ npm.cmd run check
 .\scripts\build-staging.ps1
 npm.cmd test
 npx.cmd wrangler deploy --env staging
+.\scripts\prepare-pages.ps1
+Push-Location preview
+try {
+  ..\node_modules\.bin\wrangler.cmd pages deploy --project-name demlx-frontend-preview --branch backend --commit-hash fb6a057bce84fda4d14d3d4258cda0ac09a1a1e7 --commit-dirty=true
+} finally { Pop-Location }
 .\scripts\test-staging.ps1
 ```
 
-Stop if any step fails. The build reads an exact frontend commit using Git archive inside the ignored `.wrangler` directory, checks for content drift and bundles the public widget ID. It never switches branches. The tester gate protects all private staging endpoints. Use a trusted staging proxy or isolated tester browser to add authorization exclusively to the exact staging origin. No separate CORS permissions are needed. An unauthenticated browser receives 403. The Pages preview uses the staging service binding for the contact POST and public certificate UUID verification. Run `node scripts/test-preview.mjs` after any Pages upload.
+Stop if any step fails. The build reads an exact frontend commit using Git archive inside the ignored `.wrangler` directory, checks for content drift and bundles the public widget ID. It never switches branches. The tester gate protects private routes on workers.dev. Use the dedicated Pages alias for browser sessions. Use a trusted staging proxy or isolated tester browser to add authorization exclusively to the exact staging origin. No separate CORS permissions are needed. An unauthenticated browser receives 403. The public review alias uses the staging service binding for the contact POST and public certificate UUID verification. Run `node scripts/test-preview.mjs` after any Pages upload.
 
 The Managed widget **DEMLX contact - staging** is authorized for `demlx-staging.demlx-api.workers.dev` and `demlx-frontend-preview.pages.dev` (including its subdomains). The Worker requires the exact request hostname and the correct action, `contact` for messages or `register` for registration. Keep production on separate credentials. To rotate, use the [Turnstile dashboard](https://developers.cloudflare.com/turnstile/get-started/widget-management/) and `npx.cmd wrangler secret put TURNSTILE_SECRET_KEY --env staging` at a hidden prompt. Do not log tokens or submit them in URLs. [Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) must confirm a fresh challenge before a send.
 

@@ -94,3 +94,35 @@ test("0007 stops before dropping any unarchived subscription or referral history
         db.close();
     }
 });
+
+test("0008 preserves legacy sessions, users, awards, progress and quiz history", () => {
+    const db = prior();
+    db.exec(update);
+    const snapshots = () =>
+        [
+            "SELECT id,name,preferences,xp FROM users",
+            "SELECT digest,uid,created,expires FROM sessions",
+            "SELECT * FROM progress",
+            "SELECT * FROM quiz_history",
+            "SELECT * FROM certificates",
+            "SELECT * FROM audit",
+            "SELECT * FROM project_work",
+        ].map((q) => db.prepare(q).all());
+    const before = snapshots();
+    db.exec(migration("0008_auth.sql"));
+    assert.deepEqual(snapshots(), before);
+    assert.equal(
+        db.prepare("SELECT email_login FROM users").get().email_login,
+        1,
+    );
+    assert.equal(
+        db.prepare("SELECT verified_at FROM users").get().verified_at,
+        null,
+    );
+    assert.equal(
+        db.prepare("SELECT method FROM sessions").get().method,
+        "email",
+    );
+    assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
+    db.close();
+});

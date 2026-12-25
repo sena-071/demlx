@@ -1,7 +1,15 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "main": "src/index.ts",
-  "rules": [{ "type": "Data", "globs": ["**/*.woff"], "fallthrough": true }],
+  "rules": [
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.woff"
+      ],
+      "fallthrough": true
+    }
+  ],
   "compatibility_date": "2026-12-20",
   "compatibility_flags": [
     "nodejs_compat"
@@ -33,7 +41,8 @@
   "name": "demlx-local",
   "vars": {
     "STAGE": "local",
-    "GROQ_MODEL": "openai/gpt-oss-20b"
+    "GROQ_MODEL": "openai/gpt-oss-20b",
+    "AUTH_ORIGIN": "https://localhost:8787"
   },
   "d1_databases": [
     {
@@ -71,7 +80,8 @@
       "name": "demlx-staging",
       "vars": {
         "STAGE": "staging",
-        "GROQ_MODEL": "openai/gpt-oss-20b"
+        "GROQ_MODEL": "openai/gpt-oss-20b",
+        "AUTH_ORIGIN": "https://backend.demlx-frontend-preview.pages.dev"
       },
       "d1_databases": [
         {

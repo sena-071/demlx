@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { api, type App, open, newId, Problem, requireThat, ip } from "./core";
 import "./auth";
+import "./google";
+import { logAuth } from "./sessions";
 import "./contact";
 import "./account";
 import { cleanup } from "./avatars";
@@ -22,11 +24,10 @@ app.use("*", async (c, next) => {
     c.header("X-Content-Type-Options", "nosniff");
     c.header("Referrer-Policy", "no-referrer");
     c.header("Cross-Origin-Resource-Policy", "same-origin");
-    requireThat(
-        (await c.env.EDGE.limit({ key: ip(c) })).success,
-        429,
-        "rate_limited",
-    );
+    if (!(await c.env.EDGE.limit({ key: ip(c) })).success) {
+        c.header("Retry-After", "60");
+        return c.json({ error: { code: "rate_limited", requestId } }, 429);
+    }
     const url = new URL(c.req.url);
     // Service binding preserves the original Pages URL. Direct requests to
     // workers.dev still need the tester bearer, even with a forged Origin.
@@ -39,6 +40,10 @@ app.use("*", async (c, next) => {
     if (
         c.env.STAGE === "staging" &&
         !previewContact &&
+        !(
+            url.origin === c.env.AUTH_ORIGIN &&
+            url.pathname.startsWith("/api/v1/")
+        ) &&
         !(
             c.req.method === "GET" &&
             (url.pathname === "/api/v1/health" ||
@@ -71,6 +76,19 @@ app.use("*", async (c, next) => {
             return response;
         }
     }
+    // The staging Pages service binding keeps the browser on its own
+    // origin. No credentialed cross-site requests or wildcard CORS.
+    if (
+        url.pathname.startsWith("/api/v1/") &&
+        c.req.header("origin") &&
+        url.pathname !== "/api/v1/auth/google/callback"
+    ) {
+        requireThat(
+            c.req.header("origin") === url.origin,
+            403,
+            "invalid_origin",
+        );
+    }
     if (!["GET", "HEAD"].includes(c.req.method)) {
         requireThat(
             c.req.header("origin") === url.origin,
@@ -102,13 +120,35 @@ app.use("*", async (c, next) => {
         }),
     );
 });
-app.onError((err, c) => {
+app.onError(async (err, c) => {
     const issue = err instanceof Problem ? err : null;
     const status = issue?.status ?? 500,
         code = issue?.code ?? "internal_error";
     const requestId = c.get("requestId");
     if (status === 429 && !c.res.headers.has("Retry-After"))
         c.header("Retry-After", "60");
+    const path = new URL(c.req.url).pathname;
+    if (
+        path.startsWith("/api/v1/auth/") &&
+        ![
+            "sign_in_required",
+            "auth_unavailable",
+            "email_unavailable",
+            "google_unavailable",
+            "internal_error",
+        ].includes(code) &&
+        code !== "staging_access_required"
+    ) {
+        // Fixed event names only. Do not record addresses, codes or request URLs.
+        const method = path.includes("/google/")
+            ? "google"
+            : path.endsWith("/verify") || path.endsWith("/request")
+              ? "email"
+              : "session";
+        await logAuth(c, code, method)
+            .run()
+            .catch(() => undefined);
+    }
     if (status >= 500)
         console.error(JSON.stringify({ requestId, status, code }));
     return c.json({ error: { code, requestId } }, status);
@@ -132,19 +172,25 @@ export default {
     async scheduled(_event, env) {
         const db = env.DB;
         await db.batch(
-            ["sessions", "challenges", "quotas", "attempts"].map((table) =>
-                db.prepare(
-                    "DELETE FROM " +
-                        table +
-                        " WHERE rowid IN (SELECT rowid FROM " +
-                        table +
-                        " WHERE expires < unixepoch() LIMIT 5000)",
-                ),
+            ["sessions", "challenges", "quotas", "attempts", "oauth_flows"].map(
+                (table) =>
+                    db.prepare(
+                        "DELETE FROM " +
+                            table +
+                            " WHERE rowid IN (SELECT rowid FROM " +
+                            table +
+                            " WHERE expires < unixepoch() LIMIT 5000)",
+                    ),
             ),
         );
         await db
             .prepare(
                 "UPDATE mentor_usage SET state='FAILED',finished=unixepoch() WHERE state='RESERVED' AND ts<=unixepoch()-60",
+            )
+            .run();
+        await db
+            .prepare(
+                "DELETE FROM auth_events WHERE seq IN (SELECT seq FROM auth_events WHERE at<unixepoch()-7776000 LIMIT 5000)",
             )
             .run();
         await cleanup(env);
