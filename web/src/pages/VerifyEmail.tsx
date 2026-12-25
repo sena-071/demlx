@@ -228,7 +228,7 @@ export default function VerifyEmail() {
         {resent ? <AuthAlert tone="ok">{t.verify.resent}</AuthAlert> : null}
 
         <div className="field">
-          <label className="label" htmlFor="code"><Icon name="key" />{t.verify.label}</label>
+          <label className="label" htmlFor="code">{t.verify.label}</label>
           <CodeInput
             id="code"
             inputRef={codeRef}
@@ -262,14 +262,14 @@ export default function VerifyEmail() {
             {canResend || sending ? (
               <>
                 {t.verify.resendAsk}{' '}
-                <button type="button" className="auth-linkbtn" onClick={resend} aria-disabled={sending || undefined}>
+                <button type="button" className="auth-link auth-linkbtn" onClick={resend} aria-disabled={sending || undefined}>
                   {t.verify.resend}
                 </button>
               </>
             ) : fill(t.verify.resendIn, { time: clock(waitUntil - now) })}
           </p>
         )}
-        <p><Link to={`${back}?email=${encodeURIComponent(c.email)}`}>{t.verify.change}</Link></p>
+        <p><Link className="auth-link" to={`${back}?email=${encodeURIComponent(c.email)}`}>{t.verify.change}</Link></p>
       </div>
     </>
   );

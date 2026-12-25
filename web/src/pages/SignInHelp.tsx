@@ -36,7 +36,7 @@ export default function SignInHelp() {
         </LinkButton>
       </div>
       <div className="auth-foot">
-        <p><Link to="/#contact">{t.help.contact}</Link></p>
+        <p><Link className="auth-link" to="/#contact">{t.help.contact}</Link></p>
       </div>
     </>
   );

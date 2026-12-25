@@ -116,7 +116,7 @@ export default function Register() {
         {said ? <AuthAlert ref={alertRef} detail={said.detail}>{said.text}</AuthAlert> : null}
 
         <label className="field" htmlFor="name">
-          <span className="label"><Icon name="profile" />{t.register.name}</span>
+          <span className="label">{t.register.name}</span>
           <input
             ref={refs.name}
             className="input"
@@ -137,7 +137,7 @@ export default function Register() {
         </label>
 
         <label className="field" htmlFor="email">
-          <span className="label"><Icon name="mail" />{t.email}</span>
+          <span className="label">{t.email}</span>
           <input
             ref={refs.email}
             className="input"
@@ -151,6 +151,7 @@ export default function Register() {
             spellCheck={false}
             required
             maxLength={254}
+            placeholder="name@example.com"
             value={email}
             aria-invalid={showEmail || undefined}
             aria-describedby="email-note"
@@ -174,9 +175,9 @@ export default function Register() {
             />
             <span>
               {termsBefore}
-              <a href="/terms" target="_blank" rel="noopener">{termsLink}<span className="sr-only"> {t.register.newTab}</span></a>
+              <a className="auth-inline" href="/terms" target="_blank" rel="noopener">{termsLink}<span className="sr-only"> {t.register.newTab}</span></a>
               {termsMid}
-              <a href="/privacy" target="_blank" rel="noopener">{privacyLink}<span className="sr-only"> {t.register.newTab}</span></a>
+              <a className="auth-inline" href="/privacy" target="_blank" rel="noopener">{privacyLink}<span className="sr-only"> {t.register.newTab}</span></a>
               {termsAfter}
             </span>
           </label>
@@ -202,7 +203,7 @@ export default function Register() {
       </form>
 
       <div className="auth-foot">
-        <p>{t.register.have} <Link to={`/login${next !== '/path' ? `?next=${encodeURIComponent(next)}` : ''}`}>{t.register.signIn}</Link></p>
+        <p>{t.register.have} <Link className="auth-link-strong" to={`/login${next !== '/path' ? `?next=${encodeURIComponent(next)}` : ''}`}>{t.register.signIn}</Link></p>
       </div>
     </>
   );

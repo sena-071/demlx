@@ -92,7 +92,7 @@ export default function SignIn() {
         {said ? <AuthAlert ref={alertRef} detail={said.detail}>{said.text}</AuthAlert> : null}
 
         <label className="field" htmlFor="email">
-          <span className="label"><Icon name="mail" />{t.email}</span>
+          <span className="label">{t.email}</span>
           <input
             ref={emailRef}
             className="input"
@@ -106,6 +106,7 @@ export default function SignIn() {
             spellCheck={false}
             required
             maxLength={254}
+            placeholder="name@example.com"
             value={email}
             aria-invalid={showBad || undefined}
             aria-describedby="email-note"
@@ -134,8 +135,8 @@ export default function SignIn() {
       </form>
 
       <div className="auth-foot">
-        <p>{t.signIn.newHere} <Link to={`/register${next !== '/path' ? `?next=${encodeURIComponent(next)}` : ''}`}>{t.signIn.create}</Link></p>
-        <p><Link to="/sign-in-help">{t.signIn.help}</Link></p>
+        <p>{t.signIn.newHere} <Link className="auth-link-strong" to={`/register${next !== '/path' ? `?next=${encodeURIComponent(next)}` : ''}`}>{t.signIn.create}</Link></p>
+        <p><Link className="auth-link" to="/sign-in-help">{t.signIn.help}</Link></p>
       </div>
     </>
   );
