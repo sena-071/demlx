@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { api, type App, open, newId, Problem, requireThat, ip } from "./core";
 import "./auth";
+import "./passwords";
+import { browserPolicy, production, apex } from "./domain";
 import "./google";
 import { logAuth } from "./sessions";
 import "./contact";
@@ -29,6 +31,9 @@ app.use("*", async (c, next) => {
         return c.json({ error: { code: "rate_limited", requestId } }, 429);
     }
     const url = new URL(c.req.url);
+    const preflight = browserPolicy(c, url);
+    if (preflight) return preflight;
+    const allowedOrigin = production(c) ? apex : url.origin;
     // Service binding preserves the original Pages URL. Direct requests to
     // workers.dev still need the tester bearer, even with a forged Origin.
     const previewContact =
@@ -84,14 +89,14 @@ app.use("*", async (c, next) => {
         url.pathname !== "/api/v1/auth/google/callback"
     ) {
         requireThat(
-            c.req.header("origin") === url.origin,
+            c.req.header("origin") === allowedOrigin,
             403,
             "invalid_origin",
         );
     }
     if (!["GET", "HEAD"].includes(c.req.method)) {
         requireThat(
-            c.req.header("origin") === url.origin,
+            c.req.header("origin") === allowedOrigin,
             403,
             "invalid_origin",
         );
@@ -142,7 +147,7 @@ app.onError(async (err, c) => {
         // Fixed event names only. Do not record addresses, codes or request URLs.
         const method = path.includes("/google/")
             ? "google"
-            : path.endsWith("/verify") || path.endsWith("/request")
+            : /\/(password\/|register|login|verify|request)/.test(path)
               ? "email"
               : "session";
         await logAuth(c, code, method)
@@ -172,15 +177,21 @@ export default {
     async scheduled(_event, env) {
         const db = env.DB;
         await db.batch(
-            ["sessions", "challenges", "quotas", "attempts", "oauth_flows"].map(
-                (table) =>
-                    db.prepare(
-                        "DELETE FROM " +
-                            table +
-                            " WHERE rowid IN (SELECT rowid FROM " +
-                            table +
-                            " WHERE expires < unixepoch() LIMIT 5000)",
-                    ),
+            [
+                "sessions",
+                "challenges",
+                "quotas",
+                "attempts",
+                "oauth_flows",
+                "password_links",
+            ].map((table) =>
+                db.prepare(
+                    "DELETE FROM " +
+                        table +
+                        " WHERE rowid IN (SELECT rowid FROM " +
+                        table +
+                        " WHERE expires < unixepoch() LIMIT 5000)",
+                ),
             ),
         );
         await db

@@ -21,12 +21,24 @@ export type RequestCode = { email: string } & (
 export type GoogleStart =
     | { intent: "login" | "link" }
     | { intent: "register"; acceptTerms: true; turnstileToken: string };
-export type Providers = { email: boolean; google: boolean };
+export type Providers = { email: boolean; password: boolean; google: boolean };
+export type AuthMethods = Providers;
+export type PasswordForgot = { email: string; turnstileToken: string };
+export type PasswordLogin = PasswordForgot & { password: string };
+export type PasswordRegistration = PasswordLogin & {
+    name: string;
+    acceptTerms: true;
+};
+export type RegistrationVerification = { token: string; password: string };
+export type PasswordReset = { token: string; password: string };
+export type PasswordChange = { currentPassword: string; password: string };
+export type Intake = { status: "received" };
 export interface AuthMetrics {
     accounts: {
         total: number;
         verificationRecorded: number;
         emailEnabled: number;
+        passwordEnabled: number;
         googleLinked: number;
     };
     activeSessions: number;

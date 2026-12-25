@@ -33,6 +33,43 @@ export async function browserChecks(studentKey, adminKey) {
         email: methods.email,
         google: methods.google,
     });
+    await check(methods.password === true);
+    const humanAttempt = {
+        email: "no-send@example.invalid",
+        turnstileToken: crypto.randomUUID(),
+    };
+    const rejected = await make("/auth/login", {
+        body: { ...humanAttempt, password: crypto.randomUUID() },
+        expected: 400,
+    });
+    await check((await rejected.json()).error.code === "turnstile_failed");
+    await make("/auth/password/reset", {
+        body: {
+            token: crypto.randomUUID().replaceAll("-", "").repeat(2),
+            password: crypto.randomUUID(),
+        },
+        expected: 401,
+    });
+    if (!methods.email) {
+        for (const [route, body] of [
+            [
+                "/auth/register",
+                {
+                    ...humanAttempt,
+                    name: "Staging QA",
+                    acceptTerms: true,
+                    password: crypto.randomUUID(),
+                },
+            ],
+            ["/auth/password/forgot", humanAttempt],
+        ]) {
+            const r = await make(route, { body, expected: 503 });
+            await check((await r.json()).error.code === "email_unavailable");
+        }
+    }
+    console.log(
+        "PASS public login CAPTCHA rejection, unknown reset and mail availability",
+    );
     await make("/auth/session", { expected: 401 });
     await make("/auth/session", {
         key: studentKey,

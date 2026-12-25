@@ -1,3 +1,4 @@
+import { canSend, sendLetter } from "./mailer";
 import { disposable } from "./access";
 import { verifyTurnstile } from "./turnstile";
 import { purgePrevious } from "./avatars";
@@ -38,7 +39,7 @@ export const tokenField = z
 export async function human(
     c: Ctx,
     token: string | undefined,
-    action: "register" | "email_code",
+    action: "register" | "email_code" | "login" | "password_reset",
 ) {
     requireThat(token, 400, "turnstile_required");
     if (action === "register") await quota(c, "signup:" + ip(c), 20, 3600);
@@ -66,7 +67,7 @@ open.post("/auth/request", async (c) => {
             turnstileToken: tokenField.optional(),
         }),
     );
-    requireThat(c.env.MAIL_FROM && c.env.EMAIL, 503, "email_unavailable");
+    requireThat(canSend(c), 503, "email_unavailable");
     await quota(c, "send-ip:" + ip(c), 10, 600);
     // Preserve the rate-limited email-only sign-in request contract. Every
     // recovery request needs its own challenge. Registration verifies separately.
@@ -87,8 +88,7 @@ open.post("/auth/request", async (c) => {
         "email",
     ).run();
     try {
-        const receipt = await c.env.EMAIL.send({
-            from: c.env.MAIL_FROM,
+        await sendLetter(c, {
             to: email,
             subject: recovering
                 ? "Recover your DEMLX account"
@@ -104,7 +104,6 @@ open.post("/auth/request", async (c) => {
                     : "") +
                 " Never share it. If you did not request it, ignore this message.",
         });
-        if (!receipt?.messageId) throw new Error("missing receipt");
     } catch {
         throw new Problem(503, "email_unavailable");
     }
@@ -183,12 +182,12 @@ open.post("/auth/verify", async (c) => {
         ops.push(
             sql(
                 db,
-                "DELETE FROM sessions WHERE uid=(SELECT id FROM users WHERE email=? AND email_login=1 AND disabled=0)",
+                "DELETE FROM sessions WHERE uid=(SELECT id FROM users WHERE email=? AND email_login=1 AND disabled=0 AND NOT EXISTS(SELECT 1 FROM password_credentials WHERE uid=users.id))",
                 email,
             ),
             sql(
                 db,
-                "INSERT INTO auth_events(event,method,uid) SELECT 'recovered','email',id FROM users WHERE email=? AND email_login=1 AND disabled=0",
+                "INSERT INTO auth_events(event,method,uid) SELECT 'recovered','email',id FROM users WHERE email=? AND email_login=1 AND disabled=0 AND NOT EXISTS(SELECT 1 FROM password_credentials WHERE uid=users.id)",
                 email,
             ),
         );
@@ -197,12 +196,12 @@ open.post("/auth/verify", async (c) => {
         sql(db, "DELETE FROM challenges WHERE email=?", email),
         sql(
             db,
-            "UPDATE users SET verified_at=coalesce(verified_at,unixepoch()) WHERE email=? AND disabled=0 AND email_login=1",
+            "UPDATE users SET verified_at=coalesce(verified_at,unixepoch()) WHERE email=? AND disabled=0 AND email_login=1 AND NOT EXISTS(SELECT 1 FROM password_credentials WHERE uid=users.id)",
             email,
         ),
         sql(
             db,
-            "INSERT INTO sessions(digest,uid,expires,method) SELECT ?,id,unixepoch()+?,'email' FROM users WHERE email=? AND disabled=0 AND email_login=1",
+            "INSERT INTO sessions(digest,uid,expires,method) SELECT ?,id,unixepoch()+?,'email' FROM users WHERE email=? AND disabled=0 AND email_login=1 AND NOT EXISTS(SELECT 1 FROM password_credentials WHERE uid=users.id)",
             digest,
             ttl,
             email,
@@ -213,13 +212,15 @@ open.post("/auth/verify", async (c) => {
         // Only a proved mailbox can receive provider-specific guidance.
         const other = await sql(
             db,
-            "SELECT 1 FROM users WHERE email=? AND disabled=0 AND email_login=0",
+            "SELECT email_login FROM users WHERE email=? AND disabled=0",
             email,
-        ).first();
+        ).first<{ email_login: number }>();
         throw new Problem(
             403,
             other
-                ? "google_sign_in_required"
+                ? other.email_login
+                    ? "password_sign_in_required"
+                    : "google_sign_in_required"
                 : "registration_required_or_disabled",
         );
     }

@@ -1,3 +1,4 @@
+import { canSend, sendLetter } from "./mailer";
 import { z } from "zod";
 import {
     type Ctx,
@@ -54,9 +55,8 @@ open.post("/contact", async (c) => {
         "turnstile_expired",
     );
 
-    const from = c.env.MAIL_FROM,
-        to = c.env.CONTACT_TO;
-    requireThat(from && to && c.env.EMAIL, 503, "contact_unavailable");
+    const to = c.env.CONTACT_TO;
+    requireThat(to && canSend(c), 503, "contact_unavailable");
 
     const fingerprint = JSON.stringify([
         email,
@@ -72,8 +72,7 @@ open.post("/contact", async (c) => {
     await quota(c, "contact-sender:" + email, 3, 900);
     await quota(c, "contact-global", 100, 3600);
     try {
-        const receipt = await c.env.EMAIL.send({
-            from,
+        await sendLetter(c, {
             to,
             replyTo: email,
             subject: "DEMLX contact form",
@@ -85,7 +84,6 @@ open.post("/contact", async (c) => {
                 "\n\n" +
                 message,
         });
-        if (!receipt?.messageId) throw new Error("missing provider receipt");
     } catch {
         throw new Problem(503, "contact_unavailable");
     }

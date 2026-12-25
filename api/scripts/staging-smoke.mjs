@@ -377,6 +377,30 @@ try {
     });
     log("Groq Mentor completion, account usage and public response shape");
     await browserChecks(one, three);
+    // Synthetic proof on the isolated QA account only. No email is sent,
+    // no CAPTCHA is faked and no callback is attributed to a provider.
+    if (!(await api("/auth/methods")).email) {
+        const raw = session(),
+            digest = createHash("sha256").update(raw).digest("hex");
+        const fresh = session(),
+            keyDigest = createHash("sha256").update(fresh).digest("hex");
+        run(`INSERT INTO sessions(digest,uid,expires) VALUES('${keyDigest}','${alice}',unixepoch()+300);
+        INSERT INTO password_links(digest,purpose,uid,email,expires)
+          SELECT '${digest}','reset',id,email,unixepoch()+300 FROM users WHERE id='${alice}' AND email='${alice}@example.invalid';`);
+        const body = { token: raw, password: session() };
+        await api("/auth/password/reset", { key: null, body, status: 204 });
+        await api("/auth/password/reset", { key: null, body, status: 401 });
+        await api("/auth/session", { key: fresh, status: 401 });
+        assert.equal(
+            run(
+                `SELECT count(*) n FROM password_credentials WHERE uid='${alice}'`,
+            )[0].n,
+            1,
+        );
+        log(
+            "Worker password KDF, proof consumption and revocation with a synthetic D1 proof",
+        );
+    }
     await api("/auth/session", { status: 401 });
     await api("/account", {
         method: "DELETE",

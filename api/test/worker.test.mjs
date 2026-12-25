@@ -3,7 +3,13 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { Miniflare, convertV4MiniflareOptions } from "miniflare";
 import { readFileSync, readdirSync } from "node:fs";
-import { randomUUID, createHmac } from "node:crypto";
+import {
+    randomUUID,
+    createHmac,
+    createHash,
+    randomBytes,
+    pbkdf2Sync,
+} from "node:crypto";
 import {
     mockGoogle,
     clientID,
@@ -25,6 +31,8 @@ let mf,
     bob;
 const siteKeySecret = randomUUID();
 const attemptedMail = [];
+const resendRequests = [];
+let resendMode;
 let verification,
     siteRequest,
     mailFailure = false;
@@ -63,6 +71,8 @@ before(async () => {
    return worker.fetch(request,{...env,
     ...(request.headers.has("X-Test-No-Secret")?{TURNSTILE_SECRET_KEY:undefined}:{}),
     ...(request.headers.has("X-Test-No-Inbox")?{CONTACT_TO:undefined}:{}),
+    ...(request.headers.has("x-test-transport")?{RESEND_API_KEY:env.TEST_SEND_KEY,MAIL_FROM:"noreply@demlx.tech"}:{}),
+    ...(request.headers.has("x-test-prod")?{STAGE:"production"}:{}),
     ...(staged?{STAGE:"staging",AUTH_ORIGIN:"https://backend.demlx-frontend-preview.pages.dev",STAGING_TOKEN:"x".repeat(48)}:{}),EDGE:{limit:async()=>({success:true})},
     EMAIL:{send:m=>env.OUTBOX.fetch("https://test.invalid",{method:"POST",body:JSON.stringify(m)})}},ctx)
   },scheduled:worker.scheduled
@@ -90,6 +100,7 @@ before(async () => {
                 GOOGLE_CLIENT_ID: clientID,
                 GOOGLE_CLIENT_SECRET: clientSecret,
                 AUTH_SECRET: authKey,
+                TEST_SEND_KEY: siteKeySecret,
                 GROQ_API_KEY: "test-key",
                 MAIL_FROM: "test@example.org",
                 TURNSTILE_SECRET_KEY: siteKeySecret,
@@ -110,6 +121,18 @@ before(async () => {
                 },
             },
             outboundService: async (r) => {
+                if (new URL(r.url).hostname === "api.resend.com") {
+                    assert.equal(r.url, "https://api.resend.com/emails");
+                    assert.equal(r.method, "POST");
+                    assert.ok(
+                        r.headers.get("authorization") ===
+                            "Bearer " + siteKeySecret,
+                    );
+                    resendRequests.push(await r.json());
+                    return resendMode === "rejected"
+                        ? new Response(null, { status: 429 })
+                        : Response.json({});
+                }
                 if (new URL(r.url).hostname === "challenges.cloudflare.com") {
                     siteRequest = {
                         url: r.url,
@@ -1420,6 +1443,7 @@ test("Google registration, returning subject, state replay, conflicting identity
     assert.deepEqual(await read("/auth/providers", a.session), {
         email: false,
         google: true,
+        password: false,
     });
     const count = calls.length;
     assert.equal((await completeGoogle(flow)).status, "failed");
@@ -1485,6 +1509,7 @@ test("linking requires a live recent mailbox session, same verified address and 
     await read("/auth/session", cookie, 401);
     assert.deepEqual(await read("/auth/providers", linked.session), {
         google: true,
+        password: false,
         email: true,
     });
     assert.equal((await read("/progress", linked.session)).xp, 10);
@@ -1604,4 +1629,404 @@ test("only one Google callback may redeem a state under concurrent requests", as
         ).first("n"),
         1,
     );
+});
+
+// Test fixtures create proof digests directly. The outbound binding never
+// returns a message ID. No provider delivery or inbox claim is made.
+const credentialInput = () => randomBytes(32).toString("hex");
+const digestOf = (raw) => createHash("sha256").update(raw).digest("hex");
+const strong = "Study DEMLX with Python 🍀 2026";
+async function proofLink(email, purpose = "register", deadline = 900) {
+    const raw = credentialInput();
+    if (purpose === "register") {
+        const salt = credentialInput();
+        const material = createHmac("sha256", authKey)
+            .update("password:v1:" + strong)
+            .digest("hex");
+        const verifier = pbkdf2Sync(
+            material,
+            salt,
+            100000,
+            32,
+            "sha256",
+        ).toString("hex");
+        await set(
+            "INSERT OR REPLACE INTO password_links(digest,purpose,email,name,salt,verifier,expires) VALUES(?,'register',?,'New Student',?,?,unixepoch()+?)",
+            digestOf(raw),
+            email,
+            salt,
+            verifier,
+            deadline,
+        );
+    } else {
+        await set(
+            "INSERT OR REPLACE INTO password_links(digest,purpose,email,uid,expires) SELECT ?,'reset',email,id,unixepoch()+? FROM users WHERE email=?",
+            digestOf(raw),
+            deadline,
+            email,
+        );
+    }
+    return raw;
+}
+const ip9 = { "cf-connecting-ip": "192.0.2.216" };
+const attemptPassword = (path, body, status = 200, cookie) =>
+    req("/auth/" + path, { body, status, headers: ip9, cookie });
+function permitAction(action) {
+    verification = () => Response.json({ ...okVerdict(), action });
+}
+const login9 = async (
+    email,
+    password,
+    status = 200,
+    turnstileToken = randomUUID(),
+) => {
+    permitAction("login");
+    return attemptPassword(
+        "login",
+        { email, password, turnstileToken },
+        status,
+    );
+};
+const cookie9 = (r) => r.headers.get("set-cookie")?.split(";")[0];
+const studentEmail = "student9@gmail.com";
+test("password registration and forgot requests are neutral, enforce terms and CAPTCHA, fail closed on unconfirmed delivery", async () => {
+    const signup = {
+        email: "unproved@example.org",
+        name: "New Student",
+        password: strong,
+        turnstileToken: randomUUID(),
+        acceptTerms: true,
+    };
+    for (const fields of [
+        { role: "admin" },
+        { acceptTerms: false },
+        { password: "short" },
+        { password: "1234567890123456" },
+        { password: "a".repeat(129) },
+        { turnstileToken: undefined },
+    ]) {
+        await attemptPassword("register", { ...signup, ...fields }, 400);
+    }
+    permitAction("contact");
+    await attemptPassword("register", signup, 400);
+    permitAction("register");
+    const registered = await attemptPassword("register", signup, 202);
+    assert.deepEqual(registered.data, { status: "received" });
+    assert.equal(cookie9(registered), undefined);
+    await attemptPassword("register", signup, 400);
+    const old = "legacy9@example.org";
+    const oldCookie = await signIn(old, "Keep Name");
+    const duplicate = await attemptPassword(
+        "register",
+        { ...signup, email: old, turnstileToken: randomUUID() },
+        202,
+    );
+    assert.deepEqual(duplicate.data, registered.data);
+    permitAction("password_reset");
+    for (const email of [old, "absent9@example.org"]) {
+        const result = await attemptPassword(
+            "password/forgot",
+            { email, turnstileToken: randomUUID() },
+            202,
+        );
+        assert.deepEqual(result.data, registered.data);
+    }
+    for (let i = 0; i < 80; i++) {
+        if (
+            (
+                await db
+                    .prepare(
+                        "SELECT count(*) n FROM auth_events WHERE event='link_delivery_failed'",
+                    )
+                    .first()
+            ).n >= 2
+        )
+            break;
+        await new Promise((resolve) => setTimeout(resolve, 40));
+    }
+    assert.ok(
+        (
+            await db
+                .prepare(
+                    "SELECT count(*) n FROM auth_events WHERE event='link_delivery_failed'",
+                )
+                .first()
+        ).n >= 2,
+    );
+    assert.equal(
+        (await db.prepare("SELECT count(*) n FROM password_links").first()).n,
+        0,
+    );
+    assert.equal((await read("/auth/session", oldCookie)).name, "Keep Name");
+    assert.equal(
+        await stmt("SELECT 1 FROM users WHERE email=?", signup.email).first(),
+        null,
+    );
+});
+test("password verification requires both secrets, rejects expired and reused links and prevents mailbox takeover", async () => {
+    const verify = (token, status, password = strong) =>
+        attemptPassword("register/verify", { token, password }, status);
+    await verify(await proofLink(studentEmail, "register", -1), 401);
+    const token = await proofLink(studentEmail);
+    await verify(token, 401, strong + "wrong");
+    await login9(studentEmail, strong, 401);
+    const verified = await verify(token, 204);
+    assert.equal(cookie9(verified), undefined);
+    await verify(token, 401);
+    const first = await stmt(
+        "SELECT p.*,u.role,u.verified_at FROM password_credentials p JOIN users u ON u.id=p.uid WHERE email=?",
+        studentEmail,
+    ).first();
+    assert.ok(
+        first.verified_at &&
+            first.role === "student" &&
+            first.verifier.length === 64 &&
+            first.verifier !== strong,
+    );
+    await verify(await proofLink(studentEmail), 401);
+    assert.equal(
+        (
+            await stmt(
+                "SELECT salt FROM password_credentials WHERE uid=?",
+                first.uid,
+            ).first()
+        ).salt,
+        first.salt,
+    );
+    await set("DELETE FROM password_links WHERE email=?", studentEmail);
+});
+test("password login, neutral errors, explicit Google linking, OTP downgrade protection, reset race and session revocation", async () => {
+    const email = studentEmail;
+    for (const [user, pass] of [
+        [email, strong + "bad"],
+        ["unknown9@example.org", strong],
+    ]) {
+        assert.equal(
+            (await login9(user, pass, 401)).data.error.code,
+            "invalid_credentials",
+        );
+    }
+    const captcha = randomUUID();
+    const session = cookie9(
+        await login9("  STUDENT9@gmail.com ", strong, 200, captcha),
+    );
+    await login9(email, strong, 400, captcha);
+    const uid = (
+        await stmt("SELECT id FROM users WHERE email=?", email).first()
+    ).id;
+    await set("UPDATE users SET xp=71 WHERE id=?", uid);
+    const link = await completeGoogle(await startGoogle("link", session), {
+        email,
+        sub: "password-user-nine",
+    });
+    assert.ok(link.session);
+    const next = cookie9(await login9(email, strong));
+    assert.deepEqual(await read("/auth/providers", next), {
+        google: true,
+        password: true,
+        email: true,
+    });
+    for (const purpose of ["login", "recover"]) {
+        const otp = await otpProof(email);
+        await set(
+            "UPDATE challenges SET purpose=? WHERE id=?",
+            purpose,
+            otp.challengeId,
+        );
+        assert.equal(
+            (await attemptPassword("verify", otp, 403)).data.error.code,
+            "password_sign_in_required",
+        );
+        await read("/auth/session", next);
+    }
+    const newPassword = strong + " changed";
+    const reset = (token, status = 401) =>
+        attemptPassword(
+            "password/reset",
+            { token, password: newPassword },
+            status,
+        );
+    await reset(await proofLink(email, "reset", -1));
+    const old = await proofLink(email, "reset");
+    const token = await proofLink(email, "reset");
+    await reset(old);
+    const run = async () => {
+        const r = await mf.dispatchFetch(
+            origin + "/api/v1/auth/password/reset",
+            {
+                method: "POST",
+                headers: { origin, "content-type": "application/json", ...ip9 },
+                body: JSON.stringify({ token, password: newPassword }),
+            },
+        );
+        await r.text();
+        return r.status;
+    };
+    assert.deepEqual((await Promise.all([run(), run()])).sort(), [204, 401]);
+    await reset(token);
+    for (const previous of [link.session, next])
+        await read("/auth/session", previous, 401);
+    await login9(email, strong, 401);
+    const current = cookie9(await login9(email, newPassword));
+    assert.equal((await read("/progress", current)).xp, 71);
+    assert.equal((await read("/auth/providers", current)).google, true);
+    await read("/admin/auth", current, 403);
+    const stale = await proofLink(email, "reset");
+    await attemptPassword(
+        "password/change",
+        { currentPassword: strong, password: strong },
+        401,
+        current,
+    );
+    await attemptPassword(
+        "password/change",
+        { currentPassword: newPassword, password: strong },
+        204,
+        current,
+    );
+    await read("/auth/session", current, 401);
+    await reset(stale);
+    await login9(email, strong);
+});
+test("recovery preserves code-only users and refuses disabled and Google-only accounts", async () => {
+    const email = "legacy9@example.org";
+    const reset = (token, status) =>
+        attemptPassword("password/reset", { token, password: strong }, status);
+    await reset(await proofLink(email, "reset"), 204);
+    const current = cookie9(await login9(email, strong));
+    assert.equal((await read("/auth/session", current)).name, "Keep Name");
+    const token = await proofLink(email, "reset");
+    await set("UPDATE users SET disabled=1 WHERE email=?", email);
+    await reset(token, 401);
+    await login9(email, strong, 401);
+    const google = await db
+        .prepare("SELECT email FROM users WHERE email_login=0 LIMIT 1")
+        .first();
+    assert.ok(google);
+    await reset(await proofLink(google.email, "reset"), 401);
+    await login9(google.email, strong, 401);
+});
+test("login rate limiting applies to absent accounts too and reports Retry-After", async () => {
+    const email = "login-limited9@example.org";
+    for (let i = 0; i < 8; i++) await login9(email, strong, 401);
+    const limited = await login9(email, strong, 429);
+    assert.ok(Number(limited.headers.get("Retry-After")) > 0);
+});
+test("production policy in local Miniflare pins exact API and website origins and provider callback", async () => {
+    const api = "https://api.demlx.tech",
+        site = "https://demlx.tech";
+    const call = (
+        from = site,
+        host = api,
+        method = "OPTIONS",
+        extra = {},
+        payload = { intent: "login" },
+    ) =>
+        mf.dispatchFetch(host + "/api/v1/auth/google/start", {
+            method,
+            headers: {
+                origin: from,
+                "content-type": "application/json",
+                "x-test-prod": "1",
+                "access-control-request-method": "POST",
+                "access-control-request-headers": "content-type",
+                ...extra,
+            },
+            body: method === "POST" ? JSON.stringify(payload) : undefined,
+        });
+    const pre = await call();
+    assert.equal(pre.status, 204);
+    assert.equal(pre.headers.get("access-control-allow-origin"), site);
+    assert.equal(pre.headers.get("access-control-allow-credentials"), "true");
+    for (const from of [
+        "https://demlx.tech.attacker.invalid",
+        "https://www.demlx.tech",
+        "null",
+        origin,
+        "http://demlx.tech",
+    ]) {
+        const denied = await call(from);
+        assert.equal(denied.status, 403);
+        assert.equal(denied.headers.get("access-control-allow-origin"), null);
+    }
+    assert.equal((await call(site, site)).status, 404);
+    assert.equal(
+        (
+            await call(site, api, "OPTIONS", {
+                "access-control-request-headers": "authorization",
+            })
+        ).status,
+        403,
+    );
+    const begin = await call(site, api, "POST");
+    assert.equal(begin.status, 200);
+    assert.equal(
+        new URL((await begin.json()).authorizationUrl).searchParams.get(
+            "redirect_uri",
+        ),
+        api + "/api/v1/auth/google/callback",
+    );
+    const body = {
+        intent: "register",
+        acceptTerms: true,
+        turnstileToken: randomUUID(),
+    };
+    permitAction("register");
+    assert.equal((await call(site, api, "POST", {}, body)).status, 400);
+    verification = () =>
+        Response.json({
+            ...okVerdict(),
+            action: "register",
+            hostname: "demlx.tech",
+        });
+    assert.equal((await call(site, api, "POST", {}, body)).status, 200);
+});
+
+test("transactional transport never reports success on rejection, invalid receipts or quota exhaustion", async () => {
+    permitAction("contact");
+    const headers = { "X-Test-Transport": "resend" };
+    for (const mode of ["rejected", "noReceipt"]) {
+        resendMode = mode;
+        const response = await contactRequest(
+            223,
+            {
+                email: "transport@example.org",
+                message: "Delivery test failure " + mode,
+            },
+            503,
+            headers,
+        );
+        assert.equal(response.data.error.code, "contact_unavailable");
+        assert.equal(resendRequests.at(-1).to[0], "inbox@example.org");
+        assert.equal(resendRequests.at(-1).from, "noreply@demlx.tech");
+        assert.equal(resendRequests.at(-1).reply_to, "transport@example.org");
+    }
+    const before = resendRequests.length;
+    assert.equal(before, 2);
+    await set("UPDATE quotas SET n=2600 WHERE bucket LIKE 'outbound-month:%'");
+    const paused = await contactRequest(
+        223,
+        {
+            email: "quota-mail@example.org",
+            message: "Check blocked when monthly limit exhausted",
+        },
+        503,
+        headers,
+    );
+    assert.equal(paused.data.error.code, "contact_unavailable");
+    assert.equal(resendRequests.length, before);
+    await set("DELETE FROM quotas WHERE bucket LIKE 'outbound-month:%'");
+    const day = "outbound-day:" + Math.floor(Date.now() / 86400000);
+    const bucket = createHmac("sha256", authKey).update(day).digest("hex");
+    await set("UPDATE quotas SET n=85 WHERE bucket=?", bucket);
+    await contactRequest(
+        223,
+        {
+            email: "quota-mail@example.org",
+            message: "Check blocked when daily limit exhausted",
+        },
+        503,
+        headers,
+    );
+    assert.equal(resendRequests.length, before);
 });

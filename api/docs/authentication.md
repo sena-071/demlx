@@ -1,67 +1,72 @@
 # Part 02 authentication for Claude
 
-Use relative paths under `/api/v1` on [the dedicated browser preview](https://backend.demlx-frontend-preview.pages.dev/login). See [audit](auth-audit.md), [activation steps](google-setup.md), [types](contracts.ts) and the [general request helper](contract.md).
+Use [domain and deployment settings](domain.md), [Google configuration](google-setup.md), [types](contracts.ts) and the [general request helper](contract.md). The staging build from frontend `fb6a057` predates password screens. Do not rely on its client-side authentication state.
 
-## Frontend integration
+## Screen flow
 
-The isolated build of frontend `fb6a057` enables VITE_AUTH_API. The current Google button stays off until credentials are configured and Claude integrates the following changes.
+Use the [staging alias](https://backend.demlx-frontend-preview.pages.dev/login) and relative `/api/v1` paths. Production is offline. After approval the client uses `https://api.demlx.tech/api/v1` from the HTTPS apex with `credentials:"include"`. Send JSON and a fresh Managed Turnstile token per protected submission. Reset the widget even after errors. Do not persist passwords, email proofs, provider tokens or session credentials in browser storage or analytics. Use native password-manager autocomplete attributes and allow paste.
 
-- Keep the existing `{email}` code request and resend. For a new registration, send a fresh Managed Turnstile response with action `register` when submitting the code. Reset it after each attempt. The handoff omitted this required field.
-- Google starts with a same-origin JSON POST. Replace the proposed GET navigation with the example below. Registration needs terms acceptance and a fresh `register` token. An explicit link requires a recent email-code login. Never send a return URL. Enable VITE_GOOGLE_AUTH only after testing the configured provider.
-- Recovery uses a dedicated `email_code` Turnstile token and purpose `recover`. Submit the proof like a normal sign-in. Google-only students use [Google recovery](https://accounts.google.com/signin/recovery). Do not offer password reset, collect passwords or reassign an account on the strength of a matching email.
-- Use the server session after navigation. Client state and redirect parameters grant no permissions. Clear user-specific state when a session changes. Keep all session credentials, OAuth codes and email codes out of browser storage and logs.
-
-## Requests
-
-Send same-origin credentials and `cache: "no-store"`. Mutations require application/json and the exact matching Origin. No wildcard CORS, cross-site credentials or browser bearer tokens. The API rejects foreign origins. The Google callback is a top-level redirect bound to a short-lived browser cookie and state.
-
-| Method and path | Request | Successful response |
-|---|---|---|
-| GET /auth/methods | Public | 200 `{email:boolean,google:boolean}` configuration flags. Test actual delivery separately |
-| POST /auth/request | Public `{email}` for login, registration or resend. For recovery use `{email,purpose:"recover",turnstileToken}` | 202 `{challengeId,expiresIn:600}` after a provider receipt. A resend replaces previous codes |
-| POST /auth/verify | Public `{challengeId,code}` for login and recovery. Add `name,acceptTerms:true,turnstileToken` for registration | 200 Session with a new cookie. Recovery revokes prior sessions |
-| POST /auth/google/start | Public `{intent:"login"}` or `{intent:"register",acceptTerms:true,turnstileToken}`. For linking send `{intent:"link"}` after signing in by email within five minutes | 200 `{authorizationUrl}` with a five-minute HttpOnly browser cookie |
-| GET /auth/google/callback | Google supplies state and code or error | 303 to `/path` on success. Failures return to `/login?google=cancelled`, `unavailable`, `conflict` or `failed` |
+| Method and route | Request | Response |
+| --- | --- | --- |
+| GET /auth/methods | Public | 200 `{email:boolean,password:boolean,google:boolean}`. Configuration flags only. Show registration and forgot only with email and password. Password login does not require sending mail |
+| POST /auth/register | Public `{email,name,password,acceptTerms:true,turnstileToken}`, action `register` | 202 `{status:"received"}` even for duplicates. Use the same body with fresh CAPTCHA for resend |
+| POST /auth/register/verify | Public `{token,password}` with the registration password | 204 creates the verified student exactly once. Go to login |
+| POST /auth/login | Public `{email,password,turnstileToken}`, action `login` | 200 Session and fresh cookie |
+| POST /auth/password/forgot | Public `{email,turnstileToken}`, action `password_reset` | 202 `{status:"received"}` also for unknown, disabled and Google-only users. Existing code users may use this to set a first password |
+| POST /auth/password/reset | Public `{token,password}` with the new password | 204 revokes all sessions and codes, expires cookie and requests a security email. Require a fresh login |
+| POST /auth/password/change | Session, `{currentPassword,password}` | 204 with the same revocation and notification policy |
+| POST /auth/request | Legacy public `{email}` for code login, registration or resend. Recovery uses `{email,purpose:"recover",turnstileToken}` and action `email_code` | 202 `{challengeId,expiresIn:600}` after provider acceptance |
+| POST /auth/verify | Public `{challengeId,code}`. Add `name,acceptTerms:true,turnstileToken` with action `register` for legacy registration | 200 Session for code-enabled accounts. Recovery revokes older sessions. A password disables this route for that account |
+| POST /auth/google/start | Public `{intent:"login"}` or `{intent:"register",acceptTerms:true,turnstileToken}` with action `register`. For linking send `{intent:"link"}` after signing in by email within five minutes | 200 `{authorizationUrl}` and a five-minute HttpOnly browser cookie |
+| GET /auth/google/callback | Google supplies state and code or error | 303 to frontend `/path` on success. Failures return to `/login?google=cancelled`, `unavailable`, `conflict` or `failed` |
 | GET /auth/session | Session | 200 `{email,name,verified:true,role,at}` with sign-in time in epoch milliseconds |
-| GET /auth/providers | Session | 200 `{email:boolean,google:boolean}` identifies connected methods |
-| POST /auth/rotate | Session, `{}` | 204 with replacement cookie. Keeps original deadline and authentication age |
-| POST /auth/logout | Session, `{}` or `{all:true}` | 204 with cookie expiry |
-| GET /admin/auth | Administrator | 200 AuthMetrics. Active sessions, provider counts and 24-hour event totals |
+| GET /auth/providers | Session | 200 `{email:boolean,password:boolean,google:boolean}`. Email identifies a DEMLX mailbox identity. Only email true with password false permits code login |
+| POST /auth/rotate | Session, `{}` | 204 replaces the cookie without extending the deadline or authentication age |
+| POST /auth/logout | Session, `{}` or `{all:true}` | 204 expires the cookie |
+| GET /admin/auth | Administrator | 200 AuthMetrics with password and provider counts, active sessions and events over 24 hours |
 
-Addresses are trimmed, lowercased and validated up to 254 characters. Names use 2–80 characters without controls or angle brackets. Codes are strings of eight digits with a ten-minute expiry and five guesses. An existing email user submitting registration again keeps their original identity, name, role and progress. A new student cannot assign a role. Google-only accounts cannot sign in with a mailbox proof.
+Send exactly the listed fields. Trim and lowercase addresses, up to 254 characters. Name length is 2 to 80 without controls or angle brackets. Passwords use NFC normalization, 15 to 128 Unicode code points and a basic repetitive/common value filter. Preserve spaces. Check confirm-password locally, send only the required fields. Use a new random password from a password manager. Do not auto-submit proof URLs.
 
-## Example
+For 202 registration and recovery display “If this address is eligible, check your inbox for the next step.” Mail acceptance is asynchronous. The link expires after 15 minutes. A successful resend replaces the previous link. Account creation requires both the link and original password. An attacker cannot choose a password for someone who merely opens their inbox. The reset link authorizes only a DEMLX email identity. Google-only accounts use [Google recovery](https://accounts.google.com/signin/recovery).
+
+## Integration example
 
 ```ts
-const pending = await request<EmailChallenge>('/auth/request', 'POST', {email})
-if (!pending) throw new Error('Code request unavailable')
-const proof = {challengeId: pending.challengeId, code}
-const body: Verify = registering
-  ? {...proof, name, acceptTerms: true, turnstileToken}
-  : proof
-await request<Session>('/auth/verify', 'POST', body)
-
+// Run before telemetry on /verify-email and /reset-password. Keep only in memory.
+const token = new URLSearchParams(location.hash.slice(1)).get("token")
+history.replaceState(null, "", location.pathname)
+async function submitLink(password: string) {
+  if (!token || !/^[a-f0-9]{64}$/.test(token)) throw new Error("Invalid link")
+  const path = location.pathname === "/verify-email"
+    ? "/auth/register/verify" : "/auth/password/reset"
+  await request<void>(path,"POST",{token,password})
+  location.replace("/login")
+}
+async function signIn(input: PasswordLogin) {
+  await request<Session>("/auth/login","POST",input)
+  location.assign("/path")
+}
 async function startGoogle(input: GoogleStart) {
-  const data = await request<{authorizationUrl:string}>('/auth/google/start','POST',input)
-  if (!data) throw new Error('Google unavailable')
+  const data = await request<{authorizationUrl:string}>("/auth/google/start","POST",input)
+  if (!data) throw new Error("Google unavailable")
   const url = new URL(data.authorizationUrl)
-  if (url.origin !== 'https://accounts.google.com') throw new Error('Invalid provider')
+  if (url.origin !== "https://accounts.google.com") throw new Error("Invalid provider")
   location.assign(url.href)
 }
 ```
 
 ## Errors and retry policy
 
-Errors have `{error:{code,requestId}}`. Never claim inbox receipt. A 400 includes invalid_input, invalid_json, unsupported_email, turnstile_required, turnstile_failed and turnstile_expired. A 401 invalid_code covers a wrong, expired or spent challenge. A 401 sign_in_required means the user needs to sign in. A 403 can mean invalid_origin, forbidden, reauthenticate, registration_required_or_disabled or google_sign_in_required. Only a valid proof permits mailbox-specific guidance. Codes are spent even on registration_required_or_disabled. Start a new challenge when changing modes. Treat a Google conflict as a prompt to sign in normally and link explicitly. Never merge by address.
+Errors have `{error:{code,requestId}}`. Never display a received token or include one in diagnostics. 400 includes invalid_input, invalid_json, unsupported_email, turnstile_required, turnstile_failed and turnstile_expired. 401 invalid_credentials covers wrong credentials and unavailable accounts. 401 invalid_link covers incorrect registration proof, expired, replaced, invalid or spent links. Offer a fresh request. 401 invalid_code covers incorrect or spent codes. 401 sign_in_required requires sign-in. 403 includes invalid_origin, forbidden, reauthenticate, registration_required_or_disabled, password_sign_in_required and google_sign_in_required. Only valid mailbox proof permits method-specific guidance. A Google conflict requires an existing DEMLX login followed by explicit linking.
 
-A 413 rejects oversized bodies. A 415 rejects unsupported media. Respect Retry-After in seconds on 429 rate_limited. A 503 can mean email_unavailable, verification_unavailable, auth_unavailable or google_unavailable. Keep the draft and display the request ID.
+413 rejects oversized bodies. 415 rejects unsupported media. Respect Retry-After in seconds for 429 rate_limited. 503 may indicate email_unavailable, verification_unavailable, auth_unavailable or google_unavailable. Show the request ID. Never automatically retry a mutation.
 
-D1 limits include ten sends per IP per ten minutes, three per mailbox per fifteen minutes, 500 globally per hour, 30 verifications per IP per ten minutes, 20 registrations per IP per hour, 20 Google starts and 40 callbacks per IP per ten minutes. Rotation allows ten requests per student per minute. Cloudflare also enforces the shared edge limit.
+D1 limits include ten email requests per IP per ten minutes, three per mailbox per fifteen minutes and 500 globally per hour across flows. Login permits 25 per IP per ten minutes and eight per address per fifteen minutes, including successes. Change permits five per user per fifteen minutes. Reset permits 20 per IP per ten minutes. Verification permits 30 per IP per ten minutes and five registration proofs per link per fifteen-minute window. Eight-digit legacy codes expire in ten minutes after at most five guesses. Registration allows 20 per IP per hour. Google permits 20 starts and 40 callbacks per IP per ten minutes. Rotation permits ten per student per minute. Shared edge protection also applies.
 
-## Security and staging
+## Security and data
 
-The host-only `__Host-demlx` cookie is Secure, HttpOnly and SameSite=Strict with a seven-day absolute lifetime. D1 stores its digest. The separate Google cookie is Secure, HttpOnly and SameSite=Lax for the cross-site return. State is atomically consumed before the code exchange. The Worker checks S256 PKCE, RS256 signatures against Google's JWKS, issuer, audience, authorized party when supplied, expiry, age, nonce, subject and verified email. Only Gmail or hosted Google Workspace identities can self-register through Google. Other addresses need a verified DEMLX account and explicit linking. Subject or email conflicts do not open sessions. No Google credentials are retained per student.
+The host-only `__Host-demlx` cookie is Secure, HttpOnly and SameSite=Strict with a seven-day absolute lifetime. D1 stores its digest. The separate Google cookie is Secure, HttpOnly and SameSite=Lax for the cross-site return. State is atomically consumed before exchange. The Worker checks S256 PKCE, RS256 against Google's JWKS, issuer, audience, authorized party when supplied, expiry, age, nonce, subject and verified email. Only Gmail or hosted Workspace identities can self-register via Google. Linking needs a fresh DEMLX email login, the same verified address and an unclaimed Google subject. No Google tokens are retained.
 
-The dedicated Pages alias forwards to the staging Worker over a private service binding. The standalone Worker keeps its tester gate. Direct Worker testing uses a separate secret which must never be sent to Pages or Vite. Other preview addresses do not expose account APIs.
+Migration 0009 adds credentials and short-lived link digests without altering accounts. Password verification uses native WebCrypto PBKDF2-HMAC-SHA256 with 100,000 iterations, random per-credential salt and a domain-separated HMAC using AUTH_SECRET outside D1. Treat that secret as durable key material. A lost or replaced key requires password recovery. Plan a versioned transition before rotating it. The hosted runtime rejected the 600,000 iteration configuration accepted locally. The staging work factor is below [OWASP's 600,000 recommendation](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Review the [runtime limitation](https://github.com/cloudflare/workerd/issues/1346) and strengthen the work factor or re-evaluate the KDF before production. Unknown accounts perform equivalent verification work. Credential writes revoke all sessions and pending mailbox proofs atomically. Account lookups and delivery run outside the public request response for neutral intake. Password changes persist if notification fails. Check link_delivery_failed and password_notice_failed under /admin/auth. These are best-effort sends without a persistent retry queue. The hourly sweep removes expired proofs and events older than 90 days.
 
-Migration 0008 adds provider identity and nonce/state records, email-code purposes, verification timestamps, session methods and security events. Existing accounts keep their email sign-in and session deadlines. Unknown historical verification times stay null until proof. Events record registrations, issued and revoked sessions, rotation, recovery, links and failures. Account deletion removes the event's user reference. Bounded hourly cleanup removes expired state and events older than 90 days.
+See [OWASP storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [OWASP recovery](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) and [Workers Web Crypto](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/).

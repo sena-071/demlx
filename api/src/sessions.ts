@@ -91,11 +91,15 @@ api.post("/auth/rotate", async (c) => {
 api.get("/auth/providers", async (c) => {
     const row = await sql(
         c.env.DB,
-        "SELECT email_login, EXISTS(SELECT 1 FROM google_identities WHERE uid=users.id) AS google FROM users WHERE id=?",
+        "SELECT email_login, EXISTS(SELECT 1 FROM password_credentials WHERE uid=users.id) AS password, EXISTS(SELECT 1 FROM google_identities WHERE uid=users.id) AS google FROM users WHERE id=?",
         c.get("user").id,
     ).first();
     requireThat(row, 401, "sign_in_required");
-    return c.json({ email: !!row.email_login, google: !!row.google });
+    return c.json({
+        email: !!row.email_login,
+        password: !!row.password,
+        google: !!row.google,
+    });
 });
 api.get("/admin/auth", async (c) => {
     admin(c);
@@ -103,7 +107,7 @@ api.get("/admin/auth", async (c) => {
         Record<string, unknown>
     >([
         c.env.DB.prepare(
-            "SELECT count(*) AS total,count(verified_at) AS verificationRecorded,coalesce(sum(email_login),0) AS emailEnabled,(SELECT count(*) FROM google_identities) AS googleLinked FROM users",
+            "SELECT count(*) AS total,count(verified_at) AS verificationRecorded,coalesce(sum(email_login),0) AS emailEnabled,(SELECT count(*) FROM password_credentials) AS passwordEnabled,(SELECT count(*) FROM google_identities) AS googleLinked FROM users",
         ),
         c.env.DB.prepare(
             "SELECT count(*) AS n FROM sessions WHERE expires>unixepoch()",

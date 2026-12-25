@@ -2,9 +2,9 @@
 
 [Registration, learning, shared Mentor limits, certificates and administration](access.md) · [TypeScript types](contracts.ts)
 
-On workers.dev, only GET /health and GET /certificates/:uuid are public. All other staging Worker routes require a tester bearer token. See [staging access](operations.md#cloudflare-staging). Use a trusted server-side proxy for staging tests. Keep the tester token out of browser code. The email login flow requires a configured sender and verified destination.
+On workers.dev, only GET /health and GET /certificates/:uuid are public. All other staging Worker routes require a tester bearer token. See [staging access](operations.md#cloudflare-staging). Use a trusted server-side proxy for staging tests. Keep the tester token out of browser code. Code login, registration and recovery require configured outbound mail. Password login uses the previously verified account.
 
-The browser and Worker share an origin. Use `/api/v1` as the base. All paths below are relative to it. In development, serve the compiled UI from Wrangler or proxy `/api` from the Vite origin while preserving Host and Origin. Each mutation needs the browser's matching Origin and JSON, including `{}` for empty requests. Normal request limit is 32 KiB. Send cookies with same-origin requests. Keep session identifiers out of JS. A 204 has no body.
+Use the [domain integration guide](domain.md) for the planned HTTPS apex and API host. Browser staging and Worker share an origin. Use `/api/v1` as the base. All paths below are relative to it. In development, serve the compiled UI from Wrangler or proxy `/api` from the Vite origin while preserving Host and Origin. Each mutation needs the browser's matching Origin and JSON, including `{}` for empty requests. Normal request limit is 32 KiB. Send cookies with same-origin requests. Keep session identifiers out of JS. A 204 has no body.
 
 ```ts
 async function request<T>(path: string, method = 'GET', body?: unknown) {
@@ -39,17 +39,17 @@ Use `POST /api/v1/contact` with exactly these JSON fields.
 | `message` | 10-2,000 characters of plain text |
 | `turnstileToken` | Fresh token from the Managed widget, up to 2,048 characters, action `contact` |
 
-Use `VITE_TURNSTILE_SITE_KEY=0x4AAAAAAG9KjETrOv48YmgZ` and `VITE_CONTACT_FORM=on` for the protected staging build. The site key is public. Keep the secret, recipient and sender in Worker secrets. The worker compares the verified hostname with the exact request hostname. Google tokens and extra fields are rejected. Reset the widget after each submission, including network errors. Never automatically replay a message.
+Use `VITE_TURNSTILE_SITE_KEY=0x4AAAAAAG9KjETrOv48YmgZ` and `VITE_CONTACT_FORM=on` for the protected staging build. The site key is public. Keep the secret, recipient and sender in Worker secrets. The worker compares the verified hostname with the staging request hostname or the exact production frontend hostname. Google tokens and extra fields are rejected. Reset the widget after each submission, including network errors. Never automatically replay a message.
 
-A 202 response `{"status":"accepted"}` means Cloudflare returned a message ID. Confirm inbox receipt separately. For 400, handle `invalid_input`, `turnstile_failed` and `turnstile_expired` (including reuse). Show a wait time from `Retry-After` on 429. Keep the draft and show the request ID for 503 `contact_unavailable`. A fresh token cannot resend a duplicate for 10 minutes. Do not render the submitted text as HTML.
+A 202 response `{"status":"accepted"}` means the configured sending provider returned a message ID. Confirm inbox receipt separately. For 400, handle `invalid_input`, `turnstile_failed` and `turnstile_expired` (including reuse). Show a wait time from `Retry-After` on 429. Keep the draft and show the request ID for 503 `contact_unavailable`. A fresh token cannot resend a duplicate for 10 minutes. Do not render the submitted text as HTML.
 
 The [public preview](https://frontend.demlx-frontend-preview.pages.dev/#contact) routes this POST over a private service binding. The other allowed path is GET of a single public certificate UUID. Private API paths are rejected. Keep the Pages adapter in the deployment. Empty objects receive 400, other origins receive 403 and a correct challenge without an available mailbox returns 503. Never show a success screen without 202. Public contact delivery still needs a verified domain and destination.
 
 ## Session and identity
 
-Use the [Part 02 contract](authentication.md) for Google, passwordless recovery, the browser staging URL, linking and session rotation. See [operator setup](google-setup.md) for provider configuration.
+Use the [Part 02 contract](authentication.md) for Google, password registration, login, recovery, the browser staging URL, linking and session rotation. See [operator setup](google-setup.md) for provider configuration.
 
-Health, provider availability, Google login and registration, Google callback, contact submissions, sign-in requests, verification and single-certificate verification do not require a learner session. All other routes require a verified user. Only the server session authorizes requests. The dedicated Part 02 build uses the session API. A separate static demo cannot grant access.
+The public password routes in that contract, health, provider availability, Google login and registration, Google callback, contact submissions, sign-in requests, verification and single-certificate verification do not require a learner session. All other routes require a verified user. Only the server session authorizes requests. The dedicated Part 02 build uses the session API. A separate static demo cannot grant access.
 
 | Method and path | Input | Response |
 |---|---|---|
@@ -61,7 +61,7 @@ Health, provider availability, Google login and registration, Google callback, c
 | GET /account/export | | Account data, progress, preferences, notices, recent attempts, persistent quiz history, challenge results, private project drafts, activity days, reveals and certificates. Download photo separately |
 | DELETE /account | `{confirm:"DELETE"}` within five minutes of verification | 204, otherwise reverify |
 
-Use an eight-digit string for the email code, preserving leading zeros. Five wrong guesses invalidate it. The response shape is `{email,name,role,verified:true,at}`, with milliseconds since epoch for `at`. Session lifetime is seven days. On `registration_required_or_disabled`, the code is consumed. Offer registration with a fresh code or support. Existing accounts keep their original names. This contract uses email verification in place of the demo password fields. Do not send passwords. Clear all cached private state and Mentor history when switching users.
+Use an eight-digit string for the email code, preserving leading zeros. Five wrong guesses invalidate it. The response shape is `{email,name,role,verified:true,at}`, with milliseconds since epoch for `at`. Session lifetime is seven days. On `registration_required_or_disabled`, the code is consumed. Offer registration with a fresh code or support. Existing accounts keep their original names. Only submit passwords to the documented password routes over HTTPS. Email codes cannot sign into password accounts. Clear all cached private state and Mentor history when switching users.
 
 ## Learning library and progress
 

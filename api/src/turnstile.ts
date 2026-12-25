@@ -1,3 +1,4 @@
+import { production, apex } from "./domain";
 import { z } from "zod";
 import { bounded, Problem, requireThat, type Ctx } from "./core";
 
@@ -12,7 +13,7 @@ const verdict = z.object({
 export async function verifyTurnstile(
     c: Ctx,
     token: string,
-    action: "contact" | "register" | "email_code",
+    action: "contact" | "register" | "email_code" | "login" | "password_reset",
 ) {
     const unavailable =
         action === "contact"
@@ -61,7 +62,8 @@ export async function verifyTurnstile(
         throw new Problem(503, unavailable);
     }
     requireThat(
-        result.hostname === new URL(c.req.url).hostname &&
+        result.hostname ===
+            new URL(production(c) ? apex : c.req.url).hostname &&
             result.action === action &&
             result.challenge_ts,
         400,

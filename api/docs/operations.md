@@ -17,6 +17,8 @@ Use Node 24 and the locked dependencies. Run `npm run setup` then `npm run build
 
 ## Cloudflare staging
 
+See [official domain and mail setup](domain.md) and [revised authentication](authentication.md). Use `node scripts/staging-password.mjs` for isolated password hashing and revocation tests before mail activation. The script requires the existing staging D1 authorization, seeds an expiring synthetic digest, verifies reset, replay, change and session rejection, then removes the temporary user. It stops when mail is configured. After mail configuration use consenting test inboxes and real browser challenges.
+
 For Part 02 read the [audit](auth-audit.md), [browser contract](authentication.md) and [Google and email activation guide](google-setup.md). The backend Pages preview forwards same-origin requests through its service binding. Direct Worker tests still use the separate tester token. Never forward that token to Pages.
 
 The staging Worker uses the [demlx-staging health probe](https://demlx-staging.demlx-api.workers.dev/api/v1/health). The health probe and certificate verification GETs are public. Other direct requests, including the asset binding, requires a tester bearer token in addition to any learner session. A browser without it receives 403. Keep the token in a trusted development proxy or test harness. Never put it in Vite variables, a query string or a client bundle. The production environment has no workers.dev route.

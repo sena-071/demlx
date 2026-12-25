@@ -1,5 +1,7 @@
 # Part 02 authentication audit
 
+The following is the historical audit through migration 0008. See [current authentication](authentication.md) and [domain handoff](domain.md) for the superseding password and domain changes.
+
 ## Baseline before implementation
 
 Backend commit `2530fdec8c609f44618e1fb1b5be718fcb59b91f` and staging D1 through 0007 were checked before implementing recovery. The live database had zero users, sessions, progress entries and certificates. The three anonymized Mentor usage entries and two historical audit records are unrelated. A private D1 recovery bookmark was recorded.
@@ -9,11 +11,11 @@ Backend commit `2530fdec8c609f44618e1fb1b5be718fcb59b91f` and staging D1 through
 - Missing protections included delivery-receipt checking for sign-in codes, distinct recovery, explicit rotation, OAuth, linking, authentication event metrics and a stable same-origin staging URL for a browser callback. Direct workers.dev requests use a confidential tester bearer. The original Pages gateway exposes only contact and public certificate verification.
 - Wrangler reported AUTH_SECRET, STAGING_TOKEN, TURNSTILE_SECRET_KEY and GROQ_API_KEY. No mail sender, destination or Google client credentials were configured. Workers Free can send only to verified destinations. Existing local tests used a mail double. No prior test establishes receipt in a real mailbox.
 
-## Recovery decision
+## Original recovery decision, superseded by 0009
 
 Preserve passwordless sign-in. Use a fresh, short-lived mailbox proof for recovery and revoke existing sessions. Keep Google-only accounts on Google recovery. Never enable an additional login factor by matching email addresses. No password endpoints or storage are needed. The [current contract](authentication.md) describes the resulting changes.
 
-## Staging validation
+## Historical staging validation of 0008
 
 Worker version `0838d6f4-0a76-4936-8c78-329fa1da3e00` serves the API through the [backend preview](https://backend.demlx-frontend-preview.pages.dev/login). The frontend archive came from `fb6a057bce84fda4d14d3d4258cda0ac09a1a1e7`. The staging D1 bookmark was refreshed before applying 0008. Sixteen SQL statements completed. Post-test checks found eight migrations, zero foreign-key violations, zero remaining test users, sessions, OAuth states, email proofs or linked identities. No real students were present.
 

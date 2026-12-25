@@ -21,8 +21,8 @@ try {
     # Filter the defunct email link only from this disposable archive.
     $contact = Join-Path $web 'src\features\home\ContactSection.tsx'
     $source = [IO.File]::ReadAllText($contact)
-    if ($source.Contains('contact@demlx.dev')) {
-        $source = $source -replace '(?m)^const EMAIL = .*contact@demlx\.dev.*$', ''
+    if ($source -match '(?m)^const EMAIL = .*@') {
+        $source = $source -replace '(?m)^const EMAIL = .*@.*$', ''
         $source = $source -replace '(?s)<div>\s*<dt>\{c.emailLabel\}</dt>\s*<dd><a href=\{[^<]+</a></dd>\s*</div>', ''
         if ($source -cmatch '\bEMAIL\b') {throw 'Review contact markup before upload'}
         [IO.File]::WriteAllText($contact,$source,[Text.UTF8Encoding]::new($false))

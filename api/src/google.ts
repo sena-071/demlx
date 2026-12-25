@@ -1,3 +1,5 @@
+import { apiOrigin, siteLocation } from "./domain";
+import { canSend } from "./mailer";
 import { getCookie, setCookie } from "hono/cookie";
 import { createRemoteJWKSet, jwtVerify, base64url } from "jose";
 import { z } from "zod";
@@ -82,16 +84,16 @@ const claims = z.object({
 function configuration(c: Ctx) {
     const config = client.safeParse(c.env);
     return config.success &&
-        c.env.AUTH_ORIGIN &&
-        new URL(c.req.url).origin === c.env.AUTH_ORIGIN
+        apiOrigin(c) &&
+        new URL(c.req.url).origin === apiOrigin(c)
         ? config.data
         : null;
 }
-const redirectUri = (c: Ctx) =>
-    c.env.AUTH_ORIGIN + "/api/v1/auth/google/callback";
+const redirectUri = (c: Ctx) => apiOrigin(c) + "/api/v1/auth/google/callback";
 open.get("/auth/methods", (c) =>
     c.json({
-        email: !!(c.env.MAIL_FROM && c.env.EMAIL && c.env.TURNSTILE_SECRET_KEY),
+        email: !!(canSend(c) && c.env.TURNSTILE_SECRET_KEY),
+        password: !!c.env.TURNSTILE_SECRET_KEY,
         google: !!configuration(c),
     }),
 );
@@ -287,7 +289,7 @@ open.get("/auth/google/callback", async (c) => {
     const done = (status: string) => {
         // Only server-defined destinations. Never follow caller-provided URLs.
         if (status === "signed_in" || status === "linked")
-            return c.redirect("/path", 303);
+            return c.redirect(siteLocation(c, "/path"), 303);
         const notice =
             status === "google_cancelled"
                 ? "cancelled"
@@ -297,7 +299,7 @@ open.get("/auth/google/callback", async (c) => {
                       status === "registration_or_link_required"
                     ? "conflict"
                     : "failed";
-        return c.redirect("/login?google=" + notice, 303);
+        return c.redirect(siteLocation(c, "/login?google=" + notice), 303);
     };
     const denied = async (reason: string) => {
         await logAuth(c, reason, "google").run();

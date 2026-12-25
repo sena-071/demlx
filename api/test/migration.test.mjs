@@ -126,3 +126,33 @@ test("0008 preserves legacy sessions, users, awards, progress and quiz history",
     assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
     db.close();
 });
+
+test("0009 adds no credentials and preserves Google identities, sessions, results, awards and profiles", () => {
+    const db = prior();
+    db.exec(update);
+    db.exec(migration("0008_auth.sql"));
+    db.exec(
+        "INSERT INTO google_identities(subject,uid) SELECT 'fixture',id FROM users LIMIT 1",
+    );
+    const snapshot = () =>
+        [
+            "users",
+            "sessions",
+            "progress",
+            "quiz_history",
+            "certificates",
+            "audit",
+            "project_work",
+            "google_identities",
+            "auth_events",
+        ].map((t) => db.prepare("SELECT * FROM " + t).all());
+    const before = snapshot();
+    db.exec(migration("0009_passwords.sql"));
+    assert.deepEqual(snapshot(), before);
+    assert.equal(
+        db.prepare("SELECT count(*) n FROM password_credentials").get().n,
+        0,
+    );
+    assert.deepEqual(db.prepare("PRAGMA foreign_key_check").all(), []);
+    db.close();
+});
