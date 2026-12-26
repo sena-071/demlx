@@ -24,7 +24,7 @@
    ============================================================ */
 import type { Session } from '@/types';
 import { createStore, safeStorage } from '@/lib/store';
-import { AUTH_API, authApi } from '@/services/auth';
+import { AUTH_API, authApi, passwordApi } from '@/services/auth';
 import type { AuthResult, VerifyInput } from '@/services/auth';
 
 export type SessionState =
@@ -137,6 +137,13 @@ export const session = {
 
   async verify(input: VerifyInput): Promise<AuthResult<Session>> {
     const r = await authApi.verifyCode(input);
+    if (r.ok) await signedIn(r.data);
+    return r;
+  },
+
+  /** Email and password (proposed; refused unless the password switch is on). */
+  async withPassword(email: string, password: string): Promise<AuthResult<Session>> {
+    const r = await passwordApi.login(email, password);
     if (r.ok) await signedIn(r.data);
     return r;
   },

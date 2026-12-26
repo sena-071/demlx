@@ -1,49 +1,55 @@
 /* ============================================================
    DEMLX — signing in with the DEMLX server
-   Codex's contract (backend branch, api/docs/contract.md, "Session and
-   identity") is passwordless: an eight-digit code goes to the learner's
-   inbox and buys a seven-day session cookie.
+   Codex's contract (backend branch, api/docs/authentication.md, Part 02)
+   is passwordless today: an eight-digit code goes to the learner's inbox
+   and buys a seven-day session cookie. All paths are same-origin, under
+   /api/v1, sent with credentials: 'same-origin' and cache: 'no-store'.
 
-     POST   /api/v1/auth/request  {email}
+     GET    /auth/methods   {email:boolean, google:boolean}  configured?
+     POST   /auth/request   {email}                         sign in, register, resend
+                            {email, purpose:"recover", turnstileToken}
             202 {challengeId, expiresIn:600}
-     POST   /api/v1/auth/verify   {challengeId, code}
-                                  (+ name, acceptTerms:true to register)
+     POST   /auth/verify    {challengeId, code}             sign in, recover
+                            + {name, acceptTerms:true, turnstileToken} to register
             200 {email,name,role,verified:true,at} and an HttpOnly cookie
-     GET    /api/v1/auth/session  200 the same shape, or 401
-     POST   /api/v1/auth/logout   {}            204
-     DELETE /api/v1/account       {confirm:"DELETE"}  204, or 403
-                                  reauthenticate after five minutes
+     POST   /auth/google/start {intent:"login"}
+                            {intent:"register", acceptTerms:true, turnstileToken}
+            200 {authorizationUrl} on accounts.google.com; the callback
+            returns to /path, or to /login?google=cancelled|unavailable|
+            conflict|failed
+     GET    /auth/session   200 the session shape, or 401
+     POST   /auth/logout    {}            204
+     DELETE /account        {confirm:"DELETE"}  204, or 403 reauthenticate
 
-   Errors are {error:{code,requestId}}. The codes this file understands:
-   invalid_input 400, invalid_code 401 (wrong, expired or spent: five
-   wrong guesses spend a code), sign_in_required 401,
-   registration_required_or_disabled 403 (the code is spent),
-   reauthenticate 403, rate_limited 429 with Retry-After,
-   email_unavailable 503. Anything else is a server problem, shown with
-   its request ID.
+   Errors are {error:{code,requestId}}, mapped to the kinds below. A 503
+   keeps the draft and shows the request ID; a 429 waits Retry-After.
+
+   Email and password (VITE_PASSWORD_AUTH): not on the backend yet. The
+   routes in passwordApi are the ones proposed to Codex in
+   docs/auth-handoff.md and are called only when that switch is on, after
+   Codex has published and confirmed them. Until then a build with the API
+   keeps the emailed code (AUTH_METHOD 'code'), and the static preview
+   shows the password design but sends nothing (AUTH_METHOD 'password').
 
    The session itself is the cookie, which the page never reads. Nothing
-   here keeps a session, a code or a password in localStorage; the one
-   thing kept between pages is the pending code request (its ID, the
-   address and the clock), in this tab's sessionStorage only.
-
-   Switched on per build, once the API answers on the same origin:
-     VITE_AUTH_API=on        sign-in, register, verification, sign-out
-     VITE_GOOGLE_AUTH=on     the Google button (proposed route, below)
-   Without them (the static Pages preview) nothing is sent anywhere and the
-   pages say so; see services/session.ts for what the preview does instead.
-
-   Google (proposed to Codex, web/docs/auth-handoff.md; not on the backend
-   branch yet): the button leaves for
-     GET /api/v1/auth/google/start?intent=signin|register&next=/path
-         (&acceptTerms=true when registering)
-   and the server sends the browser back to `next` signed in, or to
-   /login (or /register) ?google=cancelled|unavailable|conflict|failed.
+   here keeps a session, a code or a password in storage; the one thing
+   kept between pages is the pending code request (its ID, the address and
+   the clock), in this tab's sessionStorage only.
    ============================================================ */
 import type { Role, Session } from '@/types';
 
 export const AUTH_API = import.meta.env.VITE_AUTH_API === 'on';
 export const GOOGLE_AUTH = AUTH_API && import.meta.env.VITE_GOOGLE_AUTH === 'on';
+export const PASSWORD_AUTH = AUTH_API && import.meta.env.VITE_PASSWORD_AUTH === 'on';
+/** Which sign-in the pages offer: the server's emailed code while email
+    and password is not published, the password design otherwise (in the
+    static preview that design sends nothing and says so). */
+export const AUTH_METHOD: 'password' | 'code' = AUTH_API && !PASSWORD_AUTH ? 'code' : 'password';
+
+/** The password rule the pages explain and check (proposed to Codex with
+    the endpoints; the server's own check is the one that counts). */
+export const PASSWORD_MIN = 10;
+export const PASSWORD_MAX = 128;
 
 const BASE = '/api/v1';
 /* a request that has not answered in this long is treated as lost */
@@ -57,7 +63,12 @@ export const RESEND_AFTER_MS = 60000;
 
 export type AuthProblemKind =
   | 'invalid'      // 400 invalid_input
+  | 'turnstile'    // 400 turnstile_required, turnstile_failed, turnstile_expired
   | 'code'         // 401 invalid_code
+  | 'credentials'  // 401 invalid_credentials (proposed: email + password)
+  | 'unverified'   // 403 email_unverified (proposed)
+  | 'link'         // 400 invalid_token, 410 expired_token (proposed: reset link)
+  | 'google-only'  // 403 google_sign_in_required
   | 'signed-out'   // 401 sign_in_required
   | 'no-account'   // 403 registration_required_or_disabled
   | 'reauth'       // 403 reauthenticate
@@ -65,7 +76,8 @@ export type AuthProblemKind =
   | 'email'        // 503 email_unavailable
   | 'offline'      // the browser says it is offline
   | 'unavailable'  // nothing answered as the API would (static host, timeout)
-  | 'server';      // 5xx and anything unexpected
+  | 'server'       // 5xx and anything unexpected
+  | 'preview';     // the static preview: nothing was sent
 
 export interface AuthProblem {
   kind: AuthProblemKind;
@@ -82,10 +94,16 @@ const fail = (kind: AuthProblemKind, extra: Omit<AuthProblem, 'kind'> = {}): { o
 const offline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
 
 function problemFor(status: number, code: string | undefined, requestId: string | undefined, retryAfter: number): AuthProblem {
+  if (code && code.startsWith('turnstile_')) return { kind: 'turnstile', requestId };
+  if (code === 'invalid_token' || code === 'expired_token') return { kind: 'link', requestId };
   if (status === 400) return { kind: 'invalid', requestId };
+  if (status === 401 && code === 'invalid_credentials') return { kind: 'credentials', requestId };
   if (status === 401) return { kind: code === 'invalid_code' ? 'code' : 'signed-out', requestId };
   if (status === 403 && code === 'registration_required_or_disabled') return { kind: 'no-account', requestId };
   if (status === 403 && code === 'reauthenticate') return { kind: 'reauth', requestId };
+  if (status === 403 && code === 'google_sign_in_required') return { kind: 'google-only', requestId };
+  if (status === 403 && code === 'email_unverified') return { kind: 'unverified', requestId };
+  if (status === 410) return { kind: 'link', requestId };
   if (status === 429) return { kind: 'rate', retryAfter, requestId };
   if (status === 503 && code === 'email_unavailable') return { kind: 'email', requestId };
   if (status === 503) return { kind: 'unavailable', requestId };
@@ -155,14 +173,23 @@ export interface CodeRequest { challengeId: string; expiresIn: number }
 export interface VerifyInput {
   challengeId: string;
   code: string;
-  /** registering: the learner's name and their acceptance of the terms */
+  /** registering by code: the learner's name, their acceptance of the
+      terms and a fresh Turnstile token (action "register") */
   name?: string;
   acceptTerms?: true;
+  turnstileToken?: string;
 }
 
+export type GoogleIntent =
+  | { intent: 'login' }
+  | { intent: 'register'; acceptTerms: true; turnstileToken: string };
+
+export interface AuthMethods { email: boolean; google: boolean }
+
 export const authApi = {
-  async requestCode(email: string): Promise<AuthResult<CodeRequest>> {
-    const r = await call<Partial<CodeRequest>>('/auth/request', 'POST', { email });
+  async requestCode(email: string, recover?: { turnstileToken: string }): Promise<AuthResult<CodeRequest>> {
+    const body = recover ? { email, purpose: 'recover', turnstileToken: recover.turnstileToken } : { email };
+    const r = await call<Partial<CodeRequest>>('/auth/request', 'POST', body);
     if (!r.ok) return r;
     const { challengeId, expiresIn } = r.data ?? {};
     if (typeof challengeId !== 'string' || typeof expiresIn !== 'number') return fail('server');
@@ -183,7 +210,81 @@ export const authApi = {
   deleteAccount(): Promise<AuthResult<void>> {
     return call<void>('/account', 'DELETE', { confirm: 'DELETE' });
   },
+  async methods(): Promise<AuthResult<AuthMethods>> {
+    const r = await call<Partial<AuthMethods>>('/auth/methods', 'GET');
+    if (!r.ok) return r;
+    return { ok: true, data: { email: r.data?.email === true, google: r.data?.google === true } };
+  },
+  /** Google: the server answers with the provider's address, and only an
+      address on accounts.google.com is followed. */
+  async googleStart(input: GoogleIntent): Promise<AuthResult<string>> {
+    const r = await call<{ authorizationUrl?: unknown }>('/auth/google/start', 'POST', input);
+    if (!r.ok) return r;
+    try {
+      const url = new URL(String(r.data?.authorizationUrl ?? ''));
+      if (url.origin !== 'https://accounts.google.com') return fail('server');
+      return { ok: true, data: url.href };
+    } catch { return fail('server'); }
+  },
 };
+
+/* ---------- email and password: proposed, behind VITE_PASSWORD_AUTH ----------
+   Proposed to Codex (docs/auth-handoff.md), not on the backend branch:
+     POST /auth/password/login     {email, password}                    200 Session
+     POST /auth/password/register  {name, email, password, acceptTerms:true, turnstileToken}
+                                   202 {challengeId, expiresIn}: the address is
+                                   proven with the existing /auth/verify
+     POST /auth/password/forgot    {email, turnstileToken}              202, always
+     POST /auth/password/reset     {token, password}                    204
+   The page never stores a password; it goes in the request body and
+   nowhere else. */
+export interface PasswordRegister {
+  name: string; email: string; password: string; acceptTerms: true; turnstileToken: string;
+}
+
+const PREVIEW: { ok: false; problem: AuthProblem } = { ok: false, problem: { kind: 'preview' } };
+
+export const passwordApi = {
+  login(email: string, password: string): Promise<AuthResult<Session>> {
+    if (!PASSWORD_AUTH) return Promise.resolve(PREVIEW);
+    return sessionCall('/auth/password/login', { email, password });
+  },
+  async register(input: PasswordRegister): Promise<AuthResult<CodeRequest>> {
+    if (!PASSWORD_AUTH) return PREVIEW;
+    const r = await call<Partial<CodeRequest>>('/auth/password/register', 'POST', input);
+    if (!r.ok) return r;
+    const { challengeId, expiresIn } = r.data ?? {};
+    if (typeof challengeId !== 'string' || typeof expiresIn !== 'number') return fail('server');
+    return { ok: true, data: { challengeId, expiresIn } };
+  },
+  forgot(email: string, turnstileToken: string): Promise<AuthResult<void>> {
+    if (!PASSWORD_AUTH) return Promise.resolve(PREVIEW);
+    return call<void>('/auth/password/forgot', 'POST', { email, turnstileToken }).then(r => (r.ok ? { ok: true, data: undefined } : r));
+  },
+  reset(token: string, password: string): Promise<AuthResult<void>> {
+    if (!PASSWORD_AUTH) return Promise.resolve(PREVIEW);
+    return call<void>('/auth/password/reset', 'POST', { token, password }).then(r => (r.ok ? { ok: true, data: undefined } : r));
+  },
+};
+
+/** Is Google sign-in on? The build has to allow it, and the server has to
+    say it is configured (GET /auth/methods), asked once per page load. */
+let googleMethod: Promise<boolean> | null = null;
+export function googleAvailable(): Promise<boolean> {
+  if (!GOOGLE_AUTH) return Promise.resolve(false);
+  googleMethod ??= authApi.methods().then(r => r.ok && r.data.google, () => false);
+  return googleMethod;
+}
+
+/** The password rule, as the pages check it while the learner types. */
+export function passwordRules(password: string, email = ''): { length: boolean; notEmail: boolean } {
+  const p = password;
+  const local = email.trim().toLowerCase();
+  return {
+    length: p.length >= PASSWORD_MIN && p.length <= PASSWORD_MAX,
+    notEmail: p.length > 0 && (local === '' || p.trim().toLowerCase() !== local),
+  };
+}
 
 /**
  * Ask for a code. The static preview has no server: it sends nothing and
@@ -194,20 +295,15 @@ export async function sendCode(email: string): Promise<AuthResult<CodeRequest> &
   return authApi.requestCode(email);
 }
 
-/** Where the Google button sends the browser (proposed route, see top). */
-export function googleStartUrl(intent: 'signin' | 'register', next: string): string {
-  const q = new URLSearchParams({ intent, next });
-  if (intent === 'register') q.set('acceptTerms', 'true');
-  return `${BASE}/auth/google/start?${q.toString()}`;
-}
-
 /* ---------- the pending code request, for this tab only ---------- */
 
 export interface Challenge {
   id: string;
   /** the address as the learner typed it, trimmed */
   email: string;
-  mode: 'signin' | 'register';
+  mode: 'signin' | 'register' | 'recover';
+  /** registered with a password: the code only proves the address */
+  password?: boolean;
   /** registering only */
   name?: string;
   sentAt: number;
@@ -242,7 +338,7 @@ export const challenge = {
 
 /* ---------- small helpers the pages share ---------- */
 
-const AUTH_PATHS = ['/login', '/register', '/verify-email', '/sign-in-help'];
+const AUTH_PATHS = ['/login', '/register', '/verify-email', '/sign-in-help', '/forgot-password', '/reset-password'];
 
 /** Where to land after signing in: back where they were headed, or Path. */
 export function safeNext(raw: string | null): string {

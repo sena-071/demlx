@@ -11,16 +11,16 @@ import { useLocale } from '@/hooks/useLocale';
 import { isRtl } from '@/services/locale';
 
 /**
- * Sign in, register, the code check and sign-in help: one page, one
- * background. The form sits on the page itself; beside it, with no panel
- * around it, raw data turns into a working model (AuthVisual), fading into
- * the background at every edge. On phones the same drawing becomes a
- * faint field behind the heading. The frame follows the reading
- * direction, so Arabic mirrors as a whole, the drawing included.
+ * The account pages (sign in, sign up, the code check, forgotten and new
+ * passwords, sign-in help): one page, one background. The form sits on
+ * the page itself; beside it, with no panel around it, the "Refinery"
+ * sculpture (AuthVisual) turns slowly, fading into the background at
+ * every edge. On phones its still becomes a faint field behind the logo
+ * and heading. The frame follows the reading direction, so Arabic mirrors.
  *
  * The first visit brings the heading and form in one after the other;
  * moving between the pages afterwards only cross-fades the form, and the
- * drawing, which belongs to this layout, carries on undisturbed.
+ * sculpture, which belongs to this layout, carries on undisturbed.
  */
 export function AuthLayout() {
   const t = useAuthCopy();
@@ -61,7 +61,7 @@ export function AuthLayout() {
 
         {/* decoration only */}
         <div className="auth-visual" aria-hidden="true">
-          <AuthVisual rtl={rtl} />
+          <AuthVisual />
         </div>
       </div>
     </>

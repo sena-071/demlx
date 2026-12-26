@@ -36,6 +36,8 @@ const SignIn = lazy(() => import('@/pages/SignIn'));
 const SessionUnknown = lazy(() => import('@/components/auth/SessionUnknown'));
 const SignInHelp = lazy(() => import('@/pages/SignInHelp'));
 const VerifyEmail = lazy(() => import('@/pages/VerifyEmail'));
+const ForgotPassword = lazy(() => import('@/pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('@/pages/ResetPassword'));
 
 /**
  * The product's gate. With the API (services/session.ts) it waits for the
@@ -71,13 +73,14 @@ export function AppRoutes() {
         {/* sign in, register, the code check and sign-in help. There are no
             passwords (services/auth.ts), so the usual recovery links lead to
             the help page */}
-        <Route path="/forgot-password" element={<Navigate to="/sign-in-help" replace />} />
-        <Route path="/reset-password" element={<Navigate to="/sign-in-help" replace />} />
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<SignIn />} />
           <Route path="/register" element={<Register />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/sign-in-help" element={<SignInHelp />} />
+          {/* email and password: where sign-in is by emailed code these lead to the sign-in help */}
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
 
         {/* the product */}

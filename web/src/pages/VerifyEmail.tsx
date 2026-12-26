@@ -4,11 +4,14 @@ import { AuthAlert } from '@/components/auth/AuthAlert';
 import { CodeInput } from '@/components/auth/CodeInput';
 import { Button, LinkButton } from '@/components/ui/Button';
 import { FieldNote } from '@/components/auth/FieldNote';
+import { TurnstileCheck } from '@/components/auth/TurnstileCheck';
 import { Icon } from '@/components/ui/Icon';
 import { clock, describeProblem, fill, useAuthCopy } from '@/data/auth';
+import { useAuthExtra } from '@/data/authExtra';
+import { useTurnstile } from '@/hooks/useTurnstile';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useLocale } from '@/hooks/useLocale';
-import { CODE_LENGTH, CODE_TRIES, RESEND_AFTER_MS, challenge, maskEmail, sendCode } from '@/services/auth';
+import { AUTH_API, CODE_LENGTH, CODE_TRIES, RESEND_AFTER_MS, challenge, maskEmail, sendCode } from '@/services/auth';
 import type { AuthProblem, Challenge } from '@/services/auth';
 import { session } from '@/services/session';
 import { progress } from '@/services/progress';
@@ -37,6 +40,7 @@ function useNow(): number {
  */
 export default function VerifyEmail() {
   const t = useAuthCopy();
+  const x = useAuthExtra();
   const lang = useLocale();
   usePageTitle(t.verify.title);
   const navigate = useNavigate();
@@ -58,13 +62,21 @@ export default function VerifyEmail() {
   const doneRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => { if (done) doneRef.current?.focus(); }, [done]);
+  /* registering by code: the server wants a fresh Turnstile token (action
+     "register") with the code, spent by every attempt */
+  const needsCheck = Boolean(AUTH_API && pending && pending.mode === 'register' && !pending.password && !pending.preview);
+  const check = useTurnstile('register', needsCheck && !done);
+  const [checkFlag, setCheckFlag] = useState(false);
+  const autoSent = useRef('');
+  const sendWhenChecked = useRef<() => void>(() => {});
+  useEffect(() => { sendWhenChecked.current(); }, [check.token]);
 
   if (done) {
     return (
       <div className="auth-done" role="status">
         <span className="auth-done-mark" aria-hidden="true"><Icon name="check" /></span>
         <h1 className="auth-head" ref={doneRef} tabIndex={-1}>{t.verify.done}</h1>
-        <p className="auth-lead">{t.verify.doneLead}</p>
+        <p className="auth-lead">{pending?.mode === 'recover' ? x.recover.doneLead : t.verify.doneLead}</p>
       </div>
     );
   }
@@ -75,10 +87,7 @@ export default function VerifyEmail() {
         <h1 className="auth-head">{t.verify.missingHead}</h1>
         <p className="auth-lead">{t.verify.missingLead}</p>
         <div className="auth-fields">
-          <LinkButton to="/login" className="auth-submit" block>
-            <span>{t.verify.restart}</span>
-            <span className="auth-submit-go" aria-hidden="true"><Icon name="arrow" /></span>
-          </LinkButton>
+          <LinkButton to="/login" className="auth-submit" block>{t.verify.restart}</LinkButton>
         </div>
       </>
     );
@@ -89,7 +98,7 @@ export default function VerifyEmail() {
   const locked = c.tries >= CODE_TRIES;
   const waitUntil = Math.max(c.sentAt + RESEND_AFTER_MS, holdUntil);
   const canResend = !c.preview && now >= waitUntil && !sending;
-  const back = c.mode === 'register' ? '/register' : '/login';
+  const back = c.mode === 'register' ? '/register' : c.mode === 'recover' ? '/sign-in-help' : '/login';
   const masked = maskEmail(c.email);
   const [leadBefore, leadAfter] = (c.preview ? t.verify.leadPreview : t.verify.lead).split('{email}');
 
@@ -123,16 +132,19 @@ export default function VerifyEmail() {
     if (c.preview) { setIssue('preview'); return; }
     if (locked) { setIssue('locked'); return; }
     if (Date.now() >= c.expiresAt) { setIssue('expired'); return; }
+    if (needsCheck && !check.token) { setCheckFlag(true); return; }
 
     inFlight.current = true;
     setBusy(true);
     setIssue(null);
     setProblem(null);
-    const r = await session.verify(c.mode === 'register'
-      ? { challengeId: c.id, code: value, name: c.name, acceptTerms: true }
+    const r = await session.verify(needsCheck
+      ? { challengeId: c.id, code: value, name: c.name, acceptTerms: true, turnstileToken: check.token }
       : { challengeId: c.id, code: value });
     inFlight.current = false;
     setBusy(false);
+    setCheckFlag(false);
+    if (needsCheck) check.reset();
 
     if (r.ok) {
       challenge.clear();
@@ -163,8 +175,23 @@ export default function VerifyEmail() {
     const completed = digits.length === CODE_LENGTH && code.length < CODE_LENGTH;
     setCode(digits);
     if (issue === 'incomplete' || issue === 'wrong') setIssue(null);
-    /* a full code, typed or pasted, is sent at once */
-    if (completed && !c.preview && !locked && !expired) void verify(digits);
+    /* a full code, typed or pasted, is sent at once (or, when registering,
+       as soon as Cloudflare's check has passed: see below) */
+    if (completed && !c.preview && !locked && !expired && (!needsCheck || check.token)) {
+      autoSent.current = digits;
+      void verify(digits);
+    }
+  };
+
+  /* the code was complete before the check passed: send it once, when the
+     token arrives (the effect is above, before the early returns). Never
+     twice for the same code: after a refused attempt the check issues a
+     new token, and the learner decides what is next. */
+  sendWhenChecked.current = () => {
+    if (!needsCheck || !check.token || code.length !== CODE_LENGTH || autoSent.current === code) return;
+    if (c.preview || locked || expired || outcome) return;
+    autoSent.current = code;
+    void verify(code);
   };
 
   const resend = async () => {
@@ -250,14 +277,15 @@ export default function VerifyEmail() {
           />
         </div>
 
+        {needsCheck ? <TurnstileCheck check={check} flagged={checkFlag} /> : null}
+
         <Button className="auth-submit" type="submit" block loading={busy} aria-disabled={busy || Boolean(outcome) || undefined}>
-          <span>{t.verify.submit}</span>
-          <span className="auth-submit-go" aria-hidden="true"><Icon name="arrow" /></span>
+          {t.verify.submit}
         </Button>
       </form>
 
       <div className="auth-foot">
-        {c.preview ? null : (
+        {c.preview || c.mode === 'recover' ? null : (
           <p className="auth-resend">
             {canResend || sending ? (
               <>

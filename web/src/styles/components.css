@@ -73,6 +73,12 @@
 .theme-btn .sun,.theme-btn .moon{grid-area:1/1;transition:transform var(--t-slow) var(--ease),opacity var(--t) var(--ease)}
 :root:not([data-theme="light"]) .theme-btn .sun{opacity:0;transform:rotate(-70deg) scale(.6)}
 :root[data-theme="light"] .theme-btn .moon{opacity:0;transform:rotate(70deg) scale(.6)}
+/* the theme switch: the sun or moon alone, no box and no border; hovering
+   brightens it, the keyboard ring is round and in the text colour */
+.icon-btn.theme-btn{border-color:transparent;background:none;border-radius:50%;color:var(--ink-2)}
+.icon-btn.theme-btn:hover{border-color:transparent;background:none;color:var(--ink)}
+.icon-btn.theme-btn .ic{font-size:16.5px}
+.icon-btn.theme-btn:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 @media (pointer:coarse){.btn,.icon-btn,.nav-link{min-height:44px}.icon-btn{min-width:44px}}
 
 /* ============================================================

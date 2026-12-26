@@ -1,10 +1,11 @@
 /* ============================================================
    DEMLX — sign in, register, verification and sign-in help,
    in three languages
-   DEMLX signs in without passwords (services/auth.ts): an eight-digit
-   code is emailed each time, so there is nothing to forget or reset and
-   no password pages. Every message here describes something the server
-   really does; none of it promises a feature the backend does not have.
+   The backend signs in by emailed code today (services/auth.ts); the
+   email and password words live in data/authExtra.ts, used once the
+   password switch is on, or in the static preview, which sends nothing.
+   Every message here describes something the server really does; none
+   of it promises a feature the backend does not have.
 
    The French and Arabic were written for these pages, not translated word
    for word; a native speaker should read them before launch.
@@ -51,7 +52,8 @@ export interface AuthCopy {
   };
   problems: {
     offline: string; rate: string; email: string; unavailable: string; server: string;
-    invalid: string; ref: string; signOut: string; retry: string; unknownHead: string; unknownLead: string;
+    invalid: string; turnstile: string; credentials: string; unverified: string; googleOnly: string;
+    link: string; preview: string; ref: string; signOut: string; retry: string; unknownHead: string; unknownLead: string;
   };
 }
 
@@ -65,7 +67,7 @@ const en: AuthCopy = {
     busy: 'Opening Google…',
     off: 'Google sign-in isn’t available yet. Use your email address.',
     cancelled: 'Google sign-in was cancelled. Try again, or use your email address.',
-    conflict: 'This email address already has a DEMLX account. Sign in with an email code instead.',
+    conflict: 'This email address already has a DEMLX account. Sign in with your email address instead.',
     unavailable: 'Google sign-in isn’t available right now. Use your email address.',
     failed: 'Google sign-in didn’t work. Try again, or use your email address.',
   },
@@ -148,6 +150,12 @@ const en: AuthCopy = {
     unavailable: 'DEMLX can’t be reached right now. Try again in a few minutes.',
     server: 'Something went wrong on our side. Try again.',
     invalid: 'Something in the form wasn’t accepted. Check it and try again.',
+    turnstile: 'The human check didn’t go through. Wait for it to refresh, then try again.',
+    credentials: 'That email and password don’t match. Check them and try again.',
+    unverified: 'Confirm your email address first: we sent you a code when you signed up.',
+    googleOnly: 'This account signs in with Google. Use Continue with Google.',
+    link: 'This link no longer works. Ask for a new one.',
+    preview: 'This preview isn’t connected to the DEMLX server, so nothing was sent.',
     ref: 'Reference: {id}',
     signOut: 'You’re still signed in: DEMLX couldn’t be reached to sign you out. Try again.',
     retry: 'Try again',
@@ -166,7 +174,7 @@ const fr: AuthCopy = {
     busy: 'Ouverture de Google…',
     off: 'La connexion avec Google n’est pas encore disponible. Utilisez votre adresse e-mail.',
     cancelled: 'La connexion avec Google a été annulée. Réessayez, ou utilisez votre adresse e-mail.',
-    conflict: 'Cette adresse e-mail a déjà un compte DEMLX. Connectez-vous plutôt avec un code reçu par e-mail.',
+    conflict: 'Cette adresse e-mail a déjà un compte DEMLX. Connectez-vous plutôt avec votre adresse e-mail.',
     unavailable: 'La connexion avec Google n’est pas disponible pour le moment. Utilisez votre adresse e-mail.',
     failed: 'La connexion avec Google n’a pas abouti. Réessayez, ou utilisez votre adresse e-mail.',
   },
@@ -249,6 +257,12 @@ const fr: AuthCopy = {
     unavailable: 'DEMLX est injoignable pour le moment. Réessayez dans quelques minutes.',
     server: 'Une erreur s’est produite de notre côté. Réessayez.',
     invalid: 'Un élément du formulaire n’a pas été accepté. Vérifiez-le et réessayez.',
+    turnstile: 'La vérification humaine n’est pas passée. Attendez qu’elle se renouvelle, puis réessayez.',
+    credentials: 'Cette adresse e-mail et ce mot de passe ne correspondent pas. Vérifiez-les et réessayez.',
+    unverified: 'Confirmez d’abord votre adresse e-mail : nous vous avons envoyé un code à l’inscription.',
+    googleOnly: 'Ce compte se connecte avec Google. Utilisez « Continuer avec Google ».',
+    link: 'Ce lien ne fonctionne plus. Demandez-en un nouveau.',
+    preview: 'Cet aperçu n’est pas relié au serveur DEMLX : rien n’a été envoyé.',
     ref: 'Référence : {id}',
     signOut: 'Vous êtes toujours connecté : DEMLX est injoignable pour vous déconnecter. Réessayez.',
     retry: 'Réessayer',
@@ -267,7 +281,7 @@ const ar: AuthCopy = {
     busy: 'جارٍ فتح Google…',
     off: 'تسجيل الدخول عبر Google غير متاح بعد. استخدم بريدك الإلكتروني.',
     cancelled: 'أُلغي تسجيل الدخول عبر Google. أعد المحاولة أو استخدم بريدك الإلكتروني.',
-    conflict: 'لهذا البريد الإلكتروني حساب في DEMLX بالفعل. سجّل الدخول برمز يصلك عبر البريد بدلًا من ذلك.',
+    conflict: 'لهذا البريد الإلكتروني حساب في DEMLX بالفعل. سجّل الدخول ببريدك الإلكتروني بدلًا من ذلك.',
     unavailable: 'تسجيل الدخول عبر Google غير متاح حاليًا. استخدم بريدك الإلكتروني.',
     failed: 'لم ينجح تسجيل الدخول عبر Google. أعد المحاولة أو استخدم بريدك الإلكتروني.',
   },
@@ -350,6 +364,12 @@ const ar: AuthCopy = {
     unavailable: 'تعذّر الوصول إلى DEMLX حاليًا. أعد المحاولة بعد دقائق.',
     server: 'حدث خطأ من جهتنا. أعد المحاولة.',
     invalid: 'لم يُقبَل أحد حقول النموذج. راجعه وأعد المحاولة.',
+    turnstile: 'لم يكتمل التحقق البشري. انتظر حتى يتجدد ثم حاول مجددًا.',
+    credentials: 'البريد الإلكتروني وكلمة المرور غير متطابقين. تحقّق منهما وحاول مجددًا.',
+    unverified: 'أكّد بريدك الإلكتروني أولًا: أرسلنا إليك رمزًا عند التسجيل.',
+    googleOnly: 'هذا الحساب يسجّل الدخول عبر Google. استخدم «المتابعة عبر Google».',
+    link: 'هذا الرابط لم يعد يعمل. اطلب رابطًا جديدًا.',
+    preview: 'هذه المعاينة غير متصلة بخادم DEMLX، فلم يُرسَل شيء.',
     ref: 'المرجع: {id}',
     signOut: 'ما زلت مسجّل الدخول: تعذّر الوصول إلى DEMLX لتسجيل خروجك. أعد المحاولة.',
     retry: 'أعد المحاولة',
@@ -391,6 +411,12 @@ export function describeProblem(p: AuthProblem, t: AuthCopy, lang: Locale): { te
     case 'rate': return { text: fill(t.problems.rate, { when: within(p.retryAfter ?? 60, lang) }) };
     case 'email': return { text: t.problems.email, detail };
     case 'invalid': return { text: t.problems.invalid, detail };
+    case 'turnstile': return { text: t.problems.turnstile, detail };
+    case 'credentials': return { text: t.problems.credentials };
+    case 'unverified': return { text: t.problems.unverified };
+    case 'google-only': return { text: t.problems.googleOnly };
+    case 'link': return { text: t.problems.link };
+    case 'preview': return { text: t.problems.preview };
     case 'unavailable': return { text: t.problems.unavailable, detail };
     default: return { text: t.problems.server, detail };
   }

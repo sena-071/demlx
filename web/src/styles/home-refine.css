@@ -320,7 +320,19 @@
 @media (max-width:760px) and (min-height:541px){
   .hero-public .hero-inner{padding-top:clamp(84px,24vw,108px);padding-bottom:clamp(48px,13vw,64px)}
 }
-@media (prefers-reduced-motion:reduce){.hero-aurora{transition:none}}
+/* phones: the waves fill the band above the title and run on behind it,
+   gone before the paragraph: body text and the free line stay on the
+   plain background. They fade in once loaded, then drift, very slowly. */
+.hero-waves{position:absolute;inset:0 0 auto 0;width:100%;height:min(52%,82vw);object-fit:cover;object-position:50% 62%;max-width:none;
+  opacity:0;transition:opacity 1.6s var(--ease);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 46%,transparent 80%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 46%,transparent 80%)}
+.hero-waves.is-shown{opacity:.5;animation:hero-waves 28s ease-in-out infinite alternate}
+:root[data-theme="light"] .hero-waves.is-shown{opacity:.4}
+:root[dir="rtl"] .hero-waves{scale:-1 1}
+.hero-backdrop:has(.hero-waves.is-shown) .hero-backdrop-glow{opacity:.55}
+@keyframes hero-waves{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.08) translateX(-3%)}}
+@media (prefers-reduced-motion:reduce){.hero-aurora{transition:none}.hero-waves{transition:none}.hero-waves.is-shown{animation:none}}
 
 /* ---------- how it works (LessonFlow.tsx) ----------
    Four stages and the line that joins them: number, marker, name, one

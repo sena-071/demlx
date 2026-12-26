@@ -69,18 +69,25 @@
    Most of the layout is flexbox and logical-ish, so it mirrors on its
    own once dir="rtl" is set; what follows is the remainder.
    ============================================================ */
-/* the language picker: the product Select, shrunk to a pill in the bar.
-   The trigger carries a globe and the short code; the panel still lists
-   each language by its own full name. */
+/* the language picker: the product Select, reduced to words in the bar.
+   A globe, the short code and a small chevron, with no box and no
+   border; hovering only brightens them. The panel still lists each
+   language by its own full name, and opens from the bar's edge. */
 .lang-sel{flex:none}
-.lang-sel .sel-trigger{height:29px;gap:6px;min-width:0;padding:0 8px;border-radius:999px;
-  font:600 11px/1 var(--mono);letter-spacing:.03em;background:var(--surface-2)}
+.lang-sel .sel-trigger{height:36px;gap:7px;min-width:0;padding:0 6px;border:0;border-radius:8px;background:none;box-shadow:none;
+  font:600 12px/1 var(--mono);letter-spacing:.04em;color:var(--ink-2);transition:color var(--t-fast) var(--ease)}
+.lang-sel .sel-trigger:hover{color:var(--ink)}
 .lang-sel .sel-value{white-space:nowrap;text-align:center}
-.lang-sel .lang-glyph{font-size:12px;color:var(--ink-3);flex:none;
-  transition:color var(--t-fast) var(--ease)}
-.lang-sel .sel-trigger:hover .lang-glyph{color:var(--ink-2)}
+.lang-sel .lang-glyph{font-size:14px;color:inherit;flex:none}
+.lang-sel .sel-caret{color:inherit;opacity:.7}
 .lang-sel .sel-caret .ic{font-size:9px}
-.lang-sel .sel-panel{min-width:160px}
+.lang-sel .sel-panel{left:auto;right:0;min-width:180px;padding:6px;border-color:var(--line);border-radius:12px}
+[dir="rtl"] .lang-sel .sel-panel{right:auto;left:0}
+.lang-sel.lang-in-menu .sel-panel{right:auto;left:0}
+[dir="rtl"] .lang-sel.lang-in-menu .sel-panel{left:auto;right:0}
+.lang-sel .sel-option{padding:10px 12px;border-radius:8px}
+.lang-sel .sel-option.is-picked{color:var(--ink)}
+@media (pointer:coarse){.lang-sel .sel-trigger{height:44px;padding:0 10px}}
 
 /* ---------- right to left ---------- */
 /* Arabic is cursive: its letters join, so the small-label treatment that
@@ -144,8 +151,9 @@
 [dir="rtl"] .nrow-act .ic{transform:scaleX(-1)}
 [dir="rtl"] .nrow:hover .nrow-act .ic{transform:scaleX(-1) translateX(3px)}
 [dir="rtl"] .pushcard-glyph{grid-row:1/span 2}
-/* the language switch, opened or focused: a plain white edge (dark text
-   colour in the light theme), no red and no glow around it */
-.lang-sel .sel-trigger:focus-visible,.lang-sel.is-open .sel-trigger,
-.lang-sel .sel.is-open .sel-trigger{border-color:var(--ink);box-shadow:none}
-.lang-sel.is-open .sel-caret,.lang-sel .sel.is-open .sel-caret{color:var(--ink)}
+/* the language switch, opened: the words go to full ink, the chevron
+   turns; focused from the keyboard: a plain ring in the text colour, no
+   red and no glow */
+.lang-sel .sel.is-open .sel-trigger{color:var(--ink);box-shadow:none}
+.lang-sel .sel.is-open .sel-caret{opacity:1}
+.lang-sel .sel-trigger:focus-visible{outline:2px solid var(--ink);outline-offset:1px;box-shadow:none}

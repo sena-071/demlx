@@ -1,64 +1,83 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Flow } from '@/lib/dataflow';
+import { useTheme } from '@/app/ThemeProvider';
+import type { Sculpture } from '@/lib/three/authSculpture';
+import { capableDevice, webglAvailable } from '@/lib/three/support';
 
-const WIDE = '(min-width: 1024px)';
+/* a desktop with a mouse or trackpad gets the live scene; phones, tablets,
+   reduced motion, Save-Data, small devices and browsers without WebGL get
+   the still of the same sculpture, rendered in Blender */
+const LIVE = '(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 
 /**
- * "Data to Intelligence" (lib/dataflow.ts): the wide composition beside
- * the form, or a quieter background behind the heading on phones. The
- * drawing code loads after the form has painted, so the form is usable
- * first; if it cannot load, the page keeps its soft background glow.
- * It lives in the layout, so moving between sign in and register keeps
- * it running instead of starting it again.
+ * "Refinery", the sign-in sculpture: raw data becoming knowledge
+ * (lib/three/authSculpture.ts, design/blender/auth_sculpture.py).
+ * The still shows from the first paint where it is the picture; on a
+ * desktop the live scene loads after the form is usable and fades in, and
+ * the still takes over if the scene cannot load or the device is too slow
+ * for it. It lives in the layout, so moving between the account pages
+ * keeps it running instead of starting again.
  */
-export function AuthVisual({ rtl }: { rtl: boolean }) {
+export function AuthVisual() {
+  const { theme } = useTheme();
   const ref = useRef<HTMLCanvasElement>(null);
-  const flow = useRef<Flow | null>(null);
-  const rtlNow = useRef(rtl);
-  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
+  const scene = useRef<Sculpture | null>(null);
+  const themeNow = useRef(theme);
+  /* the cheap checks decide the first paint; whether WebGL works is asked
+     only when the scene is about to load, never on the way to the form */
+  const [live, setLive] = useState(() => window.matchMedia(LIVE).matches && capableDevice());
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia(WIDE);
-    const onChange = () => setWide(mq.matches);
+    const mq = window.matchMedia(LIVE);
+    const onChange = () => setLive(mq.matches && capableDevice());
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
   useEffect(() => {
+    if (!live) return;
     let gone = false;
     const start = () => {
-      import('@/lib/dataflow')
-        .then(({ mountFlow }) => {
-          if (gone) return;
-          flow.current = mountFlow(ref.current, { mode: wide ? 'stage' : 'ambient', mirror: rtlNow.current });
-          ref.current?.setAttribute('data-live', '');
+      const canvas = ref.current;
+      if (!canvas) return;
+      if (!webglAvailable()) { setLive(false); return; }
+      import('@/lib/three/authSculpture')
+        .then(({ mountSculpture }) => mountSculpture(canvas, {
+          url: `${import.meta.env.BASE_URL}models/auth-sculpture.glb`,
+          theme: themeNow.current,
+          onSlow: () => setLive(false),
+        }))
+        .then(s => {
+          if (gone) { s.destroy(); return; }
+          scene.current = s;
+          setReady(true);
         })
-        .catch(() => { /* the CSS glow stays; nothing else depends on it */ });
+        .catch(() => { if (!gone) setLive(false); });
     };
     const idle = typeof window.requestIdleCallback === 'function'
-      ? window.requestIdleCallback(start, { timeout: 500 })
-      : window.setTimeout(start, 80);
+      ? window.requestIdleCallback(start, { timeout: 600 })
+      : window.setTimeout(start, 120);
     return () => {
       gone = true;
       if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
       window.clearTimeout(idle);
-      flow.current?.destroy();
-      flow.current = null;
-      ref.current?.removeAttribute('data-live');
+      scene.current?.destroy();
+      scene.current = null;
+      setReady(false);
     };
-  }, [wide]);
+  }, [live]);
 
   useEffect(() => {
-    rtlNow.current = rtl;
-    flow.current?.setMirror(rtl);
-  }, [rtl]);
+    themeNow.current = theme;
+    scene.current?.setTheme(theme);
+  }, [theme]);
 
   /* while the learner types, the motion slows to a drift */
   useEffect(() => {
     const typing = (el: EventTarget | null) =>
       el instanceof HTMLElement && el.matches('.auth-form input, .auth-form textarea');
-    const onIn = (e: FocusEvent) => { if (typing(e.target)) flow.current?.setCalm(true); };
-    const onOut = (e: FocusEvent) => { if (!typing(e.relatedTarget)) flow.current?.setCalm(false); };
+    const onIn = (e: FocusEvent) => { if (typing(e.target)) scene.current?.setCalm(true); };
+    const onOut = (e: FocusEvent) => { if (!typing(e.relatedTarget)) scene.current?.setCalm(false); };
     document.addEventListener('focusin', onIn);
     document.addEventListener('focusout', onOut);
     return () => {
@@ -67,5 +86,11 @@ export function AuthVisual({ rtl }: { rtl: boolean }) {
     };
   }, []);
 
-  return <canvas className="auth-flow" ref={ref} />;
+  const still = `${import.meta.env.BASE_URL}art/auth-sculpture-${theme === 'light' ? 'light' : 'dark'}.webp`;
+  return (
+    <>
+      {live ? null : <img className="auth-still" src={still} alt="" width={1200} height={1200} decoding="async" />}
+      {live ? <canvas className="auth-flow" ref={ref} data-live={ready || undefined} /> : null}
+    </>
+  );
 }

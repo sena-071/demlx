@@ -11,6 +11,7 @@ import { consent as consentStore, openCookieSettings, useConsent } from '@/servi
 import { CONTACT_LIMITS, CONTACT_SENDING, sendContact } from '@/services/contact';
 import type { ContactResult } from '@/services/contact';
 import { isSetupError, loadTurnstile, TURNSTILE_SITE_KEY, turnstileLanguage } from '@/services/turnstile';
+import { EMAIL as OFFICIAL } from '@/data/site';
 
 /* ============================================================
    DEMLX — contact: the ways to reach us beside a three-field form, both
@@ -27,7 +28,7 @@ import { isSetupError, loadTurnstile, TURNSTILE_SITE_KEY, turnstileLanguage } fr
 
 /* the published address; a mailto link, which says nothing about whether
    the mailbox behind it is live yet */
-const EMAIL = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim() || 'contact@demlx.dev';
+const EMAIL = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim() || OFFICIAL.contact;
 
 type Field = 'name' | 'email' | 'message';
 const FIELDS: Field[] = ['name', 'email', 'message'];

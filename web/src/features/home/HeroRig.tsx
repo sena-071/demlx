@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '@/app/ThemeProvider';
 import { PhoneApp } from '@/features/home/PhoneApp';
 import { DeepNet } from '@/features/home/DeepNet';
 import { useCopy } from '@/hooks/useLocale';
+import type { Network } from '@/lib/three/heroNetwork';
+import { capableDevice, webglAvailable } from '@/lib/three/support';
+
+/* the live 3D network: a mouse or trackpad, motion allowed, WebGL, and a
+   device that can carry it; everyone else keeps the flat drawing */
+const LIVE_NET = '(pointer: fine) and (prefers-reduced-motion: no-preference)';
+/* cheap checks only: whether WebGL works is asked when the scene loads */
+const canGoLive = () => window.matchMedia(LIVE_NET).matches && capableDevice();
 
 /* ============================================================
    DEMLX — the hero stage: the DEMLX app on a phone, open on a real
@@ -22,6 +31,12 @@ import { useCopy } from '@/hooks/useLocale';
    the phone gets the aurora behind its copy as its visual (HeroBackdrop.tsx)
    rather than this rig shrunk until its ends fall off the edges.
 
+   The right wing has two forms. The flat drawing (DeepNet.tsx) is there
+   from the first paint; where the device allows, the same network in 3D
+   (lib/three/heroNetwork.ts, built in Blender) loads once the page is
+   idle and cross-fades in over it. If the scene cannot load, or the
+   device turns out too slow for it, the drawing simply stays.
+
    Motion: the phone enters a beat after the headline starts to rise, then
    a slow float, data flowing, synapses pulsing, a tilt that flattens as
    you scroll, and the lesson's scene, played once. All of it pauses when
@@ -30,8 +45,69 @@ import { useCopy } from '@/hooks/useLocale';
 
 export default function HeroRig() {
   const t = useCopy();
+  const { theme } = useTheme();
   const stage = useRef<HTMLDivElement>(null);
+  const netCanvas = useRef<HTMLCanvasElement>(null);
+  const net = useRef<Network | null>(null);
+  const themeNow = useRef(theme);
   const [entered, setEntered] = useState(false);
+  const [netAllowed, setNetAllowed] = useState(canGoLive);
+  const [netLive, setNetLive] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(LIVE_NET);
+    const onChange = () => setNetAllowed(canGoLive());
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // the 3D network, once the page has settled
+  useEffect(() => {
+    if (!netAllowed) return;
+    let gone = false;
+    const start = () => {
+      const canvas = netCanvas.current;
+      if (!canvas) return;
+      if (!webglAvailable()) { setNetAllowed(false); return; }
+      import('@/lib/three/heroNetwork')
+        .then(({ mountNetwork }) => mountNetwork(canvas, {
+          url: `${import.meta.env.BASE_URL}models/hero-network.glb`,
+          theme: themeNow.current,
+          onSlow: () => setNetAllowed(false),
+        }))
+        .then(n => {
+          if (gone) { n.destroy(); return; }
+          net.current = n;
+          setNetLive(true);
+        })
+        .catch(() => { if (!gone) setNetAllowed(false); });
+    };
+    /* compiling the scene blocks the page for a moment: never while the
+       title's entrance is playing (Home adds .hero-enter for it, about
+       2.4 s on a full load), then only once the browser is idle */
+    let idle = 0;
+    const queue = () => {
+      idle = typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(start, { timeout: 1500 })
+        : window.setTimeout(start, 600);
+    };
+    const wait = document.querySelector('.hero-enter') ? window.setTimeout(queue, 2400) : 0;
+    if (!wait) queue();
+    return () => {
+      gone = true;
+      window.clearTimeout(wait);
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
+      net.current?.destroy();
+      net.current = null;
+      setNetLive(false);
+    };
+  }, [netAllowed]);
+
+  useEffect(() => {
+    themeNow.current = theme;
+    net.current?.setTheme(theme);
+  }, [theme]);
   // the phone starts its entrance on the first frame; its CSS delay lets
   // the headline's first words lead it by a beat
   useEffect(() => {
@@ -66,7 +142,7 @@ export default function HeroRig() {
   return (
     <div className={`hstage${entered ? ' is-in' : ''}`} ref={stage}>
       <p className="sr">{t.stage.label}</p>
-      <div className="hs-rig" aria-hidden="true" dir="ltr">
+      <div className={`hs-rig${netLive ? ' is-3d' : ''}`} aria-hidden="true" dir="ltr">
         <div className="hs-glow" />
 
         <svg className="hs-eco" viewBox="0 0 1100 700" focusable="false">
@@ -99,10 +175,10 @@ export default function HeroRig() {
             </g>
           </g>
 
-          {/* machine learning: the phone feeds a brain */}
           {/* machine learning: a small deep network, running */}
           <g className="hs-wing is-ml"><DeepNet /></g>
         </svg>
+        {netAllowed ? <canvas className="hs-net3d" ref={netCanvas} data-live={netLive || undefined} /> : null}
 
         <div className="hs-enter">
           {/* the contact shadow stays on the "floor" while the phone floats */}
