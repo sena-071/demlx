@@ -82,13 +82,15 @@
 /* scrolling draws the fields a touch closer to the phone */
 .hstage.is-in .hs-wing.is-de{translate:calc(var(--p) * 14px) 0}
 .hstage.is-in .hs-wing.is-ml{translate:calc(var(--p) * -14px) 0}
-/* the network in 3D (HeroRig.tsx): over the right wing, from just under
-   the phone's edge to the rig's end; the flat drawing fades out as it
-   fades in, and comes back if the scene stops */
-.hs-net3d{position:absolute;left:58%;top:6%;width:45%;height:88%;display:block;opacity:0;pointer-events:none;
+/* the two wings in 3D (HeroRig.tsx): each over its own wing, from just
+   under the phone's edge to the rig's end, mirrored; a flat drawing fades
+   out as its scene fades in, and comes back if the scenes stop */
+.hs-net3d,.hs-pipe3d{position:absolute;top:6%;width:45%;height:88%;display:block;opacity:0;pointer-events:none;
   transition:opacity 1.4s var(--ease)}
-.hs-net3d[data-live]{opacity:1}
-.hs-rig.is-3d .hs-wing.is-ml{opacity:0;transition:opacity .9s var(--ease)}
+.hs-net3d{left:58%}
+.hs-pipe3d{left:-3%}
+.hs-net3d[data-live],.hs-pipe3d[data-live]{opacity:1}
+.hs-rig.is-3d-ml .hs-wing.is-ml,.hs-rig.is-3d-de .hs-wing.is-de{opacity:0;transition:opacity .9s var(--ease)}
 
 /* data engineering: sources, a transform step, the load into the phone */
 .hs-src,.hs-node{stroke:var(--ink-3);stroke-width:1.6}

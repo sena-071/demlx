@@ -21,14 +21,15 @@
    everywhere else the flat drawing stays.
    ============================================================ */
 import {
-  AdditiveBlending, AmbientLight, BufferAttribute, BufferGeometry, CanvasTexture, Color, DirectionalLight,
-  Group, InstancedMesh, LineBasicMaterial, LineSegments, Material, Matrix3, Matrix4, Mesh, MeshStandardMaterial,
-  NormalBlending, Object3D, PMREMGenerator, Points, ShaderMaterial, Sprite, SpriteMaterial, Texture, Vector3,
+  AdditiveBlending, AmbientLight, BufferGeometry, CanvasTexture, Color, DirectionalLight,
+  Group, InstancedMesh, LineBasicMaterial, LineSegments, Material, Matrix4, Mesh, MeshStandardMaterial,
+  NormalBlending, Object3D, PMREMGenerator, Points, Sprite, SpriteMaterial, Vector3,
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { createStage, softDot } from '@/lib/three/stage';
+import { RED, bake, framer, glowPoints, pointScale, pointerLean, smooth } from '@/lib/three/parts';
 
 export type Theme = 'dark' | 'light';
 
@@ -56,74 +57,11 @@ const PALETTE = {
     edge: 0x56565d, edgeOpacity: 0.22, edgeDense: 0.12, score: '#6E6E76', win: '#B20000', env: 0.7,
   },
 } as const;
-const RED = new Color(0xff1a1a);
-
-const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 /** The same soft S the Blender script draws (curve()): x straight, the cross-axes eased. */
 function along(a: Vector3, b: Vector3, t: number, out: Vector3): Vector3 {
   const e = smooth(t);
   return out.set(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * e, a.z + (b.z - a.z) * e);
-}
-
-/** A mesh's geometry with its node transform baked in, in plain floats
-    (the compressed file stores quantized positions under a scale). */
-function bake(mesh: Mesh): BufferGeometry {
-  mesh.updateMatrix();
-  const m = mesh.matrix;
-  const nm = new Matrix3().getNormalMatrix(m);
-  const src = mesh.geometry;
-  const pos = src.getAttribute('position');
-  const nor = src.getAttribute('normal');
-  const out = new BufferGeometry();
-  const p = new Float32Array(pos.count * 3);
-  const n = new Float32Array(pos.count * 3);
-  const v = new Vector3();
-  for (let i = 0; i < pos.count; i++) {
-    v.fromBufferAttribute(pos, i).applyMatrix4(m);
-    p.set([v.x, v.y, v.z], i * 3);
-    if (nor) {
-      v.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
-      n.set([v.x, v.y, v.z], i * 3);
-    }
-  }
-  out.setAttribute('position', new BufferAttribute(p, 3));
-  if (nor) out.setAttribute('normal', new BufferAttribute(n, 3));
-  if (src.index) out.setIndex(Array.from(src.index.array as ArrayLike<number>));
-  if (!nor) out.computeVertexNormals();
-  return out;
-}
-
-/** Points that fade one by one: the pulses and the neurons' glow. */
-function glowPoints(count: number, map: Texture, size: number) {
-  const geo = new BufferGeometry();
-  const pos = new Float32Array(count * 3);
-  const alpha = new Float32Array(count);
-  geo.setAttribute('position', new BufferAttribute(pos, 3));
-  geo.setAttribute('alpha', new BufferAttribute(alpha, 1));
-  const mat = new ShaderMaterial({
-    uniforms: { map: { value: map }, color: { value: RED.clone() }, size: { value: size }, scale: { value: 500 } },
-    vertexShader: /* glsl */`
-      attribute float alpha; varying float vA; uniform float size; uniform float scale;
-      void main() {
-        vA = alpha;
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = size * scale / -mv.z;
-        gl_Position = projectionMatrix * mv;
-      }`,
-    fragmentShader: /* glsl */`
-      uniform sampler2D map; uniform vec3 color; varying float vA;
-      void main() {
-        float a = texture2D(map, gl_PointCoord).a * vA;
-        if (a < 0.004) discard;
-        gl_FragColor = vec4(color, a);
-        #include <colorspace_fragment>
-      }`,
-    transparent: true, depthWrite: false, blending: AdditiveBlending,
-  });
-  const points = new Points(geo, mat);
-  points.frustumCulled = false;
-  return { points, pos, alpha, geo, mat };
 }
 
 /** A score, drawn once into a small texture. */
@@ -305,60 +243,19 @@ export async function mountNetwork(
     ...layers[0], ...layers[1],
     new Vector3(MAP_X, 0.5, 0.5), new Vector3(MAP_X, -0.5, -0.5), new Vector3(MAP_X, 0.5, -0.5), new Vector3(MAP_X, -0.5, 0.5),
   ];
-  const ndc = new Vector3();
-  let yaw = -0.36;
-  let pitch = 0.34;
+  const yaw = -0.36;
+  const pitch = 0.34;
   let distance = 9;
-  let size = { w: 1, h: 1 };
-  const place = (y: number, p: number, d: number) => {
-    camera.position.set(
-      target.x + d * Math.sin(y) * Math.cos(p),
-      target.y + d * Math.sin(p),
-      target.z + d * Math.cos(y) * Math.cos(p),
-    );
-    camera.lookAt(target);
-    camera.updateMatrixWorld();
-  };
-  const bounds = () => {
-    let x0 = Infinity; let x1 = -Infinity; let y0 = Infinity; let y1 = -Infinity;
-    for (const k of keyPoints) {
-      ndc.copy(k).applyMatrix4(world.matrixWorld).project(camera);
-      x0 = Math.min(x0, ndc.x); x1 = Math.max(x1, ndc.x);
-      y0 = Math.min(y0, ndc.y); y1 = Math.max(y1, ndc.y);
-    }
-    return { x0, x1, y0, y1 };
-  };
-  const frame = () => {
-    camera.clearViewOffset();
-    let lo = 3; let hi = 40;
-    for (let i = 0; i < 24; i++) {
-      const mid = (lo + hi) / 2;
-      place(yaw, pitch, mid);
-      const b = bounds();
-      if ((b.x1 - b.x0) / 2 <= 0.97 && (b.y1 - b.y0) / 2 <= 0.9) hi = mid; else lo = mid;
-    }
-    distance = hi;
-    place(yaw, pitch, distance);
-    const b = bounds();
-    /* centre what is drawn: move the view window, not the camera */
-    camera.setViewOffset(size.w, size.h, ((b.x1 + b.x0) / 4) * size.w, -((b.y1 + b.y0) / 4) * size.h, size.w, size.h);
-  };
+  const view = framer(camera, target, keyPoints);
   stage.onResize((w, h) => {
-    size = { w, h };
-    frame();
-    const scale = (h * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    distance = view.frame(yaw, pitch, w, h);
+    const scale = pointScale(camera, h, renderer.getPixelRatio());
     pulses.mat.uniforms.scale.value = scale;
     glows.mat.uniforms.scale.value = scale;
   });
 
   /* ---------- the pointer: a few degrees of lean, on fine pointers ---------- */
-  const lean = { x: 0, y: 0, tx: 0, ty: 0 };
-  const fine = window.matchMedia('(pointer: fine)').matches;
-  const onPointer = (e: PointerEvent) => {
-    lean.tx = (e.clientX / window.innerWidth - 0.5) * 2;
-    lean.ty = (e.clientY / window.innerHeight - 0.5) * 2;
-  };
-  if (fine) window.addEventListener('pointermove', onPointer, { passive: true });
+  const lean = pointerLean();
 
   /* ---------- the loop ---------- */
   const tmp = new Vector3();
@@ -368,10 +265,9 @@ export async function mountNetwork(
   let kernelStep = -1;
   stage.onFrame((t, dt) => {
     const intro = smooth(t / 1.6);
-    lean.x += (lean.tx - lean.x) * Math.min(1, dt * 2);
-    lean.y += (lean.ty - lean.y) * Math.min(1, dt * 2);
+    lean.step(dt);
     const sway = Math.sin(t * 0.26) * 0.06;
-    place(yaw + sway + lean.x * 0.07 - (1 - intro) * 0.18, pitch + lean.y * 0.04, distance);
+    view.place(yaw + sway + lean.x * 0.07 - (1 - intro) * 0.18, pitch + lean.y * 0.04, distance);
 
     /* the kernel: one step every 0.55s, along the rows, eased between cells */
     const steps = t / 0.55;
@@ -433,7 +329,7 @@ export async function mountNetwork(
   return {
     setTheme(next) { if (next !== theme) { theme = next; paint(); } },
     destroy() {
-      if (fine) window.removeEventListener('pointermove', onPointer);
+      lean.dispose();
       dot.dispose();
       stage.destroy();
     },

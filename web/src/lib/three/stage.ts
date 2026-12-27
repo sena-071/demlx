@@ -92,7 +92,9 @@ export function createStage(canvas: HTMLCanvasElement, opts: StageOptions): Stag
   let clock = 0;
   const minStep = 1000 / (opts.fps ?? 60) - 1;
 
-  /* adaptive quality: the average frame time over a window of frames */
+  /* adaptive quality: the average frame time over windows of about two
+     seconds (at least 20 frames), so a slow device - or two scenes
+     sharing one - is caught in seconds whatever its frame rate */
   let sampleSum = 0;
   let sampleCount = 0;
   let lowered = false;
@@ -112,10 +114,12 @@ export function createStage(canvas: HTMLCanvasElement, opts: StageOptions): Stag
     raf = requestAnimationFrame(loop);
     if (last && now - last < minStep) return;
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
-    if (last) {
+    /* a lone long frame (compiling a scene, the page busy for a moment) is
+       a hiccup, not a slow device: only ordinary frames are counted */
+    if (last && now - last < 250) {
       sampleSum += now - last;
       sampleCount += 1;
-      if (sampleCount >= 120) {
+      if (sampleSum >= 2000 && sampleCount >= 20) {
         const avg = sampleSum / sampleCount;
         sampleSum = 0;
         sampleCount = 0;

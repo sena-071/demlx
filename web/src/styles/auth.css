@@ -198,7 +198,7 @@ body.auth-page{background:var(--bg)}
 .auth-help dd{margin:6px 0 0;font:400 14.5px/1.6 var(--sans);color:var(--ink-2)}
 .auth[dir="rtl"] .auth-help dd{line-height:1.85}
 
-/* ---------- Refinery, the sculpture ----------
+/* ---------- Refinery, the sculpture: raw data to intelligence ----------
    Phones and tablets: the Blender still, faint, across the top at the
    far side, behind the logo and heading, fading into the page long
    before the first field. It is absolutely placed: it never moves the

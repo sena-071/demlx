@@ -3,11 +3,10 @@ import { useTheme } from '@/app/ThemeProvider';
 import { PhoneApp } from '@/features/home/PhoneApp';
 import { DeepNet } from '@/features/home/DeepNet';
 import { useCopy } from '@/hooks/useLocale';
-import type { Network } from '@/lib/three/heroNetwork';
 import { capableDevice, webglAvailable } from '@/lib/three/support';
 
-/* the live 3D network: a mouse or trackpad, motion allowed, WebGL, and a
-   device that can carry it; everyone else keeps the flat drawing */
+/* the live 3D wings: a mouse or trackpad, motion allowed, WebGL, and a
+   device that can carry them; everyone else keeps the flat drawings */
 const LIVE_NET = '(pointer: fine) and (prefers-reduced-motion: no-preference)';
 /* cheap checks only: whether WebGL works is asked when the scene loads */
 const canGoLive = () => window.matchMedia(LIVE_NET).matches && capableDevice();
@@ -31,11 +30,13 @@ const canGoLive = () => window.matchMedia(LIVE_NET).matches && capableDevice();
    the phone gets the aurora behind its copy as its visual (HeroBackdrop.tsx)
    rather than this rig shrunk until its ends fall off the edges.
 
-   The right wing has two forms. The flat drawing (DeepNet.tsx) is there
-   from the first paint; where the device allows, the same network in 3D
-   (lib/three/heroNetwork.ts, built in Blender) loads once the page is
-   idle and cross-fades in over it. If the scene cannot load, or the
-   device turns out too slow for it, the drawing simply stays.
+   Each wing has two forms. The flat drawings (the pipeline below,
+   DeepNet.tsx on the right) are there from the first paint; where the
+   device allows, the same two scenes in 3D, built in Blender (lib/three/
+   heroNetwork.ts, then lib/three/heroPipeline.ts), load one after the
+   other once the page is idle and each cross-fades in over its drawing.
+   If a scene cannot load, or the device turns out too slow for them,
+   both drawings come back.
 
    Motion: the phone enters a beat after the headline starts to rise, then
    a slow float, data flowing, synapses pulsing, a tilt that flattens as
@@ -43,70 +44,81 @@ const canGoLive = () => window.matchMedia(LIVE_NET).matches && capableDevice();
    the hero is off screen; under prefers-reduced-motion nothing moves.
    ============================================================ */
 
+type Scene3D = { setTheme(theme: 'dark' | 'light'): void; destroy(): void };
+type Mount = (canvas: HTMLCanvasElement, opts: { url: string; theme: 'dark' | 'light'; onSlow: () => void }) => Promise<Scene3D>;
+
 export default function HeroRig() {
   const t = useCopy();
   const { theme } = useTheme();
   const stage = useRef<HTMLDivElement>(null);
   const netCanvas = useRef<HTMLCanvasElement>(null);
-  const net = useRef<Network | null>(null);
+  const pipeCanvas = useRef<HTMLCanvasElement>(null);
+  const scenes = useRef<Scene3D[]>([]);
   const themeNow = useRef(theme);
   const [entered, setEntered] = useState(false);
-  const [netAllowed, setNetAllowed] = useState(canGoLive);
+  const [live, setLive] = useState(canGoLive);
   const [netLive, setNetLive] = useState(false);
+  const [pipeLive, setPipeLive] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia(LIVE_NET);
-    const onChange = () => setNetAllowed(canGoLive());
+    const onChange = () => setLive(canGoLive());
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // the 3D network, once the page has settled
+  // the two 3D wings, once the page has settled: the network, then the pipeline
   useEffect(() => {
-    if (!netAllowed) return;
+    if (!live) return;
     let gone = false;
-    const start = () => {
-      const canvas = netCanvas.current;
-      if (!canvas) return;
-      if (!webglAvailable()) { setNetAllowed(false); return; }
-      import('@/lib/three/heroNetwork')
-        .then(({ mountNetwork }) => mountNetwork(canvas, {
-          url: `${import.meta.env.BASE_URL}models/hero-network.glb`,
-          theme: themeNow.current,
-          onSlow: () => setNetAllowed(false),
-        }))
-        .then(n => {
-          if (gone) { n.destroy(); return; }
-          net.current = n;
-          setNetLive(true);
-        })
-        .catch(() => { if (!gone) setNetAllowed(false); });
+    let idle = 0;
+    const off = () => { if (!gone) setLive(false); };
+    const later = (fn: () => void) => {
+      idle = typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(fn, { timeout: 1500 })
+        : window.setTimeout(fn, 600);
     };
-    /* compiling the scene blocks the page for a moment: never while the
+    const mount = (canvas: HTMLCanvasElement | null, load: () => Promise<Mount>, model: string, shown: () => void) => {
+      if (!canvas) return Promise.resolve();
+      return load()
+        .then(m => m(canvas, { url: `${import.meta.env.BASE_URL}models/${model}`, theme: themeNow.current, onSlow: off }))
+        .then(s => {
+          if (gone) { s.destroy(); return; }
+          scenes.current.push(s);
+          shown();
+        });
+    };
+    const start = () => {
+      if (!webglAvailable()) { off(); return; }
+      mount(netCanvas.current, () => import('@/lib/three/heroNetwork').then(m => m.mountNetwork), 'hero-network.glb',
+        () => setNetLive(true))
+        /* the second scene compiles on the next idle moment, not on top of the first */
+        .then(() => { if (!gone) later(() => {
+          mount(pipeCanvas.current, () => import('@/lib/three/heroPipeline').then(m => m.mountPipeline), 'hero-pipeline.glb',
+            () => setPipeLive(true)).catch(off);
+        }); })
+        .catch(off);
+    };
+    /* compiling a scene blocks the page for a moment: never while the
        title's entrance is playing (Home adds .hero-enter for it, about
        2.4 s on a full load), then only once the browser is idle */
-    let idle = 0;
-    const queue = () => {
-      idle = typeof window.requestIdleCallback === 'function'
-        ? window.requestIdleCallback(start, { timeout: 1500 })
-        : window.setTimeout(start, 600);
-    };
-    const wait = document.querySelector('.hero-enter') ? window.setTimeout(queue, 2400) : 0;
-    if (!wait) queue();
+    const wait = document.querySelector('.hero-enter') ? window.setTimeout(() => later(start), 2400) : 0;
+    if (!wait) later(start);
     return () => {
       gone = true;
       window.clearTimeout(wait);
       if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle);
       window.clearTimeout(idle);
-      net.current?.destroy();
-      net.current = null;
+      for (const s of scenes.current) s.destroy();
+      scenes.current = [];
       setNetLive(false);
+      setPipeLive(false);
     };
-  }, [netAllowed]);
+  }, [live]);
 
   useEffect(() => {
     themeNow.current = theme;
-    net.current?.setTheme(theme);
+    for (const s of scenes.current) s.setTheme(theme);
   }, [theme]);
   // the phone starts its entrance on the first frame; its CSS delay lets
   // the headline's first words lead it by a beat
@@ -142,7 +154,7 @@ export default function HeroRig() {
   return (
     <div className={`hstage${entered ? ' is-in' : ''}`} ref={stage}>
       <p className="sr">{t.stage.label}</p>
-      <div className={`hs-rig${netLive ? ' is-3d' : ''}`} aria-hidden="true" dir="ltr">
+      <div className={`hs-rig${netLive ? ' is-3d-ml' : ''}${pipeLive ? ' is-3d-de' : ''}`} aria-hidden="true" dir="ltr">
         <div className="hs-glow" />
 
         <svg className="hs-eco" viewBox="0 0 1100 700" focusable="false">
@@ -178,7 +190,8 @@ export default function HeroRig() {
           {/* machine learning: a small deep network, running */}
           <g className="hs-wing is-ml"><DeepNet /></g>
         </svg>
-        {netAllowed ? <canvas className="hs-net3d" ref={netCanvas} data-live={netLive || undefined} /> : null}
+        {live ? <canvas className="hs-pipe3d" ref={pipeCanvas} data-live={pipeLive || undefined} /> : null}
+        {live ? <canvas className="hs-net3d" ref={netCanvas} data-live={netLive || undefined} /> : null}
 
         <div className="hs-enter">
           {/* the contact shadow stays on the "floor" while the phone floats */}

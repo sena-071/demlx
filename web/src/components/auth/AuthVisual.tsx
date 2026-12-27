@@ -9,8 +9,11 @@ import { capableDevice, webglAvailable } from '@/lib/three/support';
 const LIVE = '(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 
 /**
- * "Refinery", the sign-in sculpture: raw data becoming knowledge
- * (lib/three/authSculpture.ts, design/blender/auth_sculpture.py).
+ * "Refinery", the sign-in sculpture: raw data becoming intelligence in
+ * four stages, read top to bottom - loose fragments, two glass filters
+ * that remove some, a lattice that orders the rest, and a red core that
+ * builds a result (lib/three/authSculpture.ts, design/blender/
+ * auth_sculpture.py).
  * The still shows from the first paint where it is the picture; on a
  * desktop the live scene loads after the form is usable and fades in, and
  * the still takes over if the scene cannot load or the device is too slow
