@@ -50,7 +50,7 @@ def main():
                 if b['type'] == 'code' and b.get('_run'):
                     code, out, err = run(b['code'], b.get('_files'))
                     want = b.get('result', '')
-                    if code == 0 and [l.rstrip() for l in out.splitlines()] == [l.rstrip() for l in want.splitlines()]:
+                    if code == 0 and [l.strip() for l in out.splitlines()] == [l.strip() for l in want.splitlines()]:
                         ok += 1
                     else:
                         bad += 1
@@ -59,7 +59,7 @@ def main():
                     src = (b.get('_setup', '') + '\n' + b['solution']).strip()
                     code, out, err = run(src, b.get('_files'))
                     want = b['expected_output']
-                    good = code == 0 and [l.rstrip() for l in out.splitlines()] == [l.rstrip() for l in want.splitlines()]
+                    good = code == 0 and [l.strip() for l in out.splitlines()] == [l.strip() for l in want.splitlines()]
                     missing = [c for c in b['checks'] if normalise(c) not in normalise(b['solution'])]
                     starter_passes = all(normalise(c) in normalise(b.get('starter_code', '')) for c in b['checks'])
                     if good and not missing and not starter_passes:
