@@ -49,6 +49,14 @@ SOURCES = {
     'scipy-ks2samp': dict(title='ks_2samp — SciPy v1.18.0 Manual', org='The SciPy community', url='https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html', kind='documentation', version='1.18.0'),
     'pandas-timeseries': dict(title='Time series / date functionality — pandas 3.1.2 documentation', org='The pandas development team', url='https://pandas.pydata.org/docs/user_guide/timeseries.html', kind='documentation', version='3.1.2'),
     'mpl-pyplot': dict(title='Pyplot tutorial — Matplotlib 3.11.2 documentation', org='The Matplotlib development team', url='https://matplotlib.org/stable/tutorials/pyplot.html', kind='documentation', version='3.11.2'),
+    'nist-ai-rmf': dict(title='AI Risk Management Framework', org='National Institute of Standards and Technology (NIST)', url='https://www.nist.gov/itl/ai-risk-management-framework', kind='organisation', version='AI RMF 1.0'),
+    'owasp-ml-top10': dict(title='OWASP Machine Learning Security Top Ten', org='OWASP Foundation', url='https://owasp.org/www-project-machine-learning-security-top-10/', kind='organisation', version='2023'),
+    'fairlearn-assess': dict(title='Assessment - Fairlearn documentation', org='Fairlearn contributors', url='https://fairlearn.org/main/user_guide/assessment/index.html', kind='documentation'),
+    'pip-audit': dict(title='pip-audit: audits Python environments and requirements files for known vulnerabilities', org='Python Packaging Authority', url='https://github.com/pypa/pip-audit', kind='documentation'),
+    'sklearn-perf': dict(title='Computational Performance', org='scikit-learn developers', url='https://scikit-learn.org/stable/computing/computational_performance.html', kind='documentation'),
+    'sklearn-calibration': dict(title='Probability calibration', org='scikit-learn developers', url='https://scikit-learn.org/stable/modules/calibration.html', kind='documentation'),
+    'sklearn-metrics': dict(title='Metrics and scoring: quantifying the quality of predictions', org='scikit-learn developers', url='https://scikit-learn.org/stable/modules/model_evaluation.html', kind='documentation'),
+    'gha-secrets': dict(title='Using secrets in GitHub Actions', org='GitHub', url='https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets', kind='documentation'),
 }
 
 
