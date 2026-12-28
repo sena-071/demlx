@@ -4,6 +4,32 @@ import { resolve } from "node:dns/promises";
 import { request } from "node:https";
 
 const domain = "demlx.tech";
+// Never print mail keys, report addresses or verification values.
+const selector = process.argv[2];
+if (selector && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(selector)) {
+    throw new Error("Expected one public DKIM selector label");
+}
+function txtSummary(name, values) {
+    const strings = values.map((value) =>
+        value.replace(/"\s*"/g, "").replace(/^"|"$/g, "").trim(),
+    );
+    if (name === domain)
+        return (
+            strings.length +
+            " TXT records, " +
+            strings.filter((s) => /^v=spf1(?:\s|$)/i.test(s)).length +
+            " SPF policies"
+        );
+    if (name.startsWith("_dmarc."))
+        return (
+            strings.filter((s) => /^v=DMARC1\s*;/i.test(s)).length +
+            " DMARC policies"
+        );
+    return (
+        strings.filter((s) => /(?:^|;)\s*p\s*=\s*[A-Za-z0-9+/]/i.test(s))
+            .length + " DKIM records with public keys"
+    );
+}
 async function records(resolver, name, type) {
     const url = new URL(resolver);
     url.searchParams.set("name", name);
@@ -27,9 +53,11 @@ async function records(resolver, name, type) {
                 ? "NXDOMAIN"
                 : data.Status !== 0
                   ? "DNS error " + data.Status
-                  : type === "TXT" || type === "DS"
-                    ? found.length + " records"
-                    : found.join(", ") || "none",
+                  : type === "TXT"
+                    ? txtSummary(name, found)
+                    : type === "DS"
+                      ? found.length + " records"
+                      : found.join(", ") || "none",
         );
     } catch {
         console.log(url.host, name, type, "resolver unreachable");
@@ -89,6 +117,9 @@ for (const resolver of [
             records(resolver, domain, type),
         ),
     );
+    await records(resolver, "_dmarc." + domain, "TXT");
+    if (selector)
+        await records(resolver, selector + "._domainkey." + domain, "TXT");
     await Promise.all(
         ["www", "api"].map((sub) => records(resolver, sub + "." + domain, "A")),
     );
