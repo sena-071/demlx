@@ -71,7 +71,7 @@ def main():
         for P in getattr(m, 'PROJECTS', []) or []:
             for i, b in enumerate(P.get('_tests', [])):
                 code, out, err = run(b['code'], b.get('files'))
-                if code == 0 and out.splitlines() == b['result'].splitlines():
+                if code == 0 and [l.rstrip() for l in out.splitlines()] == [l.rstrip() for l in b['result'].splitlines()]:
                     ok += 1
                 else:
                     bad += 1

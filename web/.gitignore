@@ -1,2 +1,5 @@
 # Blender keeps a backup of each .blend it saves over
 *.blend1
+
+# Python bytecode from the content build scripts
+__pycache__/
