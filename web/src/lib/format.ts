@@ -26,7 +26,7 @@ export const dayMonth = (iso: string): string => {
 };
 
 export const trackLabel = (stage: string): string =>
-  stage === 'Machine Learning' ? 'ML' : 'data eng.';
+  stage === 'MLOps' ? 'MLOps' : stage === 'Machine Learning' ? 'ML' : 'data eng.';
 
 export const pad2 = (n: number): string => String(n).padStart(2, '0');
 

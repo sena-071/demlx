@@ -142,4 +142,5 @@ export const COURSE_ICON: Record<string, IconName> = {
   'training-first-model': 'brain',
   'production-pipelines': 'gear',
   'models-in-production': 'target',
+  mlops: 'launch',
 };

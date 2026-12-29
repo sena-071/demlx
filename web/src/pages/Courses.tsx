@@ -16,7 +16,7 @@ import { courseProgress } from '@/services/progress';
 import { pad2 } from '@/lib/format';
 import type { Course } from '@/types';
 
-type Track = 'all' | 'Data Engineering' | 'Machine Learning';
+type Track = 'all' | 'Data Engineering' | 'Machine Learning' | 'MLOps';
 type Level = 'all' | 'Beginner' | 'Intermediate' | 'Advanced';
 
 const LEVEL_OPTIONS = [
@@ -30,6 +30,7 @@ const TRACK_OPTIONS = [
   { value: 'all' as const, label: 'All' },
   { value: 'Data Engineering' as const, label: 'Data eng.' },
   { value: 'Machine Learning' as const, label: 'ML' },
+  { value: 'MLOps' as const, label: 'MLOps' },
 ];
 
 /** The filterable course library, grouped by the track each course belongs to. */
@@ -75,7 +76,7 @@ export default function Courses() {
         <p className="spec">course library</p>
         <h1 className="mt-s">Courses</h1>
         <p className="lead mt-m">
-          Every course across the two tracks, written to be read in order or picked apart when you
+          Every course across the three tracks, written to be read in order or picked apart when you
           need one specific thing.
         </p>
       </header>

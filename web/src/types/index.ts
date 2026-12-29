@@ -9,14 +9,18 @@
 
 import type { IconName } from '@/data/icons';
 
-export type TrackId = 'data-engineering' | 'machine-learning';
-export type TrackName = 'Data Engineering' | 'Machine Learning';
+export type TrackId = 'data-engineering' | 'machine-learning' | 'mlops';
+export type TrackName = 'Data Engineering' | 'Machine Learning' | 'MLOps';
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced' | 'Mixed';
 
 export interface Track {
   id: TrackId;
   name: TrackName;
   blurb: string;
+  /** the server runs a final assessment for this track */
+  assessment: boolean;
+  /** the server issues a certificate of participation for this track */
+  certificate: boolean;
 }
 
 export interface Course {
@@ -349,4 +353,69 @@ export interface FaqItem {
   q: string;
   /** the answer, one short paragraph */
   a: string;
+}
+
+/* ---------- projects ----------
+   Generated into public/data/projects.json by design/content/build.py.
+   Durations are estimates and say so wherever they are shown. */
+
+export type ProjectLevel = 'Beginner' | 'Intermediate' | 'Advanced';
+
+export interface ProjectFile { path: string; code: string; note?: string }
+
+export interface ProjectMilestone {
+  id: string;
+  title: string;
+  goal: string;
+  steps: string[];
+  /** how the learner knows the milestone is finished */
+  done_when: string;
+}
+
+export interface ProjectCriterion { criterion: string; weight: number; strong: string; developing: string }
+
+export interface Project {
+  id: string;
+  title: string;
+  track: TrackId;
+  level: ProjectLevel;
+  summary: string;
+  /** [low, high] hours: an estimate */
+  estimate_hours: [number, number];
+  skills: string[];
+  technologies: string[];
+  /** course ids this project builds on */
+  courses: string[];
+  prerequisites: string[];
+  problem: string[];
+  objectives: string[];
+  dataset: {
+    name: string;
+    synthetic: boolean;
+    origin: string;
+    description: string;
+    /** [name, type, meaning] */
+    columns: string[][];
+    generator?: ProjectFile;
+  };
+  setup: { requirements: string; steps: string[] };
+  milestones: ProjectMilestone[];
+  starter: ProjectFile[];
+  deliverables: string[];
+  validation: string[];
+  rubric: ProjectCriterion[];
+  mistakes: string[];
+  hints: string[];
+  solution: { overview: string; files: ProjectFile[]; explanation: string[] };
+  reflection: string[];
+  portfolio: string[];
+  references: Citation[];
+  /** the id the server stores submissions under, where it has one */
+  server_id: string | null;
+}
+
+export interface ProjectLibrary {
+  tracks: TrackId[];
+  levels: ProjectLevel[];
+  projects: Project[];
 }

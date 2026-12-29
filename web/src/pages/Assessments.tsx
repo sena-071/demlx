@@ -5,7 +5,7 @@ import { Icon } from '@/components/ui/Icon';
 import { PageLoading } from '@/components/ui/Skeleton';
 import { ProgressRing } from '@/components/ui/Progress';
 import { Reveal } from '@/components/ui/Reveal';
-import { ASSESSMENT_UNLOCK_PCT, TRACKS } from '@/data/tracks';
+import { ASSESSED_TRACKS, ASSESSMENT_UNLOCK_PCT, TRACKS } from '@/data/tracks';
 import { useContent } from '@/hooks/useContent';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useProgress } from '@/hooks/useProgress';
@@ -42,7 +42,7 @@ export default function Assessments() {
       </header>
 
       <div className="assess-grid">
-        {TRACKS.map((track, i) => {
+        {ASSESSED_TRACKS.map((track, i) => {
           const t = trackProgress(profile, library, track.name);
           const ready = t.pct >= ASSESSMENT_UNLOCK_PCT;
           const result = profile.quizzes[`assessment:${track.id}`];
@@ -98,6 +98,13 @@ export default function Assessments() {
           );
         })}
       </div>
+
+      {TRACKS.filter(t => !t.assessment).map(track => (
+        <p className="assess-later" key={track.id}>
+          {track.name} has a quiz at the end of every module. A final assessment for the track is not
+          available yet.
+        </p>
+      ))}
 
       <section className="section-tight">
         <div className="rules">

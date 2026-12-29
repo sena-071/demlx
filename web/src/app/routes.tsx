@@ -24,6 +24,8 @@ const Leaderboard = lazy(() => import('@/pages/Leaderboard'));
 const LessonPage = lazy(() => import('@/pages/LessonPage'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const Overview = lazy(() => import('@/pages/Overview'));
+const Projects = lazy(() => import('@/pages/Projects'));
+const ProjectDetail = lazy(() => import('@/pages/ProjectDetail'));
 const Path = lazy(() => import('@/pages/Path'));
 const Profile = lazy(() => import('@/pages/Profile'));
 const Notifications = lazy(() => import('@/pages/Notifications'));
@@ -90,6 +92,8 @@ export function AppRoutes() {
           <Route path="/guide" element={<Guide />} />
           <Route path="/courses/:courseId" element={<CourseDetail />} />
           <Route path="/lessons/:lessonId" element={<LessonPage />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:projectId" element={<ProjectDetail />} />
           <Route path="/quizzes" element={<Quizzes />} />
           <Route path="/quizzes/:quizId" element={<QuizRunner />} />
           <Route path="/assessments" element={<Assessments />} />

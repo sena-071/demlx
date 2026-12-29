@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { CertificateGlyph } from '@/components/ui/CertificateGlyph';
 import { Icon } from '@/components/ui/Icon';
-import { TRACKS } from '@/data/tracks';
+import { CERTIFIED_TRACKS, TRACKS } from '@/data/tracks';
 import { useToast } from '@/app/ToastProvider';
 import { useProgress } from '@/hooks/useProgress';
 import { fullDate } from '@/lib/format';
@@ -175,7 +175,7 @@ export function CertificatesPanel({ library }: { library: ContentLibrary }) {
         card below is an h3 under this */}
     <h2 className="sr-only">Certificates of participation</h2>
     <div className="cert-list">
-      {TRACKS.map(track => (
+      {CERTIFIED_TRACKS.map(track => (
         <TrackCertificate
           key={track.id}
           library={library}
@@ -185,6 +185,12 @@ export function CertificatesPanel({ library }: { library: ContentLibrary }) {
         />
       ))}
     </div>
+    {TRACKS.filter(t => !t.certificate).map(track => (
+      <p className="cert-later" key={track.id}>
+        The {track.name} track does not issue a certificate yet. Your progress in it is still recorded
+        and counts towards your XP.
+      </p>
+    ))}
     </>
   );
 }

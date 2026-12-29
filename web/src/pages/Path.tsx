@@ -19,12 +19,13 @@ import { courseProgress, nextItem, trackProgress } from '@/services/progress';
 import { pad2 } from '@/lib/format';
 import type { ContentLibrary, Course, CourseProgress, Profile, QuizResult, Track } from '@/types';
 
-type Filter = 'all' | 'Data Engineering' | 'Machine Learning';
+type Filter = 'all' | 'Data Engineering' | 'Machine Learning' | 'MLOps';
 
 const FILTERS = [
   { value: 'all' as const, label: 'All' },
   { value: 'Data Engineering' as const, label: 'Data engineering' },
   { value: 'Machine Learning' as const, label: 'Machine learning' },
+  { value: 'MLOps' as const, label: 'MLOps' },
 ];
 
 /** Every step reads as one of three states, and the whole page is built on them. */

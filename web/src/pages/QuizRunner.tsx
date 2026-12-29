@@ -12,7 +12,7 @@ import { useContent } from '@/hooks/useContent';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { progress } from '@/services/progress';
 import { highlight } from '@/lib/highlight';
-import { TRACKS } from '@/data/tracks';
+import { ASSESSED_TRACKS } from '@/data/tracks';
 import type { ContentLibrary, Quiz, QuizResult } from '@/types';
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -20,7 +20,7 @@ const PASS_MARK = 60;
 
 /** A track assessment is composed from that track's whole question bank. */
 function buildAssessment(library: ContentLibrary, trackKey: string): Quiz | null {
-  const track = TRACKS.find(t => t.id === trackKey);
+  const track = ASSESSED_TRACKS.find(t => t.id === trackKey);
   if (!track) return null;
   const pool = Object.values(library.quizzes)
     .filter(q => q.stage === track.name)

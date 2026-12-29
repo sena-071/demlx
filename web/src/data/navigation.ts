@@ -10,6 +10,7 @@ export const SIDEBAR: NavSection[] = [
     items: [
       { to: '/path', label: 'Path', icon: 'path' },
       { to: '/courses', label: 'Courses', icon: 'courses' },
+      { to: '/projects', label: 'Projects', icon: 'flag' },
       { to: '/resources', label: 'Resources', icon: 'resources' },
     ],
   },
@@ -46,6 +47,7 @@ export const SIDEBAR: NavSection[] = [
 export const SEARCHABLE_PAGES: Array<[label: string, to: string]> = [
   ['Path', '/path'],
   ['Courses', '/courses'],
+  ['Projects', '/projects'],
   ['Quizzes', '/quizzes'],
   ['Assessments', '/assessments'],
   ['Community overview', '/overview'],

@@ -19,7 +19,7 @@ function Block({ block, lessonId }: { block: LessonBlock; lessonId: string }) {
       return <ul>{(block.items ?? []).map((item, i) => <li key={i}>{item}</li>)}</ul>;
 
     case 'code':
-      return <CodeBlock code={block.code ?? ''} lang={block.lang ?? 'text'} />;
+      return <CodeBlock code={block.code ?? ''} lang={block.lang ?? 'text'} result={block.result} />;
 
     case 'tip':
       return (
@@ -53,6 +53,8 @@ function Block({ block, lessonId }: { block: LessonBlock; lessonId: string }) {
       const head = block.headers ?? block.head ?? [];
       const rows = block.rows ?? [];
       return (
+        <div className="table-wrap" role="region" tabIndex={0}
+          aria-label={head.length ? `Table: ${head.join(', ')}` : 'Table'}>
         <table className="ltable">
           {head.length ? (
             <thead><tr>{head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
@@ -63,6 +65,7 @@ function Block({ block, lessonId }: { block: LessonBlock; lessonId: string }) {
             ))}
           </tbody>
         </table>
+        </div>
       );
     }
 

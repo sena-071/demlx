@@ -4,13 +4,18 @@ import { highlight } from '@/lib/highlight';
 import { useToast } from '@/app/ToastProvider';
 
 /**
- * A code sample with its language and a copy button. The markup is
- * generated from escaped source by highlight(), never from user input.
+ * A code sample with its language (or file name) and a copy button. The
+ * markup is generated from escaped source by highlight(), never from user
+ * input. `result` is the output the code was verified to print when the
+ * content was built, shown under it so the learner can compare.
  */
-export function CodeBlock({ code, lang = 'text', copy = true }: {
+export function CodeBlock({ code, lang = 'text', copy = true, result, title }: {
   code: string;
   lang?: string;
   copy?: boolean;
+  result?: string;
+  /** a file path, shown in place of the language */
+  title?: string;
 }) {
   const [copied, setCopied] = useState(false);
   const toast = useToast();
@@ -33,9 +38,9 @@ export function CodeBlock({ code, lang = 'text', copy = true }: {
   };
 
   return (
-    <div className="code">
+    <div className={`code${result ? ' has-output' : ''}`}>
       <div className="code-bar">
-        <span>{lang}</span>
+        <span className={title ? 'code-file' : undefined}>{title ?? lang}</span>
         {copy ? (
           <button
             className={`code-copy${copied ? ' done' : ''}`}
@@ -49,6 +54,12 @@ export function CodeBlock({ code, lang = 'text', copy = true }: {
         ) : null}
       </div>
       <pre><code dangerouslySetInnerHTML={{ __html: highlight(code, lang) }} /></pre>
+      {result ? (
+        <div className="code-out">
+          <span className="code-out-label">Output</span>
+          <pre>{result}</pre>
+        </div>
+      ) : null}
     </div>
   );
 }

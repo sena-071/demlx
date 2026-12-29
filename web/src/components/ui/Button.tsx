@@ -38,18 +38,20 @@ interface LinkButtonProps extends CommonProps {
   /** external links open in a new tab */
   external?: boolean;
   onClick?: () => void;
+  /** a fuller name than the visible text, e.g. "Start: Customer churn" */
+  'aria-label'?: string;
 }
 
 export function LinkButton({
-  to, external, variant = 'primary', size = 'md', block, className, children, onClick,
+  to, external, variant = 'primary', size = 'md', block, className, children, onClick, 'aria-label': ariaLabel,
 }: LinkButtonProps) {
   const cls = classes(variant, size, block, className);
   if (external) {
     return (
-      <a className={cls} href={to} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+      <a className={cls} href={to} target="_blank" rel="noopener noreferrer" onClick={onClick} aria-label={ariaLabel}>
         {children}
       </a>
     );
   }
-  return <Link className={cls} to={to} onClick={onClick}>{children}</Link>;
+  return <Link className={cls} to={to} onClick={onClick} aria-label={ariaLabel}>{children}</Link>;
 }

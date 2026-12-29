@@ -8,6 +8,14 @@ import { getJson, staticUrl } from './api';
 
 let libraryPromise: Promise<ContentLibrary> | null = null;
 
+/** One whole course in a single file: public/data/mlops.json. */
+interface TrackBundle {
+  course: Course;
+  curriculum: Curriculum;
+  lessons: Record<string, Lesson>;
+  quizzes: Record<string, Quiz>;
+}
+
 /** Load the whole library. Concurrent callers share one request. */
 export function loadLibrary(): Promise<ContentLibrary> {
   if (!libraryPromise) {
@@ -21,8 +29,18 @@ export function loadLibrary(): Promise<ContentLibrary> {
       getJson<{ sources?: Record<string, Source> }>(staticUrl('sources.json'))
         .then(d => d.sources ?? {})
         .catch(() => ({} as Record<string, Source>)),
-    ]).then(([courses, curricula, lessons, quizzes, sources]) =>
-      ({ courses, curricula, lessons, quizzes, sources }));
+      /* the MLOps course ships in its own file until the server registers
+         the track; without it the rest of the library still loads */
+      getJson<TrackBundle>(staticUrl('mlops.json')).catch(() => null),
+    ]).then(([courses, curricula, lessons, quizzes, sources, mlops]) => {
+      if (mlops?.course?.id) {
+        courses = { ...courses, [mlops.course.id]: mlops.course };
+        curricula = { ...curricula, [mlops.course.id]: mlops.curriculum };
+        lessons = { ...lessons, ...mlops.lessons };
+        quizzes = { ...quizzes, ...mlops.quizzes };
+      }
+      return { courses, curricula, lessons, quizzes, sources };
+    });
     // a failed load must not be cached, otherwise a retry can never succeed
     libraryPromise.catch(() => { libraryPromise = null; });
   }
