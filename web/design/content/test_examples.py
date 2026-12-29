@@ -45,7 +45,7 @@ FIG_STYLE = {
     'axes.spines.top': 'False', 'axes.spines.right': 'False', 'axes.grid': 'True',
     'grid.color': "'#E5E7EB'", 'grid.linewidth': '0.8', 'axes.edgecolor': "'#9CA3AF'",
     'axes.labelcolor': "'#374151'", 'xtick.color': "'#4B5563'", 'ytick.color': "'#4B5563'",
-    'text.color': "'#1F2937'", 'legend.frameon': 'False', 'figure.figsize': '(7, 4)',
+    'text.color': "'#1F2937'", 'legend.frameon': 'False', 'figure.figsize': '(7, 4)', 'axes.axisbelow': 'True',
 }
 FIG_PRELUDE = ("import matplotlib\nmatplotlib.use('Agg')\nfrom cycler import cycler\n"
                "matplotlib.rcParams['svg.fonttype'] = 'none'\n"

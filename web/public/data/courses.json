@@ -151,6 +151,41 @@
   ],
   "quiz_count": 3
  },
+ "math-for-ml": {
+  "id": "math-for-ml",
+  "title": "Mathematics for Machine Learning",
+  "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-square-root-variable",
+  "description": "The mathematics machine learning is built on, explained by intuition first and notation second. Functions and notation, vectors and matrices and what multiplying them means, derivatives and gradients and how a model uses them to learn, then probability: Bayes' theorem and the distributions every later course assumes. Every formula is computed in NumPy so you can check it.",
+  "difficulty": "Beginner",
+  "skills": [
+   "Notation",
+   "Vectors",
+   "Matrices",
+   "Derivatives",
+   "Gradients",
+   "Optimization",
+   "Bayes' theorem",
+   "Distributions"
+  ],
+  "tools": [
+   "Python 3",
+   "NumPy",
+   "SciPy"
+  ],
+  "learn": [
+   "Read the notation in ML papers and documentation without stalling",
+   "Compute with vectors and matrices and explain what each operation means",
+   "Explain a derivative and a gradient, and check one numerically",
+   "Minimise a function with gradient descent and choose a learning rate",
+   "Update a belief with Bayes' theorem and avoid the base-rate trap",
+   "Recognise the common probability distributions and compute with them"
+  ],
+  "module_count": 3,
+  "lesson_count": 9,
+  "quiz_count": 4
+ },
  "statistics-for-ml": {
   "id": "statistics-for-ml",
   "title": "Statistics for ML",
@@ -179,6 +214,43 @@
   "module_count": 3,
   "lesson_count": 9,
   "quiz_count": 3
+ },
+ "statistical-inference": {
+  "id": "statistical-inference",
+  "title": "Statistical Inference and Testing",
+  "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-scale-balanced",
+  "description": "How to tell a real effect from noise. Sampling distributions and the central limit theorem, estimation and the bias and variance of an estimator, hypothesis tests and what a p-value does and does not say, Student's t-tests, Fisher's F-test and ANOVA, covariance and correlation, and the difference between statistical and practical significance. Every test is run in SciPy and checked by simulation.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "Sampling distributions",
+   "Estimation",
+   "Hypothesis testing",
+   "t-tests",
+   "F-test",
+   "ANOVA",
+   "Covariance",
+   "Effect size",
+   "Bias and variance"
+  ],
+  "tools": [
+   "Python 3",
+   "NumPy",
+   "SciPy",
+   "statsmodels"
+  ],
+  "learn": [
+   "Explain a sampling distribution and compute a standard error",
+   "Judge an estimator by its bias, variance and mean squared error",
+   "Run and interpret a hypothesis test, and state its errors honestly",
+   "Choose and run the right t-test, F-test or ANOVA for a comparison",
+   "Measure association with covariance and correlation without claiming causation",
+   "Separate statistical significance from practical importance"
+  ],
+  "module_count": 3,
+  "lesson_count": 9,
+  "quiz_count": 4
  },
  "core-ml-algorithms": {
   "id": "core-ml-algorithms",
@@ -248,11 +320,11 @@
  "models-in-production": {
   "id": "models-in-production",
   "title": "Models That Survive Contact",
-  "description": "A model that scores 0.95 in a notebook and fails in production usually was not a good model to begin with — the evaluation was wrong. This course covers leakage, the traps in accuracy, splitting data that has time in it, and what happens to a model after it ships.",
   "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-shield-halved",
+  "description": "A model that scores 0.95 in a notebook and fails in production usually was not a good model to begin with: the evaluation was wrong. This course covers leakage, the traps in accuracy, splitting data that has time in it, choosing a threshold from the cost of mistakes, and what happens to a model after it ships.",
   "difficulty": "Advanced",
-  "module_count": 3,
-  "lesson_count": 6,
   "skills": [
    "Data leakage",
    "Class imbalance",
@@ -264,7 +336,7 @@
    "Python 3",
    "scikit-learn",
    "pandas",
-   "JupyterLab"
+   "SciPy"
   ],
   "learn": [
    "Spot the four kinds of leakage before they flatter your results",
@@ -273,6 +345,8 @@
    "Choose a decision threshold from the cost of each mistake",
    "Tell the difference between a drifting model and a broken pipeline"
   ],
-  "quiz_count": 1
+  "module_count": 3,
+  "lesson_count": 6,
+  "quiz_count": 4
  }
 }

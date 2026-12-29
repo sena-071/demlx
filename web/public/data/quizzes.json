@@ -2675,85 +2675,6 @@
   ],
   "module_id": "pp-m3"
  },
- "mp-q1": {
-  "id": "mp-q1",
-  "title": "Module Quiz: Models in production",
-  "course_id": "models-in-production",
-  "course_title": "Models That Survive Contact",
-  "stage": "Machine Learning",
-  "difficulty": "Advanced",
-  "question_count": 6,
-  "duration_minutes": 12,
-  "url": "quiz.php?id=mp-q1",
-  "questions": [
-   {
-    "q": "A churn model scores 0.98 AUC. One feature, cancellation_reason, carries 91% of the importance. What is happening?",
-    "choices": [
-     "The model found a genuinely strong predictor",
-     "Leakage — the feature is a consequence of churn, not available beforehand",
-     "The model is overfitting and needs regularisation",
-     "The classes are imbalanced"
-    ],
-    "correct": 1,
-    "explanation": "cancellation_reason is only populated for customers who already churned, so it cannot exist at prediction time. One dominant feature plus an implausible score is the classic leakage signature."
-   },
-   {
-    "q": "Why is StandardScaler().fit_transform(X) before train_test_split a problem?",
-    "choices": [
-     "It is slower than scaling after the split",
-     "The scaler learns statistics that include the test rows, inflating the reported score",
-     "It changes the class balance",
-     "It only works on numeric columns"
-    ],
-    "correct": 1,
-    "explanation": "The fitted mean and standard deviation include test data, so the test set has indirectly influenced training. Fit on train, transform both — or use a Pipeline, which refits per fold."
-   },
-   {
-    "q": "Fraud is 0.2% of rows and your model reports 99.8% accuracy. What does that tell you?",
-    "choices": [
-     "The model is performing excellently",
-     "Almost nothing — predicting the majority class alone scores the same",
-     "The model has overfit to the majority class",
-     "Accuracy is being computed incorrectly"
-    ],
-    "correct": 1,
-    "explanation": "A DummyClassifier predicting the majority class would score 99.8% too. Precision and recall for the rare class are what describe the model; a dummy baseline is the cheapest way to see it."
-   },
-   {
-    "q": "Your rows are daily sales over two years. Why is a shuffled train_test_split wrong?",
-    "choices": [
-     "It produces an uneven class balance",
-     "It trains on rows dated after the test rows, which cannot happen in production",
-     "It is too slow for large time series",
-     "It requires the index to be sorted first"
-    ],
-    "correct": 1,
-    "explanation": "Shuffling puts future rows in training, turning extrapolation into interpolation. The score rises while the model gets worse at the job it will actually do."
-   },
-   {
-    "q": "A classifier defaults to a 0.5 threshold. When is that the right choice?",
-    "choices": [
-     "Always — it is the mathematically neutral point",
-     "When the classes are balanced and the two kinds of mistake cost the same",
-     "When using predict_proba rather than predict",
-     "When the model is well calibrated"
-    ],
-    "correct": 1,
-    "explanation": "0.5 encodes an assumption that a false positive and a false negative are equally bad. When they are not — which is most of the time — sweep thresholds and minimise expected cost on validation data."
-   },
-   {
-    "q": "Production predictions have degraded. What should you check before retraining?",
-    "choices": [
-     "Nothing — retraining is the standard first response",
-     "Arrival, column names, units and preprocessing, since most causes are pipeline faults",
-     "The hyperparameters used in the last training run",
-     "Whether the model file is corrupted"
-    ],
-    "correct": 1,
-    "explanation": "Five of the six common causes are upstream faults, and retraining on broken data makes the fault permanent. Only genuine concept drift is fixed by retraining, and it is the last thing to check."
-   }
-  ]
- },
  "pf-m1-assess": {
   "id": "pf-m1-assess",
   "title": "Module 1 quiz — Python Basics",
@@ -6302,6 +6223,2555 @@
     "reference": {
      "sourceId": "sklearn-cv",
      "locator": "3.1.1 Computing cross-validated metrics - https://scikit-learn.org/stable/modules/cross_validation.html"
+    }
+   }
+  ]
+ },
+ "inf-m1-quiz": {
+  "id": "inf-m1-quiz",
+  "title": "Module 1 quiz: Sampling and estimation",
+  "course_id": "statistical-inference",
+  "course_title": "Statistical Inference and Testing",
+  "stage": "Machine Learning",
+  "difficulty": "Intermediate",
+  "question_count": 10,
+  "duration_minutes": 12,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What does the standard error of a sample mean measure?",
+    "choices": [
+     "The largest possible error of the mean",
+     "How much the sample mean would vary from one sample to another",
+     "The bias of the sample mean",
+     "The spread of individual values in the population"
+    ],
+    "correct": 1,
+    "explanation": "The standard error is the standard deviation of the sampling distribution of the statistic.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Standard error"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "A sample of 100 has standard deviation 30. What is the standard error of its mean?",
+    "choices": [
+     "300",
+     "0.3",
+     "30",
+     "3"
+    ],
+    "correct": 3,
+    "explanation": "SE = s / sqrt(n) = 30 / 10 = 3.",
+    "reference": {
+     "sourceId": "isl",
+     "locator": "Section 3.1.2, Standard errors"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "To halve the standard error of a mean, how must the sample size change?",
+    "choices": [
+     "Multiply it by four",
+     "Double it",
+     "Multiply it by eight",
+     "Halve it"
+    ],
+    "correct": 0,
+    "explanation": "SE is proportional to 1 / sqrt(n), so halving it needs four times the data.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Standard error and sample size"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: the central limit theorem says that a large sample's values will be normally distributed.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "It describes the distribution of the sample mean over repeated samples, not of the individual values, which keep the shape of the population.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Chapter 13, The central limit theorem"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A survey interviews 20 households in each of 20 villages and computes a standard error as s / sqrt(400). What is the main concern?",
+    "choices": [
+     "Nothing; 400 is enough for the central limit theorem",
+     "The sample is too large",
+     "Households in the same village are alike, so the observations are not independent and the standard error is too small",
+     "The median should be used instead"
+    ],
+    "correct": 2,
+    "explanation": "Clustered sampling reduces the effective sample size. The simple formula understates the uncertainty.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Sampling designs and independence"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "2.0 1.6",
+     "1.6 1.6",
+     "1.6 2.0",
+     "2.0 2.0"
+    ],
+    "correct": 2,
+    "explanation": "The mean is 4 and the squared deviations sum to 4 + 0 + 0 + 0 + 4 = 8. NumPy's var divides by n by default (ddof=0): 8 / 5 = 1.6. With ddof=1 it divides by n - 1: 8 / 4 = 2.0.",
+    "reference": {
+     "sourceId": "numpy-random",
+     "locator": "NumPy statistics and ddof"
+    },
+    "code": "import numpy as np\nx = np.array([2, 4, 4, 4, 6], dtype=float)\nprint(round(x.var(), 1), round(x.var(ddof=1), 1))",
+    "lang": "python"
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "An estimator has bias 0.3 and variance 0.16. What is its mean squared error?",
+    "choices": [
+     "0.25",
+     "0.09",
+     "0.46",
+     "0.19"
+    ],
+    "correct": 0,
+    "explanation": "MSE = bias squared + variance = 0.09 + 0.16 = 0.25.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 7.3, The bias-variance decomposition"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A colleague says: \"Our 95% confidence interval is [12, 18], so there is a 95% chance the true mean is in it.\" What is the best correction?",
+    "choices": [
+     "The interval should be 90%",
+     "Confidence intervals only apply to proportions",
+     "That is exactly right",
+     "The 95% describes how often the method's intervals cover the truth over repeated samples; this interval either contains it or not"
+    ],
+    "correct": 3,
+    "explanation": "Confidence is a property of the procedure. The common phrasing is a misreading in the frequentist framework.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Interpreting confidence intervals"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "In which situations is a plain bootstrap of individual rows likely to give misleading intervals? (1) Daily sales from a time series. (2) Patients measured several times each. (3) The maximum of a sample. (4) The median of 500 independent observations.",
+    "choices": [
+     "1, 2 and 3",
+     "1 and 4",
+     "4 only",
+     "All four"
+    ],
+    "correct": 0,
+    "explanation": "Dependence (1, 2) and statistics driven by extremes (3) break the plain bootstrap. The median of 500 independent values is a good use of it.",
+    "reference": {
+     "sourceId": "scipy-bootstrap",
+     "locator": "scipy.stats.bootstrap"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "For 7 successes in 10 independent trials, what is the maximum likelihood estimate of the success probability?",
+    "choices": [
+     "0.07",
+     "0.7",
+     "0.3",
+     "0.5"
+    ],
+    "correct": 1,
+    "explanation": "The likelihood p^7 (1 - p)^3 is largest at p = k / n = 0.7.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 8.2.2, Maximum likelihood inference"
+    }
+   }
+  ],
+  "module_id": "inf-m1"
+ },
+ "inf-m2-quiz": {
+  "id": "inf-m2-quiz",
+  "title": "Module 2 quiz: Hypothesis testing",
+  "course_id": "statistical-inference",
+  "course_title": "Statistical Inference and Testing",
+  "stage": "Machine Learning",
+  "difficulty": "Intermediate",
+  "question_count": 10,
+  "duration_minutes": 12,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What is a p-value?",
+    "choices": [
+     "The probability that the null hypothesis is true",
+     "The size of the effect",
+     "The probability that the result is due to chance",
+     "The probability, assuming the null hypothesis is true, of a result at least as extreme as the one observed"
+    ],
+    "correct": 3,
+    "explanation": "It is computed under H0. It is not a probability about H0 itself.",
+    "reference": {
+     "sourceId": "asa-pvalues",
+     "locator": "Principles 1 and 2"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A pilot study of 15 patients per group finds a promising improvement with p = 0.21. A manager writes \"the treatment does not work\". What is the best response?",
+    "choices": [
+     "The study was likely underpowered; the result is inconclusive, and the confidence interval should guide the next step",
+     "Lower alpha to 0.01",
+     "Agree; p is above 0.05",
+     "Switch to a one-sided test to get p = 0.105"
+    ],
+    "correct": 0,
+    "explanation": "A non-significant result from a small study is compatible with both no effect and a useful one.",
+    "reference": {
+     "sourceId": "asa-pvalues",
+     "locator": "Principle 5 and 6"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: when the null hypothesis is true and the test's assumptions hold, p-values are spread evenly between 0 and 1.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 0,
+    "explanation": "That uniformity is why a threshold of 0.05 gives a 5% false positive rate under H0.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Hypothesis testing"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "If 10 independent tests are run at alpha = 0.05 and no effects exist, what is the chance of at least one false positive?",
+    "choices": [
+     "about 0.10",
+     "about 0.40",
+     "about 0.05",
+     "about 0.50"
+    ],
+    "correct": 1,
+    "explanation": "1 - 0.95^10 = 1 - 0.599 = 0.401.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Multiple comparisons"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Blood pressure is measured on the same 20 patients before and after treatment. Which test fits?",
+    "choices": [
+     "One-way ANOVA",
+     "Welch two-sample t-test",
+     "Paired t-test",
+     "F-test for variances"
+    ],
+    "correct": 2,
+    "explanation": "Each patient contributes two linked measurements, so the analysis must use the within-patient differences.",
+    "reference": {
+     "sourceId": "scipy-ttest-rel",
+     "locator": "ttest_rel"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "Which statement about the two printed p-values is correct?",
+    "choices": [
+     "The first uses Student's pooled variance; the second is Welch's test, which does not assume equal variances",
+     "Both test the same hypothesis in the same way, so they must be equal",
+     "The second is a paired test",
+     "The first is one-sided"
+    ],
+    "correct": 0,
+    "explanation": "ttest_ind pools variances by default; equal_var=False gives Welch's test.",
+    "reference": {
+     "sourceId": "scipy-ttest-ind",
+     "locator": "equal_var parameter"
+    },
+    "code": "from scipy import stats\nprint(stats.ttest_ind(a, b).pvalue)\nprint(stats.ttest_ind(a, b, equal_var=False).pvalue)",
+    "lang": "python"
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "An online experiment with 400,000 users finds a significant increase in time on page (p < 0.0001) of 0.3 seconds on a mean of 95 seconds. What should the report emphasise?",
+    "choices": [
+     "The size of the effect and its interval, and whether 0.3 seconds matters to the business",
+     "That the result is highly significant",
+     "That the p-value proves causation",
+     "That the experiment should be repeated with fewer users"
+    ],
+    "correct": 0,
+    "explanation": "With huge samples, tiny effects are significant. Practical importance is judged from the effect size.",
+    "reference": {
+     "sourceId": "asa-pvalues",
+     "locator": "Principle 5"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "Two groups have means 52 and 48 and a pooled standard deviation of 8. What is Cohen's d?",
+    "choices": [
+     "2",
+     "4",
+     "0.25",
+     "0.5"
+    ],
+    "correct": 3,
+    "explanation": "d = (52 - 48) / 8 = 0.5, a medium effect by Cohen's labels.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Effect size"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Roughly how does the required sample size change if the effect to detect is halved, with alpha and power fixed?",
+    "choices": [
+     "It doubles",
+     "It stays the same",
+     "It roughly quadruples",
+     "It halves"
+    ],
+    "correct": 2,
+    "explanation": "n is proportional to 1 / d squared, so halving d multiplies n by about four.",
+    "reference": {
+     "sourceId": "statsmodels-anova",
+     "locator": "Power and sample size"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "What is wrong with this analysis plan?",
+    "choices": [
+     "The test should be one-sided",
+     "Checking repeatedly and stopping at the first p < 0.05 inflates the false positive rate well above 5%",
+     "Nothing",
+     "Daily checks reduce power"
+    ],
+    "correct": 1,
+    "explanation": "Optional stopping gives the noise many chances to cross the threshold. Fix the sample size in advance or use a sequential design built for interim looks.",
+    "reference": {
+     "sourceId": "asa-pvalues",
+     "locator": "Principle 4: full reporting and transparency"
+    },
+    "code": "for day in range(1, 31):\n    collect_more_data()\n    if ttest(control, variant).pvalue < 0.05:\n        print(\"Ship it!\"); break",
+    "lang": "python"
+   }
+  ],
+  "module_id": "inf-m2"
+ },
+ "inf-m3-quiz": {
+  "id": "inf-m3-quiz",
+  "title": "Module 3 quiz: Comparing groups and measuring association",
+  "course_id": "statistical-inference",
+  "course_title": "Statistical Inference and Testing",
+  "stage": "Machine Learning",
+  "difficulty": "Intermediate",
+  "question_count": 10,
+  "duration_minutes": 12,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What does the F statistic in one-way ANOVA compare?",
+    "choices": [
+     "The largest and smallest group means",
+     "The medians of the groups",
+     "Variation between group means with variation within groups",
+     "Two variances from two machines"
+    ],
+    "correct": 2,
+    "explanation": "F is the between-group mean square divided by the within-group mean square.",
+    "reference": {
+     "sourceId": "nist-anova",
+     "locator": "7.4.3 Are the means equal?"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A one-way ANOVA of five teaching methods gives p = 0.002. What can you conclude?",
+    "choices": [
+     "Method 1 is the best",
+     "All five methods differ from each other",
+     "At least one method's mean differs from the others; a post-hoc test is needed to say which",
+     "The methods cause the differences, whatever the design"
+    ],
+    "correct": 2,
+    "explanation": "ANOVA tests whether all means are equal. Tukey's HSD or a similar test identifies which pairs differ.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Chapter 22, Inference for comparing many means"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "An ANOVA has SSB = 30 with 3 groups and SSW = 60 with 33 observations in total. What is F?",
+    "choices": [
+     "15",
+     "7.5",
+     "2.0",
+     "0.5"
+    ],
+    "correct": 1,
+    "explanation": "F = (30 / 2) / (60 / 30) = 15 / 2 = 7.5.",
+    "reference": {
+     "sourceId": "nist-anova",
+     "locator": "The ANOVA table"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which test is the rank-based alternative to one-way ANOVA?",
+    "choices": [
+     "Kruskal-Wallis",
+     "Shapiro-Wilk",
+     "Welch t-test",
+     "Levene"
+    ],
+    "correct": 0,
+    "explanation": "Kruskal-Wallis compares several groups using ranks.",
+    "reference": {
+     "sourceId": "scipy-stats",
+     "locator": "kruskal"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: a Pearson correlation of 0 means there is no relationship between the two variables.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "It means no linear relationship. y = x squared on a symmetric range has r = 0 and a perfect relationship.",
+    "reference": {
+     "sourceId": "scipy-pearsonr",
+     "locator": "pearsonr"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "Roughly what will these two lines print for data that rise perfectly except for one extreme final value?",
+    "choices": [
+     "pearson about 0.6, spearman 1.0",
+     "pearson 1.0, spearman about 0.6",
+     "both 1.0",
+     "both about 0.6"
+    ],
+    "correct": 0,
+    "explanation": "Spearman uses ranks, which still rise perfectly; Pearson is pulled by the extreme value.",
+    "reference": {
+     "sourceId": "scipy-stats",
+     "locator": "spearmanr"
+    },
+    "code": "x = np.arange(1, 11)\ny = np.array([1.0, 1.5, 2.1, 2.4, 3.0, 3.3, 3.9, 4.2, 4.8, 40.0])\nprint(stats.pearsonr(x, y).statistic, stats.spearmanr(x, y).statistic)",
+    "lang": "python"
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Across districts, the number of clinics correlates negatively with infant mortality (r = -0.6). A planner concludes that building clinics will reduce mortality by a predictable amount. What is the main weakness?",
+    "choices": [
+     "The sample is too large",
+     "Confounding: wealthier districts may have both more clinics and lower mortality, so the correlation need not reflect the effect of clinics",
+     "Correlation cannot be negative",
+     "The correlation is too weak"
+    ],
+    "correct": 1,
+    "explanation": "Observational correlations can reflect common causes. The effect of clinics needs a design that controls for confounders.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Observational studies and confounding"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "In the bias-variance decomposition, which term cannot be reduced by any model?",
+    "choices": [
+     "All can be reduced with enough data",
+     "Variance",
+     "Bias squared",
+     "The irreducible noise"
+    ],
+    "correct": 3,
+    "explanation": "Noise in y that the inputs do not explain sets a floor under the error of every model.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 7.3"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A model has training error 0.30 and validation error 0.31, while similar problems reach 0.10. What is the most likely issue and remedy?",
+    "choices": [
+     "High variance; collect more data",
+     "The noise floor has been reached",
+     "Data leakage",
+     "High bias; use a more flexible model or better features"
+    ],
+    "correct": 3,
+    "explanation": "Both errors are high and close together: the model cannot fit the structure. More data will not help an underfitting model.",
+    "reference": {
+     "sourceId": "isl",
+     "locator": "Section 2.2.2, The bias-variance trade-off"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which changes typically reduce a model's variance? (1) More training data. (2) Stronger regularisation. (3) Averaging many bootstrapped trees. (4) Allowing deeper trees.",
+    "choices": [
+     "1, 2 and 3",
+     "2 and 4",
+     "All four",
+     "1 and 4"
+    ],
+    "correct": 0,
+    "explanation": "Deeper trees increase flexibility and variance. The other three reduce it.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 7.3 and Chapter 15, Random forests"
+    }
+   }
+  ],
+  "module_id": "inf-m3"
+ },
+ "inf-final": {
+  "id": "inf-final",
+  "title": "Final quiz: Statistical Inference and Testing",
+  "course_id": "statistical-inference",
+  "course_title": "Statistical Inference and Testing",
+  "stage": "Machine Learning",
+  "difficulty": "Intermediate",
+  "question_count": 17,
+  "duration_minutes": 25,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which quantity shrinks as the sample size grows?",
+    "choices": [
+     "The standard error of the mean",
+     "The skewness of the population",
+     "The true mean",
+     "The population standard deviation"
+    ],
+    "correct": 0,
+    "explanation": "SE = sigma / sqrt(n) falls with n; the population's properties do not change.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Standard error"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Waiting times are strongly right-skewed. Why might a t interval from 12 patients cover the true mean less than 95% of the time?",
+    "choices": [
+     "With small skewed samples the sampling distribution of the mean is still skewed, while the interval is symmetric",
+     "t intervals are always exact",
+     "Because n - 1 is used",
+     "Because the median is smaller than the mean"
+    ],
+    "correct": 0,
+    "explanation": "The central limit theorem needs larger samples for skewed populations; simulation shows the shortfall.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Conditions for the t distribution"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "An estimator has bias -0.2 and variance 0.05. What is its MSE?",
+    "choices": [
+     "-0.15",
+     "0.05",
+     "0.25",
+     "0.09"
+    ],
+    "correct": 3,
+    "explanation": "MSE = 0.04 + 0.05 = 0.09.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 7.3"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: the unbiased estimator always has the smallest mean squared error.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "A biased estimator with smaller variance can have a lower MSE, as the divide-by-n variance and shrinkage show.",
+    "reference": {
+     "sourceId": "isl",
+     "locator": "The bias-variance trade-off"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What does the bootstrap resample?",
+    "choices": [
+     "The population",
+     "The sample without replacement",
+     "The model parameters",
+     "The observed sample, with replacement"
+    ],
+    "correct": 3,
+    "explanation": "It treats the sample as a stand-in for the population and resamples it with replacement.",
+    "reference": {
+     "sourceId": "scipy-bootstrap",
+     "locator": "scipy.stats.bootstrap"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "A test gives p = 0.03. Which statement is correct?",
+    "choices": [
+     "The effect is large",
+     "If the null hypothesis were true, a result at least this extreme would occur about 3% of the time",
+     "There is a 3% chance the null hypothesis is true",
+     "There is a 97% chance the alternative is true"
+    ],
+    "correct": 1,
+    "explanation": "A p-value is computed assuming H0; it is not a probability about H0.",
+    "reference": {
+     "sourceId": "asa-pvalues",
+     "locator": "Principle 2"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "An analyst tests 40 customer segments for a difference in churn and reports the two with p < 0.05. What is the problem?",
+    "choices": [
+     "The p-values should be one-sided",
+     "With 40 tests, about two false positives are expected even with no real differences; a multiple-testing correction is needed",
+     "Churn cannot be tested",
+     "Nothing"
+    ],
+    "correct": 1,
+    "explanation": "40 × 0.05 = 2 expected false positives under the null. Correct with Bonferroni, Holm or Benjamini-Hochberg.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Multiple comparisons"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which test fits exam scores from two different schools with clearly different spreads?",
+    "choices": [
+     "Student's pooled t-test",
+     "F-test for variances",
+     "Welch's t-test",
+     "Paired t-test"
+    ],
+    "correct": 2,
+    "explanation": "Independent groups with unequal variances call for Welch's test.",
+    "reference": {
+     "sourceId": "scipy-ttest-ind",
+     "locator": "equal_var=False"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Twelve patients are measured before and after a treatment. The unpaired test gives p = 0.51 and the paired test p = 0.004. Which should be reported, and why?",
+    "choices": [
+     "Whichever is smaller",
+     "Neither; use ANOVA",
+     "The paired, because each after-measurement belongs to a before-measurement of the same patient",
+     "The unpaired, because it is more conservative"
+    ],
+    "correct": 2,
+    "explanation": "The design is paired, which removes variation between patients. The choice follows the design, not the p-value.",
+    "reference": {
+     "sourceId": "scipy-ttest-rel",
+     "locator": "ttest_rel"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "Two groups differ by 6 points with a pooled standard deviation of 12. What is Cohen's d?",
+    "choices": [
+     "0.5",
+     "0.25",
+     "6",
+     "2"
+    ],
+    "correct": 0,
+    "explanation": "d = 6 / 12 = 0.5.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Effect size"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What is statistical power?",
+    "choices": [
+     "The probability of rejecting H0 when a specified alternative is true",
+     "The size of the effect",
+     "The probability of rejecting H0 when it is true",
+     "One minus the p-value"
+    ],
+    "correct": 0,
+    "explanation": "Power = 1 - beta, the chance of detecting a real effect of a given size.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Power"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Among many small studies of an effect, only the significant ones are published. What happens to the published effect sizes?",
+    "choices": [
+     "They are unbiased",
+     "They overestimate the true effect, because small studies reach significance only when they observe large effects",
+     "They underestimate it",
+     "They become more precise"
+    ],
+    "correct": 1,
+    "explanation": "Selection on significance in underpowered studies exaggerates effects.",
+    "reference": {
+     "sourceId": "asa-pvalues",
+     "locator": "Principle 4"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "A one-way ANOVA on four groups is significant. What is the right next step to find which groups differ?",
+    "choices": [
+     "A second ANOVA",
+     "Tukey's HSD",
+     "Six unadjusted t-tests",
+     "A correlation matrix"
+    ],
+    "correct": 1,
+    "explanation": "Tukey's test compares every pair while controlling the family-wise error rate.",
+    "reference": {
+     "sourceId": "nist-anova",
+     "locator": "Multiple comparisons"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "1.0",
+     "nan",
+     "0.0",
+     "-1.0"
+    ],
+    "correct": 2,
+    "explanation": "y = x squared on a range symmetric around zero has no linear trend, so Pearson's r is 0 (it may print as 0.0 or -0.0 depending on rounding).",
+    "reference": {
+     "sourceId": "scipy-pearsonr",
+     "locator": "pearsonr"
+    },
+    "code": "import numpy as np\nx = np.linspace(-3, 3, 61)\nprint(round(float(np.corrcoef(x, x ** 2)[0, 1]), 1) + 0.0)",
+    "lang": "python"
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Removing the effect of temperature from both ice cream sales and drownings makes their correlation vanish. What is temperature?",
+    "choices": [
+     "A collider",
+     "An outlier",
+     "A confounder",
+     "A mediator"
+    ],
+    "correct": 2,
+    "explanation": "Temperature causes both variables, which produces the raw correlation.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Confounding"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Adding much more training data barely changes a model's validation error, and training error is similar to it. What does this suggest?",
+    "choices": [
+     "Leakage",
+     "The test set is too small",
+     "High variance",
+     "High bias or the noise floor; a more flexible model or better features are needed, or the data cannot support better predictions"
+    ],
+    "correct": 3,
+    "explanation": "More data reduces variance; if nothing changes, variance was not the problem.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 7.3"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which are true of F-tests? (1) One-way ANOVA uses an F statistic. (2) The F-test for two variances is robust to non-normal data. (3) F follows a distribution with two degrees-of-freedom parameters. (4) A large F in ANOVA means group means differ more than within-group noise explains.",
+    "choices": [
+     "2 and 4",
+     "All four",
+     "1 and 2",
+     "1, 3 and 4"
+    ],
+    "correct": 3,
+    "explanation": "The variance-ratio F-test is sensitive to non-normality; Levene's test is the robust alternative.",
+    "reference": {
+     "sourceId": "nist-ftest",
+     "locator": "1.3.5.9 F-test for equality of two variances"
+    }
+   }
+  ]
+ },
+ "mth-m1-quiz": {
+  "id": "mth-m1-quiz",
+  "title": "Module 1 quiz: Notation, vectors and matrices",
+  "course_id": "math-for-ml",
+  "course_title": "Mathematics for Machine Learning",
+  "stage": "Machine Learning",
+  "difficulty": "Beginner",
+  "question_count": 10,
+  "duration_minutes": 10,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "How do you read the expression \"sum from i = 1 to n of x_i squared\"?",
+    "choices": [
+     "Add 1 to each value and square it",
+     "Square the sum of the values",
+     "Square each value, then add the squares",
+     "Multiply all values together"
+    ],
+    "correct": 2,
+    "explanation": "The expression to the right of the sigma, x_i squared, is computed for each i and the results are added.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Chapter 1"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "[1 9] 10",
+     "[2 6] [1 9]",
+     "[2 6] 6",
+     "[2 6] 10"
+    ],
+    "correct": 3,
+    "explanation": "x * 2 doubles each element of the array, and x @ x is the dot product 1 × 1 + 3 × 3 = 10.",
+    "reference": {
+     "sourceId": "numpy-basics",
+     "locator": "Array operations"
+    },
+    "code": "import numpy as np\nx = np.array([1, 3])\nprint(x * 2, x @ x)",
+    "lang": "python"
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: argmin f(x) is the smallest value that the function f produces.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "argmin is the input at which f is smallest; min is the smallest value itself.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Notation"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "What is the Euclidean length of the vector (6, 8)?",
+    "choices": [
+     "10",
+     "48",
+     "14",
+     "100"
+    ],
+    "correct": 0,
+    "explanation": "The square root of 36 + 64 = 100 is 10.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 3.1, Norms"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Two documents have word-count vectors (2, 1, 0) and (4, 2, 0). What is their cosine similarity?",
+    "choices": [
+     "2",
+     "1",
+     "0.5",
+     "0"
+    ],
+    "correct": 1,
+    "explanation": "The second vector is twice the first, so they point in exactly the same direction.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 3.4, Angles"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A k-nearest neighbours model uses age in years and income in ouguiya, unscaled. What is the likely problem?",
+    "choices": [
+     "Age dominates because it is listed first",
+     "Income differences dominate every distance, so age is effectively ignored",
+     "The model cannot handle two features",
+     "None; k-NN is unaffected by units"
+    ],
+    "correct": 1,
+    "explanation": "Distances add up squared differences, so the feature with the largest numbers dominates. Standardise first.",
+    "reference": {
+     "sourceId": "sklearn-preprocessing",
+     "locator": "Standardization"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "A has shape (3, 4) and B has shape (4, 2). What is the shape of A @ B?",
+    "choices": [
+     "(2, 3)",
+     "(4, 4)",
+     "(3, 2)",
+     "It is not defined"
+    ],
+    "correct": 2,
+    "explanation": "(3, 4) times (4, 2): the inner 4s match and disappear, leaving (3, 2).",
+    "reference": {
+     "sourceId": "numpy-linalg",
+     "locator": "matmul"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: for square matrices A and B, A @ B always equals B @ A.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "Matrix multiplication is generally not commutative; the lesson showed two different results.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 2.2, Matrices"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "This code is meant to fit an intercept and a slope by least squares, but the fitted line always passes through the origin. What is wrong?",
+    "choices": [
+     "np.linalg.solve cannot solve this system",
+     "X.T should be X.T.T",
+     "y must be a matrix",
+     "X has no column of ones, so there is no intercept term"
+    ],
+    "correct": 3,
+    "explanation": "Without a column of ones the model is y = w x, a line through the origin.",
+    "reference": {
+     "sourceId": "isl",
+     "locator": "Section 3.1"
+    },
+    "code": "X = size[:, None]\nw = np.linalg.solve(X.T @ X, X.T @ y)",
+    "lang": "python"
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which statements are true? (1) X @ w gives one prediction per row of X. (2) np.linalg.solve is preferred to computing an inverse. (3) A * B is the matrix product. (4) The transpose of an (n, d) matrix has shape (d, n).",
+    "choices": [
+     "1, 2 and 4",
+     "All four",
+     "2 and 3",
+     "1 and 3"
+    ],
+    "correct": 0,
+    "explanation": "A * B is the element-wise product; the matrix product is A @ B.",
+    "reference": {
+     "sourceId": "numpy-linalg",
+     "locator": "numpy.linalg"
+    }
+   }
+  ],
+  "module_id": "mth-m1"
+ },
+ "mth-m2-quiz": {
+  "id": "mth-m2-quiz",
+  "title": "Module 2 quiz: Derivatives and optimisation",
+  "course_id": "math-for-ml",
+  "course_title": "Mathematics for Machine Learning",
+  "stage": "Machine Learning",
+  "difficulty": "Beginner",
+  "question_count": 10,
+  "duration_minutes": 10,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What does the derivative of a function at a point measure?",
+    "choices": [
+     "The value of the function there",
+     "The average of the function",
+     "The slope of the function there: how fast the output changes with the input",
+     "The area under the curve"
+    ],
+    "correct": 2,
+    "explanation": "The derivative is the slope of the tangent line at that point.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 5.1"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "What is the derivative of f(x) = 3x squared + 2x - 7 at x = 1?",
+    "choices": [
+     "-2",
+     "5",
+     "8",
+     "6"
+    ],
+    "correct": 2,
+    "explanation": "f'(x) = 6x + 2, which is 8 at x = 1.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Section 2.4"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: a point where the derivative is zero is always a minimum.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "It can also be a maximum or a flat point that is neither; check the sign on either side.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 5.1"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A regression model is trained to minimise absolute error instead of squared error. What does it estimate for each input?",
+    "choices": [
+     "The conditional median",
+     "The variance",
+     "The conditional mean",
+     "The mode"
+    ],
+    "correct": 0,
+    "explanation": "The median minimises absolute error, just as the mean minimises squared error.",
+    "reference": {
+     "sourceId": "dl-book",
+     "locator": "Section 5.5, Maximum likelihood estimation"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "In which direction does the gradient of a function point?",
+    "choices": [
+     "Towards the minimum",
+     "In the direction of steepest increase",
+     "Along a contour line",
+     "Always along the first axis"
+    ],
+    "correct": 1,
+    "explanation": "The gradient points uphill; gradient descent moves against it.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 5.2"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "Using the chain rule, what is the derivative of (2x + 3) squared at x = 1?",
+    "choices": [
+     "4",
+     "20",
+     "25",
+     "10"
+    ],
+    "correct": 1,
+    "explanation": "The outer derivative is 2(2x + 3) = 10 at x = 1, times the inner derivative 2, gives 20.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Section 2.4, The chain rule"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "1.0",
+     "-2.0",
+     "2.0",
+     "0.0"
+    ],
+    "correct": 0,
+    "explanation": "Starting at 0 with gradient 2(x - 2) = -4, one step of size 0.25 moves to 0 + 0.25 × 4 = 1.0.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Chapter 12, Gradient descent"
+    },
+    "code": "x = 0.0\nx = x - 0.25 * 2 * (x - 2)\nprint(x)",
+    "lang": "python"
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "During training, the loss rises with every step and then becomes nan. What is the most likely fix?",
+    "choices": [
+     "Increase the learning rate",
+     "Train for more steps",
+     "Remove the intercept",
+     "Lower the learning rate"
+    ],
+    "correct": 3,
+    "explanation": "A rising loss usually means the steps overshoot; a smaller learning rate stops the divergence.",
+    "reference": {
+     "sourceId": "google-mlcc",
+     "locator": "Learning rate"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "This loop is meant to minimise the loss, but the loss grows. What is wrong?",
+    "choices": [
+     "The learning rate must be negative",
+     "The gradient should be squared",
+     "range(100) is too short",
+     "The update adds the gradient instead of subtracting it"
+    ],
+    "correct": 3,
+    "explanation": "Adding the gradient moves uphill. The update should be w = w - lr * grad.",
+    "reference": {
+     "sourceId": "dl-book",
+     "locator": "Section 4.3"
+    },
+    "code": "for _ in range(100):\n    grad = compute_gradient(w)\n    w = w + lr * grad",
+    "lang": "python"
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which statements are true? (1) Standardising features usually lets gradient descent use a larger learning rate. (2) Mini-batch gradient descent computes each step on part of the data. (3) Gradient descent can only fit linear models. (4) The loss of linear regression is convex.",
+    "choices": [
+     "1, 2 and 4",
+     "2 and 3",
+     "All four",
+     "1 and 3"
+    ],
+    "correct": 0,
+    "explanation": "Gradient descent trains neural networks as well; the other three statements are true.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Chapter 12"
+    }
+   }
+  ],
+  "module_id": "mth-m2"
+ },
+ "mth-m3-quiz": {
+  "id": "mth-m3-quiz",
+  "title": "Module 3 quiz: Probability for machine learning",
+  "course_id": "math-for-ml",
+  "course_title": "Mathematics for Machine Learning",
+  "stage": "Machine Learning",
+  "difficulty": "Beginner",
+  "question_count": 10,
+  "duration_minutes": 10,
+  "questions": [
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "A random variable takes the values 0, 10 and 20 with probabilities 0.5, 0.3 and 0.2. What is its expected value?",
+    "choices": [
+     "7",
+     "6",
+     "10",
+     "3"
+    ],
+    "correct": 0,
+    "explanation": "0 × 0.5 + 10 × 0.3 + 20 × 0.2 = 3 + 4 = 7.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 6.4"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: if X and Y are independent, the standard deviation of X + Y is the sum of their standard deviations.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "Variances add for independent variables; standard deviations do not.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Random variables"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What does the law of large numbers say?",
+    "choices": [
+     "Large numbers are more likely than small ones",
+     "Variances grow with the sample size",
+     "The average of many independent draws approaches the expected value",
+     "Every distribution becomes normal"
+    ],
+    "correct": 2,
+    "explanation": "Averages of many independent draws converge to the expected value.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Probability"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A disease affects 1 in 1,000 people. A test is 99% sensitive and 95% specific. Roughly what is the probability that a person who tests positive has the disease?",
+    "choices": [
+     "About 99%",
+     "About 95%",
+     "About 2%",
+     "About 50%"
+    ],
+    "correct": 2,
+    "explanation": "Of 100,000 people, 100 are sick and 99 test positive; about 4,995 of the healthy also test positive. 99 / 5,094 is about 2%.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 6.3"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which statement correctly describes the difference between P(positive | disease) and P(disease | positive)?",
+    "choices": [
+     "They are always equal",
+     "The second is always larger",
+     "The first depends on the prevalence; the second does not",
+     "The first is the test's sensitivity; the second depends also on the prevalence"
+    ],
+    "correct": 3,
+    "explanation": "Sensitivity is a property of the test; the posterior also depends on how common the disease is.",
+    "reference": {
+     "sourceId": "openintro-ims",
+     "locator": "Bayes' theorem"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which distribution best models the number of customers who arrive at a counter in one hour, at a steady average rate?",
+    "choices": [
+     "Normal",
+     "Poisson",
+     "Uniform",
+     "Exponential"
+    ],
+    "correct": 1,
+    "explanation": "Counts of independent events in a fixed interval at a constant rate follow a Poisson distribution.",
+    "reference": {
+     "sourceId": "scipy-stats",
+     "locator": "poisson"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "Which SciPy call gives the probability that a Poisson count with mean 4 is 8 or more?",
+    "choices": [
+     "stats.poisson.sf(7, 4)",
+     "stats.poisson.cdf(8, 4)",
+     "stats.poisson.pmf(8, 4)",
+     "stats.poisson.sf(8, 4)"
+    ],
+    "correct": 0,
+    "explanation": "sf(k) is P(N > k), so P(N >= 8) = P(N > 7) = sf(7).",
+    "reference": {
+     "sourceId": "scipy-stats",
+     "locator": "rv_discrete.sf"
+    },
+    "code": "from scipy import stats\n# P(N >= 8) for N ~ Poisson(4)",
+    "lang": "python"
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: a probability density can take values greater than 1.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 0,
+    "explanation": "A density is not a probability. A narrow normal distribution has a density far above 1 at its centre; only the area under it is bounded by 1.",
+    "reference": {
+     "sourceId": "scipy-stats",
+     "locator": "norm.pdf"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A coin shows 30 heads in 50 flips. What is the maximum-likelihood estimate of the probability of heads?",
+    "choices": [
+     "It cannot be estimated",
+     "0.3",
+     "0.5",
+     "0.6"
+    ],
+    "correct": 3,
+    "explanation": "For Bernoulli data, the maximum-likelihood estimate is the observed share: 30 / 50 = 0.6.",
+    "reference": {
+     "sourceId": "dl-book",
+     "locator": "Section 5.5"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which statements are true? (1) Log loss is the negative Bernoulli log-likelihood. (2) Minimising squared error is maximum likelihood under normally distributed errors. (3) Likelihood is the probability that the parameter is true. (4) Logarithms turn products of probabilities into sums.",
+    "choices": [
+     "1 and 3",
+     "1, 2 and 4",
+     "All four",
+     "2 and 3"
+    ],
+    "correct": 1,
+    "explanation": "Likelihood is the probability of the data given the parameter, not the probability of the parameter.",
+    "reference": {
+     "sourceId": "dl-book",
+     "locator": "Section 5.5, Maximum likelihood estimation"
+    }
+   }
+  ],
+  "module_id": "mth-m3"
+ },
+ "mth-final": {
+  "id": "mth-final",
+  "title": "Final quiz: Mathematics for Machine Learning",
+  "course_id": "math-for-ml",
+  "course_title": "Mathematics for Machine Learning",
+  "stage": "Machine Learning",
+  "difficulty": "Beginner",
+  "question_count": 16,
+  "duration_minutes": 20,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "In the expression x_i, what does the subscript i usually denote?",
+    "choices": [
+     "A power",
+     "A position in a list of values",
+     "The mean",
+     "The imaginary unit"
+    ],
+    "correct": 1,
+    "explanation": "Subscripts index positions; x_i is the value at position i.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Notation"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "2",
+     "3",
+     "4",
+     "1"
+    ],
+    "correct": 0,
+    "explanation": "argmin returns the position of the smallest value, 1, which is at index 2.",
+    "reference": {
+     "sourceId": "numpy-basics",
+     "locator": "argmin"
+    },
+    "code": "import numpy as np\nprint(np.argmin(np.array([5, 3, 1, 4])))",
+    "lang": "python"
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "What is the dot product of (1, 2, 3) and (4, 0, -1)?",
+    "choices": [
+     "1",
+     "4",
+     "-3",
+     "7"
+    ],
+    "correct": 0,
+    "explanation": "1 × 4 + 2 × 0 + 3 × (-1) = 4 - 3 = 1.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 3.2, Inner products"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Why is cosine similarity preferred to Euclidean distance for comparing documents of different lengths?",
+    "choices": [
+     "It needs no vectors",
+     "It is faster to compute",
+     "It is always positive",
+     "It compares direction only, so a long and a short document on the same topic score as similar"
+    ],
+    "correct": 3,
+    "explanation": "Euclidean distance grows with length differences; cosine ignores length.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 3.4"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "X has shape (100, 5) and w has shape (5,). What is the shape of X @ w?",
+    "choices": [
+     "It is not defined",
+     "(100,)",
+     "(100, 5)",
+     "(5,)"
+    ],
+    "correct": 1,
+    "explanation": "One dot product per row gives 100 values.",
+    "reference": {
+     "sourceId": "numpy-linalg",
+     "locator": "matmul"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Why should you prefer np.linalg.solve(A, b) to np.linalg.inv(A) @ b?",
+    "choices": [
+     "There is no difference",
+     "inv does not exist in NumPy",
+     "solve is faster and numerically more accurate",
+     "solve works for non-square matrices only"
+    ],
+    "correct": 2,
+    "explanation": "Solving directly avoids forming the inverse, which is slower and less accurate.",
+    "reference": {
+     "sourceId": "numpy-linalg",
+     "locator": "numpy.linalg.solve"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "What is the derivative of f(x) = x cubed at x = 2?",
+    "choices": [
+     "3",
+     "12",
+     "6",
+     "8"
+    ],
+    "correct": 1,
+    "explanation": "f'(x) = 3x squared = 12 at x = 2.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Section 2.4"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "You must predict every value in a dataset with one number, judged by squared error. Which number is best?",
+    "choices": [
+     "The median",
+     "The mode",
+     "The maximum",
+     "The mean"
+    ],
+    "correct": 3,
+    "explanation": "Setting the derivative of the sum of squared errors to zero gives the mean.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Chapter 5"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What is a partial derivative?",
+    "choices": [
+     "The derivative of a part of the data",
+     "Half of a derivative",
+     "The derivative with respect to one variable while the others are held fixed",
+     "A derivative computed approximately"
+    ],
+    "correct": 2,
+    "explanation": "Each partial derivative changes one variable at a time.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 5.2"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "This chain-rule derivative of (5x - 2) squared is wrong. What is missing?",
+    "choices": [
+     "A minus sign",
+     "The square",
+     "The inner derivative, 5",
+     "Nothing"
+    ],
+    "correct": 2,
+    "explanation": "The derivative is 2(5x - 2) × 5; the code forgets the inner factor.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Section 2.4, The chain rule"
+    },
+    "code": "def derivative(x):\n    return 2 * (5 * x - 2)",
+    "lang": "python"
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Gradient descent on raw features (area in square metres, number of rooms) needs a tiny learning rate and converges slowly. What should you try first?",
+    "choices": [
+     "Add more features",
+     "Use a larger learning rate",
+     "Remove the intercept",
+     "Standardise the features"
+    ],
+    "correct": 3,
+    "explanation": "Features on very different scales make the loss steep in some directions and flat in others; scaling fixes it.",
+    "reference": {
+     "sourceId": "d2l",
+     "locator": "Chapter 12"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "With learning rate 0.1, gradient descent on f(x) = x squared starts at x = 10. Where is x after one step?",
+    "choices": [
+     "8",
+     "-10",
+     "2",
+     "9"
+    ],
+    "correct": 0,
+    "explanation": "The gradient is 2x = 20; x becomes 10 - 0.1 × 20 = 8.",
+    "reference": {
+     "sourceId": "dl-book",
+     "locator": "Section 4.3"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "X has variance 4. What is the variance of 3X + 5?",
+    "choices": [
+     "36",
+     "12",
+     "41",
+     "17"
+    ],
+    "correct": 0,
+    "explanation": "Var(aX + b) = a squared Var(X) = 9 × 4 = 36.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 6.4"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A fraud model has 99% specificity and 90% sensitivity, and fraud affects 0.1% of transactions. Why are most of its alerts false?",
+    "choices": [
+     "Specificity is irrelevant",
+     "Legitimate transactions vastly outnumber frauds, so 1% of them is many more than 90% of the frauds",
+     "Sensitivity is too high",
+     "The model is broken"
+    ],
+    "correct": 1,
+    "explanation": "Per 100,000 transactions: 90 frauds caught against about 999 false alarms.",
+    "reference": {
+     "sourceId": "mml-book",
+     "locator": "Section 6.3"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which distribution models waiting times between independent random events?",
+    "choices": [
+     "Uniform",
+     "Binomial",
+     "Bernoulli",
+     "Exponential"
+    ],
+    "correct": 3,
+    "explanation": "The exponential distribution describes waiting times between events of a Poisson process.",
+    "reference": {
+     "sourceId": "scipy-stats",
+     "locator": "expon"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which statements are true? (1) Training minimises an average loss that estimates the expected loss on new data. (2) Log loss is a negative log-likelihood. (3) The gradient points towards the minimum. (4) The mean and the median minimise different losses.",
+    "choices": [
+     "2 and 3",
+     "1 and 3",
+     "1, 2 and 4",
+     "All four"
+    ],
+    "correct": 2,
+    "explanation": "The gradient points uphill; gradient descent moves against it.",
+    "reference": {
+     "sourceId": "dl-book",
+     "locator": "Sections 4.3 and 5.5"
+    }
+   }
+  ]
+ },
+ "mp-m1-quiz": {
+  "id": "mp-m1-quiz",
+  "title": "Module 1 quiz: Why the score lied",
+  "course_id": "models-in-production",
+  "course_title": "Models That Survive Contact",
+  "stage": "Machine Learning",
+  "difficulty": "Advanced",
+  "question_count": 10,
+  "duration_minutes": 14,
+  "questions": [
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A hospital model predicts sepsis at admission. Its strongest feature is \"antibiotics_given\", and cross-validated AUC is 0.96. What is the most likely problem?",
+    "choices": [
+     "Target leakage: antibiotics are given after sepsis is suspected, so the feature is not available at admission",
+     "AUC is the wrong metric for sepsis",
+     "The model is overfitting because AUC is too high",
+     "The folds were not stratified"
+    ],
+    "correct": 0,
+    "explanation": "The feature is a consequence of the diagnosis the model is meant to anticipate. A time-of-availability audit removes it; the honest score will be lower.",
+    "reference": {
+     "sourceId": "sklearn-pitfalls",
+     "locator": "11.2 Data leakage"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Why can a correctly cross-validated pipeline still report a leaked score?",
+    "choices": [
+     "The leak is in the data itself, such as a feature recorded after the outcome, which no splitting procedure removes",
+     "Cross-validation always overestimates",
+     "Pipelines do not work with cross-validation",
+     "Stratification introduces leakage"
+    ],
+    "correct": 0,
+    "explanation": "Pipelines prevent preprocessing leakage. Target leakage and contamination live in the rows and columns, so they need an audit of how the data was produced.",
+    "reference": {
+     "sourceId": "google-rules-ml",
+     "locator": "Rule #29: the best way to make sure you train like you serve"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "Permutation importance on held-out data gives these mean drops in AUC. What should you do first?",
+    "choices": [
+     "Increase n_repeats until all importances are equal",
+     "Drop customer_age because its importance is negative",
+     "Ship the model; claim_status is a strong signal",
+     "Audit when claim_status is recorded relative to the prediction moment"
+    ],
+    "correct": 3,
+    "explanation": "One feature carrying almost all the importance is the classic signature of a leak. It may be genuine, but it must be audited before anyone trusts the score.",
+    "reference": {
+     "sourceId": "sklearn-permutation",
+     "locator": "5.2 Permutation feature importance"
+    },
+    "code": "claim_status      0.412\npolicy_tenure     0.021\nvehicle_age       0.012\ncustomer_age     -0.002",
+    "lang": "python"
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "What leaks in this workflow?",
+    "choices": [
+     "Nothing; the encoder is fitted before the model",
+     "Each row's encoded value includes its own label, because the means are computed on all rows before cross-validation",
+     "groupby must be called on y instead",
+     "LogisticRegression cannot use encoded categories"
+    ],
+    "correct": 1,
+    "explanation": "Target means computed on every row let each row see its own label, which is decisive when categories are rare. A cross-fitted TargetEncoder inside the pipeline avoids it.",
+    "reference": {
+     "sourceId": "sklearn-preprocessing",
+     "locator": "Target encoder: cross fitting"
+    },
+    "code": "df[\"merchant_te\"] = df.groupby(\"merchant\")[\"fraud\"].transform(\"mean\")\nprint(cross_val_score(LogisticRegression(), df[[\"merchant_te\"]], df[\"fraud\"], cv=5).mean())",
+    "lang": "python"
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "In adversarial validation, a classifier separates training rows from test rows with AUC 0.50. What does that suggest?",
+    "choices": [
+     "There is target leakage",
+     "The test set is too small",
+     "The training and test features come from similar distributions",
+     "The model will be accurate"
+    ],
+    "correct": 2,
+    "explanation": "If no classifier can tell the sets apart, their feature distributions are alike. It says nothing about the quality of the actual model, only about the comparability of the two sets.",
+    "reference": {
+     "sourceId": "sklearn-cv",
+     "locator": "Comparing training and test distributions"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "A test has true positive rate 0.80 and false positive rate 0.10. Prevalence is 5%. What fraction of flagged cases are positive?",
+    "choices": [
+     "about 0.05",
+     "about 0.70",
+     "about 0.80",
+     "about 0.30"
+    ],
+    "correct": 3,
+    "explanation": "Precision = 0.8 × 0.05 / (0.8 × 0.05 + 0.1 × 0.95) = 0.04 / 0.135 ≈ 0.30. Most alarms are false because negatives outnumber positives 19 to 1.",
+    "reference": {
+     "sourceId": "google-mlcc",
+     "locator": "Classification: precision and the base rate"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Two fraud models: A has ROC AUC 0.93 and AP 0.21; B has ROC AUC 0.91 and AP 0.38. Prevalence is 0.5%. Investigators review alerts by hand. Which is more useful to them?",
+    "choices": [
+     "B, because its precision across recall levels is much higher, so far more of its alerts are real",
+     "A, because its ROC AUC is higher",
+     "Neither, because both ROC AUCs are below 0.95",
+     "They are equivalent"
+    ],
+    "correct": 0,
+    "explanation": "With rare positives, average precision reflects the share of real cases among alerts, which is what reviewers experience. A higher ROC AUC can coexist with a worse top of the ranking.",
+    "reference": {
+     "sourceId": "sklearn-metrics",
+     "locator": "3.4.4.9 Precision-recall curve and average precision"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "A team trains with class_weight=\"balanced\". Which statements are typically true compared with the unweighted model? (1) More cases are flagged at the 0.5 threshold. (2) Predicted probabilities are inflated relative to the real frequency. (3) ROC AUC rises dramatically. (4) The ranking of cases changes little.",
+    "choices": [
+     "2 and 3 only",
+     "All four",
+     "1, 2 and 4",
+     "1 and 3 only"
+    ],
+    "correct": 2,
+    "explanation": "Reweighting mostly shifts scores upwards, so more cases pass 0.5 and probabilities stop matching frequencies. The ranking, and therefore ROC AUC, usually changes only slightly.",
+    "reference": {
+     "sourceId": "sklearn-calibration",
+     "locator": "1.16 Probability calibration"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "Why is this evaluation optimistic?",
+    "choices": [
+     "SMOTE cannot be used with trees",
+     "Oversampling before the split creates near-copies of the same rare cases in both training and validation folds",
+     "cv=5 is too few folds",
+     "The scoring should be accuracy"
+    ],
+    "correct": 1,
+    "explanation": "Resampling must happen inside each training fold. Done before splitting, synthetic neighbours of a validation case are in the training data, which is train-test contamination.",
+    "reference": {
+     "sourceId": "sklearn-pitfalls",
+     "locator": "Data leakage: resampling and preprocessing inside the pipeline"
+    },
+    "code": "X_res, y_res = SMOTE(random_state=0).fit_resample(X, y)\nprint(cross_val_score(model, X_res, y_res, cv=5, scoring=\"average_precision\").mean())",
+    "lang": "python"
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: a model with no skill has an average precision equal to the prevalence of the positive class.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 0,
+    "explanation": "A random ranking flags positives at the background rate at every recall level, so its precision, and its average precision, equal the prevalence. This is the baseline to compare AP with.",
+    "reference": {
+     "sourceId": "sklearn-metrics",
+     "locator": "Average precision"
+    }
+   }
+  ],
+  "module_id": "mp-m1"
+ },
+ "mp-m2-quiz": {
+  "id": "mp-m2-quiz",
+  "title": "Module 2 quiz: Evaluating honestly",
+  "course_id": "models-in-production",
+  "course_title": "Models That Survive Contact",
+  "stage": "Machine Learning",
+  "difficulty": "Advanced",
+  "question_count": 10,
+  "duration_minutes": 14,
+  "questions": [
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A demand model scores MAE 7 with shuffled 5-fold cross-validation and MAE 16 with TimeSeriesSplit. The features include a time index. Which number should guide the deployment decision, and why?",
+    "choices": [
+     "Their average, 11.5",
+     "Neither; MAE is the wrong metric for demand",
+     "MAE 16, because only time-ordered folds test prediction of the future, which is the production task",
+     "MAE 7, because shuffled folds use more training data"
+    ],
+    "correct": 2,
+    "explanation": "The shuffled split lets the model interpolate between neighbouring days. Production asks it to extrapolate, which TimeSeriesSplit reproduces.",
+    "reference": {
+     "sourceId": "fpp3",
+     "locator": "5.10 Time series cross-validation"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "This feature is meant for a next-day sales forecast. What is wrong?",
+    "choices": [
+     "It should use mean_7 = df.sales.mean()",
+     "The window includes the current day and the days after it, so the feature contains the value being predicted",
+     "rolling cannot be used on sales",
+     "The window is too short"
+    ],
+    "correct": 1,
+    "explanation": "center=True places the window around day t, so it includes day t and three future days. Use df.sales.shift(1).rolling(7).mean() instead.",
+    "reference": {
+     "sourceId": "pandas-timeseries",
+     "locator": "Rolling windows"
+    },
+    "code": "df[\"mean_7\"] = df.sales.rolling(7, center=True).mean()",
+    "lang": "python"
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "A model forecasts sales 7 days ahead. What is the smallest lag of sales it can legitimately use as a feature?",
+    "choices": [
+     "lag 14",
+     "lag 7",
+     "any lag, as long as TimeSeriesSplit is used",
+     "lag 1"
+    ],
+    "correct": 1,
+    "explanation": "For a forecast h steps ahead, values more recent than h steps before the target are not yet known at the forecast origin.",
+    "reference": {
+     "sourceId": "fpp3",
+     "locator": "Chapter 5, The forecaster's toolbox"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "split 0: train 0-6, test 7-9",
+     "split 0: train 0-6, test 9-11",
+     "split 0: train 0-9, test 10-12",
+     "split 0: train 0-4, test 7-9"
+    ],
+    "correct": 3,
+    "explanation": "The two test blocks are the last 2 × 3 rows: 7-9 and 10-12. The first split tests on 7-9, and gap=2 removes rows 5 and 6 from its training set, leaving 0-4.",
+    "reference": {
+     "sourceId": "sklearn-tscv",
+     "locator": "TimeSeriesSplit gap parameter"
+    },
+    "code": "from sklearn.model_selection import TimeSeriesSplit\nimport numpy as np\ntr, te = next(TimeSeriesSplit(n_splits=2, test_size=3, gap=2).split(np.arange(13)))\nprint(f\"split 0: train {tr.min()}-{tr.max()}, test {te.min()}-{te.max()}\")",
+    "lang": "python"
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Customer credit scores are refreshed monthly in a separate table. Engineers join it to historical loan applications on customer_id, taking each customer's most recent score. What is the problem?",
+    "choices": [
+     "Older applications receive scores computed after the application date, which leaks the future; use a point-in-time join such as merge_asof",
+     "Joins on customer_id are slower than merge_asof",
+     "There is no problem if TimeSeriesSplit is used",
+     "Monthly refreshes are too infrequent"
+    ],
+    "correct": 0,
+    "explanation": "The latest score may reflect events after the application, including the default being predicted. A backward as-of join attaches the score on file at the application date.",
+    "reference": {
+     "sourceId": "pandas-merging",
+     "locator": "merge_asof"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "A false negative costs 90 and a false positive costs 10. With calibrated probabilities, what threshold minimises expected cost?",
+    "choices": [
+     "0.10",
+     "0.11",
+     "0.50",
+     "0.90"
+    ],
+    "correct": 0,
+    "explanation": "t* = C_FP / (C_FP + C_FN) = 10 / (10 + 90) = 0.10. Flag any case with at least a 10% probability of being positive.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 2.4, Statistical decision theory"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Why should the decision threshold be chosen on out-of-fold predictions rather than on the test set?",
+    "choices": [
+     "Choosing it on the test set tunes the threshold to those rows, so the reported test cost becomes optimistic",
+     "Out-of-fold predictions are always better calibrated",
+     "The test set is only for ROC curves",
+     "Test sets have no positives"
+    ],
+    "correct": 0,
+    "explanation": "A threshold is a hyperparameter. Any choice made by looking at the test set uses up its independence.",
+    "reference": {
+     "sourceId": "sklearn-threshold",
+     "locator": "3.3 Tuning the decision threshold"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which changes require revisiting a deployed threshold? (1) The model is retrained and recalibrated. (2) The cost of a missed fraud doubles. (3) The review team doubles in size, with a capacity-based threshold. (4) The dashboard is moved to a new server.",
+    "choices": [
+     "1 and 4 only",
+     "2 only",
+     "All four",
+     "1, 2 and 3"
+    ],
+    "correct": 3,
+    "explanation": "New probabilities, new costs and new capacity all move the best threshold. Hosting the dashboard elsewhere changes nothing about the decision.",
+    "reference": {
+     "sourceId": "sklearn-threshold",
+     "locator": "Post-tuning the decision threshold"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: TunedThresholdClassifierCV and a manual search over out-of-fold costs can choose slightly different thresholds on the same data, and that difference may be within noise.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 0,
+    "explanation": "They use different threshold grids and aggregate folds differently. Near a flat minimum of the cost curve, small differences in threshold, and in test cost, are expected.",
+    "reference": {
+     "sourceId": "sklearn-threshold",
+     "locator": "TunedThresholdClassifierCV"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A team trained a fraud model with class_weight=\"balanced\", then set its threshold with t* = C_FP / (C_FP + C_FN) = 0.02. Alerts flood the analysts. What is the most likely cause?",
+    "choices": [
+     "The costs are wrong",
+     "TimeSeriesSplit was not used",
+     "The weighted model's probabilities are inflated, so the formula, which assumes calibrated probabilities, flags far too many cases",
+     "The threshold should be 0.98"
+    ],
+    "correct": 2,
+    "explanation": "Class weights push probabilities upwards. Either tune the threshold empirically on out-of-fold costs or calibrate the probabilities before applying the formula.",
+    "reference": {
+     "sourceId": "sklearn-calibration",
+     "locator": "1.16 Probability calibration"
+    }
+   }
+  ],
+  "module_id": "mp-m2"
+ },
+ "mp-q1": {
+  "id": "mp-q1",
+  "title": "Module 3 quiz: After it ships",
+  "course_id": "models-in-production",
+  "course_title": "Models That Survive Contact",
+  "stage": "Machine Learning",
+  "difficulty": "Advanced",
+  "question_count": 10,
+  "duration_minutes": 14,
+  "questions": [
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "A recession raises the default rate across all applicants, while the distribution of applicant features stays the same. What kind of drift is this?",
+    "choices": [
+     "Concept drift",
+     "Covariate shift",
+     "Training-serving skew",
+     "Prior shift (label shift)"
+    ],
+    "correct": 3,
+    "explanation": "The base rate P(y) changes while P(X | y) stays the same. Input monitors see nothing; the gap between predicted and observed default rates reveals it.",
+    "reference": {
+     "sourceId": "ml-test-score",
+     "locator": "Monitoring tests"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Input monitoring shows a large shift in customer income (PSI 0.6), but AUC and calibration on matured labels are unchanged. What is the best reading?",
+    "choices": [
+     "The model is broken and must be retrained at once",
+     "Covariate shift that the model handles well; keep monitoring, and check performance in the newly populated income range",
+     "Concept drift",
+     "A bug in the PSI calculation"
+    ],
+    "correct": 1,
+    "explanation": "A drift alarm is not a performance drop. If the learned relationship holds in the new region, the model may need no change, but the new range deserves a closer look.",
+    "reference": {
+     "sourceId": "google-rules-ml",
+     "locator": "Rule #8 and the monitoring rules"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: concept drift, a change in P(y | X), can be detected from the input features alone.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "If only the relationship changes, the inputs look exactly as before. Detecting it needs outcomes, or proxies for them.",
+    "reference": {
+     "sourceId": "ml-test-score",
+     "locator": "Monitoring for prediction quality"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "Reference bins hold 50% and 50% of rows; the current batch holds 80% and 20%. What is the PSI?",
+    "choices": [
+     "about 0.42",
+     "about 0.05",
+     "about 0.30",
+     "about 1.20"
+    ],
+    "correct": 0,
+    "explanation": "(0.8 - 0.5) ln(0.8/0.5) + (0.2 - 0.5) ln(0.2/0.5) = 0.3 × 0.470 + (-0.3) × (-0.916) = 0.141 + 0.275 ≈ 0.42. Both terms are positive, because a_i - e_i and ln(a_i / e_i) always have the same sign.",
+    "reference": {
+     "sourceId": "scipy-ks2samp",
+     "locator": "Comparing two distributions"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A drift monitor runs ks_2samp on each feature with 500,000 rows a day and alerts when p < 0.05. It fires every day for almost every feature. What should change?",
+    "choices": [
+     "Lower the significance level to 0.01",
+     "Alert on the KS statistic or PSI, with thresholds set from periods when the model was healthy",
+     "Use smaller daily samples so that p-values grow",
+     "Stop monitoring inputs"
+    ],
+    "correct": 1,
+    "explanation": "With huge samples, trivial shifts are significant. Effect sizes with empirically chosen thresholds measure whether the shift is large enough to matter.",
+    "reference": {
+     "sourceId": "scipy-ks2samp",
+     "locator": "ks_2samp"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "A service returns predictions with a mean default probability of 0.83, against 0.35 last week, and no errors are logged. The model did not change. Which check is most likely to find the cause first?",
+    "choices": [
+     "Lower the threshold",
+     "Increase the number of trees",
+     "Validate the incoming batch against the training profile: ranges, missing rates and categories",
+     "Retrain the model on last week's data"
+    ],
+    "correct": 2,
+    "explanation": "A sudden jump with an unchanged model points at the inputs. Validation names unit changes, nulls and unseen categories directly.",
+    "reference": {
+     "sourceId": "ml-test-score",
+     "locator": "Data tests"
+    },
+    "code": "mean score last week: 0.35\nmean score today:     0.83\nmodel version:        unchanged\nerrors logged:        0",
+    "lang": "python"
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What does a replay test compare?",
+    "choices": [
+     "Logged production predictions with predictions recomputed from source data through the training pipeline and the same model version",
+     "Two different models on the same data",
+     "Training and test accuracy",
+     "The KS statistic of two features"
+    ],
+    "correct": 0,
+    "explanation": "Differences between logged and replayed predictions locate training-serving skew in the feature path.",
+    "reference": {
+     "sourceId": "google-rules-ml",
+     "locator": "Rule #37: measure training/serving skew"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "Which belong in a prediction log entry so that a decision can be reproduced later? (1) The raw inputs. (2) The model version. (3) The preprocessing code version and threshold. (4) The colour of the dashboard.",
+    "choices": [
+     "1, 2 and 3",
+     "All four",
+     "2 and 3 only",
+     "1 and 2 only"
+    ],
+    "correct": 0,
+    "explanation": "Inputs, model, preprocessing and threshold together determine the decision. The dashboard does not.",
+    "reference": {
+     "sourceId": "ml-test-score",
+     "locator": "Infrastructure tests: reproducibility"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "After a dependency upgrade with no model change, the golden set of 200 fixed inputs produces different predictions for 14 of them. What does this mean?",
+    "choices": [
+     "The golden set is out of date and should be regenerated",
+     "Concept drift has occurred",
+     "The upgrade changed how features or predictions are computed; investigate before releasing",
+     "Nothing; small differences are normal after upgrades"
+    ],
+    "correct": 2,
+    "explanation": "A golden set exists to catch unintended changes. Regenerating it would hide the very change it was built to detect.",
+    "reference": {
+     "sourceId": "sklearn-persistence",
+     "locator": "Version compatibility"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "[]",
+     "An error",
+     "['region: unseen categories [\\'NDB\\']']",
+     "region: unseen categories ['NDB']"
+    ],
+    "correct": 3,
+    "explanation": "set([\"Nouakchott\", \"NDB\"]) minus the known set leaves {\"NDB\"}; sorted turns it into a list, and the f-string prints it with its quotes.",
+    "reference": {
+     "sourceId": "pandas-categorical",
+     "locator": "Categorical data"
+    },
+    "code": "known = {\"Nouakchott\", \"Nouadhibou\", \"Rosso\", \"Kiffa\"}\nincoming = [\"Nouakchott\", \"NDB\", \"Rosso\"]\nunseen = set(incoming) - known\nprint(f\"region: unseen categories {sorted(unseen)}\")",
+    "lang": "python"
+   }
+  ],
+  "module_id": "mp-m3"
+ },
+ "mp-final": {
+  "id": "mp-final",
+  "title": "Final quiz: Models That Survive Contact",
+  "course_id": "models-in-production",
+  "course_title": "Models That Survive Contact",
+  "stage": "Machine Learning",
+  "difficulty": "Advanced",
+  "question_count": 17,
+  "duration_minutes": 25,
+  "questions": [
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A churn model's best feature is \"cancellation_reason\", and cross-validated AUC is 0.97. What should you do before anything else?",
+    "choices": [
+     "Report the score",
+     "Switch to accuracy",
+     "Check when cancellation_reason is recorded; it is almost certainly filled in after the customer decides to leave",
+     "Tune the model further"
+    ],
+    "correct": 2,
+    "explanation": "A reason for cancelling exists only after cancelling. It is target leakage.",
+    "reference": {
+     "sourceId": "sklearn-pitfalls",
+     "locator": "11.2 Data leakage"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which technique detects that test data differs systematically from training data, without labels?",
+    "choices": [
+     "Stratified k-fold",
+     "Adversarial validation",
+     "Grid search",
+     "Permutation importance"
+    ],
+    "correct": 1,
+    "explanation": "Train a classifier to distinguish training rows from test rows. An AUC well above 0.5 means the sets differ, and its important features say how.",
+    "reference": {
+     "sourceId": "sklearn-cv",
+     "locator": "Comparing training and test distributions"
+    }
+   },
+   {
+    "type": "find-the-bug",
+    "difficulty": "Intermediate",
+    "q": "Why is this evaluation optimistic?",
+    "choices": [
+     "StandardScaler cannot be used with SVC",
+     "The scaler is fitted on all rows, including the validation folds, before cross-validation",
+     "cv=5 is too few",
+     "SVC needs probability=True"
+    ],
+    "correct": 1,
+    "explanation": "Preprocessing fitted outside the cross-validation loop sees the validation rows. Put it in a pipeline.",
+    "reference": {
+     "sourceId": "sklearn-pitfalls",
+     "locator": "Data leakage during pre-processing"
+    },
+    "code": "X_scaled = StandardScaler().fit_transform(X)\nprint(cross_val_score(SVC(), X_scaled, y, cv=5).mean())",
+    "lang": "python"
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "Prevalence is 2%, recall 0.90 and false positive rate 0.04. Roughly what share of alerts are real?",
+    "choices": [
+     "about 2%",
+     "about 69%",
+     "about 90%",
+     "about 31%"
+    ],
+    "correct": 3,
+    "explanation": "0.9 × 0.02 / (0.9 × 0.02 + 0.04 × 0.98) = 0.018 / 0.0572 ≈ 0.31.",
+    "reference": {
+     "sourceId": "google-mlcc",
+     "locator": "Classification: precision and the base rate"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What is the average precision of a model with no skill?",
+    "choices": [
+     "0",
+     "1",
+     "0.5",
+     "The prevalence of the positive class"
+    ],
+    "correct": 3,
+    "explanation": "A random ranking has precision equal to the base rate at every recall level.",
+    "reference": {
+     "sourceId": "sklearn-metrics",
+     "locator": "Average precision"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A model trained with class_weight=\"balanced\" predicts a mean probability of 0.19 where the true rate is 0.02. Its ROC AUC is unchanged from the unweighted model. What happened?",
+    "choices": [
+     "The model is overfitting",
+     "The test set is wrong",
+     "Reweighting inflated the probabilities without changing the ranking much; they need recalibration before use as risks",
+     "The model is better at ranking"
+    ],
+    "correct": 2,
+    "explanation": "Class weights shift scores upwards. Ranking metrics barely move; calibration breaks.",
+    "reference": {
+     "sourceId": "sklearn-calibration",
+     "locator": "1.16 Probability calibration"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What does shift(1).rolling(7).mean() compute for day t?",
+    "choices": [
+     "The mean of days t-6 to t",
+     "The mean of the next 7 days",
+     "The mean of days t-7 to t-1",
+     "The mean of days t-3 to t+3"
+    ],
+    "correct": 2,
+    "explanation": "shift(1) moves the series one step, so the 7-day window ends on the previous day and excludes day t.",
+    "reference": {
+     "sourceId": "pandas-timeseries",
+     "locator": "Rolling windows"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A label is \"default within 90 days\". Training uses TimeSeriesSplit with no gap. Why is that a problem?",
+    "choices": [
+     "The gap only matters for regression",
+     "There is no problem",
+     "TimeSeriesSplit does not work with defaults",
+     "Training rows within 90 days of the test start have labels that depend on outcomes inside the test period"
+    ],
+    "correct": 3,
+    "explanation": "A label defined over a future window overlaps the test period near the boundary. Set gap to at least the horizon.",
+    "reference": {
+     "sourceId": "sklearn-tscv",
+     "locator": "TimeSeriesSplit gap"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Which pandas function joins each application to the most recent credit score recorded at or before the application date?",
+    "choices": [
+     "merge_asof with direction=\"backward\"",
+     "merge with how=\"left\"",
+     "concat",
+     "join on the index"
+    ],
+    "correct": 0,
+    "explanation": "merge_asof matches on the nearest key, and backward means at or before, which reproduces what was known at the time.",
+    "reference": {
+     "sourceId": "pandas-merging",
+     "locator": "merge_asof"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "What baseline should a daily retail sales forecast beat before it is trusted?",
+    "choices": [
+     "Zero",
+     "The seasonal naive forecast, such as sales on the same weekday last week",
+     "A model with more features",
+     "The mean of the test set"
+    ],
+    "correct": 1,
+    "explanation": "A simple seasonal baseline tells you whether the model adds anything. Using the test mean would itself leak test information.",
+    "reference": {
+     "sourceId": "fpp3",
+     "locator": "5.2 Some simple forecasting methods"
+    }
+   },
+   {
+    "type": "math",
+    "difficulty": "Intermediate",
+    "q": "A missed default costs 400 and a declined good applicant costs 100. With calibrated probabilities, what threshold minimises expected cost?",
+    "choices": [
+     "0.25",
+     "0.50",
+     "0.80",
+     "0.20"
+    ],
+    "correct": 3,
+    "explanation": "t* = C_FP / (C_FP + C_FN) = 100 / (100 + 400) = 0.20.",
+    "reference": {
+     "sourceId": "esl",
+     "locator": "Section 2.4, Statistical decision theory"
+    }
+   },
+   {
+    "type": "true-false",
+    "difficulty": "Intermediate",
+    "q": "True or false: the threshold should be chosen on the test set, since that is the most realistic data.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "correct": 1,
+    "explanation": "Choosing on the test set makes the reported test result optimistic. Choose on out-of-fold or validation predictions and check once on the test set.",
+    "reference": {
+     "sourceId": "sklearn-threshold",
+     "locator": "3.3 Tuning the decision threshold"
+    }
+   },
+   {
+    "type": "code-output",
+    "difficulty": "Intermediate",
+    "q": "What does this print?",
+    "choices": [
+     "decline",
+     "An error",
+     "review",
+     "approve"
+    ],
+    "correct": 0,
+    "explanation": "np.select checks conditions in order. 0.42 meets the first condition, p >= 0.30, so it is declined.",
+    "reference": {
+     "sourceId": "sklearn-threshold",
+     "locator": "Decision thresholds"
+    },
+    "code": "import numpy as np\np = np.array([0.42])\nprint(np.select([p >= 0.30, p >= 0.08], [\"decline\", \"review\"], default=\"approve\")[0])",
+    "lang": "python"
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "Inputs, default rate and mean prediction all look exactly as before, but AUC on matured loans has fallen from 0.85 to 0.80. What kind of change is most likely?",
+    "choices": [
+     "Concept drift",
+     "A unit change upstream",
+     "Prior shift",
+     "Covariate shift"
+    ],
+    "correct": 0,
+    "explanation": "Only the relationship between inputs and outcome changed, which shows up only in labelled performance.",
+    "reference": {
+     "sourceId": "ml-test-score",
+     "locator": "Monitoring for prediction quality"
+    }
+   },
+   {
+    "type": "mcq",
+    "difficulty": "Intermediate",
+    "q": "Why is a KS p-value a poor alert criterion on a high-volume system?",
+    "choices": [
+     "It requires labels",
+     "With very large samples, even trivially small shifts are statistically significant",
+     "It only works for categorical data",
+     "It is always 1"
+    ],
+    "correct": 1,
+    "explanation": "Significance grows with sample size. Alert on the size of the shift instead.",
+    "reference": {
+     "sourceId": "scipy-ks2samp",
+     "locator": "ks_2samp"
+    }
+   },
+   {
+    "type": "multiple-answer",
+    "difficulty": "Intermediate",
+    "q": "A model's mean score doubles overnight with no deployment. Which checks come before retraining? (1) Request volume and schema. (2) Batch validation against the training profile. (3) A replay test. (4) A new hyperparameter search.",
+    "choices": [
+     "1 and 4",
+     "3 and 4",
+     "1, 2 and 3",
+     "All four"
+    ],
+    "correct": 2,
+    "explanation": "A sudden change with no deployment points at the data path. Tuning the model first would hide or learn the bug.",
+    "reference": {
+     "sourceId": "google-rules-ml",
+     "locator": "Training-serving skew"
+    }
+   },
+   {
+    "type": "scenario",
+    "difficulty": "Intermediate",
+    "q": "A retrained model beats the current one on the training period but loses on the most recent labelled month. What is the safest decision?",
+    "choices": [
+     "Keep the current model and investigate why the candidate loses on recent data",
+     "Deploy it and lower the threshold",
+     "Average the two models without testing",
+     "Deploy it; it learned more data"
+    ],
+    "correct": 0,
+    "explanation": "Replacement should depend on performance on recent data, which is closest to the future the model will face.",
+    "reference": {
+     "sourceId": "ml-test-score",
+     "locator": "Model tests"
     }
    }
   ]

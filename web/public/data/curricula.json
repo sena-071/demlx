@@ -507,6 +507,91 @@
    ]
   }
  ],
+ "math-for-ml": [
+  {
+   "id": "mth-m1",
+   "title": "Notation, Vectors and Matrices",
+   "lessons": [
+    {
+     "id": "mth-l1",
+     "type": "lesson",
+     "title": "Reading Mathematical Notation"
+    },
+    {
+     "id": "mth-l2",
+     "type": "lesson",
+     "title": "Vectors: Length, Direction and Similarity"
+    },
+    {
+     "id": "mth-l3",
+     "type": "lesson",
+     "title": "Matrices and Linear Systems"
+    },
+    {
+     "id": "mth-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "mth-m2",
+   "title": "Derivatives and Optimisation",
+   "lessons": [
+    {
+     "id": "mth-l4",
+     "type": "lesson",
+     "title": "Derivatives: Rates of Change"
+    },
+    {
+     "id": "mth-l5",
+     "type": "lesson",
+     "title": "Partial Derivatives, Gradients and the Chain Rule"
+    },
+    {
+     "id": "mth-l6",
+     "type": "lesson",
+     "title": "Gradient Descent"
+    },
+    {
+     "id": "mth-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "mth-m3",
+   "title": "Probability for Machine Learning",
+   "lessons": [
+    {
+     "id": "mth-l7",
+     "type": "lesson",
+     "title": "Random Variables, Expectation and Variance"
+    },
+    {
+     "id": "mth-l8",
+     "type": "lesson",
+     "title": "Bayes' Theorem"
+    },
+    {
+     "id": "mth-l9",
+     "type": "lesson",
+     "title": "Probability Distributions and Likelihood"
+    },
+    {
+     "id": "mth-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    },
+    {
+     "id": "mth-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
  "statistics-for-ml": [
   {
    "id": "m1",
@@ -583,6 +668,91 @@
      "id": "st-q2",
      "title": "Module 3 quiz",
      "type": "quiz"
+    }
+   ]
+  }
+ ],
+ "statistical-inference": [
+  {
+   "id": "inf-m1",
+   "title": "Sampling and Estimation",
+   "lessons": [
+    {
+     "id": "inf-l1",
+     "type": "lesson",
+     "title": "Sampling Distributions and the Central Limit Theorem"
+    },
+    {
+     "id": "inf-l2",
+     "type": "lesson",
+     "title": "Estimators: Bias, Variance and Mean Squared Error"
+    },
+    {
+     "id": "inf-l3",
+     "type": "lesson",
+     "title": "Confidence Intervals and the Bootstrap"
+    },
+    {
+     "id": "inf-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "inf-m2",
+   "title": "Hypothesis Testing",
+   "lessons": [
+    {
+     "id": "inf-l4",
+     "type": "lesson",
+     "title": "Hypothesis Tests and What a p-Value Means"
+    },
+    {
+     "id": "inf-l5",
+     "type": "lesson",
+     "title": "t-Tests: One Sample, Two Samples and Paired"
+    },
+    {
+     "id": "inf-l6",
+     "type": "lesson",
+     "title": "Power, Effect Size and Practical Significance"
+    },
+    {
+     "id": "inf-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "inf-m3",
+   "title": "Comparing Groups and Measuring Association",
+   "lessons": [
+    {
+     "id": "inf-l7",
+     "type": "lesson",
+     "title": "The F-Test and One-Way ANOVA"
+    },
+    {
+     "id": "inf-l8",
+     "type": "lesson",
+     "title": "Covariance, Correlation and Testing Association"
+    },
+    {
+     "id": "inf-l9",
+     "type": "lesson",
+     "title": "Bias and Variance in Machine Learning"
+    },
+    {
+     "id": "inf-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    },
+    {
+     "id": "inf-final",
+     "type": "quiz",
+     "title": "Final quiz"
     }
    ]
   }
@@ -760,54 +930,69 @@
  "models-in-production": [
   {
    "id": "mp-m1",
-   "title": "Why the score lied",
+   "title": "Why the Score Lied",
    "lessons": [
     {
      "id": "mp-l1",
-     "title": "Leakage, the four ways it happens",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Leakage, the Four Ways It Happens"
     },
     {
      "id": "mp-l2",
-     "title": "Accuracy and the rare event",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Accuracy and the Rare Event"
+    },
+    {
+     "id": "mp-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
     }
    ]
   },
   {
    "id": "mp-m2",
-   "title": "Evaluating honestly",
+   "title": "Evaluating Honestly",
    "lessons": [
     {
      "id": "mp-l3",
-     "title": "Splitting data that has time in it",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Splitting Data That Has Time in It"
     },
     {
      "id": "mp-l4",
-     "title": "Choosing a threshold on purpose",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Choosing a Threshold on Purpose"
+    },
+    {
+     "id": "mp-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
     }
    ]
   },
   {
    "id": "mp-m3",
-   "title": "After it ships",
+   "title": "After It Ships",
    "lessons": [
     {
      "id": "mp-l5",
-     "title": "Drift, and what it actually means",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Drift, and What It Actually Means"
     },
     {
      "id": "mp-l6",
-     "title": "Is the model wrong, or the pipeline?",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Is the Model Wrong, or the Pipeline?"
     },
     {
      "id": "mp-q1",
-     "title": "Module Quiz: Models in production",
-     "type": "quiz"
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    },
+    {
+     "id": "mp-final",
+     "type": "quiz",
+     "title": "Final quiz"
     }
    ]
   }
