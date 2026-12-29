@@ -63,6 +63,12 @@ export interface Exercise {
   checks?: string[];
   expected_output?: string;
   hint?: string;
+  /** progressive hints, revealed one at a time; `hint` is the first when this is absent */
+  hints?: string[];
+  /** why the reference solution works, shown with it */
+  explanation?: string;
+  /** the language the answer is written in; python when absent */
+  lang?: string;
 }
 
 /* ---------- provenance ----------
@@ -109,7 +115,11 @@ export type BlockType =
   /** a setup step: install something, then verify it */
   | 'setup'
   /** the guide's untracked version of `practice` */
-  | 'steps';
+  | 'steps'
+  /** a displayed formula: MathML made from LaTeX when the content is built */
+  | 'formula'
+  /** a chart or diagram drawn by the lesson's own code when the content is built */
+  | 'figure';
 
 export interface LessonBlock extends Partial<Exercise> {
   type: BlockType;
@@ -122,6 +132,15 @@ export interface LessonBlock extends Partial<Exercise> {
   rows?: string[][];
   /** how a `steps` block proves itself */
   result?: string;
+  /** formula: the LaTeX source and the MathML built from it */
+  tex?: string;
+  mathml?: string;
+  /** formula: each symbol (as MathML) and what it stands for */
+  where?: [symbol: string, meaning: string][];
+  /** figure: the image file under data/, its text alternative and caption */
+  src?: string;
+  alt?: string;
+  caption?: string;
 }
 
 export interface Lesson {
@@ -143,7 +162,9 @@ export interface Lesson {
    every one of them: a true/false question is two choices, a code or
    output question puts the stem in `code`. */
 export type QuestionKind =
-  | 'mcq' | 'true-false' | 'code-output' | 'find-the-bug' | 'math' | 'scenario';
+  | 'mcq' | 'true-false' | 'code-output' | 'find-the-bug' | 'math' | 'scenario'
+  /** several statements, one choice per combination of them */
+  | 'multiple-answer';
 
 export interface Question {
   q: string;

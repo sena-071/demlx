@@ -123,3 +123,19 @@
   .pj-ms-goal,.pj-ms-done{padding-inline-start:0}
   .pj-ms ul{padding-inline-start:1.1em}
 }
+
+/* ---------- formulas, figures, hints ---------- */
+.formula{min-width:0;max-width:100%;margin:20px 0;padding:16px 18px;border-inline-start:2px solid var(--line-2);background:var(--surface)}
+.formula-math{overflow-x:auto;font-size:1.12em;color:var(--ink)}
+.formula-math math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math,serif}
+.formula-where{display:grid;gap:6px;margin-top:12px;font-size:14px;color:var(--ink-2)}
+.formula-where div{display:grid;grid-template-columns:minmax(3.2rem,auto) minmax(0,1fr);gap:12px;align-items:baseline}
+.formula-where dt{color:var(--ink);text-align:center}
+.formula-where dd{margin:0;line-height:1.5}
+.lfigure{min-width:0;max-width:100%;margin:22px 0}
+.lfigure img{display:block;width:100%;max-width:720px;height:auto;border:1px solid var(--line);border-radius:var(--r-sm);background:#fff}
+.lfigure figcaption{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--ink-3);max-width:72ch}
+.hint-steps{display:grid;gap:8px;justify-items:start;margin-top:12px}
+.hint-step{padding-inline-start:12px;border-inline-start:2px solid var(--line-2);color:var(--ink-2)}
+.hint-step b{font-weight:600;color:var(--ink)}
+.solution-why{margin-top:10px;color:var(--ink-2);line-height:1.6}

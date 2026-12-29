@@ -121,6 +121,36 @@
   "lesson_count": 9,
   "quiz_count": 3
  },
+ "production-pipelines": {
+  "id": "production-pipelines",
+  "title": "Production Pipelines",
+  "description": "The gap between a pipeline that ran once and a pipeline you can leave running is mostly about failure. This course covers idempotency, backfills, data quality gates and testing transformations — the things that decide whether you get paged at 3am.",
+  "stage": "Data Engineering",
+  "difficulty": "Advanced",
+  "module_count": 3,
+  "lesson_count": 6,
+  "skills": [
+   "Idempotency",
+   "Backfills",
+   "Data quality gates",
+   "Testing transformations",
+   "Incremental loads"
+  ],
+  "tools": [
+   "Python 3",
+   "pandas",
+   "pytest",
+   "SQL"
+  ],
+  "learn": [
+   "Write loads that can be re-run safely without duplicating data",
+   "Design a backfill that does not take down the system it reads from",
+   "Catch bad data at the boundary instead of in a dashboard",
+   "Test a transformation without needing the production warehouse",
+   "Choose between full and incremental loads for a given table"
+  ],
+  "quiz_count": 3
+ },
  "statistics-for-ml": {
   "id": "statistics-for-ml",
   "title": "Statistics for ML",
@@ -185,13 +215,18 @@
   "stage": "Machine Learning",
   "stage_color": "#A466E8",
   "icon": "fa-solid fa-brain",
-  "description": "This is where it all comes together — taking raw data through the full machine learning workflow: preparing it, training a model on it, and honestly evaluating whether that model actually works before you trust it.",
+  "description": "The complete workflow every machine learning project follows, done properly: framing the problem, splitting data into training, validation and test sets, scaling and encoding features, building pipelines that cannot leak, engineering features, measuring with cross-validation, diagnosing over- and underfitting through the bias-variance trade-off, then tuning hyperparameters and regularising.",
   "difficulty": "Intermediate",
   "skills": [
    "ML workflow",
-   "Train/test split",
-   "Feature scaling",
-   "Model evaluation"
+   "Train/validation/test",
+   "Scaling and encoding",
+   "Pipelines",
+   "Feature engineering",
+   "Cross-validation",
+   "Bias-variance",
+   "Hyperparameter tuning",
+   "Regularization"
   ],
   "tools": [
    "Python 3",
@@ -199,45 +234,16 @@
    "pandas"
   ],
   "learn": [
-   "Follow the full ML workflow from raw data to a trained model",
-   "Split data into training and test sets correctly",
-   "Scale features so a model isn't misled by their raw ranges",
-   "Fit a model and generate predictions on new data",
-   "Measure performance honestly, and recognize common pitfalls that inflate it"
+   "Frame a problem as supervised, unsupervised or semi-supervised learning",
+   "Split data so the final score is an honest estimate",
+   "Scale and encode features inside a pipeline that cannot leak",
+   "Engineer features that carry real signal",
+   "Measure with cross-validation and read learning curves",
+   "Tune hyperparameters and regularise without fooling yourself"
   ],
   "module_count": 3,
-  "lesson_count": 9,
-  "quiz_count": 2
- },
- "production-pipelines": {
-  "id": "production-pipelines",
-  "title": "Production Pipelines",
-  "description": "The gap between a pipeline that ran once and a pipeline you can leave running is mostly about failure. This course covers idempotency, backfills, data quality gates and testing transformations — the things that decide whether you get paged at 3am.",
-  "stage": "Data Engineering",
-  "difficulty": "Advanced",
-  "module_count": 3,
-  "lesson_count": 6,
-  "skills": [
-   "Idempotency",
-   "Backfills",
-   "Data quality gates",
-   "Testing transformations",
-   "Incremental loads"
-  ],
-  "tools": [
-   "Python 3",
-   "pandas",
-   "pytest",
-   "SQL"
-  ],
-  "learn": [
-   "Write loads that can be re-run safely without duplicating data",
-   "Design a backfill that does not take down the system it reads from",
-   "Catch bad data at the boundary instead of in a dashboard",
-   "Test a transformation without needing the production warehouse",
-   "Choose between full and incremental loads for a given table"
-  ],
-  "quiz_count": 3
+  "lesson_count": 10,
+  "quiz_count": 4
  },
  "models-in-production": {
   "id": "models-in-production",

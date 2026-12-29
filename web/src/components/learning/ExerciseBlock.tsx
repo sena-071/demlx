@@ -51,6 +51,9 @@ export function ExerciseBlock({ exercise, lessonId }: ExerciseProps) {
   const [tries, setTries] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; title: string; body: string } | null>(null);
+  const hints = exercise.hints?.length ? exercise.hints : exercise.hint ? [exercise.hint] : [];
+  const [shownHints, setShownHints] = useState(0);
+  const lang = exercise.lang ?? 'python';
 
   const check = () => {
     setChecking(true);
@@ -99,7 +102,7 @@ export function ExerciseBlock({ exercise, lessonId }: ExerciseProps) {
         <p className="body" style={{ color: 'var(--ink)' }}>{exercise.instructions}</p>
 
         <div className="editor">
-          <div className="editor-bar"><span>python</span><span>your answer</span></div>
+          <div className="editor-bar"><span>{lang}</span><span>your answer</span></div>
           <textarea
             spellCheck={false}
             aria-label={`Code editor for ${exercise.title}`}
@@ -120,11 +123,19 @@ export function ExerciseBlock({ exercise, lessonId }: ExerciseProps) {
           </div>
         ) : null}
 
-        {exercise.hint ? (
-          <details className="reveal-box">
-            <summary><span className="caret"><Icon name="chevronR" /></span>Hint</summary>
-            <div className="rb"><p className="small">{exercise.hint}</p></div>
-          </details>
+        {hints.length ? (
+          <div className="hint-steps">
+            {hints.slice(0, shownHints).map((h, i) => (
+              <p key={i} className="small hint-step">
+                <b>Hint {i + 1}{hints.length > 1 ? ` of ${hints.length}` : ''}.</b> {h}
+              </p>
+            ))}
+            {shownHints < hints.length ? (
+              <Button size="sm" variant="quiet" onClick={() => setShownHints(n => n + 1)}>
+                {shownHints === 0 ? 'Show a hint' : 'Show the next hint'}
+              </Button>
+            ) : null}
+          </div>
         ) : null}
 
         {exercise.solution ? (
@@ -138,10 +149,8 @@ export function ExerciseBlock({ exercise, lessonId }: ExerciseProps) {
               {solved ? null : <span className="reveal-cost">costs the XP</span>}
             </summary>
             <div className="rb">
-              <CodeBlock code={exercise.solution} lang="python" />
-              {exercise.expected_output ? (
-                <p className="spec" style={{ marginTop: 10 }}>expected output: {exercise.expected_output}</p>
-              ) : null}
+              <CodeBlock code={exercise.solution} lang={lang} result={exercise.expected_output} />
+              {exercise.explanation ? <p className="small solution-why">{exercise.explanation}</p> : null}
             </div>
           </details>
         ) : null}

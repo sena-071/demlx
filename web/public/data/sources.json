@@ -1079,6 +1079,1251 @@
    "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
    "kind": "documentation",
    "retrieved": "2026-12-27"
+  },
+  "adam-paper": {
+   "id": "adam-paper",
+   "title": "Adam: A Method for Stochastic Optimization",
+   "org": "Kingma and Ba, ICLR 2015 (arXiv:1412.6980)",
+   "url": "https://arxiv.org/abs/1412.6980",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "airflow-best-practices": {
+   "id": "airflow-best-practices",
+   "title": "Best Practices",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+   "kind": "documentation",
+   "version": "3.4.1",
+   "retrieved": "2026-12-29"
+  },
+  "airflow-taskflow": {
+   "id": "airflow-taskflow",
+   "title": "Pythonic Dags with the TaskFlow API",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/taskflow.html",
+   "kind": "documentation",
+   "version": "3.4.1",
+   "retrieved": "2026-12-29"
+  },
+  "asa-pvalues": {
+   "id": "asa-pvalues",
+   "title": "The ASA Statement on p-Values: Context, Process, and Purpose",
+   "org": "Wasserstein and Lazar, American Statistical Association (2016)",
+   "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "attention-paper": {
+   "id": "attention-paper",
+   "title": "Attention Is All You Need",
+   "org": "Vaswani et al., NeurIPS 2017 (arXiv:1706.03762)",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "avro-spec": {
+   "id": "avro-spec",
+   "title": "Specification | Apache Avro",
+   "org": "The Apache Software Foundation",
+   "url": "https://avro.apache.org/docs/1.12.0/specification/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "bahdanau-paper": {
+   "id": "bahdanau-paper",
+   "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+   "org": "Bahdanau, Cho and Bengio, ICLR 2015 (arXiv:1409.0473)",
+   "url": "https://arxiv.org/abs/1409.0473",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "bert-paper": {
+   "id": "bert-paper",
+   "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+   "org": "Devlin et al., NAACL 2019 (arXiv:1810.04805)",
+   "url": "https://arxiv.org/abs/1810.04805",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "chinchilla-paper": {
+   "id": "chinchilla-paper",
+   "title": "Training Compute-Optimal Large Language Models",
+   "org": "Hoffmann et al., 2022 (arXiv:2203.15556)",
+   "url": "https://arxiv.org/abs/2203.15556",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "confluent-python": {
+   "id": "confluent-python",
+   "title": "Python Client for Apache Kafka | Confluent Documentation",
+   "org": "Confluent, Inc.",
+   "url": "https://docs.confluent.io/kafka-clients/python/current/overview.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "cs231n-cnn": {
+   "id": "cs231n-cnn",
+   "title": "CS231n Deep Learning for Computer Vision",
+   "org": "Stanford CS231n",
+   "url": "https://cs231n.github.io/convolutional-networks/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "d2l": {
+   "id": "d2l",
+   "title": "Dive into Deep Learning",
+   "org": "Zhang, Lipton, Li and Smola",
+   "url": "https://d2l.ai/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
+  },
+  "dbt-duckdb": {
+   "id": "dbt-duckdb",
+   "title": "GitHub - duckdb/dbt-duckdb: dbt adapter for DuckDB · GitHub",
+   "org": "DuckDB Foundation",
+   "url": "https://github.com/duckdb/dbt-duckdb",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "dbt-models": {
+   "id": "dbt-models",
+   "title": "About dbt models | dbt Developer Hub",
+   "org": "dbt Labs",
+   "url": "https://docs.getdbt.com/docs/build/models",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "ddia": {
+   "id": "ddia",
+   "title": "Designing Data-Intensive Applications (DDIA) — an O’Reilly book by Martin Kleppmann (The Wild Boar Book)",
+   "org": "Martin Kleppmann, O'Reilly Media",
+   "url": "https://dataintensive.net/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
+  },
+  "delta-paper": {
+   "id": "delta-paper",
+   "title": "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores (PVLDB 13(12), 2020)",
+   "org": "Armbrust et al., VLDB Endowment",
+   "url": "https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "distill-tsne": {
+   "id": "distill-tsne",
+   "title": "How to Use t-SNE Effectively",
+   "org": "Wattenberg, Viégas and Johnson, Distill (2016)",
+   "url": "https://distill.pub/2016/misread-tsne/",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "dl-book": {
+   "id": "dl-book",
+   "title": "Deep Learning",
+   "org": "Goodfellow, Bengio and Courville, MIT Press",
+   "url": "https://www.deeplearningbook.org/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
+  },
+  "dropout-paper": {
+   "id": "dropout-paper",
+   "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+   "org": "Srivastava et al., JMLR 15 (2014)",
+   "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "esl": {
+   "id": "esl",
+   "title": "Elements of Statistical Learning: data mining, inference, and prediction. 2nd Edition.",
+   "org": "Hastie, Tibshirani and Friedman",
+   "url": "https://hastie.su.domains/ElemStatLearn/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
+  },
+  "fastavro-docs": {
+   "id": "fastavro-docs",
+   "title": "fastavro — fastavro 1.8.3 documentation",
+   "org": "fastavro contributors",
+   "url": "https://fastavro.readthedocs.io/en/latest/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "fpp3": {
+   "id": "fpp3",
+   "title": "Forecasting: Principles and Practice",
+   "org": "Hyndman and Athanasopoulos, OTexts",
+   "url": "https://otexts.com/fpp3/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
+  },
+  "fowler-circuit": {
+   "id": "fowler-circuit",
+   "title": "Circuit Breaker",
+   "org": "Martin Fowler",
+   "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "gdpr": {
+   "id": "gdpr",
+   "title": "Regulation - 2016/679 - EN - gdpr - EUR-Lex",
+   "org": "European Union",
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "google-mlcc": {
+   "id": "google-mlcc",
+   "title": "Machine Learning  |  Google for Developers",
+   "org": "Google for Developers",
+   "url": "https://developers.google.com/machine-learning/crash-course",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "gpt3-paper": {
+   "id": "gpt3-paper",
+   "title": "Language Models are Few-Shot Learners",
+   "org": "Brown et al., NeurIPS 2020 (arXiv:2005.14165)",
+   "url": "https://arxiv.org/abs/2005.14165",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "hf-tokenizers": {
+   "id": "hf-tokenizers",
+   "title": "Tokenizers · Hugging Face",
+   "org": "Hugging Face",
+   "url": "https://huggingface.co/learn/llm-course/chapter2/4",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "iceberg-spec": {
+   "id": "iceberg-spec",
+   "title": "Spec - Apache Iceberg™",
+   "org": "The Apache Software Foundation",
+   "url": "https://iceberg.apache.org/spec/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "instructgpt-paper": {
+   "id": "instructgpt-paper",
+   "title": "Training language models to follow instructions with human feedback",
+   "org": "Ouyang et al., NeurIPS 2022 (arXiv:2203.02155)",
+   "url": "https://arxiv.org/abs/2203.02155",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "kafka-intro": {
+   "id": "kafka-intro",
+   "title": "Introduction | Apache Kafka",
+   "org": "The Apache Software Foundation",
+   "url": "https://kafka.apache.org/intro",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "kimball-techniques": {
+   "id": "kimball-techniques",
+   "title": "Dimensional Modeling Techniques - Kimball Group",
+   "org": "Kimball Group",
+   "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "lakehouse-paper": {
+   "id": "lakehouse-paper",
+   "title": "Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics (CIDR 2021)",
+   "org": "Armbrust, Ghodsi, Xin and Zaharia, CIDR 2021",
+   "url": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "lecun-cnn": {
+   "id": "lecun-cnn",
+   "title": "Gradient-Based Learning Applied to Document Recognition (Proceedings of the IEEE, 1998)",
+   "org": "LeCun, Bottou, Bengio and Haffner",
+   "url": "http://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "lost-middle-paper": {
+   "id": "lost-middle-paper",
+   "title": "Lost in the Middle: How Language Models Use Long Contexts",
+   "org": "Liu et al., TACL 2024 (arXiv:2307.03172)",
+   "url": "https://arxiv.org/abs/2307.03172",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "molnar-iml": {
+   "id": "molnar-iml",
+   "title": "Interpretable Machine Learning",
+   "org": "Christoph Molnar",
+   "url": "https://christophm.github.io/interpretable-ml-book/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
+  },
+  "mongodb-modeling": {
+   "id": "mongodb-modeling",
+   "title": "Data Modeling in MongoDB - Database Manual - MongoDB Docs",
+   "org": "MongoDB, Inc.",
+   "url": "https://www.mongodb.com/docs/manual/data-modeling/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "mpl-quickstart": {
+   "id": "mpl-quickstart",
+   "title": "Quick start guide",
+   "org": "The Matplotlib development team",
+   "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+   "kind": "documentation",
+   "version": "3.11.2",
+   "retrieved": "2026-12-29"
+  },
+  "nielsen-nndl": {
+   "id": "nielsen-nndl",
+   "title": "Neural Networks and Deep Learning",
+   "org": "Michael Nielsen",
+   "url": "https://neuralnetworksanddeeplearning.com/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
+  },
+  "nist-anova": {
+   "id": "nist-anova",
+   "title": "7.4.3. Are the means equal?",
+   "org": "NIST/SEMATECH e-Handbook of Statistical Methods",
+   "url": "https://www.itl.nist.gov/div898/handbook/prc/section4/prc43.htm",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "nist-eda": {
+   "id": "nist-eda",
+   "title": "1. Exploratory Data Analysis",
+   "org": "NIST/SEMATECH e-Handbook of Statistical Methods",
+   "url": "https://www.itl.nist.gov/div898/handbook/eda/eda.htm",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "nist-ftest": {
+   "id": "nist-ftest",
+   "title": "1.3.5.9. F-Test for Equality of Two Variances",
+   "org": "NIST/SEMATECH e-Handbook of Statistical Methods",
+   "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda359.htm",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "nist-outliers": {
+   "id": "nist-outliers",
+   "title": "1.3.5.17. Detection of Outliers",
+   "org": "NIST/SEMATECH e-Handbook of Statistical Methods",
+   "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "nist-ttest": {
+   "id": "nist-ttest",
+   "title": "1.3.5.3. Two-Sample t-Test for Equal Means",
+   "org": "NIST/SEMATECH e-Handbook of Statistical Methods",
+   "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "numpy-broadcasting": {
+   "id": "numpy-broadcasting",
+   "title": "Broadcasting",
+   "org": "NumPy Developers",
+   "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+   "kind": "documentation",
+   "version": "2.5",
+   "retrieved": "2026-12-29"
+  },
+  "numpy-indexing": {
+   "id": "numpy-indexing",
+   "title": "Indexing on ndarrays",
+   "org": "NumPy Developers",
+   "url": "https://numpy.org/doc/stable/user/basics.indexing.html",
+   "kind": "documentation",
+   "version": "2.5",
+   "retrieved": "2026-12-29"
+  },
+  "numpy-linalg": {
+   "id": "numpy-linalg",
+   "title": "Linear algebra",
+   "org": "NumPy Developers",
+   "url": "https://numpy.org/doc/stable/reference/routines.linalg.html",
+   "kind": "documentation",
+   "version": "2.5",
+   "retrieved": "2026-12-29"
+  },
+  "numpy-random": {
+   "id": "numpy-random",
+   "title": "Random Generator",
+   "org": "NumPy Developers",
+   "url": "https://numpy.org/doc/stable/reference/random/generator.html",
+   "kind": "documentation",
+   "version": "2.5",
+   "retrieved": "2026-12-29"
+  },
+  "openlineage": {
+   "id": "openlineage",
+   "title": "About OpenLineage | OpenLineage",
+   "org": "OpenLineage (LF AI & Data)",
+   "url": "https://openlineage.io/docs/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "owasp-llm": {
+   "id": "owasp-llm",
+   "title": "LLMRisks Archive - OWASP Gen AI Security Project",
+   "org": "OWASP Foundation",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "pandas-categorical": {
+   "id": "pandas-categorical",
+   "title": "Categorical data",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/categorical.html",
+   "kind": "documentation",
+   "version": "3.1.2",
+   "retrieved": "2026-12-29"
+  },
+  "pandas-groupby": {
+   "id": "pandas-groupby",
+   "title": "Group by: split-apply-combine",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+   "kind": "documentation",
+   "version": "3.1.2",
+   "retrieved": "2026-12-29"
+  },
+  "pandas-merging": {
+   "id": "pandas-merging",
+   "title": "Merge, join, concatenate and compare",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+   "kind": "documentation",
+   "version": "3.1.2",
+   "retrieved": "2026-12-29"
+  },
+  "pandas-reshaping": {
+   "id": "pandas-reshaping",
+   "title": "Reshaping and pivot tables",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html",
+   "kind": "documentation",
+   "version": "3.1.2",
+   "retrieved": "2026-12-29"
+  },
+  "pandas-text": {
+   "id": "pandas-text",
+   "title": "Working with text data",
+   "org": "The pandas development team",
+   "url": "https://pandas.pydata.org/docs/user_guide/text.html",
+   "kind": "documentation",
+   "version": "3.1.2",
+   "retrieved": "2026-12-29"
+  },
+  "parquet-docs": {
+   "id": "parquet-docs",
+   "title": "Documentation | Parquet",
+   "org": "The Apache Software Foundation",
+   "url": "https://parquet.apache.org/docs/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "pep-257": {
+   "id": "pep-257",
+   "title": "PEP 257 – Docstring Conventions",
+   "org": "Python Software Foundation",
+   "url": "https://peps.python.org/pep-0257/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "pep-484": {
+   "id": "pep-484",
+   "title": "PEP 484 – Type Hints",
+   "org": "Python Software Foundation",
+   "url": "https://peps.python.org/pep-0484/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "pg-constraints": {
+   "id": "pg-constraints",
+   "title": "PostgreSQL: Documentation: 17: 5.5. Constraints",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+   "kind": "documentation",
+   "version": "17",
+   "retrieved": "2026-12-29"
+  },
+  "pg-createview": {
+   "id": "pg-createview",
+   "title": "PostgreSQL: Documentation: 17: CREATE VIEW",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/sql-createview.html",
+   "kind": "documentation",
+   "version": "17",
+   "retrieved": "2026-12-29"
+  },
+  "pg-explain": {
+   "id": "pg-explain",
+   "title": "PostgreSQL: Documentation: 17: 14.1. Using EXPLAIN",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/using-explain.html",
+   "kind": "documentation",
+   "version": "17",
+   "retrieved": "2026-12-29"
+  },
+  "pg-indexes": {
+   "id": "pg-indexes",
+   "title": "PostgreSQL: Documentation: 17: Chapter 11. Indexes",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/indexes.html",
+   "kind": "documentation",
+   "version": "17",
+   "retrieved": "2026-12-29"
+  },
+  "pg-transactions": {
+   "id": "pg-transactions",
+   "title": "PostgreSQL: Documentation: 17: 3.4. Transactions",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+   "kind": "documentation",
+   "version": "17",
+   "retrieved": "2026-12-29"
+  },
+  "pg-window-tutorial": {
+   "id": "pg-window-tutorial",
+   "title": "PostgreSQL: Documentation: 17: 3.5. Window Functions",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/tutorial-window.html",
+   "kind": "documentation",
+   "version": "17",
+   "retrieved": "2026-12-29"
+  },
+  "py-classes": {
+   "id": "py-classes",
+   "title": "9. Classes",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-csv": {
+   "id": "py-csv",
+   "title": "csv — CSV file reading and writing",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/csv.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-dataclasses": {
+   "id": "py-dataclasses",
+   "title": "dataclasses — Data Classes",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/dataclasses.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-errors": {
+   "id": "py-errors",
+   "title": "8. Errors and Exceptions",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/tutorial/errors.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-exceptions": {
+   "id": "py-exceptions",
+   "title": "Built-in Exceptions",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/exceptions.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-functional": {
+   "id": "py-functional",
+   "title": "Functional programming guide",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/howto/functional.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-itertools": {
+   "id": "py-itertools",
+   "title": "itertools — Functions creating iterators for efficient looping",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/itertools.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-json": {
+   "id": "py-json",
+   "title": "json — JSON encoder and decoder",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/json.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-modules": {
+   "id": "py-modules",
+   "title": "6. Modules",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/tutorial/modules.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-pdb": {
+   "id": "py-pdb",
+   "title": "pdb — The Python Debugger",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/pdb.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-re": {
+   "id": "py-re",
+   "title": "re — Regular expression operations",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/re.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-stdtypes-str": {
+   "id": "py-stdtypes-str",
+   "title": "Built-in Types",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/stdtypes.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-typing": {
+   "id": "py-typing",
+   "title": "typing — Support for type hints",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/typing.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-unicode": {
+   "id": "py-unicode",
+   "title": "Unicode guide",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/howto/unicode.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-unittest-mock": {
+   "id": "py-unittest-mock",
+   "title": "unittest.mock — mock object library",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/unittest.mock.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-urllib": {
+   "id": "py-urllib",
+   "title": "urllib.request — Extensible library for opening URLs",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/urllib.request.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-venv-tutorial": {
+   "id": "py-venv-tutorial",
+   "title": "12. Virtual Environments and Packages",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/tutorial/venv.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "pypa-packaging": {
+   "id": "pypa-packaging",
+   "title": "Packaging Python Projects - Python Packaging User Guide",
+   "org": "Python Packaging Authority",
+   "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "pyspark-quickstart": {
+   "id": "pyspark-quickstart",
+   "title": "Quickstart: DataFrame",
+   "org": "The Apache Software Foundation",
+   "url": "https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html",
+   "kind": "documentation",
+   "version": "4.3.0",
+   "retrieved": "2026-12-29"
+  },
+  "pytest-parametrize": {
+   "id": "pytest-parametrize",
+   "title": "How to parametrize fixtures and test functions - pytest documentation",
+   "org": "pytest-dev",
+   "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "pytest-raises": {
+   "id": "pytest-raises",
+   "title": "How to write and report assertions in tests - pytest documentation",
+   "org": "pytest-dev",
+   "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "redis-types": {
+   "id": "redis-types",
+   "title": "Redis data types | Docs",
+   "org": "Redis Ltd.",
+   "url": "https://redis.io/docs/latest/develop/data-types/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "resnet-paper": {
+   "id": "resnet-paper",
+   "title": "Deep Residual Learning for Image Recognition",
+   "org": "He et al., CVPR 2016 (arXiv:1512.03385)",
+   "url": "https://arxiv.org/abs/1512.03385",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "rfc-6585": {
+   "id": "rfc-6585",
+   "title": "RFC 6585: Additional HTTP Status Codes | RFC Editor",
+   "org": "IETF, RFC Editor",
+   "url": "https://www.rfc-editor.org/info/rfc6585/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "rfc-9110": {
+   "id": "rfc-9110",
+   "title": "RFC 9110: HTTP Semantics",
+   "org": "IETF, RFC Editor",
+   "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "scipy-f-oneway": {
+   "id": "scipy-f-oneway",
+   "title": "f_oneway",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.f_oneway.html",
+   "kind": "documentation",
+   "version": "1.18.0",
+   "retrieved": "2026-12-29"
+  },
+  "scipy-hierarchy": {
+   "id": "scipy-hierarchy",
+   "title": "Hierarchical clustering (scipy.cluster.hierarchy)",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/cluster.hierarchy.html",
+   "kind": "documentation",
+   "version": "1.18.0",
+   "retrieved": "2026-12-29"
+  },
+  "scipy-optimize": {
+   "id": "scipy-optimize",
+   "title": "Optimization and root finding (scipy.optimize)",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+   "kind": "documentation",
+   "version": "1.18.0",
+   "retrieved": "2026-12-29"
+  },
+  "scipy-pearsonr": {
+   "id": "scipy-pearsonr",
+   "title": "pearsonr",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html",
+   "kind": "documentation",
+   "version": "1.18.0",
+   "retrieved": "2026-12-29"
+  },
+  "scipy-ttest-1samp": {
+   "id": "scipy-ttest-1samp",
+   "title": "ttest_1samp",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_1samp.html",
+   "kind": "documentation",
+   "version": "1.18.0",
+   "retrieved": "2026-12-29"
+  },
+  "scipy-ttest-ind": {
+   "id": "scipy-ttest-ind",
+   "title": "ttest_ind",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html",
+   "kind": "documentation",
+   "version": "1.18.0",
+   "retrieved": "2026-12-29"
+  },
+  "scipy-ttest-rel": {
+   "id": "scipy-ttest-rel",
+   "title": "ttest_rel",
+   "org": "The SciPy community",
+   "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html",
+   "kind": "documentation",
+   "version": "1.18.0",
+   "retrieved": "2026-12-29"
+  },
+  "seaborn-categorical": {
+   "id": "seaborn-categorical",
+   "title": "Visualizing categorical data",
+   "org": "Michael Waskom and the seaborn contributors",
+   "url": "https://seaborn.pydata.org/tutorial/categorical.html",
+   "kind": "documentation",
+   "version": "0.13.2",
+   "retrieved": "2026-12-29"
+  },
+  "seaborn-distributions": {
+   "id": "seaborn-distributions",
+   "title": "Visualizing distributions of data",
+   "org": "Michael Waskom and the seaborn contributors",
+   "url": "https://seaborn.pydata.org/tutorial/distributions.html",
+   "kind": "documentation",
+   "version": "0.13.2",
+   "retrieved": "2026-12-29"
+  },
+  "seaborn-relational": {
+   "id": "seaborn-relational",
+   "title": "Visualizing statistical relationships",
+   "org": "Michael Waskom and the seaborn contributors",
+   "url": "https://seaborn.pydata.org/tutorial/relational.html",
+   "kind": "documentation",
+   "version": "0.13.2",
+   "retrieved": "2026-12-29"
+  },
+  "seaborn-tutorial": {
+   "id": "seaborn-tutorial",
+   "title": "User guide and tutorial",
+   "org": "Michael Waskom and the seaborn contributors",
+   "url": "https://seaborn.pydata.org/tutorial.html",
+   "kind": "documentation",
+   "version": "0.13.2",
+   "retrieved": "2026-12-29"
+  },
+  "shap-docs": {
+   "id": "shap-docs",
+   "title": "Welcome to the SHAP documentation — SHAP latest documentation",
+   "org": "SHAP contributors",
+   "url": "https://shap.readthedocs.io/en/latest/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "shap-paper": {
+   "id": "shap-paper",
+   "title": "A Unified Approach to Interpreting Model Predictions",
+   "org": "Lundberg and Lee, NeurIPS 2017 (arXiv:1705.07874)",
+   "url": "https://arxiv.org/abs/1705.07874",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-clustering": {
+   "id": "sklearn-clustering",
+   "title": "2.3. Clustering",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/clustering.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-decomposition": {
+   "id": "sklearn-decomposition",
+   "title": "2.5. Decomposing signals in components (matrix factorization problems)",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-ensemble": {
+   "id": "sklearn-ensemble",
+   "title": "1.11. Ensembles: Gradient boosting, random forests, bagging, voting, stacking",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-estimator-map": {
+   "id": "sklearn-estimator-map",
+   "title": "14. Choosing the right estimator",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/machine_learning_map.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-feature-selection": {
+   "id": "sklearn-feature-selection",
+   "title": "1.13. Feature selection",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/feature_selection.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-grid": {
+   "id": "sklearn-grid",
+   "title": "3.2. Tuning the hyper-parameters of an estimator",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/grid_search.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-learning-curve": {
+   "id": "sklearn-learning-curve",
+   "title": "3.5. Validation curves: plotting scores to evaluate models",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/learning_curve.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-manifold": {
+   "id": "sklearn-manifold",
+   "title": "2.2. Manifold learning",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/manifold.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-nb": {
+   "id": "sklearn-nb",
+   "title": "1.9. Naive Bayes",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/naive_bayes.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-neighbors": {
+   "id": "sklearn-neighbors",
+   "title": "1.6. Nearest Neighbors",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/neighbors.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-outliers": {
+   "id": "sklearn-outliers",
+   "title": "2.7. Novelty and Outlier Detection",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/outlier_detection.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-pdp": {
+   "id": "sklearn-pdp",
+   "title": "5.1. Partial Dependence and Individual Conditional Expectation plots",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/partial_dependence.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-permutation": {
+   "id": "sklearn-permutation",
+   "title": "5.2. Permutation feature importance",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/permutation_importance.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-preprocessing": {
+   "id": "sklearn-preprocessing",
+   "title": "8.3. Preprocessing data",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-semi": {
+   "id": "sklearn-semi",
+   "title": "1.14. Semi-supervised learning",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/semi_supervised.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-svm": {
+   "id": "sklearn-svm",
+   "title": "1.4. Support Vector Machines",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/svm.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-text": {
+   "id": "sklearn-text",
+   "title": "8.2. Feature extraction",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-threshold": {
+   "id": "sklearn-threshold",
+   "title": "3.3. Tuning the decision threshold for class prediction",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-toy": {
+   "id": "sklearn-toy",
+   "title": "9.1. Toy datasets",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/datasets/toy_dataset.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "spark-sql-guide": {
+   "id": "spark-sql-guide",
+   "title": "Getting Started",
+   "org": "The Apache Software Foundation",
+   "url": "https://spark.apache.org/docs/latest/sql-getting-started.html",
+   "kind": "documentation",
+   "version": "4.3.0",
+   "retrieved": "2026-12-29"
+  },
+  "spark-tuning": {
+   "id": "spark-tuning",
+   "title": "Performance Tuning",
+   "org": "The Apache Software Foundation",
+   "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+   "kind": "documentation",
+   "version": "4.3.0",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-createtable": {
+   "id": "sqlite-createtable",
+   "title": "CREATE TABLE",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_createtable.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-delete": {
+   "id": "sqlite-delete",
+   "title": "DELETE",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_delete.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-eqp": {
+   "id": "sqlite-eqp",
+   "title": "EXPLAIN QUERY PLAN",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/eqp.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-fk": {
+   "id": "sqlite-fk",
+   "title": "SQLite Foreign Key Support",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/foreignkeys.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-index": {
+   "id": "sqlite-index",
+   "title": "CREATE INDEX",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_createindex.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-insert": {
+   "id": "sqlite-insert",
+   "title": "INSERT",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_insert.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-json": {
+   "id": "sqlite-json",
+   "title": "JSON Functions And Operators",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/json1.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-planner": {
+   "id": "sqlite-planner",
+   "title": "Query Planning",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/queryplanner.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-transaction": {
+   "id": "sqlite-transaction",
+   "title": "Transaction",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_transaction.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-update": {
+   "id": "sqlite-update",
+   "title": "UPDATE",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_update.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-upsert": {
+   "id": "sqlite-upsert",
+   "title": "UPSERT",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_upsert.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-view": {
+   "id": "sqlite-view",
+   "title": "CREATE VIEW",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_createview.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-window": {
+   "id": "sqlite-window",
+   "title": "Window Functions",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/windowfunctions.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "statsmodels-anova": {
+   "id": "statsmodels-anova",
+   "title": "ANOVA",
+   "org": "statsmodels developers",
+   "url": "https://www.statsmodels.org/stable/anova.html",
+   "kind": "documentation",
+   "version": "0.15.0",
+   "retrieved": "2026-12-29"
+  },
+  "statsmodels-regression": {
+   "id": "statsmodels-regression",
+   "title": "Linear Regression",
+   "org": "statsmodels developers",
+   "url": "https://www.statsmodels.org/stable/regression.html",
+   "kind": "documentation",
+   "version": "0.15.0",
+   "retrieved": "2026-12-29"
+  },
+  "statsmodels-tsa": {
+   "id": "statsmodels-tsa",
+   "title": "Time Series analysis tsa",
+   "org": "statsmodels developers",
+   "url": "https://www.statsmodels.org/stable/tsa.html",
+   "kind": "documentation",
+   "version": "0.15.0",
+   "retrieved": "2026-12-29"
+  },
+  "statsmodels-vif": {
+   "id": "statsmodels-vif",
+   "title": "statsmodels.stats.outliers_influence.variance_inflation_factor",
+   "org": "statsmodels developers",
+   "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html",
+   "kind": "documentation",
+   "version": "0.15.0",
+   "retrieved": "2026-12-29"
+  },
+  "torch-autograd": {
+   "id": "torch-autograd",
+   "title": "Automatic Differentiation with torch.autograd",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-buildmodel": {
+   "id": "torch-buildmodel",
+   "title": "Build the Neural Network",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-intro": {
+   "id": "torch-intro",
+   "title": "Learn the Basics",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-optimization": {
+   "id": "torch-optimization",
+   "title": "Optimizing Model Parameters",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "word2vec-paper": {
+   "id": "word2vec-paper",
+   "title": "Efficient Estimation of Word Representations in Vector Space",
+   "org": "Mikolov et al., 2013 (arXiv:1301.3781)",
+   "url": "https://arxiv.org/abs/1301.3781",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "xgboost-docs": {
+   "id": "xgboost-docs",
+   "title": "XGBoost Documentation — xgboost 3.5.0 documentation",
+   "org": "xgboost developers",
+   "url": "https://xgboost.readthedocs.io/en/stable/",
+   "kind": "documentation",
+   "version": "3.5.0",
+   "retrieved": "2026-12-29"
+  },
+  "xgboost-paper": {
+   "id": "xgboost-paper",
+   "title": "XGBoost: A Scalable Tree Boosting System",
+   "org": "Chen and Guestrin, KDD 2016 (arXiv:1603.02754)",
+   "url": "https://arxiv.org/abs/1603.02754",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
   }
  }
 }

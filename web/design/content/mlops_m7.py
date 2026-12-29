@@ -20,6 +20,7 @@ L15 = lesson(
         ('hidden-debt', 'Configuration debt; dealing with changes in the external world'),
         ('sklearn-calibration', 'Probability calibration: why predict_proba needs checking before thresholds'),
         ('fastapi-first-steps', 'Path operations and responses'),
+        ('fowler-circuit', 'The circuit breaker pattern'),
     ],
     blocks=[
         P('''Every system fails sometimes. A database is slow, a network call times out, an upstream pipeline sends a

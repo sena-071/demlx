@@ -1450,7 +1450,7 @@ a.link-row:hover .ttl{color:var(--ink)}
 
 /* ---------- responsive page rules ---------- */
 @media (max-width:1180px){
-  .lesson-layout{grid-template-columns:1fr}
+  .lesson-layout{grid-template-columns:minmax(0,1fr)}
   .lesson-toc{position:static;max-height:none;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:var(--surface)}
 }
 @media (max-width:900px){

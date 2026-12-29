@@ -14,7 +14,9 @@ Every other project is described in docs/part03-backend-handoff.md as proposed, 
 TRACKS = ('data-engineering', 'machine-learning', 'mlops')
 LEVELS = ('Beginner', 'Intermediate', 'Advanced')
 SERVER_IDS = {'pipeline-audit': 'production-pipelines', 'model-drift': 'models-in-production'}
-COURSES = {'python-foundations', 'sql-fundamentals', 'data-cleaning-pandas', 'data-pipelines',
+from catalog import ORDER as _ORDER  # noqa: E402
+COURSES = set(_ORDER) | {'mlops'}
+_OLD_COURSES = {'python-foundations', 'sql-fundamentals', 'data-cleaning-pandas', 'data-pipelines',
            'production-pipelines', 'statistics-for-ml', 'core-ml-algorithms', 'training-first-model',
            'models-in-production', 'mlops'}
 

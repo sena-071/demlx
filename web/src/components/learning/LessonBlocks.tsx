@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Icon } from '@/components/ui/Icon';
+import { staticUrl } from '@/services/api';
 import { CodeBlock } from './CodeBlock';
 import { ExerciseBlock } from './ExerciseBlock';
 import { PracticeBlock } from './PracticeBlock';
@@ -68,6 +69,32 @@ function Block({ block, lessonId }: { block: LessonBlock; lessonId: string }) {
         </div>
       );
     }
+
+    case 'formula':
+      /* MathML is generated from the course's own LaTeX at build time, never from user input */
+      return (
+        <figure className="formula">
+          <div className="formula-math" dangerouslySetInnerHTML={{ __html: block.mathml ?? '' }} />
+          {block.where?.length ? (
+            <dl className="formula-where">
+              {block.where.map(([symbol, meaning], i) => (
+                <div key={i}>
+                  <dt dangerouslySetInnerHTML={{ __html: symbol }} />
+                  <dd>{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </figure>
+      );
+
+    case 'figure':
+      return (
+        <figure className="lfigure">
+          <img src={staticUrl(block.src ?? '')} alt={block.alt ?? ''} loading="lazy" decoding="async" />
+          {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+        </figure>
+      );
 
     case 'exercise':
       return <ExerciseBlock exercise={block} lessonId={lessonId} />;

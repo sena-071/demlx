@@ -442,6 +442,71 @@
    ]
   }
  ],
+ "production-pipelines": [
+  {
+   "id": "pp-m1",
+   "title": "Running it twice",
+   "lessons": [
+    {
+     "id": "pp-l1",
+     "type": "lesson",
+     "title": "Idempotency, and why re-runs break things"
+    },
+    {
+     "id": "pp-l2",
+     "type": "lesson",
+     "title": "Incremental loads and watermarks"
+    },
+    {
+     "id": "pp-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "pp-m2",
+   "title": "Trusting the data",
+   "lessons": [
+    {
+     "id": "pp-l3",
+     "type": "lesson",
+     "title": "Quality gates at the boundary"
+    },
+    {
+     "id": "pp-l4",
+     "type": "lesson",
+     "title": "Testing a transformation"
+    },
+    {
+     "id": "pp-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "pp-m3",
+   "title": "When it goes wrong",
+   "lessons": [
+    {
+     "id": "pp-l5",
+     "type": "lesson",
+     "title": "Backfills without the blast radius"
+    },
+    {
+     "id": "pp-l6",
+     "type": "lesson",
+     "title": "Designing for the failure you will get"
+    },
+    {
+     "id": "pp-q1",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    }
+   ]
+  }
+ ],
  "statistics-for-ml": [
   {
    "id": "m1",
@@ -609,18 +674,23 @@
    "lessons": [
     {
      "id": "tm-l1",
-     "title": "The ML Workflow",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "The ML Workflow and the Kinds of Learning"
     },
     {
      "id": "tm-l2",
-     "title": "Splitting Data: Train and Test",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Splitting Data: Train, Validation and Test"
     },
     {
      "id": "tm-l3",
-     "title": "Feature Scaling",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Feature Scaling and Encoding"
+    },
+    {
+     "id": "tm-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
     }
    ]
   },
@@ -630,23 +700,23 @@
    "lessons": [
     {
      "id": "tm-l4",
-     "title": "Choosing a Model",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Choosing a Model"
     },
     {
      "id": "tm-l5",
-     "title": "Fitting a Model",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Fitting a Model: Estimators, Pipelines and Leakage"
     },
     {
      "id": "tm-l6",
-     "title": "Making Predictions",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Feature Engineering and Making Predictions"
     },
     {
      "id": "tm-q1",
-     "title": "Module Quiz",
-     "type": "quiz"
+     "type": "quiz",
+     "title": "Module 2 quiz"
     }
    ]
   },
@@ -656,88 +726,33 @@
    "lessons": [
     {
      "id": "tm-l7",
-     "title": "Measuring Model Performance",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Measuring Model Performance"
     },
     {
      "id": "tm-l8",
-     "title": "Common Pitfalls",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Cross-Validation and Common Pitfalls"
     },
     {
      "id": "tm-l9",
-     "title": "Iterating on Your Model",
-     "type": "lesson"
+     "type": "lesson",
+     "title": "Underfitting, Overfitting and Learning Curves"
+    },
+    {
+     "id": "tm-l10",
+     "type": "lesson",
+     "title": "Iterating on Your Model: Tuning and Error Analysis"
+    },
+    {
+     "id": "tm-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
     },
     {
      "id": "tm-q2",
-     "title": "Final Quiz",
-     "type": "quiz"
-    }
-   ]
-  }
- ],
- "production-pipelines": [
-  {
-   "id": "pp-m1",
-   "title": "Running it twice",
-   "lessons": [
-    {
-     "id": "pp-l1",
-     "type": "lesson",
-     "title": "Idempotency, and why re-runs break things"
-    },
-    {
-     "id": "pp-l2",
-     "type": "lesson",
-     "title": "Incremental loads and watermarks"
-    },
-    {
-     "id": "pp-m1-quiz",
      "type": "quiz",
-     "title": "Module 1 quiz"
-    }
-   ]
-  },
-  {
-   "id": "pp-m2",
-   "title": "Trusting the data",
-   "lessons": [
-    {
-     "id": "pp-l3",
-     "type": "lesson",
-     "title": "Quality gates at the boundary"
-    },
-    {
-     "id": "pp-l4",
-     "type": "lesson",
-     "title": "Testing a transformation"
-    },
-    {
-     "id": "pp-m2-quiz",
-     "type": "quiz",
-     "title": "Module 2 quiz"
-    }
-   ]
-  },
-  {
-   "id": "pp-m3",
-   "title": "When it goes wrong",
-   "lessons": [
-    {
-     "id": "pp-l5",
-     "type": "lesson",
-     "title": "Backfills without the blast radius"
-    },
-    {
-     "id": "pp-l6",
-     "type": "lesson",
-     "title": "Designing for the failure you will get"
-    },
-    {
-     "id": "pp-q1",
-     "type": "quiz",
-     "title": "Module 3 quiz"
+     "title": "Final quiz"
     }
    ]
   }

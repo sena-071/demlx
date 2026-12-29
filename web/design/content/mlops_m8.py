@@ -673,3 +673,123 @@ QUIZ = quiz('mo-m8-quiz', 'Module 8 quiz: End-to-end MLOps project', 'mo-m8', [
 ], minutes=12)
 
 LESSONS = [L18, L19]
+
+FINAL = quiz('mlops-final', 'Final quiz: MLOps', 'mo-m8', [
+    Q('scenario', '''A churn model scored well offline. Three months after release, the marketing team says its
+      predictions "stopped making sense", and nobody noticed earlier. Which missing practice would have caught this first?''',
+      ['A larger training set', 'Monitoring of inputs and predictions after release', 'A deeper model', 'More unit tests of the training code'],
+      1, '''Models fail silently after they ship when the world changes. Monitoring input distributions, prediction
+      distributions and, when labels arrive, live performance is what turns a silent failure into an alert.''',
+      ('ml-test-score', 'Monitoring tests for ML')),
+    Q('mcq', 'What does training-serving skew mean?',
+      ['The training set is larger than the serving traffic', 'Features are computed differently at training time and at prediction time, so the model sees different inputs in production',
+       'The model is trained on a different server from the one it runs on', 'Training takes longer than serving'],
+      1, '''If, for example, an average is computed over 30 days in training but 7 days in the service, the model
+      receives inputs it was never trained on. Sharing one feature-building function between training and serving
+      prevents it.''',
+      ('google-rules-ml', 'Rule #32: Re-use code between your training pipeline and your serving pipeline')),
+    Q('multiple-answer', '''Which of these does a reproducible training run need? (1) Pinned versions of every
+      dependency. (2) A fixed random seed wherever randomness enters. (3) A record of exactly which data version was
+      used. (4) The fastest available hardware.''',
+      ['1 and 2 only', '1, 2 and 3', '2 and 3 only', 'All four'], 1,
+      '''Reproducing a result needs the same code, the same dependencies, the same data and controlled randomness.
+      Hardware speed affects how long it takes, not what it produces.''',
+      ('pip-guide', 'Requirements files and pinning versions')),
+    Q('mcq', 'Why is a large dataset usually versioned with a tool like DVC rather than committed to Git directly?',
+      ['Git cannot store binary files at all', 'Git keeps every version of every file in every clone; DVC commits a small hash file to Git and stores the data elsewhere',
+       'DVC compresses data so it no longer needs a version', 'DVC trains models automatically'],
+      1, '''The .dvc file records the content hash, so the commit pins the exact data while the data itself lives in a
+      cache or remote storage, keeping the repository small.''',
+      ('dvc-start', 'Data versioning: tracking data with .dvc files')),
+    Q('scenario', '''A service loads its model with mlflow.pyfunc.load_model("models:/churn@champion"). A new version
+      performs badly after release. What is the fastest safe rollback?''',
+      ['Retrain the old model from scratch', 'Point the champion alias back at the previous version', 'Delete the new version from the registry', 'Edit the model file on the server'],
+      1, '''Because the service resolves the alias rather than a fixed path, moving the alias back to the previous
+      registered version restores it without a rebuild, and the bad version stays available for investigation.''',
+      ('mlflow-registry', 'Registered models, versions and aliases')),
+    Q('mcq', 'What makes a pipeline step idempotent?',
+      ['It runs faster the second time', 'Running it twice with the same inputs leaves the same result as running it once',
+       'It never reads from disk', 'It always retrains the model'],
+      1, '''An idempotent step can be retried after a failure without duplicating or corrupting outputs, which is
+      what makes automated pipelines safe to re-run.''',
+      ('ml-test-score', 'ML infrastructure tests: the pipeline is integration tested and training is reproducible')),
+    Q('scenario', '''Scores are needed once a night for 2 million customers, to plan the next day's calls. Which
+      deployment fits best?''',
+      ['A real-time API called 2 million times', 'A scheduled batch job that scores all customers and writes the results to a table',
+       'A model embedded in each salesperson\'s phone', 'A streaming system with millisecond latency'],
+      1, '''When predictions are needed on a schedule rather than on demand, batch scoring is simpler, cheaper and
+      easier to monitor than an always-on service.''',
+      ('google-rules-ml', 'Rule #4: Keep the first model simple and get the infrastructure right')),
+    Q('find-the-bug', 'This endpoint loads a model file uploaded by users. What is the security problem?',
+      ['joblib is slower than pickle', 'Loading a pickle or joblib file can execute arbitrary code, so an uploaded file can run anything on the server',
+       'The endpoint should return XML', 'Models must be loaded at every request'],
+      1, '''Pickle-based formats run code during loading. Only load files you created, or use a format such as
+      skops that lets you review the types a file contains before loading it.''',
+      ('sklearn-persistence', 'Security and maintainability limitations of pickle'),
+      code='''
+        @app.post("/models")
+        def upload(file: UploadFile):
+            model = joblib.load(file.file)
+            return {"classes": model.classes_.tolist()}
+        '''),
+    Q('mcq', 'In a FastAPI prediction service, what does declaring the request body as a Pydantic model provide?',
+      ['Faster model inference', 'Validation of incoming fields and types, with a clear error before the model is called',
+       'Automatic retraining', 'Encryption of the request'],
+      1, '''The schema rejects malformed requests, such as a missing feature or a string where a number belongs,
+      with a 422 response, so bad input never reaches the model.''',
+      ('fastapi-body', 'Request body with Pydantic models')),
+    Q('mcq', 'Why are containers useful for shipping a model service?',
+      ['They make models more accurate', 'They package the code, dependencies and runtime so the service runs the same way on every machine',
+       'They replace the need for monitoring', 'They encrypt the model'],
+      1, '''A container image pins the operating system libraries, Python version and packages, removing "it works on
+      my machine" differences between development and production.''',
+      ('docker-best-practices', 'Building best practices')),
+    Q('multiple-answer', '''Which belong in a CI pipeline for an ML project? (1) Unit tests of feature code. (2) A
+      check that the trained model beats a baseline on a fixed evaluation set. (3) Linting. (4) Manually copying the
+      model to the server.''',
+      ['1 and 3 only', '1, 2 and 3', '2 and 4', 'All four'], 1,
+      '''CI automates checks that should pass on every change: code tests, style, and model-quality gates. Manual
+      copying is the opposite of automated delivery.''',
+      ('ml-test-score', 'Tests for model development')),
+    Q('scenario', '''A new model is ready. You want to see how it behaves on real, current requests without any
+      user receiving its answers. Which strategy is this?''',
+      ['Canary', 'Shadow deployment', 'Blue-green', 'Recreate'], 1,
+      '''In a shadow deployment the new version scores copies of live requests and its outputs are logged, not
+      used. It tests speed, errors and prediction differences with zero user impact.''',
+      ('ml-test-score', 'Infrastructure tests: models are canaried before serving; serving models can be rolled back')),
+    Q('math', 'For one feature, the population stability index between last month and this month is 0.31. Using the common thresholds, how should you read it?',
+      ['No meaningful change', 'Moderate change worth watching', 'A significant shift worth investigating', 'PSI cannot exceed 0.25'],
+      2, '''Below 0.1 is usually read as stable, 0.1 to 0.25 as a moderate change, and above 0.25 as a significant
+      shift. The cause may be a real change in the population or a broken pipeline, so investigate before retraining.''',
+      ('ml-test-score', 'Monitoring tests: data invariants hold for inputs at serving time')),
+    Q('scenario', '''A model's input drift alert fires. The feature "income" suddenly has a median of 0 for half the
+      rows since yesterday. What is the most likely first explanation to check?''',
+      ['Customers have all lost their income', 'An upstream pipeline change is filling missing incomes with 0', 'The model needs a deeper architecture', 'The alert threshold is too strict'],
+      1, '''A sudden step change in one feature is far more often a data pipeline fault than a real-world change.
+      Check the data path before retraining on corrupted inputs.''',
+      ('hidden-debt', 'Data dependencies cost more than code dependencies')),
+    Q('mcq', 'What is the purpose of a circuit breaker in a prediction service?',
+      ['To cut power to the server', 'After repeated failures of a dependency, to stop calling it for a while and use a fallback, so failures do not cascade',
+       'To retrain the model when accuracy drops', 'To limit the number of features'],
+      1, '''A circuit breaker protects the service and the failing dependency. While it is open, requests get a
+      fallback, such as a rule-based answer, instead of waiting on timeouts.''',
+      ('fowler-circuit', 'The circuit breaker pattern: closed, open and half-open states')),
+    Q('mcq', 'Why pseudonymise customer ids with a keyed hash (HMAC) rather than a plain hash?',
+      ['It is faster', 'Without the key, nobody can recompute the pseudonym from a known id, so the mapping cannot be reversed by guessing',
+       'Plain hashes are not deterministic', 'HMAC compresses the data'],
+      1, '''A plain hash of a short or predictable id can be reversed by hashing every candidate id. Mixing in a secret
+      key prevents that while keeping pseudonyms stable for joins.''',
+      ('py-hashlib', 'hmac: keyed hashing')),
+    Q('scenario', '''A loan model's approval rate is 70% for one region and 45% for another with similar repayment
+      histories. What should the team do before the next release?''',
+      ['Nothing; the model is accurate overall', 'Assess performance and outcomes by group, investigate the cause, and document the finding and any mitigation',
+       'Remove the region column and assume the problem is solved', 'Raise the global threshold'],
+      1, '''Group-level evaluation is part of responsible ML. Dropping a column does not remove proxies for it; the gap
+      must be measured, explained and either mitigated or justified in the model's documentation.''',
+      ('fairlearn-assess', 'Assessing fairness: metrics by group')),
+    Q('mcq', 'Which document records a model\'s intended use, evaluation results by group, and known limitations?',
+      ['A requirements file', 'A model card', 'A Dockerfile', 'A CI workflow'],
+      1, '''Model cards describe what a model is for, how it was evaluated, where it performs worse and what it should
+      not be used for, so people who did not build it can use it responsibly.''',
+      ('model-cards', 'Model Cards for Model Reporting')),
+], minutes=25)
