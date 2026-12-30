@@ -317,6 +317,113 @@
   "lesson_count": 10,
   "quiz_count": 4
  },
+ "regression": {
+  "id": "regression",
+  "title": "Regression in Depth",
+  "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-chart-line",
+  "description": "Regression from the ground up: ordinary least squares by hand and in scikit-learn, cost functions and gradient descent, multiple regression and how to interpret it, the assumptions behind it and the residual plots that test them, multicollinearity, every common metric from MAE to adjusted R-squared, polynomial features, and Ridge, Lasso and Elastic Net.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "OLS",
+   "Gradient descent",
+   "Multiple regression",
+   "Residual analysis",
+   "Multicollinearity",
+   "Regression metrics",
+   "Polynomial regression",
+   "Regularization"
+  ],
+  "tools": [
+   "Python 3",
+   "NumPy",
+   "scikit-learn",
+   "statsmodels"
+  ],
+  "learn": [
+   "Fit a line by ordinary least squares and by gradient descent, and show they agree",
+   "Interpret coefficients in a multiple regression, with their limits",
+   "Test regression assumptions with residuals and act on what they show",
+   "Detect multicollinearity and explain why it makes coefficients unstable",
+   "Choose between MAE, RMSE, R-squared and adjusted R-squared for a decision",
+   "Control model complexity with polynomial features and Ridge, Lasso or Elastic Net"
+  ],
+  "module_count": 3,
+  "lesson_count": 9,
+  "quiz_count": 4
+ },
+ "classification": {
+  "id": "classification",
+  "title": "Classification in Depth",
+  "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-tags",
+  "description": "The classifiers you will actually use and how to judge them. Logistic regression, k-nearest neighbours, Naive Bayes and support vector machines; random forests, gradient boosting and XGBoost; then the confusion matrix, precision, recall and F1, ROC and precision-recall curves, threshold selection and class imbalance.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "Logistic regression",
+   "KNN",
+   "Naive Bayes",
+   "SVM",
+   "Random forests",
+   "Gradient boosting",
+   "XGBoost",
+   "Precision and recall",
+   "ROC AUC",
+   "Class imbalance"
+  ],
+  "tools": [
+   "Python 3",
+   "scikit-learn",
+   "XGBoost",
+   "pandas"
+  ],
+  "learn": [
+   "Explain how each major classifier draws its decision boundary",
+   "Choose a classifier from the data and the constraints, not from habit",
+   "Build and tune random forests and gradient-boosted trees",
+   "Read a confusion matrix and pick the metric the problem needs",
+   "Use ROC and precision-recall curves to choose a threshold",
+   "Handle imbalanced classes without fooling the evaluation"
+  ],
+  "module_count": 3,
+  "lesson_count": 9,
+  "quiz_count": 4
+ },
+ "unsupervised": {
+  "id": "unsupervised",
+  "title": "Unsupervised Learning",
+  "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-circle-nodes",
+  "description": "Finding structure without labels. K-means, hierarchical clustering and DBSCAN, and how to tell whether clusters are real; principal component analysis and dimensionality reduction; and anomaly detection for the rare cases that matter most.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "K-means",
+   "Hierarchical clustering",
+   "DBSCAN",
+   "Cluster evaluation",
+   "PCA",
+   "Dimensionality reduction",
+   "Anomaly detection"
+  ],
+  "tools": [
+   "Python 3",
+   "scikit-learn",
+   "SciPy",
+   "Matplotlib"
+  ],
+  "learn": [
+   "Cluster data with k-means, hierarchical clustering and DBSCAN, and know when each fails",
+   "Evaluate clusters with silhouette scores and with judgement",
+   "Reduce dimensions with PCA and explain what a component is",
+   "Detect anomalies with statistical rules, Isolation Forest and local outlier factor"
+  ],
+  "module_count": 2,
+  "lesson_count": 6,
+  "quiz_count": 3
+ },
  "models-in-production": {
   "id": "models-in-production",
   "title": "Models That Survive Contact",

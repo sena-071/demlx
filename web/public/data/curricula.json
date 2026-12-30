@@ -927,6 +927,235 @@
    ]
   }
  ],
+ "regression": [
+  {
+   "id": "rg-m1",
+   "title": "Fitting and Measuring",
+   "lessons": [
+    {
+     "id": "rg-l1",
+     "type": "lesson",
+     "title": "Ordinary Least Squares"
+    },
+    {
+     "id": "rg-l2",
+     "type": "lesson",
+     "title": "Multiple Regression and Interpreting Coefficients"
+    },
+    {
+     "id": "rg-l3",
+     "type": "lesson",
+     "title": "Regression Metrics"
+    },
+    {
+     "id": "rg-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "rg-m2",
+   "title": "Checking the Model",
+   "lessons": [
+    {
+     "id": "rg-l4",
+     "type": "lesson",
+     "title": "Assumptions and Residual Analysis"
+    },
+    {
+     "id": "rg-l5",
+     "type": "lesson",
+     "title": "Multicollinearity"
+    },
+    {
+     "id": "rg-l6",
+     "type": "lesson",
+     "title": "Outliers, Leverage and Influence"
+    },
+    {
+     "id": "rg-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "rg-m3",
+   "title": "Controlling Complexity",
+   "lessons": [
+    {
+     "id": "rg-l7",
+     "type": "lesson",
+     "title": "Polynomial Features and Splines"
+    },
+    {
+     "id": "rg-l8",
+     "type": "lesson",
+     "title": "Ridge Regression"
+    },
+    {
+     "id": "rg-l9",
+     "type": "lesson",
+     "title": "Lasso and Elastic Net"
+    },
+    {
+     "id": "rg-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    },
+    {
+     "id": "rg-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
+ "classification": [
+  {
+   "id": "cl-m1",
+   "title": "Classifiers and Their Boundaries",
+   "lessons": [
+    {
+     "id": "cl-l1",
+     "type": "lesson",
+     "title": "Logistic Regression in Depth"
+    },
+    {
+     "id": "cl-l2",
+     "type": "lesson",
+     "title": "k-Nearest Neighbours and Naive Bayes"
+    },
+    {
+     "id": "cl-l3",
+     "type": "lesson",
+     "title": "Support Vector Machines"
+    },
+    {
+     "id": "cl-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "cl-m2",
+   "title": "Tree Ensembles",
+   "lessons": [
+    {
+     "id": "cl-l4",
+     "type": "lesson",
+     "title": "Random Forests"
+    },
+    {
+     "id": "cl-l5",
+     "type": "lesson",
+     "title": "Gradient Boosting"
+    },
+    {
+     "id": "cl-l6",
+     "type": "lesson",
+     "title": "XGBoost"
+    },
+    {
+     "id": "cl-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "cl-m3",
+   "title": "Judging Classifiers",
+   "lessons": [
+    {
+     "id": "cl-l7",
+     "type": "lesson",
+     "title": "Metrics Beyond Accuracy"
+    },
+    {
+     "id": "cl-l8",
+     "type": "lesson",
+     "title": "ROC, Precision-Recall and Calibration"
+    },
+    {
+     "id": "cl-l9",
+     "type": "lesson",
+     "title": "Imbalanced Classes in Depth"
+    },
+    {
+     "id": "cl-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    },
+    {
+     "id": "cl-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
+ "unsupervised": [
+  {
+   "id": "us-m1",
+   "title": "Clustering",
+   "lessons": [
+    {
+     "id": "us-l1",
+     "type": "lesson",
+     "title": "K-Means Clustering"
+    },
+    {
+     "id": "us-l2",
+     "type": "lesson",
+     "title": "Hierarchical Clustering and DBSCAN"
+    },
+    {
+     "id": "us-l3",
+     "type": "lesson",
+     "title": "Evaluating Clusters"
+    },
+    {
+     "id": "us-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "us-m2",
+   "title": "Reducing and Detecting",
+   "lessons": [
+    {
+     "id": "us-l4",
+     "type": "lesson",
+     "title": "Principal Component Analysis"
+    },
+    {
+     "id": "us-l5",
+     "type": "lesson",
+     "title": "Dimensionality Reduction in Practice"
+    },
+    {
+     "id": "us-l6",
+     "type": "lesson",
+     "title": "Anomaly Detection"
+    },
+    {
+     "id": "us-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    },
+    {
+     "id": "us-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
  "models-in-production": [
   {
    "id": "mp-m1",

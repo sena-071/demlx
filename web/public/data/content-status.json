@@ -1052,6 +1052,238 @@
    ],
    "gates": "all pass",
    "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "regression/rg-m1": {
+   "title": "Fitting and Measuring",
+   "lessons": [
+    "rg-l1",
+    "rg-l2",
+    "rg-l3"
+   ],
+   "status": "done",
+   "generated": "design/content/rg_m1.py",
+   "words_after": 5547,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "rg-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "isl",
+    "openintro-ims",
+    "sklearn-compose",
+    "sklearn-cv",
+    "sklearn-linear",
+    "sklearn-metrics",
+    "sklearn-preprocessing",
+    "sklearn-toy",
+    "statsmodels-regression"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "regression/rg-m2": {
+   "title": "Checking the Model",
+   "lessons": [
+    "rg-l4",
+    "rg-l5",
+    "rg-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/rg_m2.py",
+   "words_after": 5503,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "rg-m2-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "isl",
+    "nist-eda",
+    "nist-outliers",
+    "openintro-ims",
+    "sklearn-linear",
+    "statsmodels-regression",
+    "statsmodels-vif"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "regression/rg-m3": {
+   "title": "Controlling Complexity",
+   "lessons": [
+    "rg-l7",
+    "rg-l8",
+    "rg-l9"
+   ],
+   "status": "done",
+   "generated": "design/content/rg_m3.py",
+   "words_after": 5604,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "rg-m3-quiz",
+    "rg-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "esl",
+    "isl",
+    "sklearn-cv",
+    "sklearn-feature-selection",
+    "sklearn-linear",
+    "sklearn-preprocessing",
+    "sklearn-toy"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "classification/cl-m1": {
+   "title": "Classifiers and Their Boundaries",
+   "lessons": [
+    "cl-l1",
+    "cl-l2",
+    "cl-l3"
+   ],
+   "status": "done",
+   "generated": "design/content/cl_m1.py",
+   "words_after": 5593,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "cl-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "esl",
+    "isl",
+    "sklearn-cv",
+    "sklearn-linear",
+    "sklearn-nb",
+    "sklearn-neighbors",
+    "sklearn-svm",
+    "statsmodels-regression"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "classification/cl-m2": {
+   "title": "Tree Ensembles",
+   "lessons": [
+    "cl-l4",
+    "cl-l5",
+    "cl-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/cl_m2.py",
+   "words_after": 5708,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "cl-m2-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "esl",
+    "isl",
+    "sklearn-cv",
+    "sklearn-ensemble",
+    "sklearn-permutation",
+    "xgboost-docs",
+    "xgboost-paper"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "classification/cl-m3": {
+   "title": "Judging Classifiers",
+   "lessons": [
+    "cl-l7",
+    "cl-l8",
+    "cl-l9"
+   ],
+   "status": "done",
+   "generated": "design/content/cl_m3.py",
+   "words_after": 5632,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "cl-m3-quiz",
+    "cl-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "esl",
+    "google-mlcc",
+    "isl",
+    "scipy-bootstrap",
+    "sklearn-calibration",
+    "sklearn-cv",
+    "sklearn-linear",
+    "sklearn-metrics"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "unsupervised/us-m1": {
+   "title": "Clustering",
+   "lessons": [
+    "us-l1",
+    "us-l2",
+    "us-l3"
+   ],
+   "status": "done",
+   "generated": "design/content/us_m1.py",
+   "words_after": 5550,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "us-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "esl",
+    "isl",
+    "scipy-hierarchy",
+    "sklearn-clustering",
+    "sklearn-metrics"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "unsupervised/us-m2": {
+   "title": "Reducing and Detecting",
+   "lessons": [
+    "us-l4",
+    "us-l5",
+    "us-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/us_m2.py",
+   "words_after": 5433,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "us-m2-quiz",
+    "us-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "distill-tsne",
+    "esl",
+    "isl",
+    "mml-book",
+    "nist-outliers",
+    "pg-isolation",
+    "sklearn-decomposition",
+    "sklearn-manifold",
+    "sklearn-outliers",
+    "sklearn-pitfalls"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
   }
  },
  "_verification": {
