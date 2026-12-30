@@ -2324,6 +2324,171 @@
    "url": "https://arxiv.org/abs/1603.02754",
    "kind": "academic",
    "retrieved": "2026-12-29"
+  },
+  "sklearn-grid-stats": {
+   "id": "sklearn-grid-stats",
+   "title": "Statistical comparison of models using grid search",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_grid_search_stats.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "sklearn-nested-cv": {
+   "id": "sklearn-nested-cv",
+   "title": "Nested versus non-nested cross-validation",
+   "org": "The scikit-learn developers",
+   "url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html",
+   "kind": "documentation",
+   "version": "1.10.0",
+   "retrieved": "2026-12-29"
+  },
+  "py-contextlib": {
+   "id": "py-contextlib",
+   "title": "contextlib — Utilities for with-statement contexts",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/contextlib.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-pathlib": {
+   "id": "py-pathlib",
+   "title": "pathlib — Object-oriented filesystem paths",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/pathlib.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-string": {
+   "id": "py-string",
+   "title": "string — Common string operations",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/string.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-unicodedata": {
+   "id": "py-unicodedata",
+   "title": "unicodedata — Unicode Database",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/unicodedata.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "pypa-pyproject": {
+   "id": "pypa-pyproject",
+   "title": "Writing your pyproject.toml",
+   "org": "Python Packaging Authority",
+   "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "py-collections": {
+   "id": "py-collections",
+   "title": "collections — Container datatypes",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/collections.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-decimal": {
+   "id": "py-decimal",
+   "title": "decimal — Decimal fixed-point and floating-point arithmetic",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/decimal.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-enum": {
+   "id": "py-enum",
+   "title": "enum — Support for enumerations",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/enum.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-functools": {
+   "id": "py-functools",
+   "title": "functools — Higher-order functions and operations on callable objects",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/functools.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-profile": {
+   "id": "py-profile",
+   "title": "profile — Pure Python profiler",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/profile.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "py-timeit": {
+   "id": "py-timeit",
+   "title": "timeit — Measure execution time of small code snippets",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/timeit.html",
+   "kind": "documentation",
+   "version": "3.15",
+   "retrieved": "2026-12-29"
+  },
+  "ruff-docs": {
+   "id": "ruff-docs",
+   "title": "Ruff",
+   "org": "Astral",
+   "url": "https://docs.astral.sh/ruff/",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "duckdb-sql-intro": {
+   "id": "duckdb-sql-intro",
+   "title": "SQL Introduction",
+   "org": "DuckDB Foundation",
+   "url": "https://duckdb.org/docs/2.0/sql/introduction.html",
+   "kind": "documentation",
+   "version": "2.0",
+   "retrieved": "2026-12-29"
+  },
+  "owasp-sqli": {
+   "id": "owasp-sqli",
+   "title": "SQL Injection Prevention Cheat Sheet",
+   "org": "OWASP Foundation",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-datatypes": {
+   "id": "sqlite-datatypes",
+   "title": "Datatypes In SQLite",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/datatype3.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-isolation": {
+   "id": "sqlite-isolation",
+   "title": "Isolation In SQLite",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/isolation.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-strict": {
+   "id": "sqlite-strict",
+   "title": "STRICT Tables",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/stricttables.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
   }
  }
 }

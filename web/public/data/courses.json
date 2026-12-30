@@ -31,6 +31,42 @@
   "lesson_count": 20,
   "quiz_count": 6
  },
+ "python-craft": {
+  "id": "python-craft",
+  "title": "Writing Real Python",
+  "stage": "Data Engineering",
+  "stage_color": "#E8291B",
+  "icon": "fa-brands fa-python",
+  "description": "Python Foundations taught you the language; this course teaches you to write Python other people can run, read and trust. Text processing, errors that are handled instead of hidden, modules, packages and virtual environments, classes, iterators and generators for data too big for memory, then debugging, testing with pytest and the habits that keep code clean as it grows.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "Strings and text",
+   "Exceptions",
+   "Modules and packages",
+   "Virtual environments",
+   "Classes",
+   "Generators",
+   "Debugging",
+   "pytest"
+  ],
+  "tools": [
+   "Python 3",
+   "venv and pip",
+   "pytest",
+   "VS Code"
+  ],
+  "learn": [
+   "Clean and parse real text with string methods and f-strings",
+   "Handle, raise and design exceptions so bad records never pass silently",
+   "Split code into modules and packages, and isolate dependencies in a virtual environment",
+   "Model data with classes and dataclasses, and know when a function is enough",
+   "Stream large files with iterators and generators",
+   "Find bugs methodically, prove fixes with pytest, and keep code readable"
+  ],
+  "module_count": 5,
+  "lesson_count": 11,
+  "quiz_count": 6
+ },
  "sql-fundamentals": {
   "id": "sql-fundamentals",
   "title": "SQL Fundamentals",
@@ -454,6 +490,39 @@
   ],
   "module_count": 3,
   "lesson_count": 6,
+  "quiz_count": 4
+ },
+ "advanced-ml": {
+  "id": "advanced-ml",
+  "title": "Applied ML: Time Series, Ensembles and Explainability",
+  "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-wand-magic-sparkles",
+  "description": "The topics that separate a working model from a trustworthy one. Time-series fundamentals and honest forecasting, ensemble learning, feature importance and SHAP for explaining models, and fairness and responsible AI for deciding whether a model should be used at all.",
+  "difficulty": "Advanced",
+  "skills": [
+   "Time series",
+   "Forecasting",
+   "Ensembles",
+   "Feature importance",
+   "SHAP",
+   "Fairness"
+  ],
+  "tools": [
+   "Python 3",
+   "pandas",
+   "scikit-learn",
+   "statsmodels",
+   "SHAP"
+  ],
+  "learn": [
+   "Decompose a time series and build forecasts that beat honest baselines",
+   "Combine models with voting, bagging, boosting and stacking, and know when it helps",
+   "Explain a model globally and per prediction with permutation importance and SHAP",
+   "Measure a model's behaviour across groups and document its limits"
+  ],
+  "module_count": 3,
+  "lesson_count": 9,
   "quiz_count": 4
  }
 }

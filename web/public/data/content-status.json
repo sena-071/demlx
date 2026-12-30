@@ -1284,6 +1284,237 @@
    ],
    "gates": "all pass",
    "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "advanced-ml/aml-m1": {
+   "title": "Time Series and Forecasting",
+   "lessons": [
+    "aml-l1",
+    "aml-l2",
+    "aml-l3"
+   ],
+   "status": "done",
+   "generated": "design/content/aml_m1.py",
+   "words_after": 6191,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "aml-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "fpp3",
+    "nist-eda",
+    "pandas-timeseries",
+    "sklearn-hgb",
+    "sklearn-tscv",
+    "statsmodels-tsa"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "advanced-ml/aml-m2": {
+   "title": "Combining and Choosing Models",
+   "lessons": [
+    "aml-l4",
+    "aml-l5",
+    "aml-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/aml_m2.py",
+   "words_after": 6136,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "aml-m2-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "esl",
+    "isl",
+    "scipy-stats",
+    "sklearn-cv",
+    "sklearn-ensemble",
+    "sklearn-grid-stats",
+    "sklearn-linear",
+    "sklearn-nested-cv"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "advanced-ml/aml-m3": {
+   "title": "Explaining Models and Checking Fairness",
+   "lessons": [
+    "aml-l7",
+    "aml-l8",
+    "aml-l9"
+   ],
+   "status": "done",
+   "generated": "design/content/aml_m3.py",
+   "words_after": 6181,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "aml-m3-quiz",
+    "aml-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "datasheets",
+    "esl",
+    "fairlearn-assess",
+    "model-cards",
+    "molnar-iml",
+    "nist-ai-rmf",
+    "shap-docs",
+    "shap-paper",
+    "sklearn-pdp",
+    "sklearn-permutation",
+    "xgboost-docs"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "python-craft/pc-m1": {
+   "title": "Text and Errors",
+   "lessons": [
+    "pc-l1",
+    "pc-l2"
+   ],
+   "status": "done",
+   "generated": "design/content/pc_m1.py",
+   "words_after": 3878,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "pc-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "py-contextlib",
+    "py-errors",
+    "py-exceptions",
+    "py-logging",
+    "py-re",
+    "py-stdtypes-str",
+    "py-string",
+    "py-unicode"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "python-craft/pc-m2": {
+   "title": "Organising Code and Environments",
+   "lessons": [
+    "pc-l3",
+    "pc-l4"
+   ],
+   "status": "done",
+   "generated": "design/content/pc_m2.py",
+   "words_after": 3673,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "pc-m2-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "pep-257",
+    "pep-8",
+    "py-csv",
+    "py-modules",
+    "py-pathlib",
+    "py-venv",
+    "pypa-pyproject"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "python-craft/pc-m3": {
+   "title": "Modelling Data with Classes",
+   "lessons": [
+    "pc-l5",
+    "pc-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/pc_m3.py",
+   "words_after": 3629,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "pc-m3-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "pep-484",
+    "pep-8",
+    "py-classes",
+    "py-dataclasses",
+    "py-decimal",
+    "py-enum",
+    "py-stdtypes-str",
+    "py-typing",
+    "pydantic-models"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "python-craft/pc-m4": {
+   "title": "Streams of Data",
+   "lessons": [
+    "pc-l7",
+    "pc-l8"
+   ],
+   "status": "done",
+   "generated": "design/content/pc_m4.py",
+   "words_after": 3606,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "pc-m4-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "py-collections",
+    "py-csv",
+    "py-functional",
+    "py-functools",
+    "py-itertools",
+    "py-timeit"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "python-craft/pc-m5": {
+   "title": "Debugging, Testing and Clean Code",
+   "lessons": [
+    "pc-l9",
+    "pc-l10",
+    "pc-l11"
+   ],
+   "status": "done",
+   "generated": "design/content/pc_m5.py",
+   "words_after": 5445,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "pc-m5-quiz",
+    "pc-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "pep-257",
+    "pep-8",
+    "py-errors",
+    "py-logging",
+    "py-pdb",
+    "pytest-fixtures",
+    "pytest-parametrize",
+    "pytest-raises",
+    "pytest-start",
+    "ruff-docs"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
   }
  },
  "_verification": {

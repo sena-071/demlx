@@ -61,6 +61,7 @@ SQL_RUNNER = r'''
 import sqlite3, sys
 engine = sys.argv[1]
 setup = open('setup.sql', encoding='utf-8').read()
+chain = open('chain.sql', encoding='utf-8').read()
 query = open('query.sql', encoding='utf-8').read()
 
 def statements(src):
@@ -85,6 +86,11 @@ else:
     con.execute('PRAGMA foreign_keys = ON')
 for s in statements(setup):
     con.execute(s)
+for s in statements(chain):
+    try:
+        con.execute(s)
+    except Exception:
+        pass  # earlier blocks of the lesson may fail on purpose; each was checked when it ran
 first = True
 for s in statements(query):
     try:
@@ -127,10 +133,11 @@ def run(code, files=None, timeout=240, env=None, chain='', figure=None, lang='py
         penv = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONHASHSEED='0', MLFLOW_TRACKING_URI='',
                     GIT_PYTHON_REFRESH='quiet', MLFLOW_DISABLE_AGENT_HINT='1')
         if lang == 'sql':
-            open(os.path.join(d, 'setup.sql'), 'w', encoding='utf-8').write((db or '') + '\n' + (chain or ''))
+            open(os.path.join(d, 'setup.sql'), 'w', encoding='utf-8').write((db or '') + '\n')
+            open(os.path.join(d, 'chain.sql'), 'w', encoding='utf-8').write((chain or '') + '\n')
             open(os.path.join(d, 'query.sql'), 'w', encoding='utf-8').write(code + '\n')
             open(os.path.join(d, 'runner.py'), 'w', encoding='utf-8').write(SQL_RUNNER)
-            argv = [interpreter(env), '-I', 'runner.py', engine]
+            argv = [interpreter(env), '-X', 'utf8', '-I', 'runner.py', engine]
         else:
             src = code
             if chain:
@@ -139,7 +146,7 @@ def run(code, files=None, timeout=240, env=None, chain='', figure=None, lang='py
             if figure:
                 src = FIG_PRELUDE + src + FIG_POSTLUDE
             open(os.path.join(d, 'example.py'), 'w', encoding='utf-8').write(src + '\n')
-            argv = [interpreter(env), '-I', 'example.py']
+            argv = [interpreter(env), '-X', 'utf8', '-I', 'example.py']
         p = subprocess.run(argv, cwd=d, capture_output=True, text=True, timeout=timeout, env=penv, encoding='utf-8')
         if figure and p.returncode == 0:
             os.makedirs(FIGURES, exist_ok=True)

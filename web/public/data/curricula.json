@@ -161,6 +161,123 @@
    ]
   }
  ],
+ "python-craft": [
+  {
+   "id": "pc-m1",
+   "title": "Text and Errors",
+   "lessons": [
+    {
+     "id": "pc-l1",
+     "type": "lesson",
+     "title": "Working with Text"
+    },
+    {
+     "id": "pc-l2",
+     "type": "lesson",
+     "title": "Errors and Exceptions"
+    },
+    {
+     "id": "pc-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "pc-m2",
+   "title": "Organising Code and Environments",
+   "lessons": [
+    {
+     "id": "pc-l3",
+     "type": "lesson",
+     "title": "Modules and Packages"
+    },
+    {
+     "id": "pc-l4",
+     "type": "lesson",
+     "title": "Environments, Files and Command-Line Programs"
+    },
+    {
+     "id": "pc-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "pc-m3",
+   "title": "Modelling Data with Classes",
+   "lessons": [
+    {
+     "id": "pc-l5",
+     "type": "lesson",
+     "title": "Classes and Objects"
+    },
+    {
+     "id": "pc-l6",
+     "type": "lesson",
+     "title": "Dataclasses, Enums and Type Hints"
+    },
+    {
+     "id": "pc-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    }
+   ]
+  },
+  {
+   "id": "pc-m4",
+   "title": "Streams of Data",
+   "lessons": [
+    {
+     "id": "pc-l7",
+     "type": "lesson",
+     "title": "Iterators and Generators"
+    },
+    {
+     "id": "pc-l8",
+     "type": "lesson",
+     "title": "Functions as Tools: Closures, Decorators and the Standard Library"
+    },
+    {
+     "id": "pc-m4-quiz",
+     "type": "quiz",
+     "title": "Module 4 quiz"
+    }
+   ]
+  },
+  {
+   "id": "pc-m5",
+   "title": "Debugging, Testing and Clean Code",
+   "lessons": [
+    {
+     "id": "pc-l9",
+     "type": "lesson",
+     "title": "Debugging Methodically"
+    },
+    {
+     "id": "pc-l10",
+     "type": "lesson",
+     "title": "Testing with pytest"
+    },
+    {
+     "id": "pc-l11",
+     "type": "lesson",
+     "title": "Clean Code and Code Review"
+    },
+    {
+     "id": "pc-m5-quiz",
+     "type": "quiz",
+     "title": "Module 5 quiz"
+    },
+    {
+     "id": "pc-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
  "sql-fundamentals": [
   {
    "id": "m1",
@@ -1220,6 +1337,91 @@
     },
     {
      "id": "mp-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
+ "advanced-ml": [
+  {
+   "id": "aml-m1",
+   "title": "Time Series and Forecasting",
+   "lessons": [
+    {
+     "id": "aml-l1",
+     "type": "lesson",
+     "title": "Time Series Fundamentals"
+    },
+    {
+     "id": "aml-l2",
+     "type": "lesson",
+     "title": "Forecasting and Honest Baselines"
+    },
+    {
+     "id": "aml-l3",
+     "type": "lesson",
+     "title": "Machine Learning for Forecasting"
+    },
+    {
+     "id": "aml-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "aml-m2",
+   "title": "Combining and Choosing Models",
+   "lessons": [
+    {
+     "id": "aml-l4",
+     "type": "lesson",
+     "title": "Why Ensembles Work: Voting and Averaging"
+    },
+    {
+     "id": "aml-l5",
+     "type": "lesson",
+     "title": "Stacking"
+    },
+    {
+     "id": "aml-l6",
+     "type": "lesson",
+     "title": "Comparing and Selecting Models Honestly"
+    },
+    {
+     "id": "aml-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "aml-m3",
+   "title": "Explaining Models and Checking Fairness",
+   "lessons": [
+    {
+     "id": "aml-l7",
+     "type": "lesson",
+     "title": "Global Explanations: Importance, Dependence and Interactions"
+    },
+    {
+     "id": "aml-l8",
+     "type": "lesson",
+     "title": "SHAP and Local Explanations"
+    },
+    {
+     "id": "aml-l9",
+     "type": "lesson",
+     "title": "Fairness and Responsible Use"
+    },
+    {
+     "id": "aml-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    },
+    {
+     "id": "aml-final",
      "type": "quiz",
      "title": "Final quiz"
     }
