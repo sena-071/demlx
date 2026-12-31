@@ -101,7 +101,7 @@ LOCAL = re.compile(r'Mauritan|Nouakchott|Nouadhibou|Rosso|Kiffa|Kaedi|Kaédi|Mor
 # Honest limits, kept next to the numbers they qualify.
 GAPS = [
     'Exercise kinds (guided, debugging, completion, and so on) are not tagged in the data, so they cannot be '
-    'counted; the table below counts what can be measured: language and the course area.',
+    'counted; the Courses table above counts what can be measured: exercises per course, and how many are SQL.',
     'Generative image models and reinforcement learning are not taught. The brief does not require them.',
     'Spark, Kafka, Airflow, dbt, MLflow, FastAPI and Docker examples run locally, not in the browser; their '
     'lessons say so and give local instructions.',

@@ -162,7 +162,7 @@ Every lesson is named in the topic table.
 
 ## Known limits
 
-- Exercise kinds (guided, debugging, completion, and so on) are not tagged in the data, so they cannot be counted; the table below counts what can be measured: language and the course area.
+- Exercise kinds (guided, debugging, completion, and so on) are not tagged in the data, so they cannot be counted; the Courses table above counts what can be measured: exercises per course, and how many are SQL.
 - Figures appear in 10 of 21 courses (68 in all). The others teach through code with its printed output, tables and worked examples; none of the seven original hand-written courses has a figure yet.
 - Generative image models and reinforcement learning are not taught. The brief does not require them.
 - Spark, Kafka, Airflow, dbt, MLflow, FastAPI and Docker examples run locally, not in the browser; their lessons say so and give local instructions.
