@@ -596,6 +596,102 @@
    ]
   }
  ],
+ "data-analysis": [
+  {
+   "id": "da-m1",
+   "title": "Numerical Python with NumPy",
+   "lessons": [
+    {
+     "id": "da-l1",
+     "type": "lesson",
+     "title": "Arrays, Vectorisation and Broadcasting"
+    },
+    {
+     "id": "da-l2",
+     "type": "lesson",
+     "title": "Numbers, Shapes and Simulation"
+    },
+    {
+     "id": "da-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "da-m2",
+   "title": "Grouping, Reshaping and Combining Tables",
+   "lessons": [
+    {
+     "id": "da-l3",
+     "type": "lesson",
+     "title": "Grouping and Aggregation in pandas"
+    },
+    {
+     "id": "da-l4",
+     "type": "lesson",
+     "title": "Reshaping and Joining Tables"
+    },
+    {
+     "id": "da-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "da-m3",
+   "title": "Outliers and Data Quality",
+   "lessons": [
+    {
+     "id": "da-l5",
+     "type": "lesson",
+     "title": "Outliers: Detecting Them and Deciding What to Do"
+    },
+    {
+     "id": "da-l6",
+     "type": "lesson",
+     "title": "Validating Data Quality"
+    },
+    {
+     "id": "da-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    }
+   ]
+  },
+  {
+   "id": "da-m4",
+   "title": "Visualisation and Exploratory Analysis",
+   "lessons": [
+    {
+     "id": "da-l7",
+     "type": "lesson",
+     "title": "Charts with Matplotlib"
+    },
+    {
+     "id": "da-l8",
+     "type": "lesson",
+     "title": "Statistical Graphics with Seaborn"
+    },
+    {
+     "id": "da-l9",
+     "type": "lesson",
+     "title": "Exploratory Data Analysis from Question to Conclusion"
+    },
+    {
+     "id": "da-m4-quiz",
+     "type": "quiz",
+     "title": "Module 4 quiz"
+    },
+    {
+     "id": "da-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
  "data-pipelines": [
   {
    "id": "m1",

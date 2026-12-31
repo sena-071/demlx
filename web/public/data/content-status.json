@@ -1661,6 +1661,113 @@
    ],
    "gates": "all pass",
    "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-analysis/da-m1": {
+   "title": "Numerical Python with NumPy",
+   "lessons": [
+    "da-l1",
+    "da-l2"
+   ],
+   "status": "done",
+   "generated": "design/content/da_m1.py",
+   "words_after": 3614,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "da-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "mpl-quickstart",
+    "numpy-basics",
+    "numpy-broadcasting",
+    "numpy-indexing",
+    "numpy-random",
+    "py-decimal"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-analysis/da-m2": {
+   "title": "Grouping, Reshaping and Combining Tables",
+   "lessons": [
+    "da-l3",
+    "da-l4"
+   ],
+   "status": "done",
+   "generated": "design/content/da_m2.py",
+   "words_after": 3605,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "da-m2-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "pandas-categorical",
+    "pandas-dupes",
+    "pandas-groupby",
+    "pandas-merging",
+    "pandas-reshaping",
+    "pandas-timeseries"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-analysis/da-m3": {
+   "title": "Outliers and Data Quality",
+   "lessons": [
+    "da-l5",
+    "da-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/da_m3.py",
+   "words_after": 3611,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "da-m3-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "nist-eda",
+    "nist-outliers",
+    "pandas-basics",
+    "pandas-dupes",
+    "pandas-missing",
+    "pandas-text",
+    "scipy-stats"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-analysis/da-m4": {
+   "title": "Visualisation and Exploratory Analysis",
+   "lessons": [
+    "da-l7",
+    "da-l8",
+    "da-l9"
+   ],
+   "status": "done",
+   "generated": "design/content/da_m4.py",
+   "words_after": 5450,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "da-m4-quiz",
+    "da-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "mpl-pyplot",
+    "mpl-quickstart",
+    "nist-eda",
+    "pandas-groupby",
+    "seaborn-categorical",
+    "seaborn-distributions"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
   }
  },
  "_verification": {

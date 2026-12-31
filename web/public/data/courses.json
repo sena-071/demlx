@@ -164,6 +164,44 @@
   "lesson_count": 9,
   "quiz_count": 3
  },
+ "data-analysis": {
+  "id": "data-analysis",
+  "title": "Data Analysis and Visualization",
+  "stage": "Data Engineering",
+  "stage_color": "#E8291B",
+  "icon": "fa-solid fa-chart-column",
+  "description": "From a clean table to an answer you can defend. NumPy for fast numerical work, pandas for grouping, reshaping and joining data from several sources, honest handling of outliers and data quality, then Matplotlib and Seaborn for charts that show what the data says - finished with a full exploratory analysis of a realistic dataset.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "NumPy",
+   "Grouping",
+   "Reshaping",
+   "Joins",
+   "Outliers",
+   "Data quality",
+   "Matplotlib",
+   "Seaborn",
+   "EDA"
+  ],
+  "tools": [
+   "Python 3",
+   "NumPy",
+   "pandas",
+   "Matplotlib",
+   "Seaborn"
+  ],
+  "learn": [
+   "Compute with NumPy arrays, broadcasting and vectorised operations instead of loops",
+   "Group, reshape and combine tables without silently losing or duplicating rows",
+   "Detect outliers and decide, with a reason, what to do with each kind",
+   "Validate a dataset against explicit quality rules",
+   "Draw clear charts with Matplotlib and Seaborn and choose the right one for the question",
+   "Run an exploratory analysis from question to defensible conclusion"
+  ],
+  "module_count": 4,
+  "lesson_count": 9,
+  "quiz_count": 5
+ },
  "data-pipelines": {
   "id": "data-pipelines",
   "title": "Building Data Pipelines",
