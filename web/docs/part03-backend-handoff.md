@@ -20,14 +20,14 @@ solution, every project test and every challenge.
 |---|---|---:|---:|---|
 | `courses.json` | yes | 24.8 KB | 7.6 KB | 20 courses (was 9) |
 | `curricula.json` | yes | 34.0 KB | 5.4 KB | modules and items of those 20 courses |
-| `lessons.json` | yes | 4.23 MB | 1.13 MB | 199 lessons (was 91) |
-| `quizzes.json` | yes | 642 KB | 144 KB | 85 quizzes, 1,025 questions (was 29) |
-| `sources.json` | yes | 94.8 KB | 17.2 KB | the reference registry |
-| `mlops.json` | **no** | 395 KB | 125 KB | the MLOps course: 8 modules, 19 lessons, 9 quizzes |
-| `projects.json` | no | 207 KB | 57 KB | 12 projects with briefs, rubrics and reference solutions |
+| `lessons.json` | yes | 4.34 MB | 1.16 MB | 199 lessons (was 91) |
+| `quizzes.json` | yes | 642 KB | 143 KB | 85 quizzes, 1,025 questions (was 29) |
+| `sources.json` | yes | 96.1 KB | 17.4 KB | the reference registry |
+| `mlops.json` | **no** | 401 KB | 126 KB | the MLOps course: 8 modules, 19 lessons, 9 quizzes |
+| `projects.json` | no | 255 KB | 71 KB | 15 projects with briefs, rubrics and reference solutions |
 | `challenges.json` | no | 99.9 KB | 30.2 KB | 26 self-checked challenges, 8 subjects, 3 levels |
 | `assessments.json` | no | 7.9 KB | 2.3 KB | one assessment per course and per track (a layer, see §5) |
-| `content-status.json` | no | 53.1 KB | 9.4 KB | per-course audit record |
+| `content-status.json` | no | 55.9 KB | 10.1 KB | per-course audit record |
 
 The eleven new courses: `python-craft`, `sql-databases`, `data-analysis`, `data-platforms` (Data
 Engineering); `math-for-ml`, `statistical-inference`, `regression`, `classification`,
@@ -182,7 +182,7 @@ later. That matches the server, where challenge XP (150) comes only from `challe
 ## 7. Projects
 
 `GET/PUT /projects` knows two ids: `pipeline-audit` and `model-drift`. `projects.json` maps the
-shipping-pipeline and monitoring projects to them through `server_id`. The other ten projects keep
+shipping-pipeline and monitoring projects to them through `server_id`. The other thirteen projects keep
 milestones and notes on the device (`demlx.projects.v1`), and the page says so.
 
 **Proposal:** accept every id in `projects.json` in the `projects` map (it is a list in code, so this
@@ -196,9 +196,9 @@ empty server rows, so nothing on the server is overwritten.
 ## 8. Bundle size
 
 `api/src/library.ts` imports the content JSON at build time, so it is inside the Worker script.
-`lessons.json` is now 4.23 MB raw and 1.13 MB gzipped (it was about 1.0 MB gzipped before the deep
-learning course). With the other files, the content inside the Worker is about 5 MB raw and 1.3 MB
-gzipped.
+`lessons.json` is now 4.34 MB raw and 1.16 MB gzipped (it was about 1.0 MB gzipped before the deep
+learning course and the audit of the original courses). With the other files, the content inside the
+Worker is about 5.1 MB raw and 1.3 MB gzipped.
 
 Cloudflare's Worker size limit applies to the compressed script: 3 MB on the free plan and 10 MB on
 paid plans. The current content fits on the free plan, but the headroom is shrinking, and every future

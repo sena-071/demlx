@@ -317,6 +317,7 @@ L15 = lesson(
             hint='''Loop over the pairs. Wrap each call in try/except and continue on an exception; return as soon as
             a value is not None.''',
             checks=['def first_available(', 'except Exception:', 'is not None'],
+            explanation='The chain tries the best predictor first and falls back only when it raises or returns None. For the first row the model fails on the missing area and the simple rule answers; for the second the model works. Returning the name with the value lets monitoring count how often each fallback serves.',
         ),
         SUMMARY(
             'List failure modes explicitly: invalid input, unusual input, dependencies, artefacts, overload and silent model failure.',
@@ -582,6 +583,7 @@ L16 = lesson(
             hint='''Only rows with actual == 1 count towards recall. Keep two dictionaries of counts per group, then
             divide them.''',
             checks=['def recall_by_group(', 'if actual == 1', 'sorted(positives)'],
+            explanation='Only rows whose actual label is 1 enter recall, so the counts are kept per group for those rows alone. The south finds one positive in three and the north two in three: the same overall model serves the two groups very differently, which one overall recall would hide.',
         ),
         SUMMARY(
             'The OWASP ML Top Ten names attacks such as input manipulation, data poisoning, model inversion, membership inference, model theft and supply chain attacks.',
@@ -854,6 +856,7 @@ L17 = lesson(
             hint='''np.percentile(ms, 50) gives the median and np.percentile(ms, 95) the 95th percentile. Convert with
             float before rounding.''',
             checks=['def latency_summary(', 'np.percentile(ms, 95)', 'max(ms)'],
+            explanation='The median, 13.5 ms, describes a typical request, while the 95th percentile, 139.2 ms, reveals the slow tail that users actually notice. The single 240 ms request barely moves the median, and a mean would blur it into a misleading middle value, which is why services set targets on percentiles.',
         ),
         SUMMARY(
             'Serving, storage and people usually cost more than training; keep the first model and system simple.',

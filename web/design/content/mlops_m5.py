@@ -300,6 +300,7 @@ L11 = lesson(
             hint='''Copy base with list(base) before changing it. zip(predictions, predictions[1:]) pairs each
             prediction with the next one.''',
             checks=['def increases_with(', 'list(base)', 'zip('],
+            explanation='A directional test states what must be true of any acceptable model, here that predictions rise with area, without fixing exact numbers. The quirky model passes ordinary accuracy checks but bends downwards for large values, and this test catches it. Copying base keeps one test from contaminating the next.',
         ),
         SUMMARY(
             'Tests guard the code you change; monitoring guards against the data changing. You need both.',
@@ -549,6 +550,7 @@ L12 = lesson(
             hint='''Collect reasons in a list. Format a share as a percentage with f"{value:.1%}" and a latency with
             f"{value:.0f}".''',
             checks=['def should_roll_back(', 'reasons.append(', ':.1%}'],
+            explanation='Returning the reasons, not just True or False, tells the person on call why the rollback happened. Thresholds as parameters with defaults let each service set its own limits, and checking error rate and latency separately reports both problems when both occur.',
         ),
         PRACTICE(
             id='p-mo-l12', title='Put your project under CI',

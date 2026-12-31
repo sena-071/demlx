@@ -277,6 +277,7 @@ L6 = lesson(
             hint='''Pipeline takes a list of (name, estimator) pairs. The median of 1, 2, 4 and 5 is 3, and the data
             lies on y = 2x + 1.''',
             checks=['Pipeline([', 'SimpleImputer(strategy="median")', 'LinearRegression()'],
+            explanation='Inside the pipeline, the median is learned during fit and stored with the model, so a missing value at prediction time is filled with the training median, 3.0, and the prediction is 7.0. Imputing outside the pipeline would leave serving to repeat the step by hand and risk a different value.',
         ),
         SUMMARY(
             'A pipeline is a fixed sequence of steps with explicit inputs and outputs: ingestion, validation, preprocessing, features, training and evaluation.',
@@ -565,6 +566,7 @@ L7 = lesson(
             hint='''dropped = total - kept. Compare dropped / total with max_share, and format the limit with
             f"{max_share:.0%}" to print 5%.''',
             checks=['def check_drops(', 'raise ValueError(', 'except ValueError'],
+            explanation='Dropping 30 of 1,000 rows, 3%, passes; dropping 100, 10%, raises with the real numbers in the message. A pipeline that stops loudly when it discards more than expected turns a silent data problem into a visible failure someone can investigate.',
         ),
         SUMMARY(
             'Validate schema, types, missing values, ranges, allowed values and volume before any learning happens.',

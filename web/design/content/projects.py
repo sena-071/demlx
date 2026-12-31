@@ -1,7 +1,7 @@
 """
-The DEMLX Projects section: twelve guided projects across Data Engineering, Machine Learning and MLOps.
+The DEMLX Projects section: fifteen guided projects across Data Engineering, Machine Learning and MLOps.
 
-Content lives in projects_de.py, projects_ml.py and projects_mlops.py; this module defines the shape,
+Content lives in projects_de.py, projects_ml.py, projects_mlops.py and projects_more.py; this module defines the shape,
 validates it (build.py calls validate) and produces public/data/projects.json (build.py calls bundle).
 Reference solutions and dataset generators are executed by test_examples.py through each project's
 _tests entries, so every number a project page quotes was produced by its own code.
@@ -32,7 +32,7 @@ REQUIRED_LISTS = {'problem': 1, 'objectives': 3, 'prerequisites': 1, 'skills': 3
 
 def all_projects():
     out = []
-    for name in ('projects_de', 'projects_ml', 'projects_mlops'):
+    for name in ('projects_de', 'projects_ml', 'projects_mlops', 'projects_more'):
         try:
             mod = __import__(name)
         except ModuleNotFoundError:
@@ -100,8 +100,8 @@ def validate(registry):
                 errors.append(f'{where}: unknown source {sid}')
             if not loc:
                 errors.append(f'{where}: reference {sid} has no locator')
-    if len(PROJECTS) != 12:
-        errors.append(f'projects: expected 12, found {len(PROJECTS)}')
+    if len(PROJECTS) != 15:
+        errors.append(f'projects: expected 15, found {len(PROJECTS)}')
     return errors
 
 

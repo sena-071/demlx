@@ -263,6 +263,7 @@ L13 = lesson(
             hint='''Keep a counter of consecutive days above the limit. Reset it to 0 whenever a value is at or below
             the limit, and return the index as soon as the counter reaches days.''',
             checks=['def persistent_breach(', 'run = run + 1 if', 'return None'],
+            explanation='The counter resets whenever a day is back under the limit, so isolated spikes never reach two. The broken series stays above the limit from index 2, and the alert fires on index 3, the second consecutive day. Requiring persistence trades a day of delay for far fewer false alarms.',
         ),
         SUMMARY(
             'Monitor four layers: service health, input data, predictions and outcomes.',
@@ -542,6 +543,7 @@ L14 = lesson(
             hint='''Build a list of (name, round(psi(...), 3)) for every feature, keep those above the threshold, and
             sort with key=lambda item: item[1] and reverse=True.''',
             checks=['def drift_report(', 'psi(reference[name], current[name])', 'reverse=True'],
+            explanation='PSI compares the shape of each feature\'s distribution with the reference. area did not move, so it stays below the 0.25 threshold and is left out; age shifted most and comes first. Sorting by severity tells the team where to look first.',
         ),
         SUMMARY(
             'PSI compares binned shares of a feature; below 0.1 is usually stable, above 0.25 usually worth investigating.',

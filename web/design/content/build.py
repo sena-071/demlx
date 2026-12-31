@@ -91,8 +91,9 @@ def validate_quiz(Qz, registry, errors):
     stems = set()
     for i, q in enumerate(Qz['questions'], 1):
         where = f'{Qz["id"]}#{i}'
-        if q['q'] in stems: errors.append(f'{where}: duplicate question')
-        stems.add(q['q'])
+        stem = (q['q'], q.get('code'))   # 'What does this print?' over different code is not a duplicate
+        if stem in stems: errors.append(f'{where}: duplicate question')
+        stems.add(stem)
         if not q['explanation']: errors.append(f'{where}: no explanation')
         if not 0 <= q['correct'] < len(q['choices']): errors.append(f'{where}: correct index out of range')
         if len(set(q['choices'])) != len(q['choices']): errors.append(f'{where}: duplicate choices')
@@ -131,7 +132,7 @@ def validate(course, mods, registry, taken_lessons, taken_quizzes):
                 if b['type'] == 'exercise':
                     for k in ('instructions', 'solution', 'expected_output', 'hint', 'checks'):
                         if not b.get(k): errors.append(f'{lid}/{b["id"]}: missing {k}')
-                    if cid != 'mlops' and not b.get('explanation'):
+                    if not b.get('explanation'):
                         errors.append(f'{lid}/{b["id"]}: missing explanation')
                 if b['type'] == 'figure' and not os.path.exists(os.path.join(DATA, b['src'])):
                     errors.append(f'{lid}: figure {b["src"]} not generated yet (run test_examples.py)')
@@ -145,6 +146,33 @@ def validate(course, mods, registry, taken_lessons, taken_quizzes):
     for Qz in quizzes:
         if Qz['id'] in taken_quizzes: errors.append(f'{Qz["id"]}: duplicate quiz id')
         validate_quiz(Qz, registry, errors)
+    return errors
+
+
+def validate_json_course(cid, difficulty, curriculum, lessons, quizzes, registry):
+    """The same lesson and quiz standard for a course written directly in the JSON files."""
+    errors = []
+    for m in curriculum:
+        for item in m['lessons']:
+            if item.get('type') == 'quiz':
+                validate_quiz(quizzes[item['id']], registry, errors)
+                continue
+            L = lessons[item['id']]
+            lid = L['id']
+            if len(L.get('objectives') or []) < 3: errors.append(f'{lid}: fewer than 3 objectives')
+            if not L.get('prerequisites'): errors.append(f'{lid}: no prerequisites')
+            if not L.get('references'): errors.append(f'{lid}: no references')
+            for r in L.get('references') or []:
+                if r['sourceId'] not in registry: errors.append(f'{lid}: unknown source {r["sourceId"]}')
+            w = prose_words(L)
+            if w < MIN_WORDS[difficulty]: errors.append(f'{lid}: {w} words, below {MIN_WORDS[difficulty]}')
+            types = [b['type'] for b in L['blocks']]
+            for t in ('code', 'exercise', 'summary'):
+                if t not in types: errors.append(f'{lid}: no {t}')
+            for b in L['blocks']:
+                if b['type'] == 'exercise':
+                    for k in ('instructions', 'solution', 'expected_output', 'hint', 'checks', 'explanation'):
+                        if not b.get(k): errors.append(f'{lid}/{b["id"]}: missing {k}')
     return errors
 
 
@@ -255,6 +283,9 @@ def main():
         errors += validate(course, mods, registry, taken_l, taken_q)
         taken_l |= {L['id'] for m in mods for L in m.LESSONS}
         taken_q |= {q['id'] for q in all_quizzes(mods)}
+    hand_written = [cid for cid in courses if cid not in generated and cid in curricula]
+    for cid in hand_written:
+        errors += validate_json_course(cid, courses[cid]['difficulty'], curricula[cid], lessons, quizzes, registry)
     try:
         import projects as P
         errors += P.validate(registry)
@@ -277,6 +308,7 @@ def main():
         print(f'{cid}: {len(cur)} modules, {len(ls)} lessons, {len(qs)} quizzes, {n_q} questions, {n_ex} exercises')
         for L in ls.values():
             print(f'    {L["id"]:<8} {prose_words(L):>5} words  {L["title"]}')
+    print(f'Hand-written courses checked: {len(hand_written)}')
     if P:
         print(f'Projects: {len(P.PROJECTS)}')
     if CH:

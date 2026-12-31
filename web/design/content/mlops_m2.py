@@ -262,6 +262,7 @@ L3 = lesson(
             hint='''hashlib.sha256() gives you an object with update() and hexdigest(). Open the file with "rb" and
             slice the hex string with [:12].''',
             checks=['hashlib.sha256(', '"rb"', 'hexdigest()'],
+            explanation='Reading in binary mode hashes the exact bytes on disk; text mode could translate line endings and give a different digest on Windows and Linux. Twelve hex characters are plenty to tell versions of a file apart in a log, and the same bytes always give the same fingerprint.',
         ),
         PRACTICE(
             id='p-mo-l3', title='Make a project you can rebuild',
@@ -549,6 +550,7 @@ L4 = lesson(
             hint='''Take the union of the keys of both dictionaries, then keep the names where old.get(name) differs
             from new.get(name).''',
             checks=['def changed(', 'set(old)', '.get('],
+            explanation='The union of both key sets covers files on either side. old.get(n) != new.get(n) is true for a changed hash and also for a file present on only one side, because get returns None for the missing side. One comparison therefore finds additions, removals and edits.',
         ),
         PRACTICE(
             id='p-mo-l4', title='Version your project',
@@ -822,6 +824,7 @@ L5 = lesson(
             hint='''Filter first with a list comprehension, then use min(..., key=lambda r: r["mae"]). Remember to
             handle the case where the filtered list is empty.''',
             checks=['def best_run(', 'min(', 'latency_ms'],
+            explanation='Filtering before choosing turns the latency limit into a hard constraint rather than something traded against accuracy. The boosted run has the lowest error but answers in 140 ms, so it can never be chosen at 50 ms; returning None when nothing qualifies forces the caller to handle that case.',
         ),
         PRACTICE(
             id='p-mo-l5', title='Track your own experiments',

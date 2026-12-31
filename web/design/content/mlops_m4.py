@@ -263,6 +263,7 @@ L8 = lesson(
             hint='''Loop over trained.items(). Check membership in serving first, then compare the versions, and sort
             the list of messages at the end.''',
             checks=['def version_problems(', 'not in serving', 'sorted('],
+            explanation='Comparing every package the model was trained with catches both a different version and a package missing at serving time. A model loaded under another scikit-learn version may fail or, worse, predict slightly differently without any error, so the release refuses to start instead.',
         ),
         SUMMARY(
             'Batch inference is simplest and cheapest; use real time only when inputs exist only at request time or answers are needed immediately.',
@@ -583,6 +584,7 @@ L9 = lesson(
             hint='''Use Field(ge=0, le=600) for the tenure and Field(ge=0) for the spend. model_validate raises
             ValidationError, whose errors() method returns a list of dictionaries with a "loc" key.''',
             checks=['class Customer(BaseModel)', 'Field(ge=0', 'model_validate('],
+            explanation='Field(ge=0, le=600) and Field(ge=0) put the business rules into the type. model_validate checks the whole input before any model code runs, and the ValidationError names the offending field, monthly_spend, which the API can return to the caller as a clear 422 error.',
         ),
         SUMMARY(
             'A prediction API usually needs GET /health and POST /predict, with JSON in and out and meaningful status codes.',
@@ -848,6 +850,7 @@ L10 = lesson(
             hint='''Strip each line, skip empty lines and comments, keep lines without "==", and take the part before
             the first [, <, >, =, ! or ~ with re.split.''',
             checks=['def unpinned(', 'startswith("#")', '"==" not in'],
+            explanation='A line without == lets pip install whatever version is newest on the day, so two builds of the same code can differ. Splitting at the first bracket, comparison sign or space extracts the package name from forms such as fastapi[standard]>=0.115 and pydantic<3.',
         ),
         PRACTICE(
             id='p-mo-l10', title='Ship your service in a container',

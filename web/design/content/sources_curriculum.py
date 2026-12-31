@@ -227,6 +227,11 @@ SOURCES = {
     'word2vec-paper': dict(title='Efficient Estimation of Word Representations in Vector Space', org='Mikolov et al., 2013 (arXiv:1301.3781)', url='https://arxiv.org/abs/1301.3781', kind='academic'),
     'xgboost-docs': dict(title='XGBoost Documentation — xgboost 3.5.0 documentation', org='xgboost developers', url='https://xgboost.readthedocs.io/en/stable/', kind='documentation', version='3.5.0'),
     'xgboost-paper': dict(title='XGBoost: A Scalable Tree Boosting System', org='Chen and Guestrin, KDD 2016 (arXiv:1603.02754)', url='https://arxiv.org/abs/1603.02754', kind='academic'),
+    'py-zoneinfo': dict(title='zoneinfo — IANA time zone support', org='Python Software Foundation', url='https://docs.python.org/3/library/zoneinfo.html', kind='documentation'),
+    'py-codecs': dict(title='codecs — Codec registry and base classes', org='Python Software Foundation', url='https://docs.python.org/3/library/codecs.html', kind='documentation'),
+    'py-statistics': dict(title='statistics — Mathematical statistics functions', org='Python Software Foundation', url='https://docs.python.org/3/library/statistics.html', kind='documentation'),
+    'sqlite-altertable': dict(title='ALTER TABLE', org='SQLite', url='https://www.sqlite.org/lang_altertable.html', kind='documentation'),
+    'sre-postmortem': dict(title='Postmortem Culture: Learning from Failure (Site Reliability Engineering, chapter 15)', org='Google', url='https://sre.google/sre-book/postmortem-culture/', kind='book'),
 }
 
 

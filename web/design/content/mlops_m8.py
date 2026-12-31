@@ -336,6 +336,7 @@ L18 = lesson(
             hint='''Loop over the pairs, call each function, and break out of the loop as soon as one returns False,
             after recording the failure.''',
             checks=['def run_stages(', 'if not run():', 'break'],
+            explanation='Stages run in order and the loop stops at the first failure, so release is never called after the gate fails; the calls list proves it. Reporting each stage\'s outcome shows exactly where the pipeline stopped, which is the first question in any incident.',
         ),
         SUMMARY(
             'A clear repository layout gives every lifecycle stage a home, and shares feature code between training and serving.',
@@ -603,6 +604,7 @@ L19 = lesson(
             hint='''Strip each line; for lines starting with "#", split at the first space with partition and check
             that the first part is only # characters. Compare lowercased names.''',
             checks=['def missing_sections(', 'startswith("#")', '.lower()'],
+            explanation='Only lines starting with # count as headings, and comparing in lower case accepts ## setup for Setup. The result keeps the order of the required list, so the report reads like the checklist it enforces: Run and Limitations are missing.',
         ),
         PRACTICE(
             id='p-mo-l19', title='Finish your capstone',

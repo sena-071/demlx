@@ -2913,6 +2913,46 @@
    "url": "https://arxiv.org/abs/2305.15425",
    "kind": "academic",
    "retrieved": "2026-12-29"
+  },
+  "py-zoneinfo": {
+   "id": "py-zoneinfo",
+   "title": "zoneinfo — IANA time zone support",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/zoneinfo.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "py-codecs": {
+   "id": "py-codecs",
+   "title": "codecs — Codec registry and base classes",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/codecs.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "py-statistics": {
+   "id": "py-statistics",
+   "title": "statistics — Mathematical statistics functions",
+   "org": "Python Software Foundation",
+   "url": "https://docs.python.org/3/library/statistics.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sqlite-altertable": {
+   "id": "sqlite-altertable",
+   "title": "ALTER TABLE",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_altertable.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "sre-postmortem": {
+   "id": "sre-postmortem",
+   "title": "Postmortem Culture: Learning from Failure (Site Reliability Engineering, chapter 15)",
+   "org": "Google",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "kind": "book",
+   "retrieved": "2026-12-29"
   }
  }
 }

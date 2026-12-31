@@ -224,6 +224,7 @@ L1 = lesson(
             hint='''The mean of the four values is 110 and the spread is 160. scale should use those stored numbers,
             never statistics computed from the value it is given.''',
             checks=['def make_scaler(', 'def scale(', 'stats['],
+            explanation='The statistics are computed once from the training values and stored, and the same scale function runs in training and in serving. If serving recomputed the mean and spread from live requests, or used a second copy of the code, the model would receive differently scaled inputs and quietly degrade: training-serving skew.',
         ),
         SUMMARY(
             'MLOps is the set of practices that make ML systems reproducible, testable and maintainable after the first training run.',
@@ -454,6 +455,7 @@ L2 = lesson(
             hint='''record.get(key) returns None when the key is missing, so you can test for missing and empty values
             in one expression: record.get(key) in (None, "").''',
             checks=['def missing_fields(', 'sorted(', '.get('],
+            explanation='record.get(key) returns None for an absent key, so one test, in (None, ""), catches both missing and empty fields. Sorting gives a stable list for the release log. A release without an owner or a rollback plan is the one you cannot handle at 3 a.m., which is why the gate refuses it.',
         ),
         SUMMARY(
             'Experimentation code optimises for speed of learning; production code optimises for predictable behaviour for people who will never read it.',
