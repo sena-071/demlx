@@ -399,6 +399,123 @@
    ]
   }
  ],
+ "sql-databases": [
+  {
+   "id": "db-m1",
+   "title": "Building Tables",
+   "lessons": [
+    {
+     "id": "db-l1",
+     "type": "lesson",
+     "title": "Creating Tables with Keys and Constraints"
+    },
+    {
+     "id": "db-l2",
+     "type": "lesson",
+     "title": "Changing Data Safely"
+    },
+    {
+     "id": "db-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "db-m2",
+   "title": "Modelling a Domain",
+   "lessons": [
+    {
+     "id": "db-l3",
+     "type": "lesson",
+     "title": "Entities, Relationships and Keys"
+    },
+    {
+     "id": "db-l4",
+     "type": "lesson",
+     "title": "Normalisation and When to Break It"
+    },
+    {
+     "id": "db-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "db-m3",
+   "title": "Analytical SQL",
+   "lessons": [
+    {
+     "id": "db-l5",
+     "type": "lesson",
+     "title": "Window Functions"
+    },
+    {
+     "id": "db-l6",
+     "type": "lesson",
+     "title": "CTEs, Recursive Queries, Views and Dates"
+    },
+    {
+     "id": "db-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    }
+   ]
+  },
+  {
+   "id": "db-m4",
+   "title": "Performance and Indexes",
+   "lessons": [
+    {
+     "id": "db-l7",
+     "type": "lesson",
+     "title": "Indexes and Query Plans"
+    },
+    {
+     "id": "db-l8",
+     "type": "lesson",
+     "title": "Performance in Practice"
+    },
+    {
+     "id": "db-m4-quiz",
+     "type": "quiz",
+     "title": "Module 4 quiz"
+    }
+   ]
+  },
+  {
+   "id": "db-m5",
+   "title": "Transactions and Choosing a Store",
+   "lessons": [
+    {
+     "id": "db-l9",
+     "type": "lesson",
+     "title": "Transactions and Concurrency"
+    },
+    {
+     "id": "db-l10",
+     "type": "lesson",
+     "title": "Analytical Databases: OLTP, OLAP and DuckDB"
+    },
+    {
+     "id": "db-l11",
+     "type": "lesson",
+     "title": "Beyond Relational: NoSQL and Choosing a Store"
+    },
+    {
+     "id": "db-m5-quiz",
+     "type": "quiz",
+     "title": "Module 5 quiz"
+    },
+    {
+     "id": "db-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
  "data-cleaning-pandas": [
   {
    "id": "m1",

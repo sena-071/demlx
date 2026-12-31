@@ -98,7 +98,8 @@ for s in statements(query):
     except Exception as e:
         print(type(e).__name__ + ': ' + str(e).splitlines()[0])
         continue
-    if cur.description:
+    # DDL never returns rows; Python's sqlite3 can report a spurious column for ALTER TABLE on STRICT tables
+    if cur.description and not s.lstrip().upper().startswith(('ALTER', 'CREATE', 'DROP')):
         rows = cur.fetchall()
         if not first:
             print()

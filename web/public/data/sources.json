@@ -2489,6 +2489,50 @@
    "url": "https://www.sqlite.org/stricttables.html",
    "kind": "documentation",
    "retrieved": "2026-12-29"
+  },
+  "sqlite-savepoint": {
+   "id": "sqlite-savepoint",
+   "title": "Savepoints",
+   "org": "SQLite",
+   "url": "https://www.sqlite.org/lang_savepoint.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "pg-json": {
+   "id": "pg-json",
+   "title": "PostgreSQL: Documentation: 17: 8.14. JSON Types",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/17/datatype-json.html",
+   "kind": "documentation",
+   "version": "17",
+   "retrieved": "2026-12-29"
+  },
+  "duckdb-parquet": {
+   "id": "duckdb-parquet",
+   "title": "Reading and Writing Parquet Files",
+   "org": "DuckDB Foundation",
+   "url": "https://duckdb.org/docs/2.0/data/parquet/overview.html",
+   "kind": "documentation",
+   "version": "2.0",
+   "retrieved": "2026-12-29"
+  },
+  "duckdb-csv": {
+   "id": "duckdb-csv",
+   "title": "CSV Import",
+   "org": "DuckDB Foundation",
+   "url": "https://duckdb.org/docs/2.0/data/csv/overview.html",
+   "kind": "documentation",
+   "version": "2.0",
+   "retrieved": "2026-12-29"
+  },
+  "duckdb-grouping-sets": {
+   "id": "duckdb-grouping-sets",
+   "title": "GROUPING SETS",
+   "org": "DuckDB Foundation",
+   "url": "https://duckdb.org/docs/2.0/sql/query_syntax/grouping_sets.html",
+   "kind": "documentation",
+   "version": "2.0",
+   "retrieved": "2026-12-29"
   }
  }
 }

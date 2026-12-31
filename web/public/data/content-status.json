@@ -1515,6 +1515,152 @@
    ],
    "gates": "all pass",
    "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "sql-databases/db-m1": {
+   "title": "Building Tables",
+   "lessons": [
+    "db-l1",
+    "db-l2"
+   ],
+   "status": "done",
+   "generated": "design/content/db_m1.py",
+   "words_after": 3603,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "db-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "owasp-sqli",
+    "pg-constraints",
+    "py-sqlite3",
+    "sqlite-createtable",
+    "sqlite-datatypes",
+    "sqlite-delete",
+    "sqlite-fk",
+    "sqlite-insert",
+    "sqlite-strict",
+    "sqlite-update",
+    "sqlite-upsert"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "sql-databases/db-m2": {
+   "title": "Modelling a Domain",
+   "lessons": [
+    "db-l3",
+    "db-l4"
+   ],
+   "status": "done",
+   "generated": "design/content/db_m2.py",
+   "words_after": 3602,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "db-m2-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "ddia",
+    "kimball-techniques",
+    "pg-constraints",
+    "sqlite-createtable",
+    "sqlite-fk"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "sql-databases/db-m3": {
+   "title": "Analytical SQL",
+   "lessons": [
+    "db-l5",
+    "db-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/db_m3.py",
+   "words_after": 3651,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "db-m3-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "ddia",
+    "pg-createview",
+    "pg-window-tutorial",
+    "sqlite-view",
+    "sqlite-window"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "sql-databases/db-m4": {
+   "title": "Performance and Indexes",
+   "lessons": [
+    "db-l7",
+    "db-l8"
+   ],
+   "status": "done",
+   "generated": "design/content/db_m4.py",
+   "words_after": 3800,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "db-m4-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "ddia",
+    "pg-explain",
+    "pg-indexes",
+    "py-sqlite3",
+    "sqlite-eqp",
+    "sqlite-index",
+    "sqlite-planner",
+    "sqlite-transaction"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "sql-databases/db-m5": {
+   "title": "Transactions and Choosing a Store",
+   "lessons": [
+    "db-l9",
+    "db-l10",
+    "db-l11"
+   ],
+   "status": "done",
+   "generated": "design/content/db_m5.py",
+   "words_after": 5431,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "db-m5-quiz",
+    "db-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "ddia",
+    "duckdb-csv",
+    "duckdb-grouping-sets",
+    "duckdb-parquet",
+    "duckdb-sql-intro",
+    "kimball-techniques",
+    "mongodb-modeling",
+    "parquet-docs",
+    "pg-isolation",
+    "pg-json",
+    "redis-types",
+    "sqlite-isolation",
+    "sqlite-json",
+    "sqlite-savepoint",
+    "sqlite-transaction"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
   }
  },
  "_verification": {

@@ -97,6 +97,43 @@
   "lesson_count": 14,
   "quiz_count": 5
  },
+ "sql-databases": {
+  "id": "sql-databases",
+  "title": "Databases and Data Modeling",
+  "stage": "Data Engineering",
+  "stage_color": "#E8291B",
+  "icon": "fa-solid fa-database",
+  "description": "SQL Fundamentals taught you to ask questions of tables someone else built. This course is about building them: creating and changing data safely, modelling a real domain, normalising it, then the tools of working analysts and engineers - window functions, views, indexes and query plans, transactions - and where relational databases end and analytical and NoSQL systems begin.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "CRUD",
+   "Data modeling",
+   "Normalization",
+   "Window functions",
+   "Views",
+   "Indexes",
+   "Transactions",
+   "OLTP vs OLAP",
+   "NoSQL"
+  ],
+  "tools": [
+   "SQLite",
+   "DuckDB",
+   "Python 3",
+   "sqlite3"
+  ],
+  "learn": [
+   "Create tables with keys and constraints, and change data without losing any",
+   "Model a domain as entities and relationships, and normalise it to third normal form",
+   "Rank, compare and accumulate rows with window functions",
+   "Read a query plan and add the index that changes it",
+   "Use transactions so a multi-step change happens completely or not at all",
+   "Choose between transactional, analytical and NoSQL stores for a workload"
+  ],
+  "module_count": 5,
+  "lesson_count": 11,
+  "quiz_count": 6
+ },
  "data-cleaning-pandas": {
   "id": "data-cleaning-pandas",
   "title": "Data Cleaning with Pandas",
