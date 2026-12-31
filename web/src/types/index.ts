@@ -440,3 +440,67 @@ export interface ProjectLibrary {
   levels: ProjectLevel[];
   projects: Project[];
 }
+
+/* ---------- challenges ----------
+   Generated into public/data/challenges.json by design/content/build.py.
+   Self-checked: the learner runs the tests locally; every reference solution
+   passes them and every starter fails them (design/content/test_examples.py). */
+
+export type ChallengeSubject =
+  | 'python' | 'sql' | 'data-analysis' | 'statistics'
+  | 'machine-learning' | 'deep-learning' | 'data-engineering' | 'mlops';
+
+export interface CodingChallenge {
+  id: string;
+  title: string;
+  subject: ChallengeSubject;
+  level: ProjectLevel;
+  /** an estimate */
+  minutes: number;
+  summary: string;
+  problem: string[];
+  input: string;
+  output: string;
+  examples: { call: string; result: string }[];
+  starter: string;
+  tests: string;
+  hints: string[];
+  edge_cases: string[];
+  solution: string;
+  explanation: string[];
+  references: Citation[];
+  /** course ids the challenge draws on */
+  courses: string[];
+  requires: string[];
+}
+
+/* ---------- assessments ----------
+   Generated into public/data/assessments.json by design/content/build.py: a
+   layer over existing quizzes, challenges and projects that adds no
+   curriculum item and changes no progress or certificate rule. */
+
+export interface CourseAssessment {
+  course: string;
+  title: string;
+  stage: string;
+  /** 'final': the course's final quiz; 'modules': every module quiz */
+  knowledge: { kind: 'final' | 'modules'; quizzes: string[] };
+  challenges: string[];
+  projects: string[];
+}
+
+export interface AssessmentLibrary {
+  pass_mark: number;
+  untimed: boolean;
+  rubric: ProjectCriterion[];
+  completion: string[];
+  track_completion: string[];
+  courses: CourseAssessment[];
+  tracks: { track: TrackId; name: string; final: boolean; project: string; courses: string[] }[];
+}
+
+export interface ChallengeLibrary {
+  subjects: { id: ChallengeSubject; name: string }[];
+  levels: ProjectLevel[];
+  challenges: CodingChallenge[];
+}

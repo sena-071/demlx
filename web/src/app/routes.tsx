@@ -16,6 +16,7 @@ const Verify = lazy(() => import('@/pages/Verify'));
 const Mentor = lazy(() => import('@/pages/Mentor'));
 const Assessments = lazy(() => import('@/pages/Assessments'));
 const Challenges = lazy(() => import('@/pages/Challenges'));
+const ChallengeDetail = lazy(() => import('@/pages/ChallengeDetail'));
 const CourseDetail = lazy(() => import('@/pages/CourseDetail'));
 const Courses = lazy(() => import('@/pages/Courses'));
 const Events = lazy(() => import('@/pages/Events'));
@@ -100,6 +101,7 @@ export function AppRoutes() {
           <Route path="/assessments/:trackId" element={<QuizRunner mode="assessment" />} />
           <Route path="/overview" element={<Overview />} />
           <Route path="/challenges" element={<Challenges />} />
+          <Route path="/challenges/:challengeId" element={<ChallengeDetail />} />
           <Route path="/events" element={<Events />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/resources" element={<Resources />} />

@@ -2632,6 +2632,287 @@
    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
    "kind": "documentation",
    "retrieved": "2026-12-29"
+  },
+  "adamw-paper": {
+   "id": "adamw-paper",
+   "title": "Decoupled Weight Decay Regularization",
+   "org": "Loshchilov and Hutter, ICLR 2019 (arXiv:1711.05101)",
+   "url": "https://arxiv.org/abs/1711.05101",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "batchnorm-paper": {
+   "id": "batchnorm-paper",
+   "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+   "org": "Ioffe and Szegedy, 2015 (arXiv:1502.03167)",
+   "url": "https://arxiv.org/abs/1502.03167",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "bpe-paper": {
+   "id": "bpe-paper",
+   "title": "Neural Machine Translation of Rare Words with Subword Units",
+   "org": "Sennrich, Haddow and Birch, ACL 2016 (arXiv:1508.07909)",
+   "url": "https://arxiv.org/abs/1508.07909",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "cs231n-backprop": {
+   "id": "cs231n-backprop",
+   "title": "CS231n Deep Learning for Computer Vision: Backpropagation, Intuitions",
+   "org": "Stanford CS231n",
+   "url": "https://cs231n.github.io/optimization-2/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "cs231n-nn3": {
+   "id": "cs231n-nn3",
+   "title": "CS231n Deep Learning for Computer Vision: Learning and Evaluation",
+   "org": "Stanford CS231n",
+   "url": "https://cs231n.github.io/neural-networks-3/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "glorot-2010": {
+   "id": "glorot-2010",
+   "title": "Understanding the difficulty of training deep feedforward neural networks",
+   "org": "Glorot and Bengio, AISTATS 2010, PMLR 9:249-256",
+   "url": "https://proceedings.mlr.press/v9/glorot10a.html",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "hallucination-survey": {
+   "id": "hallucination-survey",
+   "title": "Survey of Hallucination in Natural Language Generation",
+   "org": "Ji et al., ACM Computing Surveys 2022 (arXiv:2202.03629)",
+   "url": "https://arxiv.org/abs/2202.03629",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "he-2015": {
+   "id": "he-2015",
+   "title": "Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification",
+   "org": "He, Zhang, Ren and Sun, 2015 (arXiv:1502.01852)",
+   "url": "https://arxiv.org/abs/1502.01852",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "kaplan-scaling": {
+   "id": "kaplan-scaling",
+   "title": "Scaling Laws for Neural Language Models",
+   "org": "Kaplan et al., 2020 (arXiv:2001.08361)",
+   "url": "https://arxiv.org/abs/2001.08361",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "layernorm-paper": {
+   "id": "layernorm-paper",
+   "title": "Layer Normalization",
+   "org": "Ba, Kiros and Hinton, 2016 (arXiv:1607.06450)",
+   "url": "https://arxiv.org/abs/1607.06450",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "torch-conv2d": {
+   "id": "torch-conv2d",
+   "title": "Conv2d",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-embedding": {
+   "id": "torch-embedding",
+   "title": "Embedding",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-lstm": {
+   "id": "torch-lstm",
+   "title": "LSTM",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-reproducibility": {
+   "id": "torch-reproducibility",
+   "title": "Reproducibility",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/notes/randomness.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-saving": {
+   "id": "torch-saving",
+   "title": "Saving and Loading Models",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-sdpa": {
+   "id": "torch-sdpa",
+   "title": "torch.nn.functional.scaled_dot_product_attention",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "bolukbasi-2016": {
+   "id": "bolukbasi-2016",
+   "title": "Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings",
+   "org": "Bolukbasi et al., NeurIPS 2016 (arXiv:1607.06520)",
+   "url": "https://arxiv.org/abs/1607.06520",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "cho-2014": {
+   "id": "cho-2014",
+   "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+   "org": "Cho et al., EMNLP 2014 (arXiv:1406.1078)",
+   "url": "https://arxiv.org/abs/1406.1078",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "cs231n-transfer": {
+   "id": "cs231n-transfer",
+   "title": "CS231n Deep Learning for Computer Vision: Transfer Learning",
+   "org": "Stanford CS231n",
+   "url": "https://cs231n.github.io/transfer-learning/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "lora-paper": {
+   "id": "lora-paper",
+   "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+   "org": "Hu et al., 2021 (arXiv:2106.09685)",
+   "url": "https://arxiv.org/abs/2106.09685",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "nucleus-paper": {
+   "id": "nucleus-paper",
+   "title": "The Curious Case of Neural Text Degeneration",
+   "org": "Holtzman et al., ICLR 2020 (arXiv:1904.09751)",
+   "url": "https://arxiv.org/abs/1904.09751",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "olah-lstm": {
+   "id": "olah-lstm",
+   "title": "Understanding LSTM Networks",
+   "org": "Christopher Olah, 2015",
+   "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+   "kind": "organisation",
+   "retrieved": "2026-12-29"
+  },
+  "pascanu-2013": {
+   "id": "pascanu-2013",
+   "title": "On the difficulty of training Recurrent Neural Networks",
+   "org": "Pascanu, Mikolov and Bengio, ICML 2013 (arXiv:1211.5063)",
+   "url": "https://arxiv.org/abs/1211.5063",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "preln-paper": {
+   "id": "preln-paper",
+   "title": "On Layer Normalization in the Transformer Architecture",
+   "org": "Xiong et al., ICML 2020 (arXiv:2002.04745)",
+   "url": "https://arxiv.org/abs/2002.04745",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "rag-paper": {
+   "id": "rag-paper",
+   "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "org": "Lewis et al., NeurIPS 2020 (arXiv:2005.11401)",
+   "url": "https://arxiv.org/abs/2005.11401",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "rope-paper": {
+   "id": "rope-paper",
+   "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+   "org": "Su et al., 2021 (arXiv:2104.09864)",
+   "url": "https://arxiv.org/abs/2104.09864",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "torch-clip-grad": {
+   "id": "torch-clip-grad",
+   "title": "torch.nn.utils.clip_grad_norm_",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-gru": {
+   "id": "torch-gru",
+   "title": "GRU",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torch-transformer-layer": {
+   "id": "torch-transformer-layer",
+   "title": "TransformerEncoderLayer",
+   "org": "PyTorch Foundation",
+   "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.TransformerEncoderLayer.html",
+   "kind": "documentation",
+   "version": "2.16",
+   "retrieved": "2026-12-29"
+  },
+  "torchvision-models": {
+   "id": "torchvision-models",
+   "title": "Models and pre-trained weights",
+   "org": "PyTorch Foundation (torchvision)",
+   "url": "https://docs.pytorch.org/vision/stable/models.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "vit-paper": {
+   "id": "vit-paper",
+   "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+   "org": "Dosovitskiy et al., ICLR 2021 (arXiv:2010.11929)",
+   "url": "https://arxiv.org/abs/2010.11929",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "word2vec-negsampling": {
+   "id": "word2vec-negsampling",
+   "title": "Distributed Representations of Words and Phrases and their Compositionality",
+   "org": "Mikolov et al., NeurIPS 2013 (arXiv:1310.4546)",
+   "url": "https://arxiv.org/abs/1310.4546",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "jozefowicz-2015": {
+   "id": "jozefowicz-2015",
+   "title": "An Empirical Exploration of Recurrent Network Architectures",
+   "org": "Jozefowicz, Zaremba and Sutskever, ICML 2015 (PMLR 37)",
+   "url": "https://proceedings.mlr.press/v37/jozefowicz15.html",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
+  },
+  "tokenizer-unfairness": {
+   "id": "tokenizer-unfairness",
+   "title": "Language Model Tokenizers Introduce Unfairness Between Languages",
+   "org": "Petrov, La Malfa, Torr and Bibi, NeurIPS 2023 (arXiv:2305.15425)",
+   "url": "https://arxiv.org/abs/2305.15425",
+   "kind": "academic",
+   "retrieved": "2026-12-29"
   }
  }
 }

@@ -210,7 +210,7 @@ def main():
                     else:
                         bad += 1
                         print(f'FAIL {where} (exit {code})\n--- got\n{out}\n--- want\n{want}\n--- stderr\n{err[-1500:]}')
-                if b['type'] == 'code' and b.get('_chain'):
+                if b['type'] == 'code' and b.get('_chain') and not b.get('_leaf'):
                     chains.setdefault(key, []).append(b['code'])
                 if b['type'] == 'exercise':
                     elang = b.get('lang', 'python')

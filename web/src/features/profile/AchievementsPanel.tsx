@@ -87,7 +87,7 @@ export function AchievementsPanel({ profile, tier }: { profile: Profile; tier: T
           <span>win a challenge <b>+{XP.challenge}</b></span>
           <span>join an event <b>+{XP.event}</b></span>
         </div>
-        <p className="spec mt-m">challenges and events open with a later release</p>
+        <p className="spec mt-m">ranked challenges and events open with a later release; practice challenges earn no XP</p>
       </Card>
     </>
   );

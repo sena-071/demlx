@@ -58,7 +58,7 @@ P6 = project(
     estimate_hours=(10, 14),
     skills=['Regression baselines', 'Train-test splitting', 'Cross-validation', 'Gradient boosting', 'Error analysis by segment'],
     technologies=['Python', 'scikit-learn', 'pandas', 'Matplotlib'],
-    courses=['training-first-model', 'core-ml-algorithms', 'statistics-for-ml'],
+    courses=['training-first-model', 'core-ml-algorithms', 'statistics-for-ml', 'regression'],
     prerequisites=['Training Your First Model', 'Core ML Algorithms: linear models and trees', 'Statistics for ML: error measures'],
     problem=[
         T('''A housing research group wants a first, transparent model that estimates the median house value of a
@@ -311,7 +311,7 @@ P7 = project(
     estimate_hours=(10, 15),
     skills=['Detecting leakage', 'Classification pipelines', 'ROC AUC and recall', 'Cost-based thresholds', 'Per-group evaluation'],
     technologies=['Python', 'scikit-learn', 'pandas'],
-    courses=['models-in-production', 'core-ml-algorithms', 'training-first-model'],
+    courses=['models-in-production', 'core-ml-algorithms', 'training-first-model', 'classification'],
     prerequisites=['Models in Production: leakage and thresholds', 'Core ML Algorithms: logistic regression and trees'],
     problem=[
         T('''A subscription service loses customers every month and wants to send retention offers to the people most
@@ -548,7 +548,7 @@ P8 = project(
     estimate_hours=(10, 16),
     skills=['Time-series features', 'Avoiding look-ahead leakage', 'Persistence baselines', 'TimeSeriesSplit', 'Seasonal analysis'],
     technologies=['Python', 'pandas', 'NumPy', 'scikit-learn'],
-    courses=['models-in-production', 'training-first-model', 'statistics-for-ml'],
+    courses=['models-in-production', 'training-first-model', 'statistics-for-ml', 'advanced-ml'],
     prerequisites=['Models in Production: splitting data that has time in it', 'Training Your First Model'],
     problem=[
         T('''Solar power is a natural fit for sunny regions such as Mauritania, but its output changes with the hour,

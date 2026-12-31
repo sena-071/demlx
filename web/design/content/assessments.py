@@ -1,0 +1,120 @@
+"""
+Course and track assessments: one for every course and one for every track, all untimed in the app.
+
+An assessment is a layer over content that is already written and verified, so it adds no curriculum item and
+changes no progress record or certificate rule:
+
+  knowledge  the course's final quiz or, for courses written before final quizzes existed, its module quizzes.
+             Every answer is explained after submission (the feedback); the pass mark is 60%.
+  practical  any challenge or project linked to the course. Challenges are judged by their tests, projects by
+             their own rubrics; both are reviewed against RUBRIC below. Their reference solutions are the
+             reference answers, shown only when the learner asks.
+
+A track assessment is the track final the server draws from the track's quizzes, plus the track project.
+Participation certificates are unchanged: the platform issues them on completion, as before; an assessment
+is evidence of skill for the learner, not a condition of the certificate.
+
+build.py writes public/data/assessments.json from courses.json, curricula.json, mlops.json, the challenges and
+the projects, so the list can never point at something that does not exist.
+"""
+
+PASS_MARK = 60
+
+RUBRIC = [
+    {'criterion': 'Correctness', 'weight': 40,
+     'strong': 'Every test passes, or every result the brief asks for is reproduced by running the submitted code.',
+     'developing': 'Some tests fail, or a result cannot be reproduced from the code as submitted.'},
+    {'criterion': 'Edge cases and validation', 'weight': 20,
+     'strong': 'Inputs are checked, and every listed edge case is handled and covered by a test.',
+     'developing': 'The main path works, but unusual inputs crash or pass through silently.'},
+    {'criterion': 'Clarity', 'weight': 20,
+     'strong': 'Names say what things are; each function does one job; there is no dead or commented-out code.',
+     'developing': 'The code works but needs its author to explain it.'},
+    {'criterion': 'Explanation', 'weight': 20,
+     'strong': 'A short note states the approach, its cost and its limits, and what to test or improve next.',
+     'developing': 'No explanation, or one that only restates the code.'},
+]
+
+COMPLETION = [
+    f'Knowledge: score at least {PASS_MARK}% on the knowledge check. It is untimed, every answer is explained once you '
+    'submit, and you can sit it again.',
+    'Practical: finish at least one linked challenge or project. For a challenge, all of its tests pass; for a '
+    'project, every milestone is done.',
+    f'Review: score your practical against the rubric. It is complete at {PASS_MARK} points or more, with '
+    'Correctness rated strong. Compare your work with the reference solution only after this review.',
+]
+
+TRACK_PROJECTS = {
+    'data-engineering': 'shipping-logistics-pipeline',
+    'machine-learning': 'solar-energy-prediction',
+    'mlops': 'mlops-capstone',
+}
+TRACK_NAMES = {'data-engineering': 'Data Engineering', 'machine-learning': 'Machine Learning', 'mlops': 'MLOps'}
+TRACK_FINALS = {'data-engineering': True, 'machine-learning': True, 'mlops': False}   # drawn by the server today
+TRACK_COMPLETION = [
+    'Complete the course assessment of every course in the track.',
+    f'Score at least {PASS_MARK}% on the track final, untimed, drawn from every quiz in the track.',
+    'Finish the track project and review it against its own rubric: at least 60 points, with no criterion rated '
+    'developing.',
+]
+
+
+def _quiz_ids(curriculum):
+    return [item['id'] for module in curriculum for item in module['lessons'] if item.get('type') == 'quiz']
+
+
+def bundle(courses, curricula, mlops, challenges, projects):
+    """courses/curricula: the main bundle; mlops: mlops.json; challenges/projects: their module lists."""
+    entries = [(cid, meta, curricula[cid]) for cid, meta in courses.items()]
+    if mlops:
+        entries.append((mlops['course']['id'], mlops['course'], mlops['curriculum']))
+    out = []
+    for cid, meta, curriculum in entries:
+        quizzes = _quiz_ids(curriculum)
+        finals = [q for q in quizzes if q.endswith('-final')]
+        out.append({
+            'course': cid,
+            'title': meta['title'],
+            'stage': meta.get('stage'),
+            'knowledge': ({'kind': 'final', 'quizzes': finals[-1:]} if finals
+                          else {'kind': 'modules', 'quizzes': quizzes}),
+            'challenges': [c['id'] for c in challenges if cid in c['courses']],
+            'projects': [p['id'] for p in projects if cid in p['courses']],
+        })
+    by_stage = {}
+    for e in out:
+        by_stage.setdefault(e['stage'], []).append(e['course'])
+    tracks = [{'track': tid, 'name': name, 'final': TRACK_FINALS[tid], 'project': TRACK_PROJECTS[tid],
+               'courses': by_stage.get(name, [])} for tid, name in TRACK_NAMES.items()]
+    return {
+        '_comment': ('Generated by design/content/build.py from assessments.py. A layer over existing, verified '
+                     'content: it adds no curriculum item and changes no progress or certificate rule.'),
+        'pass_mark': PASS_MARK,
+        'untimed': True,
+        'rubric': RUBRIC,
+        'completion': COMPLETION,
+        'track_completion': TRACK_COMPLETION,
+        'courses': out,
+        'tracks': tracks,
+    }
+
+
+def validate(data, quiz_ids, challenge_ids, project_ids):
+    errors = []
+    if sum(r['weight'] for r in RUBRIC) != 100:
+        errors.append('assessments: rubric weights must add up to 100')
+    for e in data['courses']:
+        where = f'assessment {e["course"]}'
+        if not e['knowledge']['quizzes']:
+            errors.append(f'{where}: no knowledge check')
+        for q in e['knowledge']['quizzes']:
+            if q not in quiz_ids:
+                errors.append(f'{where}: unknown quiz {q}')
+        if not (e['challenges'] or e['projects']):
+            errors.append(f'{where}: no practical task (link a challenge or a project to the course)')
+    for t in data['tracks']:
+        if t['project'] not in project_ids:
+            errors.append(f'track {t["track"]}: unknown project {t["project"]}')
+        if not t['courses']:
+            errors.append(f'track {t["track"]}: no courses')
+    return errors

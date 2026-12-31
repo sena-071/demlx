@@ -1894,6 +1894,177 @@
    ],
    "gates": "all pass",
    "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "deep-learning/dl-m1": {
+   "title": "Neural Networks from First Principles",
+   "lessons": [
+    "dl-l1",
+    "dl-l2",
+    "dl-l3"
+   ],
+   "status": "done",
+   "generated": "design/content/dl_m1.py",
+   "words_after": 6031,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dl-m1-quiz"
+   ],
+   "questions": 12,
+   "exercises": 6,
+   "sources": [
+    "cs231n-backprop",
+    "d2l",
+    "dl-book",
+    "nielsen-nndl",
+    "numpy-broadcasting",
+    "sklearn-toy"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "deep-learning/dl-m2": {
+   "title": "Training Deep Networks",
+   "lessons": [
+    "dl-l4",
+    "dl-l5",
+    "dl-l6"
+   ],
+   "status": "done",
+   "generated": "design/content/dl_m2.py",
+   "words_after": 6056,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dl-m2-quiz"
+   ],
+   "questions": 12,
+   "exercises": 6,
+   "sources": [
+    "adam-paper",
+    "adamw-paper",
+    "batchnorm-paper",
+    "cs231n-nn3",
+    "d2l",
+    "dl-book",
+    "dropout-paper",
+    "glorot-2010",
+    "he-2015",
+    "layernorm-paper",
+    "torch-autograd",
+    "torch-buildmodel",
+    "torch-intro",
+    "torch-optimization",
+    "torch-reproducibility",
+    "torch-saving"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "deep-learning/dl-m3": {
+   "title": "Convolutional Networks",
+   "lessons": [
+    "dl-l7",
+    "dl-l8",
+    "dl-l9"
+   ],
+   "status": "done",
+   "generated": "design/content/dl_m3.py",
+   "words_after": 6236,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dl-m3-quiz"
+   ],
+   "questions": 12,
+   "exercises": 6,
+   "sources": [
+    "batchnorm-paper",
+    "cs231n-cnn",
+    "cs231n-transfer",
+    "d2l",
+    "dl-book",
+    "lecun-cnn",
+    "resnet-paper",
+    "torch-buildmodel",
+    "torch-conv2d",
+    "torchvision-models"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "deep-learning/dl-m4": {
+   "title": "Sequences, Embeddings and Attention",
+   "lessons": [
+    "dl-l10",
+    "dl-l11",
+    "dl-l12"
+   ],
+   "status": "done",
+   "generated": "design/content/dl_m4.py",
+   "words_after": 6175,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dl-m4-quiz"
+   ],
+   "questions": 12,
+   "exercises": 6,
+   "sources": [
+    "attention-paper",
+    "bahdanau-paper",
+    "bolukbasi-2016",
+    "cho-2014",
+    "d2l",
+    "dl-book",
+    "jozefowicz-2015",
+    "olah-lstm",
+    "pascanu-2013",
+    "torch-clip-grad",
+    "torch-embedding",
+    "torch-lstm",
+    "torch-sdpa",
+    "word2vec-negsampling",
+    "word2vec-paper"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "deep-learning/dl-m5": {
+   "title": "Transformers and Large Language Models",
+   "lessons": [
+    "dl-l13",
+    "dl-l14",
+    "dl-l15"
+   ],
+   "status": "done",
+   "generated": "design/content/dl_m5.py",
+   "words_after": 6637,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dl-m5-quiz",
+    "dl-final"
+   ],
+   "questions": 30,
+   "exercises": 6,
+   "sources": [
+    "attention-paper",
+    "bpe-paper",
+    "chinchilla-paper",
+    "d2l",
+    "dl-book",
+    "gpt3-paper",
+    "hallucination-survey",
+    "hf-tokenizers",
+    "instructgpt-paper",
+    "kaplan-scaling",
+    "lora-paper",
+    "lost-middle-paper",
+    "nucleus-paper",
+    "owasp-llm",
+    "preln-paper",
+    "rag-paper",
+    "tokenizer-unfairness",
+    "torch-transformer-layer"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
   }
  },
  "_verification": {

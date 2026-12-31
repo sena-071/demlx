@@ -1741,5 +1741,142 @@
     }
    ]
   }
+ ],
+ "deep-learning": [
+  {
+   "id": "dl-m1",
+   "title": "Neural Networks from First Principles",
+   "lessons": [
+    {
+     "id": "dl-l1",
+     "type": "lesson",
+     "title": "The Artificial Neuron and the Perceptron"
+    },
+    {
+     "id": "dl-l2",
+     "type": "lesson",
+     "title": "Layers, Forward Propagation and Loss"
+    },
+    {
+     "id": "dl-l3",
+     "type": "lesson",
+     "title": "Backpropagation"
+    },
+    {
+     "id": "dl-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "dl-m2",
+   "title": "Training Deep Networks",
+   "lessons": [
+    {
+     "id": "dl-l4",
+     "type": "lesson",
+     "title": "Optimisers: From Gradient Descent to Adam"
+    },
+    {
+     "id": "dl-l5",
+     "type": "lesson",
+     "title": "PyTorch: Tensors, Autograd and the Training Loop"
+    },
+    {
+     "id": "dl-l6",
+     "type": "lesson",
+     "title": "Making Deep Networks Train and Generalise"
+    },
+    {
+     "id": "dl-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "dl-m3",
+   "title": "Convolutional Networks",
+   "lessons": [
+    {
+     "id": "dl-l7",
+     "type": "lesson",
+     "title": "Convolutions: Seeing Local Patterns"
+    },
+    {
+     "id": "dl-l8",
+     "type": "lesson",
+     "title": "Training a Convolutional Network"
+    },
+    {
+     "id": "dl-l9",
+     "type": "lesson",
+     "title": "Modern Architectures and Transfer Learning"
+    },
+    {
+     "id": "dl-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    }
+   ]
+  },
+  {
+   "id": "dl-m4",
+   "title": "Sequences, Embeddings and Attention",
+   "lessons": [
+    {
+     "id": "dl-l10",
+     "type": "lesson",
+     "title": "Recurrent Networks and Their Gradients"
+    },
+    {
+     "id": "dl-l11",
+     "type": "lesson",
+     "title": "Embeddings: Words as Vectors"
+    },
+    {
+     "id": "dl-l12",
+     "type": "lesson",
+     "title": "Attention"
+    },
+    {
+     "id": "dl-m4-quiz",
+     "type": "quiz",
+     "title": "Module 4 quiz"
+    }
+   ]
+  },
+  {
+   "id": "dl-m5",
+   "title": "Transformers and Large Language Models",
+   "lessons": [
+    {
+     "id": "dl-l13",
+     "type": "lesson",
+     "title": "The Transformer, Built and Trained"
+    },
+    {
+     "id": "dl-l14",
+     "type": "lesson",
+     "title": "Tokens, Probabilities and Text Generation"
+    },
+    {
+     "id": "dl-l15",
+     "type": "lesson",
+     "title": "Large Language Models in Practice"
+    },
+    {
+     "id": "dl-m5-quiz",
+     "type": "quiz",
+     "title": "Module 5 quiz"
+    },
+    {
+     "id": "dl-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
  ]
 }

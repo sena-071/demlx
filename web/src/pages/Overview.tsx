@@ -26,7 +26,7 @@ export default function Overview() {
           <article className="pillar">
             <span className="pillar-glyph"><Icon name="challenge" /></span>
             <h3>Take on challenges</h3>
-            <p>Open problems with a dataset and a question. Solve them in your own way, then see how others did it.</p>
+            <p>Short problems in every subject, each with the tests that judge it. Solve them your own way, then compare with the reference solution.</p>
           </article>
           <article className="pillar">
             <span className="pillar-glyph"><Icon name="leaderboard" /></span>

@@ -38,12 +38,13 @@ def WARN(text):
 
 
 def CODE(lang, code, result=None, run=False, files=None, chain=False, figure=None, env=None, db=None,
-         engine=None):
+         engine=None, leaf=False):
     """A code example. `result` is what it prints; run=True means the test
     harness executes it and compares. `files` maps file names to contents the
     example needs in its working folder (never shipped). chain=True runs it
     after every earlier chain=True block of the lesson (same language and
-    database), as one session. `figure` names the SVG the harness saves from
+    database), as one session; leaf=True still runs after them but is not
+    replayed before later blocks (for expensive steps nothing later needs). `figure` names the SVG the harness saves from
     the example's current Matplotlib figure; show it with FIG(). `env` picks
     a heavier Python environment; `db` names an SQL setup script in the
     module's DBS (or is the script itself); `engine` is 'sqlite' or 'duckdb'."""
@@ -56,6 +57,8 @@ def CODE(lang, code, result=None, run=False, files=None, chain=False, figure=Non
         b['_files'] = {k: _t(v) for k, v in files.items()}
     if chain:
         b['_chain'] = True
+    if leaf:
+        b['_leaf'] = True
     if figure:
         b['_figure'] = figure
     if env:

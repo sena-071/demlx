@@ -641,5 +641,42 @@
   "module_count": 3,
   "lesson_count": 9,
   "quiz_count": 4
+ },
+ "deep-learning": {
+  "id": "deep-learning",
+  "title": "Deep Learning and Modern AI Foundations",
+  "stage": "Machine Learning",
+  "stage_color": "#A466E8",
+  "icon": "fa-solid fa-diagram-project",
+  "description": "Neural networks from the single perceptron to the transformer, built up one idea at a time. Activation functions, forward propagation and loss, backpropagation derived and coded, optimisers, then PyTorch, convolutional networks, sequence models, embeddings, attention, transformers and how large language models work - finished with what these models cannot do and how to use them responsibly.",
+  "difficulty": "Advanced",
+  "skills": [
+   "Perceptrons",
+   "Neural networks",
+   "Backpropagation",
+   "Optimizers",
+   "PyTorch",
+   "CNNs",
+   "RNNs",
+   "Embeddings",
+   "Attention",
+   "Transformers",
+   "LLMs"
+  ],
+  "tools": [
+   "Python 3",
+   "NumPy",
+   "PyTorch"
+  ],
+  "learn": [
+   "Build and train a neural network from scratch in NumPy, backpropagation included",
+   "Choose activations, losses and optimisers and explain each choice",
+   "Train models in PyTorch with a correct, reproducible training loop",
+   "Explain convolution, recurrence, embeddings and attention, and code each one",
+   "Describe how a transformer and a large language model work, and where they fail"
+  ],
+  "module_count": 5,
+  "lesson_count": 15,
+  "quiz_count": 6
  }
 }

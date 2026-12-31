@@ -43,7 +43,7 @@ def new_sources():
 
 MIN_WORDS = {'Beginner': 1200, 'Intermediate': 1800, 'Advanced': 2000}
 FORMATS = {'mcq', 'scenario', 'find-the-bug', 'code-output', 'true-false', 'math', 'multiple-answer'}
-PRIVATE = ('_run', '_files', '_setup', '_db', '_engine', '_env', '_figure')
+PRIVATE = ('_run', '_files', '_setup', '_db', '_engine', '_env', '_figure', '_chain', '_leaf')
 STATUS_DATE = '2026-12-29'
 
 
@@ -281,6 +281,26 @@ def main():
         print(f'Projects: {len(P.PROJECTS)}')
     if CH:
         print(f'Challenges: {len(CH.CHALLENGES)}')
+
+    # assessments: a layer over the merged library, validated before anything is written
+    import assessments as AS
+    m_courses, m_curricula, quiz_ids = dict(courses), dict(curricula), set(quizzes)
+    for cid, (meta, cur, ls, qs) in built.items():
+        quiz_ids |= set(qs)
+        if ready[cid][0]['bundle'] == 'main':
+            m_courses[cid], m_curricula[cid] = meta, cur
+    mlops_doc = ({'course': built['mlops'][0], 'curriculum': built['mlops'][1]} if 'mlops' in built
+                 else load('mlops.json') if os.path.exists(os.path.join(DATA, 'mlops.json')) else None)
+    if mlops_doc and 'mlops' not in built:
+        quiz_ids |= set(load('mlops.json')['quizzes'])
+    assessment_doc = AS.bundle(m_courses, m_curricula, mlops_doc, CH.CHALLENGES if CH else [], P.PROJECTS if P else [])
+    a_errors = AS.validate(assessment_doc, quiz_ids, {c['id'] for c in (CH.CHALLENGES if CH else [])},
+                           {p['id'] for p in (P.PROJECTS if P else [])})
+    if a_errors:
+        print('\n'.join('  FAIL ' + e for e in a_errors))
+        print(f'{len(a_errors)} problem(s); nothing written')
+        sys.exit(1)
+    print(f'Assessments: {len(assessment_doc["courses"])} courses, {len(assessment_doc["tracks"])} tracks')
     if check_only:
         return
 
@@ -317,6 +337,7 @@ def main():
         save('projects.json', P.bundle(), compact=True)
     if CH:
         save('challenges.json', CH.bundle(), compact=True)
+    save('assessments.json', assessment_doc, compact=True)
     if added:
         src_doc['sources'].update(added)
         save('sources.json', src_doc)
