@@ -1,4 +1,4 @@
-import { canSend, sendLetter } from "./mailer";
+import { canSend, contactRecipient, sendLetter } from "./mailer";
 import { z } from "zod";
 import {
     type Ctx,
@@ -55,7 +55,7 @@ open.post("/contact", async (c) => {
         "turnstile_expired",
     );
 
-    const to = c.env.CONTACT_TO;
+    const to = contactRecipient(c);
     requireThat(to && canSend(c), 503, "contact_unavailable");
 
     const fingerprint = JSON.stringify([

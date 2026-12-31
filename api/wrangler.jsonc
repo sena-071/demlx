@@ -80,6 +80,7 @@
       "name": "demlx-staging",
       "vars": {
         "STAGE": "staging",
+        "MAIL_TRANSPORT": "resend",
         "GROQ_MODEL": "openai/gpt-oss-20b",
         "AUTH_ORIGIN": "https://backend.demlx-frontend-preview.pages.dev"
       },

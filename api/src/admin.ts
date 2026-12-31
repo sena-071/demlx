@@ -1,3 +1,4 @@
+import { canSend, contactRecipient } from "./mailer";
 import { z } from "zod";
 import { api, input, sql, requireThat } from "./core";
 import { courses, courseItems } from "./library";
@@ -86,8 +87,8 @@ api.get("/admin/overview", async (c) => {
             Object.keys(queries).map((k, i) => [k, result[i]!.results]),
         ),
         mail: {
-            senderConfigured: !!c.env.MAIL_FROM,
-            recipientConfigured: !!c.env.CONTACT_TO,
+            senderConfigured: canSend(c),
+            recipientConfigured: !!contactRecipient(c),
             verificationConfigured: !!c.env.TURNSTILE_SECRET_KEY,
         },
     });

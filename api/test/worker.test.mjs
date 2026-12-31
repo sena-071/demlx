@@ -71,7 +71,7 @@ before(async () => {
    return worker.fetch(request,{...env,
     ...(request.headers.has("X-Test-No-Secret")?{TURNSTILE_SECRET_KEY:undefined}:{}),
     ...(request.headers.has("X-Test-No-Inbox")?{CONTACT_TO:undefined}:{}),
-    ...(request.headers.has("x-test-transport")?{RESEND_API_KEY:env.TEST_SEND_KEY,MAIL_FROM:"noreply@demlx.tech"}:{}),
+    ...(request.headers.has("x-test-transport")?{MAIL_TRANSPORT:"resend",RESEND_API_KEY:request.headers.has("x-test-no-key")?undefined:env.TEST_SEND_KEY,MAIL_FROM:request.headers.has("x-test-wrong-from")?"wrong@example.org":"noreply@demlx.tech",CONTACT_TO:request.headers.has("x-test-wrong-inbox")?"private@example.org":"contact@demlx.tech"}:{}),
     ...(request.headers.has("x-test-prod")?{STAGE:"production"}:{}),
     ...(staged?{STAGE:"staging",AUTH_ORIGIN:"https://backend.demlx-frontend-preview.pages.dev",STAGING_TOKEN:"x".repeat(48)}:{}),EDGE:{limit:async()=>({success:true})},
     EMAIL:{send:m=>env.OUTBOX.fetch("https://test.invalid",{method:"POST",body:JSON.stringify(m)})}},ctx)
@@ -130,7 +130,10 @@ before(async () => {
                     );
                     resendRequests.push(await r.json());
                     return resendMode === "rejected"
-                        ? new Response(null, { status: 429 })
+                        ? new Response(null, {
+                              status: 429,
+                              headers: { "retry-after": "120" },
+                          })
                         : Response.json({});
                 }
                 if (new URL(r.url).hostname === "challenges.cloudflare.com") {
@@ -1982,10 +1985,124 @@ test("production policy in local Miniflare pins exact API and website origins an
     assert.equal((await call(site, api, "POST", {}, body)).status, 200);
 });
 
+test("Resend registration and recovery failures leave no usable links or private reply identities", async () => {
+    const headers = {
+        "X-Test-Transport": "resend",
+        "cf-connecting-ip": "192.0.2.230",
+    };
+    const existing = "mail-recovery@example.org";
+    const fresh = "mail-verify@example.org";
+    await set(
+        "INSERT INTO users(id,email,name,handle,verified_at) VALUES(?,?,?, ?,unixepoch())",
+        randomUUID(),
+        existing,
+        "Email Test",
+        "test-recovery-mail",
+    );
+    const failures = (
+        await db
+            .prepare(
+                "SELECT count(*) AS n FROM auth_events WHERE event='link_delivery_failed'",
+            )
+            .first()
+    ).n;
+    resendMode = "noReceipt";
+    for (const [path, email, action, link, fields] of [
+        [
+            "register",
+            fresh,
+            "register",
+            "/verify-email",
+            { name: "Test Learner", acceptTerms: true, password: strong },
+        ],
+        ["password/forgot", existing, "password_reset", "/reset-password", {}],
+    ]) {
+        permitAction(action);
+        const before = resendRequests.length;
+        const { data } = await req("/auth/" + path, {
+            headers,
+            body: { ...fields, email, turnstileToken: randomUUID() },
+            status: 202,
+        });
+        assert.deepEqual(data, { status: "received" });
+        for (let i = 0; i < 100 && resendRequests.length === before; i++)
+            await new Promise((r) => setTimeout(r, 25));
+        assert.equal(resendRequests.length, before + 1);
+        const letter = resendRequests.at(-1);
+        assert.deepEqual(letter.to, [email]);
+        assert.equal(letter.from, "DEMLX Notifications <noreply@demlx.tech>");
+        assert.equal("reply_to" in letter, false);
+        assert.ok(letter.text.includes(origin + link + "#token="));
+        assert.ok(!letter.text.includes(strong));
+        assert.ok(!letter.text.includes(siteKeySecret));
+    }
+    for (let i = 0; i < 100; i++) {
+        if (
+            (
+                await db
+                    .prepare(
+                        "SELECT count(*) AS n FROM auth_events WHERE event='link_delivery_failed'",
+                    )
+                    .first()
+            ).n >=
+            failures + 2
+        )
+            break;
+        await new Promise((r) => setTimeout(r, 25));
+    }
+    assert.ok(
+        (
+            await db
+                .prepare(
+                    "SELECT count(*) AS n FROM auth_events WHERE event='link_delivery_failed'",
+                )
+                .first()
+        ).n >=
+            failures + 2,
+    );
+    assert.equal(
+        (
+            await db
+                .prepare(
+                    "SELECT count(*) AS n FROM password_links WHERE email IN (?,?)",
+                )
+                .bind(fresh, existing)
+                .first()
+        ).n,
+        0,
+    );
+});
+
+test("Resend configuration fails closed for missing key, wrong sender or misdirected contact", async () => {
+    permitAction("contact");
+    const before = resendRequests.length;
+    const native = attemptedMail.length;
+    for (const key of [
+        "x-test-no-key",
+        "x-test-wrong-from",
+        "x-test-wrong-inbox",
+    ]) {
+        const headers = { "X-Test-Transport": "resend", [key]: "1" };
+        const result = await contactRequest(
+            225,
+            {
+                email: "routing@example.org",
+                message: "Misconfigured delivery " + key,
+            },
+            503,
+            headers,
+        );
+        assert.equal(result.data.error.code, "contact_unavailable");
+    }
+    assert.equal(resendRequests.length, before);
+    assert.equal(attemptedMail.length, native);
+});
+
 test("transactional transport never reports success on rejection, invalid receipts or quota exhaustion", async () => {
     permitAction("contact");
     const headers = { "X-Test-Transport": "resend" };
-    for (const mode of ["rejected", "noReceipt"]) {
+    const startCount = resendRequests.length;
+    for (const mode of ["noReceipt", "rejected"]) {
         resendMode = mode;
         const response = await contactRequest(
             223,
@@ -1997,12 +2114,47 @@ test("transactional transport never reports success on rejection, invalid receip
             headers,
         );
         assert.equal(response.data.error.code, "contact_unavailable");
-        assert.equal(resendRequests.at(-1).to[0], "inbox@example.org");
-        assert.equal(resendRequests.at(-1).from, "noreply@demlx.tech");
+        assert.deepEqual(resendRequests.at(-1).to, ["contact@demlx.tech"]);
+        assert.equal(
+            resendRequests.at(-1).from,
+            "DEMLX Notifications <noreply@demlx.tech>",
+        );
         assert.equal(resendRequests.at(-1).reply_to, "transport@example.org");
     }
     const before = resendRequests.length;
-    assert.equal(before, 2);
+    assert.equal(before, startCount + 2);
+    const pausedUntil = await db
+        .prepare(
+            "SELECT expires-unixepoch() AS remaining FROM quotas WHERE bucket='resend:paused'",
+        )
+        .first();
+    assert.ok(pausedUntil.remaining > 0 && pausedUntil.remaining <= 120);
+    await contactRequest(
+        224,
+        {
+            email: "cooldown@example.org",
+            message: "Provider has requested a pause",
+        },
+        503,
+        headers,
+    );
+    assert.equal(resendRequests.length, before);
+    await set("DELETE FROM quotas WHERE bucket='resend:paused'");
+    const contactBucket = createHmac("sha256", authKey)
+        .update("outbound-contact:" + Math.floor(Date.now() / 86400000))
+        .digest("hex");
+    await set("UPDATE quotas SET n=20 WHERE bucket=?", contactBucket);
+    await contactRequest(
+        226,
+        {
+            email: "budget@example.org",
+            message: "Prevent consuming reserved account mail",
+        },
+        503,
+        headers,
+    );
+    assert.equal(resendRequests.length, before);
+    await set("UPDATE quotas SET n=2 WHERE bucket=?", contactBucket);
     await set("UPDATE quotas SET n=2600 WHERE bucket LIKE 'outbound-month:%'");
     const paused = await contactRequest(
         223,

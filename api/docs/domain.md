@@ -11,7 +11,7 @@ The official domain is `demlx.tech`. This is a preparation runbook. There is no 
 
 The protected staging Worker health endpoint is [here](https://demlx-staging.demlx-api.workers.dev/api/v1/health). Never ship its tester key. Staging Pages forwards relative requests through a service binding. All staging credentials, data and widgets remain separate.
 
-The frontend handoff at `ce6d92f` still uses email codes. Update `web/src/services/auth.ts` for the password endpoints, replace GET Google navigation with POST and remove the client-controlled next parameter. Update SignIn, Register, SignInHelp and VerifyEmail and add the reset route. Keep legacy code sign-in available for old accounts. Record these changes in the frontend auth handoff.
+Use the [current integration notes for Claude](authentication.md#claude-integration-notes) for the exact password routes, Turnstile actions and legacy code support.
 
 1. Use one API client for every feature, including contact, files and downloads. Set the base from the deployment build, never a query string or local storage. Example for the two browser deployments below. Keep development on its own local proxy.
 2. Use `credentials: "include"` and JSON for mutations. The API sets host-only Secure HttpOnly cookies. No Domain attribute, client bearer, JavaScript cookie handling or local storage is required. Read `/auth/session` after a redirect. Honor Retry-After. Only the exact HTTPS apex can make credentialed production requests. The preflight accepts Content-Type only.
@@ -63,16 +63,4 @@ Use [Zoho Mail](https://mail.zoho.com/) on the computer and the official Zoho Ma
 
 ## Transactional sending
 
-Use the existing Cloudflare EMAIL binding for verified-inbox tests. [Workers Free](https://developers.cloudflare.com/email-service/platform/pricing/) restricts sending to account-verified destinations. A registered domain alone cannot deliver codes to arbitrary students. The second supported transport is [Resend Free](https://resend.com/pricing), currently 100 daily and 3,000 monthly. No account is enrolled by this code. Use a dedicated Free account without a payment method, overages, upgrades or add-ons. Check current limits first.
-
-1. After delegation, verify the sender domain in [Resend Domains](https://resend.com/docs/dashboard/domains/introduction). Copy only the provider-issued DKIM, SPF and return-path records. Keep Zoho apex MX intact, using the separate return-path subdomain. Keep DNS-only records for mail. Disable tracking for sensitive links. Keep the single Zoho-generated DMARC policy at the apex domain `_dmarc` label. Review alignment before enforcement.
-2. Select one transport. To enable Resend, issue a sending-only key limited to this domain and use Worker secrets on **demlx-staging**. Set `MAIL_FROM` to `noreply@demlx.tech` only after verification. Set `CONTACT_TO` to a verified receiving inbox. Use the Cloudflare-verified final destination when testing the native binding. Keep `RESEND_API_KEY` absent for native mail. No automatic fallback. Never enter secret values in command arguments, source, Vite or chat.
-
-```powershell
-npx.cmd wrangler secret put RESEND_API_KEY --env staging
-npx.cmd wrangler secret put MAIL_FROM --env staging
-npx.cmd wrangler secret put CONTACT_TO --env staging
-```
-
-3. Resend uses the [HTTPS send endpoint](https://resend.com/docs/api-reference/emails/send-email) with fixed host, manual redirects and a timeout. D1 reserves at most 85 attempts per UTC day and 2,600 per calendar month per database. A dedicated account is essential. Other apps, environments and inbound mail can share the provider's own cap. No automatic retries. Validate delivery in the mailbox, including SPF, DKIM and DMARC results, before publishing any addresses.
-4. Use a consenting test student and real Turnstile for registration, duplicate registration, password reset, old-session rejection, change notice and contact. A 202 for registration or recovery acknowledges only intake. Contact requires provider acceptance. Neither confirms inbox receipt. Follow [Google setup](google-setup.md) for separate real OAuth tests.
+Use the [Resend Free staging runbook](mail-staging.md). The staging mail transport is pinned to Resend. Keep Zoho as the only inbound provider for the domain. The native Cloudflare binding remains available in separately configured environments and is never a staging fallback. Check the inbox before treating a provider receipt as delivery.

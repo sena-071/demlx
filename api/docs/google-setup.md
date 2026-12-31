@@ -26,7 +26,7 @@ Use only the backend Pages alias for staging browser authentication. Do not use 
 
 For new sender, alias and DNS activation follow the [official domain runbook](domain.md). For password registration and reset use the [revised screen contract](authentication.md).
 
-At the audit there were no active Cloudflare domains or verified destinations. Workers Free can send only to verified destinations. Configure Email Sending on an owned domain and verify each consenting test inbox in Cloudflare. Keep the existing EMAIL binding. Set MAIL_FROM to an authorized sender and CONTACT_TO to a verified contact recipient as staging Worker secrets. The latter is for contact messages only. A domain alone does not enable unrestricted student email. Do not upgrade service.
+For login codes, verification, reset and change notices follow the [staging transactional mail checks](mail-staging.md). Google OAuth credentials do not authorize email delivery.
 
 Run `./scripts/test-staging.ps1 -Email` only after verifying a test inbox. Use the masked code prompt for real mailbox verification. Test new registration in a browser with Turnstile, then verify resend, expiration, recovery and revocation across two sessions. A provider message ID confirms acceptance. Verify actual receipt separately.
 

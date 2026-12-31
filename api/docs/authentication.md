@@ -2,6 +2,19 @@
 
 Use [domain and deployment settings](domain.md), [Google configuration](google-setup.md), [types](contracts.ts) and the [general request helper](contract.md). The staging build from frontend `fb6a057` predates password screens. Do not rely on its client-side authentication state.
 
+## Mail availability
+
+Use both the password and email capability flags before offering registration or recovery. Password login may stay available while delivery is disabled. A configured transport does not prove inbox delivery. Keep the existing neutral responses and verify the [staging mail checklist](mail-staging.md) before enabling real flows.
+
+### Claude integration notes
+
+The password client at frontend commit `ad2ee02` contains proposed routes behind `VITE_PASSWORD_AUTH`. Keep that flag off until the following changes and live inbox checks are complete. All paths below are relative to `/api/v1`.
+
+- Replace `/auth/password/register` with `/auth/register`. Expect the neutral 202 envelope. Do not start a six-digit challenge for this flow.
+- At `/verify-email` read the token from the URL fragment, immediately scrub the fragment with history.replaceState, ask for the original password again and call `/auth/register/verify`. After 204, send the student to login. Do not auto-login.
+- Replace `/auth/password/login` with `/auth/login`, adding a fresh Turnstile token with the login action. The forgot/reset paths already match. Forgot requires the password_reset action. Reset uses the fragment on `/reset-password` and requires a new sign-in.
+- Preserve the existing code flow for legacy identities. Never store a code, token or password in browser storage. Show an unavailable state for a disabled email transport. Do not claim delivery on a 202 response.
+
 ## Screen flow
 
 Use the [staging alias](https://backend.demlx-frontend-preview.pages.dev/login) and relative `/api/v1` paths. Production is offline. After approval the client uses `https://api.demlx.tech/api/v1` from the HTTPS apex with `credentials:"include"`. Send JSON and a fresh Managed Turnstile token per protected submission. Reset the widget even after errors. Do not persist passwords, email proofs, provider tokens or session credentials in browser storage or analytics. Use native password-manager autocomplete attributes and allow paste.

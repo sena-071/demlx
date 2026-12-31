@@ -1,0 +1,25 @@
+# Staging mail operations
+
+The staging Worker has one outbound transport, Resend. Zoho hosts the independent human mailboxes. Never configure a Zoho user password, SMTP account, personal address or mailbox API token in the Worker. No inbound routing, forwarding, public DNS for the site, or production deployment is required to test mail.
+
+## Activation
+
+1. Sign in to the dedicated [Resend team](https://resend.com/domains). Confirm the Free transactional plan and available domain quota. Stop on any upgrade, add-on, billing or identity verification prompt. Verify the team and email before configuring the domain.
+2. Add the sending domain `demlx.tech`. Keep Resend receiving **off for this domain**. In Cloudflare inspect the proposed records before authorizing anything. Only add the DKIM TXT at `resend._domainkey`, SPF TXT at `send` and bounce MX at `send` with the exact region, value and priority shown by Resend. Use DNS only. Abort on any conflict. Never replace root MX, root SPF, Zoho verification TXT, `demlx._domainkey`, `_dmarc`, SSL or website records. Do not add a second SPF or DMARC record. Keep Cloudflare Email Routing off. Run `node scripts/domain-status.mjs demlx` and `node scripts/domain-status.mjs resend`. Confirm the separate return path with both public resolvers and the Resend dashboard.
+3. Verify the domain is ready for sending, with click and open tracking disabled. Confirm the Zoho contact destination and the notification sender. Create a sending-only API key scoped to this domain. Use a masked [Cloudflare secret prompt](https://developers.cloudflare.com/workers/configuration/secrets/) or an encrypted secret in the staging dashboard. Never put a key in the command line, application logs, chat, client code or Git. Store the two address settings first and the restricted API key last. Run from the backend worktree's `api` directory.
+
+```powershell
+npx.cmd wrangler secret put MAIL_FROM --env staging
+npx.cmd wrangler secret put CONTACT_TO --env staging
+npx.cmd wrangler secret put RESEND_API_KEY --env staging
+```
+
+Use `noreply@demlx.tech` for MAIL_FROM and `contact@demlx.tech` for CONTACT_TO. The Worker requires these exact addresses for sender and contact delivery respectively. Staging sets MAIL_TRANSPORT to resend. Missing or rotated keys cannot silently trigger native email. To pause all sending remove RESEND_API_KEY from the staging Worker and revoke the key in Resend. Leave the Zoho records alone.
+
+## Delivery and privacy checks
+
+- Use the team's [assigned external test domain](https://resend.com/docs/dashboard/receiving/introduction) under `resend.app` for non-sensitive tests. Do not set receiving MX on the DEMLX domain. Never route tests through personal accounts. Use each role mailbox's own session. Review Send Mail As, signature and Reply-To, send a unique plain test to the team's test address, then send a distinct mail from the external service to that mailbox. Confirm receipt on both sides. Check the original, including From, Return-Path, Sender, Reply-To, authentication results, HTML and plain text. Record results only. Keep raw headers, verification links, credentials and personal details private.
+- Use a controlled staging student and the [auth contract](authentication.md). On the [Pages staging origin](https://backend.demlx-frontend-preview.pages.dev), use fresh Turnstile tokens for register, login, password_reset and contact. Confirm the verification link in the actual mailbox, submit it with the original password, reject replay and sign in. Request a reset, verify the delivered link, set a different password and confirm the old session and old password fail. Reject reset replay. Check the password-change notification, sign in again, then log out. Never use a real student account. Use an integrated staging client for this test. Do not bypass Turnstile or print links, cookies or passwords.
+- Submit a unique non-sensitive contact reference. Confirm one arrival at the contact mailbox, a branded sender and the validated form address as Reply-To. A repeated submission must not produce a second message. Verify the delivered reference before declaring success.
+- The authenticated admin overview reports configuration only. The auth methods endpoint reports configured capability. A 202 from registration or recovery only acknowledges intake. Contact 202 means provider acceptance. Neither proves receipt. Treat 503 as unavailable. D1 stores only authentication proofs and quota state for these operations, never a contact message or raw mail token.
+- The [provider limits](https://resend.com/docs/knowledge-base/account-quotas-and-limits) cover the whole team, including incoming tests. The Worker allows at most 85 attempted sends per UTC day and 2,600 per calendar month in its D1 database. Up to 20 of the daily attempts can be contact notifications. An upstream 429 pauses all new sends across isolates for Retry-After seconds, defaulting to 60. There is no automatic resend or paid fallback. Monitor the provider quota independently.
