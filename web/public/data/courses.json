@@ -262,6 +262,48 @@
   ],
   "quiz_count": 3
  },
+ "data-platforms": {
+  "id": "data-platforms",
+  "title": "Data Platforms: Architecture, Spark, Kafka and Airflow",
+  "stage": "Data Engineering",
+  "stage_color": "#E8291B",
+  "icon": "fa-solid fa-network-wired",
+  "description": "How the pieces of a real data platform fit together. Architectures and ingestion from APIs, the file formats that matter (CSV, JSON, Parquet, Avro), warehouses, lakes and lakehouses, dimensional modelling and dbt, batch processing with Spark, streams with Kafka, orchestration with Airflow, and the monitoring, lineage, access control, retention and cost practices that keep it trustworthy. Everything runs locally and free; where a tool needs a broker, a cluster or Linux, the course says so, simulates what it can and labels what it cannot run.",
+  "difficulty": "Intermediate",
+  "skills": [
+   "Data architecture",
+   "API ingestion",
+   "Parquet and Avro",
+   "Dimensional modeling",
+   "dbt",
+   "Spark",
+   "Kafka",
+   "Airflow",
+   "Lineage",
+   "Monitoring"
+  ],
+  "tools": [
+   "Python 3",
+   "DuckDB",
+   "PyArrow",
+   "fastavro",
+   "dbt-core",
+   "PySpark",
+   "Apache Airflow",
+   "confluent-kafka"
+  ],
+  "learn": [
+   "Sketch a data architecture and justify each component against a requirement",
+   "Ingest from paginated APIs politely and reliably",
+   "Choose a file format from how the data will be read",
+   "Design a star schema and build it with dbt models and tests",
+   "Process data in batch with Spark and in motion with Kafka",
+   "Orchestrate, monitor and govern pipelines so failures are visible and data is traceable"
+  ],
+  "module_count": 4,
+  "lesson_count": 10,
+  "quiz_count": 5
+ },
  "math-for-ml": {
   "id": "math-for-ml",
   "title": "Mathematics for Machine Learning",

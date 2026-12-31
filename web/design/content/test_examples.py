@@ -148,11 +148,23 @@ def run(code, files=None, timeout=240, env=None, chain='', figure=None, lang='py
                 src = FIG_PRELUDE + src + FIG_POSTLUDE
             open(os.path.join(d, 'example.py'), 'w', encoding='utf-8').write(src + '\n')
             argv = [interpreter(env), '-X', 'utf8', '-I', 'example.py']
-        p = subprocess.run(argv, cwd=d, capture_output=True, text=True, timeout=timeout, env=penv, encoding='utf-8')
+        p = subprocess.run(argv, cwd=d, capture_output=True, text=True, timeout=timeout, env=penv, encoding='utf-8',
+                           errors='replace')
         if figure and p.returncode == 0:
             os.makedirs(FIGURES, exist_ok=True)
             shutil.copyfile(os.path.join(d, '__figure__.svg'), os.path.join(FIGURES, figure + '.svg'))
-        return p.returncode, p.stdout.strip('\n'), p.stderr.strip()
+        return p.returncode, strip_taskkill(p.stdout).strip('\n'), p.stderr.strip()
+
+
+def strip_taskkill(text):
+    """On Windows, PySpark's exit handler starts `taskkill` without waiting for it, and its
+    message ("SUCCESS: The process with PID ...", localised) can land at the end of stdout.
+    It is noise from the test machine, not lesson output: drop it and anything after it."""
+    lines = text.split('\n')
+    for i, line in enumerate(lines):
+        if re.search(r'PID \d+', line) and re.search(r'SUCCESS|process', line):
+            return '\n'.join(lines[:i])
+    return text
 
 
 def same(out, want):

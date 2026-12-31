@@ -88,14 +88,15 @@ def SUMMARY(*items):
 
 
 def EX(id, title, description, instructions, solution, expected, hint, checks, starter='', setup=None,
-       hints=None, explanation=None, lang=None, files=None, db=None, engine=None):
+       hints=None, explanation=None, lang=None, files=None, db=None, engine=None, env=None):
     """An answer-checked exercise. The solution is run by the test harness and
     must print `expected`; every check fragment must appear in the solution.
     `setup` is code run before the solution in the harness only (for example
     to create a file); the lesson tells the learner to do the same.
     `hint` is the first hint; `hints` adds the rest, revealed one at a time.
     `explanation` says why the solution works. For lang='sql' the solution
-    runs against the database `db` (a name in the module's DBS)."""
+    runs against the database `db` (a name in the module's DBS). `env` picks the
+    harness interpreter, as for CODE, when it differs from the module's ENV."""
     all_hints = [' '.join(_t(hint).split())] + [' '.join(_t(h).split()) for h in (hints or [])]
     b = {
         'type': 'exercise', 'id': id, 'title': title,
@@ -121,6 +122,8 @@ def EX(id, title, description, instructions, solution, expected, hint, checks, s
         b['_db'] = db
     if engine:
         b['_engine'] = engine
+    if env:
+        b['_env'] = env
     return b
 
 

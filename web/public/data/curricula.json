@@ -837,6 +837,107 @@
    ]
   }
  ],
+ "data-platforms": [
+  {
+   "id": "dpf-m1",
+   "title": "Architecture and Ingestion",
+   "lessons": [
+    {
+     "id": "dpf-l1",
+     "type": "lesson",
+     "title": "Data Platform Architecture"
+    },
+    {
+     "id": "dpf-l2",
+     "type": "lesson",
+     "title": "Ingesting from APIs Reliably"
+    },
+    {
+     "id": "dpf-m1-quiz",
+     "type": "quiz",
+     "title": "Module 1 quiz"
+    }
+   ]
+  },
+  {
+   "id": "dpf-m2",
+   "title": "Storage: Formats, Lakehouses and Models",
+   "lessons": [
+    {
+     "id": "dpf-l3",
+     "type": "lesson",
+     "title": "File Formats: CSV, JSON, Parquet and Avro"
+    },
+    {
+     "id": "dpf-l4",
+     "type": "lesson",
+     "title": "Warehouses, Lakes and Lakehouses"
+    },
+    {
+     "id": "dpf-l5",
+     "type": "lesson",
+     "title": "Dimensional Modelling and History"
+    },
+    {
+     "id": "dpf-m2-quiz",
+     "type": "quiz",
+     "title": "Module 2 quiz"
+    }
+   ]
+  },
+  {
+   "id": "dpf-m3",
+   "title": "Transformations: dbt and Spark",
+   "lessons": [
+    {
+     "id": "dpf-l6",
+     "type": "lesson",
+     "title": "Transformations with dbt"
+    },
+    {
+     "id": "dpf-l7",
+     "type": "lesson",
+     "title": "Distributed Processing with Spark"
+    },
+    {
+     "id": "dpf-m3-quiz",
+     "type": "quiz",
+     "title": "Module 3 quiz"
+    }
+   ]
+  },
+  {
+   "id": "dpf-m4",
+   "title": "Streams, Orchestration and Operations",
+   "lessons": [
+    {
+     "id": "dpf-l8",
+     "type": "lesson",
+     "title": "Streams and Apache Kafka"
+    },
+    {
+     "id": "dpf-l9",
+     "type": "lesson",
+     "title": "Orchestration with Apache Airflow"
+    },
+    {
+     "id": "dpf-l10",
+     "type": "lesson",
+     "title": "Operating the Platform: Observability, Lineage and Governance"
+    },
+    {
+     "id": "dpf-m4-quiz",
+     "type": "quiz",
+     "title": "Module 4 quiz"
+    },
+    {
+     "id": "dpf-final",
+     "type": "quiz",
+     "title": "Final quiz"
+    }
+   ]
+  }
+ ],
  "math-for-ml": [
   {
    "id": "mth-m1",

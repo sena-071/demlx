@@ -1768,6 +1768,132 @@
    ],
    "gates": "all pass",
    "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-platforms/dpf-m1": {
+   "title": "Architecture and Ingestion",
+   "lessons": [
+    "dpf-l1",
+    "dpf-l2"
+   ],
+   "status": "done",
+   "generated": "design/content/dpf_m1.py",
+   "words_after": 3602,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dpf-m1-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "airflow-best-practices",
+    "ddia",
+    "duckdb-parquet",
+    "duckdb-sql-intro",
+    "fowler-circuit",
+    "lakehouse-paper",
+    "rfc-6585",
+    "rfc-9110"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-platforms/dpf-m2": {
+   "title": "Storage: Formats, Lakehouses and Models",
+   "lessons": [
+    "dpf-l3",
+    "dpf-l4",
+    "dpf-l5"
+   ],
+   "status": "done",
+   "generated": "design/content/dpf_m2.py",
+   "words_after": 5400,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dpf-m2-quiz"
+   ],
+   "questions": 10,
+   "exercises": 6,
+   "sources": [
+    "avro-spec",
+    "ddia",
+    "delta-paper",
+    "duckdb-parquet",
+    "duckdb-sql-intro",
+    "fastavro-docs",
+    "iceberg-spec",
+    "kimball-techniques",
+    "lakehouse-paper",
+    "parquet-docs",
+    "py-csv"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-platforms/dpf-m3": {
+   "title": "Transformations: dbt and Spark",
+   "lessons": [
+    "dpf-l6",
+    "dpf-l7"
+   ],
+   "status": "done",
+   "generated": "design/content/dpf_m3.py",
+   "words_after": 3661,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dpf-m3-quiz"
+   ],
+   "questions": 10,
+   "exercises": 4,
+   "sources": [
+    "dbt-data-tests",
+    "dbt-duckdb",
+    "dbt-models",
+    "dbt-programmatic",
+    "dbt-snapshots",
+    "dbt-sources",
+    "hadoop-windows",
+    "pyspark-quickstart",
+    "spark-sql-guide",
+    "spark-tuning"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
+  },
+  "data-platforms/dpf-m4": {
+   "title": "Streams, Orchestration and Operations",
+   "lessons": [
+    "dpf-l8",
+    "dpf-l9",
+    "dpf-l10"
+   ],
+   "status": "done",
+   "generated": "design/content/dpf_m4.py",
+   "words_after": 5526,
+   "completed": "2026-12-29",
+   "quizzes": [
+    "dpf-m4-quiz",
+    "dpf-final"
+   ],
+   "questions": 26,
+   "exercises": 6,
+   "sources": [
+    "airflow-assets",
+    "airflow-best-practices",
+    "airflow-mapping",
+    "airflow-taskflow",
+    "airflow-timetables",
+    "avro-spec",
+    "confluent-python",
+    "ddia",
+    "duckdb-parquet",
+    "gdpr",
+    "kafka-intro",
+    "openlineage",
+    "openlineage-spec",
+    "postgres-rls"
+   ],
+   "gates": "all pass",
+   "code_verified": "every run=True example and every exercise solution executed by test_examples.py"
   }
  },
  "_verification": {

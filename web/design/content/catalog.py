@@ -97,11 +97,13 @@ COURSES = [
             'How the pieces of a real data platform fit together. Architectures and ingestion from APIs, the file '
             'formats that matter (CSV, JSON, Parquet, Avro), warehouses, lakes and lakehouses, dimensional '
             'modelling and dbt, batch processing with Spark, streams with Kafka, orchestration with Airflow, and '
-            'the governance, lineage, monitoring and cloud foundations that keep it trustworthy. Everything runs '
-            'locally and free; where a tool needs a cluster, the course says so and shows the local route.'),
+            'the monitoring, lineage, access control, retention and cost practices that keep it trustworthy. '
+            'Everything runs locally and free; where a tool needs a broker, a cluster or Linux, the course says '
+            'so, simulates what it can and labels what it cannot run.'),
         skills=['Data architecture', 'API ingestion', 'Parquet and Avro', 'Dimensional modeling', 'dbt',
                 'Spark', 'Kafka', 'Airflow', 'Lineage', 'Monitoring'],
-        tools=['Python 3', 'DuckDB', 'PyArrow', 'dbt-core', 'PySpark', 'Apache Kafka', 'Apache Airflow'],
+        tools=['Python 3', 'DuckDB', 'PyArrow', 'fastavro', 'dbt-core', 'PySpark', 'Apache Airflow',
+               'confluent-kafka'],
         learn=[
             'Sketch a data architecture and justify each component against a requirement',
             'Ingest from paginated APIs politely and reliably',

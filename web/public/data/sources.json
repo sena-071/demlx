@@ -2533,6 +2533,105 @@
    "kind": "documentation",
    "version": "2.0",
    "retrieved": "2026-12-29"
+  },
+  "airflow-assets": {
+   "id": "airflow-assets",
+   "title": "Asset Definitions",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html",
+   "kind": "documentation",
+   "version": "3.4.1",
+   "retrieved": "2026-12-29"
+  },
+  "airflow-mapping": {
+   "id": "airflow-mapping",
+   "title": "Mapped tasks",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/dynamic-task-mapping.html",
+   "kind": "documentation",
+   "version": "3.4.1",
+   "retrieved": "2026-12-29"
+  },
+  "airflow-timetables": {
+   "id": "airflow-timetables",
+   "title": "Timetables",
+   "org": "The Apache Software Foundation",
+   "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html",
+   "kind": "documentation",
+   "version": "3.4.1",
+   "retrieved": "2026-12-29"
+  },
+  "aws-backoff-jitter": {
+   "id": "aws-backoff-jitter",
+   "title": "Exponential Backoff and Jitter | AWS Architecture Blog",
+   "org": "Amazon Web Services",
+   "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+   "kind": "article",
+   "retrieved": "2026-12-29"
+  },
+  "dbt-data-tests": {
+   "id": "dbt-data-tests",
+   "title": "Add data tests to your DAG | dbt Developer Hub",
+   "org": "dbt Labs",
+   "url": "https://docs.getdbt.com/docs/build/data-tests",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "dbt-programmatic": {
+   "id": "dbt-programmatic",
+   "title": "Programmatic invocations | dbt Developer Hub",
+   "org": "dbt Labs",
+   "url": "https://docs.getdbt.com/reference/programmatic-invocations",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "dbt-sources": {
+   "id": "dbt-sources",
+   "title": "Add sources to your DAG | dbt Developer Hub",
+   "org": "dbt Labs",
+   "url": "https://docs.getdbt.com/docs/build/sources",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "dbt-snapshots": {
+   "id": "dbt-snapshots",
+   "title": "Add snapshots to your DAG | dbt Developer Hub",
+   "org": "dbt Labs",
+   "url": "https://docs.getdbt.com/docs/build/snapshots",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "github-pagination": {
+   "id": "github-pagination",
+   "title": "Using pagination in the REST API",
+   "org": "GitHub Docs",
+   "url": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "hadoop-windows": {
+   "id": "hadoop-windows",
+   "title": "WindowsProblems - HADOOP2 - Apache Software Foundation",
+   "org": "The Apache Software Foundation",
+   "url": "https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "openlineage-spec": {
+   "id": "openlineage-spec",
+   "title": "Object Model | OpenLineage",
+   "org": "OpenLineage (LF AI & Data)",
+   "url": "https://openlineage.io/docs/spec/object-model",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
+  },
+  "postgres-rls": {
+   "id": "postgres-rls",
+   "title": "PostgreSQL: Documentation: 5.10. Row Security Policies",
+   "org": "The PostgreSQL Global Development Group",
+   "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+   "kind": "documentation",
+   "retrieved": "2026-12-29"
   }
  }
 }
